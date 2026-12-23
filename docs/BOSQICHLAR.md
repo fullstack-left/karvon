@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 2.4** (2.6 parallel)
+**Joriy vazifa: 2.7** (parallel: odamlar, ovoz, binolar)
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -45,11 +45,11 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       `camera_rig.gd` asosida). *Tayyor:* bir qo'lda boshqarsa bo'ladi.
       *Natija:* chap bosh barmoq yetadi, kamera o'zi ergashadi. Joystik yuqoriga surib qo'yib yuborilsa,
       qulflanadi va karvon o'zi yuradi (`tests/ride.gd`).
-- [ ] **2.4 Tuya** (Opus). Ikki o'rkachli yengil model, yurish harakati, yuk va to'qim. Oqbosh ajralib
+- [x] **2.4 Tuya** (Opus). Ikki o'rkachli yengil model, yurish harakati, yuk va to'qim. Oqbosh ajralib
       turadi, o'yinchi uni minadi. *Tayyor:* 3 ming uchburchakdan oshmaydi, yaqindan ham tuyaga o'xshaydi.
-- [ ] **2.5 Karvon** (Opus). 4–20 tuya ortingdan izma-iz yuradi, to'xtaydi, dam oladi.
+- [x] **2.5 Karvon** (Opus). 4–20 tuya ortingdan izma-iz yuradi, to'xtaydi, dam oladi.
       *Tayyor:* burilish va tepalikda bir-biriga kirib ketmaydi.
-- [ ] **2.6 Kun, tun va bo'ron** (Opus). 2 daqiqalik sutka, yulduzli osmon, Yetti qaroqchi va Temirqoziq
+- [x] **2.6 Kun, tun va bo'ron** (Opus). 2 daqiqalik sutka, yulduzli osmon, Yetti qaroqchi va Temirqoziq
       haqiqiy joyida, qum bo'roni. *Tayyor:* tunda shimolni yulduzdan topsa bo'ladi.
 - [ ] **2.7 Shahar to'plami** (Opus). Charxobod binolari `scripts/bino.py` bilan yengillashtirildi va Godot'da
       sinab ko'rildi (9 tur). Qolgani: ularni o'yinga qo'shish, asfalt o'rniga bosilgan tuproq va g'isht yo'lak,
@@ -57,7 +57,7 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       *Tayyor:* sinov ko'chasi telefonda 30 FPS, zamonaviy narsa ko'rinmaydi.
 - [ ] **2.8 Joylar** (Opus). 1-hududning 13 joyi shu to'plamdan teriladi: Samarqand va Buxoro, Raboti Malik,
       Vobkent minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi, shaharlar bir-biriga o'xshamaydi.
-- [ ] **2.9 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi.
+- [x] **2.9 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi.
       *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
 - [ ] **2.10 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
       *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
@@ -72,18 +72,18 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
 **Natija:** muqaddima, 1-bob va 2-bob boshidan oxirigacha o'ynaladi.
 **Kerakli hujjat:** `SSENARIY.md`, `QOIDALAR.md`. Mantiq va matnlar tayyor, bu yerda oyna va sahnalar quriladi.
 
-- [ ] **3.1 Bozor oynasi** (Sonnet). Olish, sotish, foyda, narx sababi, buyurtma, kira yuk, nasiya, tuya,
+- [x] **3.1 Bozor oynasi** (Sonnet). Olish, sotish, foyda, narx sababi, buyurtma, kira yuk, nasiya, tuya,
       qo'riqchi, mesh.
       *Tayyor:* 15 ta qog'ozni olish yoki sotish 3 ta bosishdan oshmaydi.
-- [ ] **3.2 Xarita** (Sonnet). Kashf qilish, yo'l tanlash, kun, xarajat, xavf foizi, avto-yo'l.
+- [x] **3.2 Xarita** (Sonnet). Kashf qilish, yo'l tanlash, kun, xarajat, xavf foizi, avto-yo'l.
       *Tayyor:* joylar `DUNYO.md` koordinatasida, avto-yo'l botlar bilan bir xil natija beradi.
-- [ ] **3.3 Saqlash** (Sonnet). `Karvon.to_save` ni faylga yozish: har shahar va tunashda o'zi. *Tayyor:* ilova o'chirilib qayta
+- [x] **3.3 Saqlash** (Sonnet). `Karvon.to_save` ni faylga yozish: har shahar va tunashda o'zi. *Tayyor:* ilova o'chirilib qayta
       ochilsa, hammasi joyida.
-- [ ] **3.4 Qo'l tashlash sahnasi** (Opus). Dallol, uch xil yuz, uch tugma. *Tayyor:* 10 soniyadan
+- [x] **3.4 Qo'l tashlash sahnasi** (Opus). Dallol, uch xil yuz, uch tugma. *Tayyor:* 10 soniyadan
       oshmaydi, yuzdan kayfiyat bilinadi.
-- [ ] **3.5 Suhbat va kundalik** (Sonnet). `Story.journal`, `Story.endings` va gaplar oynasi, obro' va
+- [x] **3.5 Suhbat va kundalik** (Sonnet). `Story.journal`, `Story.endings` va gaplar oynasi, obro' va
       ko'nikma sahifasi. *Tayyor:* kundalik doim keyingi qadamni ko'rsatadi.
-- [ ] **3.6 Voqea oynasi** (Sonnet). `Events.text` va `Events.choices`. *Tayyor:* 22 voqeaning hammasi
+- [x] **3.6 Voqea oynasi** (Sonnet). `Events.text` va `Events.choices`. *Tayyor:* 22 voqeaning hammasi
       telefonda ochilib, tanlanadi.
 - [ ] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa jadvali soniyasigacha.
       *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi.

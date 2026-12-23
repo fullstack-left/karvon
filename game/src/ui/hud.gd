@@ -152,13 +152,14 @@ func _draw_way() -> void:
 		var knot := Kit.icon_texture("tugun_bor" if float(i) / _days <= near + 0.02 else "tugun_yoq")
 		_rope.draw_texture(knot, Vector2(at, 22) - knot.get_size() / 2.0)
 	var font := Kit.theme().default_font
+	var spot := Vector2(lerpf(left, right, clampf(near, 0.0, 1.0)), 14)
 	for side: Array in [[from, left], [game.goal, right]]:
 		var name := game.place_name(side[0])
 		var wide := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		_rope.draw_style_box(Kit.theme().get_stylebox("panel", "Yorliq"), Rect2(side[1] - wide / 2.0 - 14, 46, wide + 28, 36))
-		_rope.draw_string(font, Vector2(side[1] - wide / 2.0, 72), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Kit.LIGHT)
+		var y := 100.0 if absf(side[1] - spot.x) < 50.0 + wide / 2.0 else 46.0 # below the camel's flag
+		_rope.draw_style_box(Kit.theme().get_stylebox("panel", "Yorliq"), Rect2(side[1] - wide / 2.0 - 14, y, wide + 28, 36))
+		_rope.draw_string(font, Vector2(side[1] - wide / 2.0, y + 26), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Kit.LIGHT)
 	var flag := Kit.icon_texture("osma_sariq")
-	var spot := Vector2(lerpf(left, right, clampf(near, 0.0, 1.0)), 14)
 	_rope.draw_texture(flag, spot - Vector2(flag.get_width() / 2.0, 0))
 	_rope.draw_texture_rect(Kit.icon_texture("tuya_qora"), Rect2(spot + Vector2(-30, 12), Vector2(60, 60)), false)
 

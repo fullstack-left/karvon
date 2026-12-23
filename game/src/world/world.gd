@@ -9,6 +9,8 @@ var clock := Clock.new()
 var heaven := Heaven.new(clock)
 var storm := Storm.new()
 var rider: Rider
+var caravan: Caravan
+var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
 var edge_storm := 0.0 # near the end of the open land
@@ -19,9 +21,9 @@ func _init(map: Dictionary) -> void:
 	rider = Rider.new(ground, map.edge)
 	rider.gallop = false
 	rig = CameraRig.new(rider)
-	for node: Node in [heaven, terrain, storm, rider, rig]:
+	caravan = Caravan.new(ground, rider.model)
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, shadows]:
 		add_child(node)
-	rider.model.add_child(_stand_in())
 
 
 ## A fixed view for the menu and for scenes. `turn` is pitch and yaw.
@@ -36,6 +38,7 @@ func put(place: Vector2, way: float) -> void:
 	still = false
 	rig.camera.fov = 60.0
 	rider.put(place, way)
+	caravan.gather(place, way)
 	rig.reset()
 	_follow(0.0)
 
@@ -47,6 +50,8 @@ func _process(delta: float) -> void:
 	if not still:
 		rig.step(delta)
 	_follow(delta)
+	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
+	_shade()
 
 
 func _follow(delta: float) -> void:
@@ -56,14 +61,12 @@ func _follow(delta: float) -> void:
 	heaven.update(rig.camera.position)
 
 
-## Shows where the rider is until the camel of task 2.4 arrives.
-func _stand_in() -> Node3D:
-	var node := Node3D.new()
-	for part: Array in [[Vector3(0, 1.5, 0), Vector3(0.7, 0.8, 2.0)], [Vector3(0, 2.2, -1.3), Vector3(0.3, 0.9, 0.3)], [Vector3(0, 2.4, 0), Vector3(0.45, 1.1, 0.35)]]:
-		var piece := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = part[1]
-		piece.mesh = box
-		piece.position = part[0]
-		node.add_child(piece)
-	return node
+func _shade() -> void:
+	var sun := clock.sun()
+	shadows.begin()
+	shadows.add(rider.place, rider.heading, Vector2(1.45, 0.62), 1.7, sun)
+	for i in caravan.camels.size():
+		var c := caravan.camels[i]
+		if c.position.distance_squared_to(rig.camera.position) < 3600.0:
+			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
+	shadows.finish(0.42 * smoothstep(-0.05, 0.12, sun.y) * (1.0 - heaven.storm) + 0.16)

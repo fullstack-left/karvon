@@ -103,6 +103,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	trip.closed.connect(func(_region: int) -> void: hud.note(Loc.t("yopiq_yer"), "xavf", false))
 	world.rider.gate = trip.open_at
 	world.clock.day = k.day
+	muster()
 	hud.visible = true
 	touch.visible = true
 	if k.state == Karvon.State.TOWN:
@@ -123,6 +124,12 @@ func save() -> void:
 	})
 
 
+## As many camels behind as the caravan has, with bales as it is loaded.
+func muster() -> void:
+	var n := k.camels - 1
+	world.caravan.size_up(n, ceili(k.fullness() * n))
+
+
 # --- the queue --------------------------------------------------------------
 
 func later(job: Callable) -> void:
@@ -138,6 +145,8 @@ func _work() -> void:
 	while not jobs.is_empty():
 		await jobs.pop_front().call()
 	busy = false
+	if k != null and k.state == Karvon.State.ROAD:
+		muster()
 
 
 func _process(_delta: float) -> void:
@@ -239,6 +248,7 @@ func ride_out(road: String) -> void:
 	world.put(from, (Land.point(line, 260.0) - from).angle())
 	hud.visible = true
 	hud.start(road)
+	muster()
 	save()
 
 

@@ -4,9 +4,10 @@ extends Node3D
 ## Alone it swings behind the rider, so one thumb on the stick is enough;
 ## dragging turns it, pinching or the wheel brings it closer.
 
-const FAR := 8.5 # metres from the pivot
-const PIVOT := 2.7 # metres above the ground: the rider's shoulders
-const PITCH := 0.16 # radians above the horizon
+const FAR := 10.5 # metres from the pivot
+const ASIDE := 2.6 # to the right, past the camels that follow
+const PIVOT := 2.5 # metres above the ground: the rider's shoulders
+const PITCH := 0.27 # radians above the horizon
 const LOW := -0.55 # looking up at the stars
 const HIGH := 1.1
 const CLEAR := 0.7 # metres kept above the sand
@@ -68,18 +69,21 @@ func step(delta: float) -> void:
 func _look() -> void:
 	var back := Vector3(-cos(yaw) * cos(pitch), sin(pitch), sin(yaw) * cos(pitch))
 	var far := FAR * zoom
-	var spot := _pivot + back * far
+	# Aside only while looking along the caravan from behind
+	var aside := ASIDE * maxf(0.0, cos(angle_difference(yaw, rider.heading))) * zoom
+	var right := Vector3(sin(yaw), 0, cos(yaw)) * aside
+	var spot := _pivot + right + back * far
 	# Sand between the camera and the rider: come closer instead of diving in
 	for i in range(1, 7):
-		var p := _pivot + back * far * i / 6.0
+		var p := _pivot + (right + back * far) * i / 6.0
 		var floor_here := maxf(rider.ground.height(Ground.flat(p)), Ground.WATER) + CLEAR
 		if p.y < floor_here:
-			spot = p if i > 2 else _pivot + back * far * 0.4
+			spot = p if i > 2 else _pivot + (right + back * far) * 0.4
 			spot.y = maxf(rider.ground.height(Ground.flat(spot)), Ground.WATER) + CLEAR
 			break
 	camera.position = spot
 	# When the sand has lifted the camera, the wanted pitch still turns the view up
-	var aim := _pivot
+	var aim := _pivot + right * 0.45
 	if pitch < 0.0:
 		aim = spot - back * far
 	camera.look_at_from_position(spot, aim)

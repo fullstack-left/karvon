@@ -31,6 +31,10 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
 - Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `scatter.gd` buta va tosh,
   `rider.gd` yurish, `camera_rig.gd` kamera, `clock.gd` vaqt, `heaven.gd` osmon, `storm.gd` bo'ron; barmoqlar `game/src/ui/touch.gd`.
   `map.json` o'zgarsa, `python3 scripts/yer.py`.
+- O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;
+  `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `save.gd`, `options.gd`.
+- Oynalar `game/src/ui/screens/`, bo'laklari `kit.gd`, matni `data/ui.json`, suhbatlar `data/talk.json`.
+- Karvon `caravan.gd`, tuya `camel.gd` (`assets/tuya`, manbasi `manba/tuya`). Yangi 3D fayldan keyin `scripts/import.py`.
 - Bosh sahna `game/scenes/main.tscn`, ekrandagi FPS `game/src/ui/fps.gd`. Commit nomida `[apk]` bo'lsa, GitHub
   APK yig'adi: Releases, "sinov" (`.github/workflows/build.yml`). Har pushda emas, katta qism bitganda.
 - Namuna: github.com/Hoffenuz/avtodrom-v300 (kamera `camera_rig.gd`, kichik xarita `minimap.gd`, ob-havo
