@@ -5,9 +5,6 @@ extends Node3D
 ## the shader reads the heights of the new place. Nothing is created on the way
 ## and the whole ground is a single draw call. Beyond sight() everything is dust.
 
-const TILE := 128.0
-const REACH := 3 # tiles in every direction
-const SIDE := REACH * 2 + 1
 const SIGHT := 350.0 # docs/DUNYO.md, on a phone
 const STEP := 16.0 # the coarsest cell, metres
 ## [cell, half of the side] of every ring, metres; one row for each Quality level
@@ -18,19 +15,17 @@ const RINGS := [
 ]
 
 var ground: Ground
-var tiles: Array[Node3D] = []
-var cells: Array[Vector2i] = []
-var center := Vector2i(1 << 20, 0) # no real place, so the first follow() fills all
 var land := MeshInstance3D.new()
 var water := MeshInstance3D.new()
-var scatter: Scatter
+var scatter: Scatter # bushes and trees
+var meadow: Meadow # grass around the eye
 var _paints: Array[ShaderMaterial] = [] # all that read the baked maps
+var _heights: ImageTexture
 
 
 func _init(here: Ground) -> void:
 	ground = here
-	scatter = Scatter.new(here)
-	var level := _level()
+	var level: int = Quality.level
 	var paint := dress(load("res://src/world/ground_%d.gdshader" % level))
 	paint.set_shader_parameter("skin", load("res://assets/tabiat/yer_rang.webp"))
 	if level > 0:
@@ -38,12 +33,10 @@ func _init(here: Ground) -> void:
 	land.mesh = _rings(RINGS[level], paint)
 	land.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(land)
-	for i in SIDE * SIDE:
-		var tile := Node3D.new()
-		tiles.append(tile)
-		cells.append(Vector2i.ZERO)
-		add_child(tile)
-		scatter.add_tile(tile)
+	scatter = Scatter.new(here, dress(preload("res://src/world/card.gdshader")), dress(preload("res://src/world/plant.gdshader")))
+	add_child(scatter)
+	meadow = Meadow.new(dress(preload("res://src/world/grass.gdshader")))
+	add_child(meadow)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * sight() * 2.0
 	var blue := ShaderMaterial.new()
@@ -55,20 +48,25 @@ func _init(here: Ground) -> void:
 	add_child(water)
 
 
+## Call once: no plant grows through a building.
+func build(map: Dictionary) -> void:
+	for id: String in Plan.all().places:
+		if map.places.has(id):
+			for p: Dictionary in Plan.new(map, id).pieces:
+				scatter.flora.build(p.at, Plan.radius(p.model) + 1.0)
+
+
 static func sight() -> float:
 	return SIGHT * Quality.of("sight")
-
-
-static func _level() -> int:
-	Quality.of("sight") # makes it guess, if nobody has yet
-	return Quality.level
 
 
 ## A material that knows the baked maps (map.gdshaderinc).
 func dress(shader: Shader) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = shader
-	paint.set_shader_parameter("heights", ground.height_picture())
+	if _heights == null:
+		_heights = ground.height_picture()
+	paint.set_shader_parameter("heights", _heights)
 	paint.set_shader_parameter("shape", preload("res://assets/tabiat/yer_shakl.png"))
 	paint.set_shader_parameter("kinds", preload("res://assets/tabiat/yer_tur.png"))
 	paint.set_shader_parameter("grain", grain())
@@ -81,6 +79,7 @@ func dress(shader: Shader) -> ShaderMaterial:
 
 ## Where the light comes from: dunes and clouds shade the land by it.
 func shine(sun: Vector3) -> void:
+	scatter.shine(sun)
 	for paint in _paints:
 		paint.set_shader_parameter("sun", sun)
 
@@ -92,18 +91,13 @@ func follow(pos: Vector2) -> void:
 	var snap := (eye / STEP).round() * STEP
 	land.position = Vector3(snap.x, 0.0, snap.y)
 	land.mesh.surface_get_material(0).set_shader_parameter("eye", eye)
-	var now := Vector2i((pos / TILE).floor())
-	if now == center:
-		return
-	center = now
-	for y in range(now.y - REACH, now.y + REACH + 1):
-		for x in range(now.x - REACH, now.x + REACH + 1):
-			var cell := Vector2i(x, y)
-			var i := posmod(y, SIDE) * SIDE + posmod(x, SIDE)
-			if cells[i] != cell or tiles[i].position == Vector3.ZERO:
-				cells[i] = cell
-				tiles[i].position = Vector3((x + 0.5) * TILE, 0.0, -(y + 0.5) * TILE)
-				scatter.fill(i, cell)
+	scatter.follow(pos)
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera != null:
+		var ahead := -camera.global_basis.z
+		meadow.follow(Vector2(camera.global_position.x, camera.global_position.z), Vector2(ahead.x, ahead.z).normalized())
+	else:
+		meadow.follow(eye, Vector2.ZERO)
 
 
 ## Flat squares inside each other, the near ones first so they hide the far.

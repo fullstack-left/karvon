@@ -1,5 +1,5 @@
 extends SceneTree
-## The baked ground and the tiles that follow the caravan (task 2.2):
+## The baked ground, the mesh and the plants that follow the caravan (task 2.2):
 ## no holes in sight, no walls on the way, no place under water.
 
 const STEP := 2.0 # metres between two checks
@@ -18,7 +18,8 @@ func _initialize() -> void:
 	_rivers_are_deep()
 	_lands_differ()
 	_pictures_match_the_land()
-	_tiles_never_leave_a_hole()
+	_the_land_never_ends()
+	_plants_stay_out()
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
 	quit(mini(bad, 1))
 
@@ -119,10 +120,12 @@ func _pictures_match_the_land() -> void:
 
 
 ## Walks 1 800 metres at 4 x speed and looks for the ground in every direction.
-func _tiles_never_leave_a_hole() -> void:
+func _the_land_never_ends() -> void:
 	var terrain := Terrain.new(ground)
 	root.add_child(terrain)
 	var line := Land.path(map, "qum_yoli", "samarqand")
+	terrain.build(map)
+	terrain.follow(Land.point(line, 0.0))
 	var nodes := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
 	var slowest := 0
 	var gone := 0.0
@@ -130,19 +133,38 @@ func _tiles_never_leave_a_hole() -> void:
 		var pos := Land.point(line, gone)
 		var before := Time.get_ticks_usec()
 		terrain.follow(pos)
-		if gone > 0.0:
-			slowest = maxi(slowest, Time.get_ticks_usec() - before)
+		slowest = maxi(slowest, Time.get_ticks_usec() - before)
 		var from := (terrain.land.position - ground.spot(pos)).abs()
 		_check(terrain.land.get_aabb().size.x / 2.0 - maxf(from.x, from.z) >= Terrain.sight(), "%s dan yer cheti ko'rinadi" % pos)
-		var covered := {}
-		for tile in terrain.tiles:
-			covered[Vector2i((Ground.flat(tile.position) / Terrain.TILE).floor())] = true
-		for way in 24:
-			var there := pos + Vector2.from_angle(way * TAU / 24.0) * Terrain.SIGHT
-			_check(covered.has(Vector2i((there / Terrain.TILE).floor())), "%s dan %s ko'rinmaydi" % [pos, there])
 		gone += PACE_FAST / 30.0
 	_check(Performance.get_monitor(Performance.OBJECT_NODE_COUNT) == nodes, "yurganda yangi tugunlar yaralyapti")
-	print("1 800 m yurildi, bo'laklarni ko'chirish eng ko'pi %.1f ms" % (slowest / 1000.0))
+	print("1 800 m yurildi, bir qadamda eng ko'pi %.1f ms" % (slowest / 1000.0))
+	terrain.free()
+
+
+## The same place always has the same plants, none on a road, in a wall or in water.
+func _plants_stay_out() -> void:
+	var terrain := Terrain.new(ground)
+	terrain.build(map)
+	var flora := terrain.scatter.flora
+	var seen := {}
+	for y in range(-300, 300, 3):
+		for x in range(-300, 300, 3):
+			for tree: bool in [false, true]:
+				var kind := flora.tree(x, y, 7.5) if tree else flora.bush(x, y, 8.0)
+				if kind == Flora.NONE:
+					continue
+				seen[kind] = seen.get(kind, 0) + 1
+				var at := flora.pos
+				_check(ground.mark(at).r < 0.1 and ground.height(at) > Ground.WATER, "%s da yo'lda yoki suvda o'simlik" % at)
+				_check(kind == (flora.tree(x, y, 7.5) if tree else flora.bush(x, y, 8.0)) and at == flora.pos, "o'simlik joyi o'zgardi")
+	for i in Flora.KINDS.size():
+		_check(seen.get(i, 0) > 0, "%s hech qayerda o'smaydi" % Flora.KINDS.keys()[i])
+	var town := Plan.new(map, "benetnash_jari")
+	for p: Dictionary in town.pieces:
+		for i in 40:
+			var kind := flora.bush(roundi(p.at.x / 8.0) + i % 7 - 3, roundi(p.at.y / 8.0) + i / 7 - 3, 8.0)
+			_check(kind == Flora.NONE or flora.pos.distance_to(p.at) >= Plan.radius(p.model), "%s ichida o'simlik" % p.model)
 	terrain.free()
 
 

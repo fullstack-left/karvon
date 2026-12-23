@@ -59,9 +59,9 @@ class Osimlik:
         kartalar = s.karta
         katta = 1.0
         if not boy and len(kartalar) > 9:
-            nisbat = 0.40 if len(kartalar) > 24 else 0.6
+            nisbat = 0.50 if len(kartalar) > 24 else 0.65
             kartalar = s.r.sample(kartalar, max(int(len(kartalar) * nisbat), 7))
-            katta = nisbat ** -0.36
+            katta = nisbat ** -0.30
         hamma = np.array([p + d * b * 0.5 for p, d, e, b, *_ in s.karta] or [V(0, 1, 0)])
         orta, yoy = hamma.mean(0), np.maximum(np.abs(hamma - hamma.mean(0)).max(0), 0.2) + 0.3
         tepa = max(hamma[:, 1].max(), 0.4)
@@ -224,18 +224,19 @@ def daraxt(urug, tana, qalin, shox, uzun, katak, karta, soni, och, po=PO_SAKSOVU
 
 
 def tol(urug):
+    """Majnuntol emas, daryo bo'yi toli: yumaloq toj, chetidan shodalar osilib turadi."""
     o = Osimlik(urug)
-    q, d = o.yur(V(0, -0.25, 0), V(0.22, 1, 0.05), 2.6, 0.27, 0.19, 5, 0.09, 0.04)
-    for i in range(9):
-        a = i / 9 * 6.283 + o.r.uniform(-0.25, 0.25)
+    q, d = o.yur(V(0, -0.25, 0), V(0.22, 1, 0.05), 2.4, 0.27, 0.19, 5, 0.09, 0.04)
+    for i in range(10):
+        a = i / 10 * 6.283 + o.r.uniform(-0.25, 0.25)
         k = V(math.cos(a), 0, math.sin(a))
-        z, e = o.yur(q[-1] - V(0, 0.1 * (i % 3), 0), k * o.r.uniform(0.35, 0.9) + V(0, 1, 0), o.r.uniform(3.0, 4.0), 0.10, 0.03, 7, 0.08, -0.07)
-        for j in range(9):
-            i2 = o.r.randint(2, 7)
-            p = z[i2] + V(o.r.gauss(0, 0.25), o.r.gauss(0.1, 0.2), o.r.gauss(0, 0.25))
-            u = min(o.r.uniform(1.7, 2.9), p[1] - 0.5)
-            o.bargla(p, birlik(V(0, -1, 0) + k * o.r.uniform(0.0, 0.35)), u * 0.62, u, 7, -0.06)
-        o.bargla(z[-1] - V(0, 0.6, 0), birlik(e + V(0, 0.4, 0)), 1.3, 1.5, 7, 0.3)
+        z, e = o.yur(q[-1] - V(0, 0.1 * (i % 3), 0), k * o.r.uniform(0.35, 1.1) + V(0, 1, 0), o.r.uniform(2.7, 3.8), 0.10, 0.03, 7, 0.09, -0.05)
+        for j in range(8):
+            p = z[o.r.randint(3, 7)] + V(o.r.gauss(0, 0.35), o.r.gauss(0.15, 0.25), o.r.gauss(0, 0.35))
+            u = min(o.r.uniform(1.0, 1.9), p[1] - 1.0)
+            o.bargla(p, birlik(V(0, -1, 0) + k * o.r.uniform(0.1, 0.5)), 1.15, u, 7, -0.10)
+        for j in range(4):
+            o.bargla(z[o.r.randint(4, 7)], o.yon(birlik(e + V(0, 0.5, 0)), 0.7), 1.2, 1.1, 7, 0.35)
     return o
 
 
@@ -290,7 +291,7 @@ def chiz(P, U, C, T, tex, n, olcham, burchak, rasm, chuq):
                 chuq[py, px] = zz
                 soya = l0 * C[a, 0] + l1 * C[b, 0] + l2 * C[d, 0]
                 for k in range(3):
-                    rasm[py, px, k] = (q[k] * soya)
+                    rasm[py, px, k] = q[k] * soya ** 0.4545  # soya chiziqli yorug'likda, rasm sRGB da
                 rasm[py, px, 3] = 1.0
 
 
