@@ -1,0 +1,485 @@
+# Ssenariy: Qirqinchi tuya
+
+> Raqamlar `game/data/world.json` qoidalari bilan hisoblangan. Joylar koordinatasi `DUNYO.md` da,
+> yo'l voqealari va yon topshiriqlar `VOQEALAR.md` da.
+> **[1]** birinchi versiya, **[2]** ikkinchi, **[3]** uchinchi.
+
+## Bir sahifada
+
+**1449-yil bahori, Samarqand.** Uch yil oldin mashhur karvonboshi Rustam 40 tuyali karvoni bilan
+Qizilqumda yo'qolgan. Undan faqat bitta tuya qaytgan: oq boshli Oqbosh. O'g'li Sanjarga qarz,
+garovdagi karvonsaroy va shu tuya qolgan.
+
+Sanjar karvon tuzib, savdo qiladi, qarzni uzadi va otasining izini qidiradi. Izlar bitta savolga olib
+boradi: qumda 39 ta tuya topiladi, **qirqinchisi qani?** Javob o'yin boshidan yoningda edi.
+
+- **O'yinchi maqsadi:** karvonni kattalashtirish, saroyni qaytarish, otasini topish.
+- **Sir:** Rustam oltin emas, Ulug'bek rasadxonasining yulduzlar jadvalini olib ketayotgan edi.
+- **Asosiy savol:** boylikmi yoki bilimmi? Oxirini o'yinchi tanlaydi.
+- **Ohang:** sarguzasht, issiq hazil, qon ko'rsatilmaydi. Yosh chegarasi 12+.
+
+## Aslida nima bo'lgan (o'yinchi sekin-asta biladi)
+
+1. **1446-yil kuzi.** Ali Qushchi Rustamdan iltimos qiladi: jadvalning nusxasini Xorazm orqali
+   g'arbga olib chiq, bu yerda u xavfda.
+2. Karvonga pul bergan sherik **Nosir sarrof** sandiqda qimmat narsa borligini biladi va yo'lni
+   bojxona boshlig'i **amir Shohmurodga** sotadi.
+3. Shohmurod **Yetti qaroqchini** yollaydi: "Karvonda Hirot oltini bor".
+4. Rustam ta'qibni sezadi. Karvonni vodiyda qoldirib, sandiqni kechasi Oqboshda Tuproqqal'aga olib
+   boradi va yashiradi. Yulduzli xaritani teriga chizib, **Oqboshning to'qimi ichiga** tikadi.
+5. Qum bo'ronida hujum bo'ladi. Rustam Oqboshni uyga qo'yib yuboradi. 39 tuya vodiyda qum ostida
+   qoladi. Odamlarga Qora Bo'ri tegmaydi: ular qo'rqib, boshqa shaharlarga tarqaladi (V12 dagi tanish
+   shulardan biri).
+6. Yarador Rustamni kemachilar qutqaradi. Uyga qaytsa yoki xat yuborsa, oilasi xavfda qoladi. U ismini
+   yashirib, Amudaryo kechuvida **Kemachi** bo'lib yashaydi va Oqbosh bilan keladigan odamni kutadi.
+7. Nosir bir qaroqchidan "Rustam to'qimga nimadir tikkan edi" degan gapni eshitgan. Shuning uchun u
+   qarz bahonasida eski to'qimni qo'lga kiritmoqchi.
+
+## Qahramonlar
+
+| Kim | Roli | Xarakteri | O'yindagi foydasi |
+|---|---|---|---|
+| **Sanjar**, 22 (ismini o'zgartirsa bo'ladi) | O'yinchi | Qaysar, qiziquvchan | – |
+| **Oqbosh** | Bosh tuya, o'yinchi shuni minadi | To'qimini yechdirmaydi | Bo'ronda yo'l topadi, suv tugasa yetaklaydi |
+| **Xolmat sarbon**, 60 | Tuyakash, otaning do'sti | "Men qo'rqoqman" deydi, lekin hech qochmaydi | Kasal tuyani davolaydi |
+| **Bahrom polvon**, 30 | Qo'riqchilar boshi, sobiq navkar | Kam gapiradi, Xivada kurash tushishni orzu qiladi | Jangda g'alaba ehtimoli +10%, razvedka uchun oti bor |
+| **Zumrad**, 25 | Buxorolik savdogar | Bozordagi har gapni biladi | Hamma shaharning buyurtmasini oldindan ko'rsatadi |
+| **Mirzo Salim**, 24 | Rasadxona shogirdi | Kunduzi qo'rqoq, kechasi botir | Tunda adashmaysan |
+| **Oyto'ldi**, 20 | Ko'chmanchi iztopar | To'g'ri so'z, hazilni tushunmaydi | Qaroqchini 20 soniya oldin aytadi |
+| **Saodat opa** | Ona | Kuchli, yig'lamaydi | Uyda tekin tunash va ozuqa |
+| **Nosir sarrof**, 50 | Dushman | Shirinso'z, hisobchi | – |
+| **Amir Shohmurod** | Asosiy dushman | Sovuq, sabrli | – |
+| **Qora Bo'ri** | Yetti qaroqchi boshi | So'zida turadi, aldanganini kechirmaydi | Dushman ham, ittifoqchi ham bo'ladi |
+| **Kemachi** | Daryodagi jim chol | Oqboshdan pul olmaydi | Aslida **Rustam** |
+| **Ali Qushchi** | Tarixiy shaxs, munajjim | Shoshmaydi, aniq gapiradi | 4–5-bobda |
+
+## Hikoya qanday ochiladi
+
+| Bob | Fasl | Hudud | Yangi narsa | Tugashi | Versiya |
+|---|---|---|---|---|---|
+| Muqaddima. Qirq tuya | 1446, kuz | Qizilqum | Yurish, kamera | Oqbosh yolg'iz ketadi | [1] |
+| 1. Qarz | 1449, bahor | Zarafshon vohasi | Savdo, buyurtma, qisqa yo'l, jang | Qarz uziladi, yangi firib ochiladi | [1] |
+| 2. Qizilqum | Yoz boshi | Qizilqum va Xiva | Suv, yulduz bilan yo'l topish, qidiruv | 39 tuya, saroy qaytadi, to'qim yoriladi | [1] |
+| 3. Qirqinchi tuya | Yoz | Qal'alar o'lkasi | Xarobalar, jumboq | Ota va kitob topiladi | [2] |
+| 4. Yulduzlar kitobi | Kuz | Samarqand | Yashirincha olib o'tish, sud | Kitob shahardan chiqadi | [3] |
+| 5. Oxirgi karvon | Kuz oxiri | Butun xarita | Ittifoqchilar, quvg'in | Uch xil oxir | [3] |
+
+- Har bob yangi hudud va bitta yangi qoida ochadi. Shunda dunyo ochiq, lekin o'yinchi adashmaydi.
+- Fasl bob bilan almashadi, kun soni bilan emas. Sekin o'ynagan odamda ham 4-bob kuzga to'g'ri keladi.
+- **Kundalik** doim keyingi asosiy qadamni bitta gapda ko'rsatadi. Qolgan vaqt o'yinchiniki.
+
+## Birinchi 2 daqiqa
+
+O'yinchi deyarli hech narsa o'qimasdan tushunishi kerak.
+
+| Soniya | Ekranda | O'yinchi o'rganadi |
+|---|---|---|
+| 0–10 | Tun, qum, tuyalar qo'ng'irog'i. Yozuv: "Qizilqum, 1446" | – |
+| 10–40 | Uzoqda yorqin yulduz. "Temirqoziqqa qarab yur" | Joystik |
+| 40–60 | Shox ovozi. Kamera o'zi orqaga buriladi, o'yinchi davom ettiradi | Kamera |
+| 60–80 | Bo'ron kuchayadi, "Tezlash" tugmasi yonadi | Tezlik |
+| 80–100 | Rustam Oqboshga: "Uyga, Oqbosh. Uyga." Tugma: "Qo'yib yubor" | Tanlov tugmasi |
+| 100–120 | Qorong'ilik. "Uch yildan keyin". Samarqand tongi, Oqbosh boshini ko'taradi | – |
+
+---
+
+# Muqaddima. Qirq tuya [1]
+
+Taxminan 3 daqiqa, yutqazib bo'lmaydi.
+
+### M.1 Bo'ron
+- **Kim:** o'yinchi Rustam bo'lib, Oqboshni minib yuradi. Karvonda 40 tuya (12 tasi aniq, qolgani soya).
+- **Vazifa:** Temirqoziqqa qarab yurish, keyin bo'rondan qochish.
+- **Gaplar:**
+  - Rustam: "Sanab chiq, Xolmat akamga va'da berganman. Qirqta kelgan, qirqta qaytadi."
+  - Sarbon: "Orqamizda otliqlar, karvonboshi!"
+
+### M.2 Oqbosh
+- **Vazifa:** bitta tugma: "Qo'yib yubor". Oqbosh qumga singib ketadi.
+- **Gaplar:** Rustam: "Yo'lni sen mendan yaxshi bilasan. Uyga, Oqbosh."
+
+### M.3 Uch yildan keyin
+- **Joy:** Samarqand, Rustam karvonsaroyi hovlisi. Sanjar Oqboshni tozalayapti.
+- **Vazifa:** eski to'qimni yechishga urin. Oqbosh qo'ymaydi, bo'kiradi (**birinchi ishora**).
+- **Voqea:** Nosir keladi: 2 000 tanga qarz, karvonsaroy garovda. Onasi taqinchoqlarini sotib,
+  1 000 tanga beradi. Karvonda Oqbosh va 3 tuya. Nosir savdo safariga ketadi, 1.6 da qaytadi.
+- **Gaplar:**
+  - Nosir: "Otang yaxshi odam edi. Qarzi ham yaxshigina."
+  - Saodat opa: "Bilaguzuk qo'lda turmaydi, o'g'lim. Yo'lda turadi."
+  - Sanjar: "Kuzgacha to'layman."
+
+---
+
+# 1-bob. Qarz [1]
+
+**Hudud:** Samarqand va Buxoro orasi. **Hajmi:** 4–6 safar, 30–40 daqiqa.
+**Maqsad:** 2 000 tanga qarzni uzish.
+
+### 1.1 Birinchi yuk
+- **Boshlanishi:** M.3 dan keyin, Samarqand bozori.
+- **Qadamlar:**
+  1. Xolmat sarbon bilan gaplash. U "faqat bitta safarga" qo'shiladi.
+  2. Siyoblik qog'ozgar usta Buxorodagi xaridoriga 15 ta qog'oz yuboradi. Hammasini 568 tangaga ol.
+  3. Shoh yo'lidan Buxoroga bor (5 kun).
+  4. Buxoroda sot. Tushum taxminan 957 tanga.
+- **Mukofot:** xaridor vaqtida kelgani uchun yana 100 tanga beradi. Jami taxminan 1 400 tanga.
+- **O'rgatadi:** olish, sotish, vaqtni 4 baravar tezlatish.
+- **Gaplar:**
+  - Xolmat: "Tuyaning ikkita ishi bor: yurish va meni so'kish."
+  - Xolmat (Oqboshga qarab): "To'qimini almashtiraylik desam, tishlaydi. Otang tikkan-da."
+
+### 1.2 Tamg'a
+- **Boshlanishi:** Shoh yo'lida, Dabusiya qal'asi posti.
+- **Tanlov:**
+  - **To'lash:** yuk qiymatining 3%. "Tamg'a qog'ozi" beriladi, 10 kun boshqa postlarda o'tadi.
+  - **Postni qumdan aylanib o'tish:** tekin, lekin 25% ehtimol bilan patrul ushlaydi, jarima 9%.
+- **O'rgatadi:** dunyo ochiq, yo'ldan chiqsa bo'ladi, lekin bahosi bor.
+- **Gaplar:** Tamg'achi: "Qog'ozni yo'qotma. Keyingi post meni tanimaydi, qog'ozni taniydi."
+
+### 1.3 Zumrad
+- **Boshlanishi:** Buxoroda birinchi savdodan keyin.
+- **Qadamlar:** Zumrad buyurtmani ko'rsatadi: Samarqandda to'y, **5 ta gilam, 4 kun ichida**.
+  Gilamlar Buxoroda 536 tanga, buyurtmada 1 465 tanga beradi.
+- **Muammo:** Shoh yo'li 5 kun. Faqat Qum yo'li (3 kun) ulguradi.
+- **Muddatida yetkazsang:** savdogarlar obro'si +1. Bu 2.6 da qutqaradi.
+- **Muddat o'tsa:** gilamlar oddiy narxda sotiladi (taxminan 900 tanga), hikoya davom etadi.
+- **Gaplar:** Zumrad: "Arzon narsani hamma topadi. Vaqtida olib borganini esa eslab qolishadi."
+
+### 1.4 Qisqa yo'l
+- **Boshlanishi:** 1.3 dan keyin Buxoro darvozasida. Benetnash o'yinchi Qarnobga birinchi marta kirganda chiqadi.
+- **Qadamlar:**
+  1. Darvozada **Bahrom polvon** va 2 qo'riqchi qo'shiladi. Rustamdan qarzdor, birinchi oy tekin.
+     Uning otida oldinga chopib, yo'lni ko'rib qaytsa bo'ladi (**razvedka** ochiladi).
+  2. Qarnob cho'lida birinchi qaroqchi: **Benetnash**, 3 kishi (`VOQEALAR.md`, uchrashuv tartibi).
+- **Tanlov:** 225 tanga to'lash yoki jang. Yutish ehtimoli 41%, Bahrom bilan 51%.
+- **Yutsang:** 75 tanga o'lja, qaroqchilar obro'si +1 va xaritada **Bo'ri jari**: yo'ldan 370 metr janubda,
+  sandiq va birinchi **yulduz toshi**. Yo'ldan chiqishning birinchi sababi shu.
+- **Yutqazsang:** 2 ta gilam ketadi, qolgani bilan ham buyurtmaga ulgurasan.
+- **Gaplar:**
+  - Benetnash: "Bu yo'l qisqa. Chunki uzunini biz olib qo'yganmiz."
+  - Bahrom: "Uch kishi. Yo to'laymiz, yo tushlikka kech qolamiz."
+
+### 1.5 Raboti Malik kechasi
+- **Boshlanishi:** 1.3 tugagach Xolmat aytadi: "Otang Raboti Malikda tunardi. Belgisi qolgandir." O'sha yerda
+  tunaganda ochiladi.
+- **Qadamlar:** mash'ala bilan devorlarni ko'r, otaning muhrini top: **tuya, boshi ustida yulduz**.
+  Yonida yozuv: *"Yetti qaroqchidan so'rama, Temirqoziqqa qara."*
+- **Mukofot:** kundalikda birinchi iz. O'yinchi haqiqiy muhrni ko'radi (**ikkinchi ishora**, 1.7 da kerak).
+- **Gaplar:** Xolmat: "Yozuvi o'zi. U har rabotda bitta tuya chizardi. Yozuv qoldirganini birinchi ko'rishim."
+
+### 1.6 Nosirning taklifi
+- **Boshlanishi:** 1.5 dan keyin Samarqandda. Nosir safardan qaytgan.
+- **Taklif:** "Eski to'qimni ber, qarzdan 1 000 kechaman. Xotira uchun."
+- **Tanlov:**
+  - **Rad etish:** qarz 2 000 da qoladi. Xolmat: "Eskicha to'qimga minglik beradigan xotira ko'rmaganman."
+  - **Rozi bo'lish:** qarz 1 000 ga tushadi. Oqbosh bo'kirib-bo'kirib yechdiradi va 10 kun xafa yuradi:
+    bo'ronda yo'l topmaydi. 3-bobda to'qimni Nosirning omboridan qaytarib olish kerak bo'ladi (3.1b).
+- **Uchinchi ishora:** Nosir to'qimga Oqboshning o'zidan ko'p qaraydi.
+
+### 1.7 Qarz uzildi
+- **Boshlanishi:** 1.6 dan keyin, pul yetgan kuni Samarqandda.
+- **Vazifa:** Nosirga 2 000 tanga (yoki 1 000) berish.
+- **Burilish:** Nosir ikkinchi qog'ozni chiqaradi. Unda saroy unga sotilgani yozilgan. Yangi maqsad: 10 000 tanga.
+- **Gaplar:**
+  - Nosir: "Qarzing uzildi. Endi saroy haqida gaplashamiz."
+  - Nosir: "Otang uni menga sotgan. Qaytarib olsang, narxi 10 000 tanga."
+- **Yashirin ishora:** qog'ozdagi muhrda yulduz tuyaning **orqasida**. Haqiqiysida (1.5) boshi ustida.
+  Kundalikda ikkala muhr turadi. O'yinchi soxtasidagi yulduzni bossa, **dalil** yoziladi. 4.3 gacha
+  istalgan paytda bosish mumkin, o'yin eslatmaydi.
+- **Bob oxiri:** Nosir: "Xivada Shokir tarozidorda 1 500 tanga haqim bor. Undirib kelsang, o'shancha
+  kechaman." Buxorodan g'arbga yo'l ochiladi.
+- **Mukofot:** Xolmat o'zining 2 tuyasini karvonga qo'shadi. "Faqat bitta safar" tugadi, u ham qoladi.
+
+---
+
+# 2-bob. Qizilqum [1]
+
+**Hudud:** Buxoro, Qizilqum, Amudaryo, Xiva. **Hajmi:** 10–14 safar, 55–75 daqiqa.
+**Maqsad:** 10 000 tanga yig'ish va Qirq tuya vodiysini topish. Ikkalasi parallel ketadi.
+
+### 2.1 Suv
+- **Boshlanishi:** Buxorodan Qizilqumga birinchi chiqish.
+- **Yangi qoida:** cho'lda har kuni 1 kunlik suv ketadi. Boshida 3 kunlik joy bor, Qizilqum esa 4 kun.
+- **Vazifa:** 2 ta mesh ol (30 tangadan: biri yetkazadi, biri bo'ronga) yoki yo'ldagi Eski sardobani top.
+- **Gaplar:** Xolmat: "Cho'lda ikki xil odam bor: suvni hisoblagan va men eslamaydigan."
+
+### 2.2 Yulduz yo'li
+- **Boshlanishi:** 2.1 bilan birga, Buxoro darvozasida. **Mirzo Salim** rasadxona uchun Xivadan eski
+  asturlobni olib kelishi kerak, yolg'iz qo'rqadi. Olib borsang, 150 tanga.
+- **Yangi qoida:** Qizilqumda kechasi kompas ishlamaydi. Yo'lni yulduz ko'rsatadi:
+  1. Kamerani osmonga ko'tar, **Yetti qaroqchi** yulduzlarini top.
+  2. Cho'michning chetidagi ikki yulduzni (Merak va Dubhe) bos.
+  3. Shu chiziqni besh baravar uzaytirsang, **Temirqoziq** chiqadi. Bosilsa, kompas tonggacha yonadi.
+- **Mukofot:** Salim karvonda qoladi, Xivaga yetgach ham ketgisi kelmaydi.
+- **Gaplar:**
+  - Salim: "Yetti qaroqchi aylanadi, Temirqoziq turadi. Shuning uchun karvon qaroqchiga emas, qoziqqa ishonadi."
+  - Sanjar: "Otam ham shunday yozgan." (1.5 dagi yozuv ma'no topadi)
+
+### 2.3 Eski sardoba
+- **Joy:** Qizilqum o'rtasidagi gumbazli suv ombori. Yarmi qulagan.
+- **Vazifa:** suv to'ldir, ichida yulduz toshini top. Ta'mirlash uchun Y7 topshirig'i ochiladi.
+
+### 2.4 Qora Bo'ri
+- **Boshlanishi:** Qizilqumdan ikkinchi o'tishda. 7 kishi, boshida **Qora Bo'ri** (Dubhe).
+- **Burilish:** u Oqboshni taniydi va qilichini tushiradi.
+- **Tanlov:**
+  - **Otang haqida so'ra:** 200 tanga oladi va gapiradi.
+  - **Jang:** kuchli raqib (5 qo'riqchi bilan 41%, Bahrom bilan 51%). Yutsang tekin gapiradi, qaroqchilar
+    obro'si +1.
+  - **Yutqazsang:** yukning 40% ini oladi, lekin baribir gapiradi.
+- **Iz A:** *"Eski sardobadan Temirqoziqqa bir kun yurdik, keyin sal kunbotarga."*
+- **Gaplar:**
+  - Qora Bo'ri: "Bu tuyani bilaman. Uch yil oldin undan oltin so'raganmiz."
+  - Qora Bo'ri: "Bizga oltin deyishgan edi. Qum topdik. Pul bergan odam hali ham qarzdor."
+
+### 2.5 Kemachi
+- **Boshlanishi:** Xiva yonidagi Amudaryo kechuviga birinchi kelganda. O'tish 60 tanga.
+- **Voqea:** Oqbosh cho'kkalab, cholning qo'liga boshini qo'yadi. Chol pul olmaydi. Qirg'oqda
+  Shohmurodning navkari turibdi, shuning uchun chol faqat bo'ron haqida gapiradi.
+- **Iz B:** *"O'sha yili bo'ron kunchiqardan keldi. Bir kunlik yo'ldan qo'ng'iroq ovozi eshitilgan."*
+- **To'rtinchi ishora:** qo'lida eski kuyish izi, kamarida tuya tasviri. O'yin buni ta'kidlamaydi.
+- **Gaplar:** Kemachi: "Bu tuyadan pul olmayman. U meni bir marta o'tkazib qo'ygan."
+
+### 2.6 Xivadagi qarzdor
+- **Boshlanishi:** Xivaga birinchi kelganda.
+- **Burilish:** Shokir tarozidor qarzdor emas, Nosirning odami. Yukingga soliqsiz kumush tashlab,
+  qo'riqchilarni chaqiradi. Garovga Oqboshni so'raydi.
+- **Tanlov:**
+  - **Jarima:** 400 tanga.
+  - **Kafolat:** savdogarlar orasida obro'ing +1 yoki undan baland bo'lsa, tekin chiqasan.
+  - **Kecha ombori:** Shokirning omborida xuddi shunday muhrli yana 6 ta kumush quti bor. Birini topib,
+    qal'a hokimiga ko'rsatsang, 300 tanga tovon va hokimlar obro'si +1. Qo'lga tushsang, 400 jarima.
+- **Gaplar:**
+  - Shokir: "Tuya qolsin, o'zing ketaver. Eski to'qim ham qolsin."
+  - *To'qim Nosirda bo'lsa:* "Tuya qolsin. Xo'jayin uning yelkasini ko'rmoqchi."
+
+### 2.7 Oyto'ldi
+- **Boshlanishi:** 2.6 dan keyin kechuvda ko'chmanchi chol yordam so'raydi: Oq tepa yonidagi ovulda bola
+  bo'ronda adashgan. Oq tepa xaritaga tushadi.
+- **Vazifa:** Oyto'ldi bilan iz bo'yicha yur (3 ta iz), qorong'i tushguncha bolani top (2 daqiqa).
+- **Mukofot:** Oyto'ldi qo'shiladi, ko'chmanchilar obro'si +1.
+- **Iz C:** ovulda Rustam muhrli qo'ng'iroq bor: *"Oq tepaning kunbotar etagidan topganmiz."*
+
+### 2.8 Qirq tuya vodiysi
+- **Boshlanishi:** A, B, C izlaridan kamida ikkitasi. Ikki iz xaritada 200 metrli doira, uch iz 80 metrli.
+- **Vazifa:** doira ichida qo'ng'iroq ovoziga qarab qidir. Qum ostidan qo'ng'iroqlar chiqadi.
+- **Sahna:** o'yinchi qo'ng'iroqlarni birma-bir sanaydi. O'ttiz to'qqizta.
+- **Topiladi:** Rustamning kundalik varag'i: *"Oqboshni uyga yubordim. Yo'lni u biladi."*
+- **Gaplar:**
+  - Xolmat: "O'ttiz to'qqizta. Qirqinchisi qani?"
+  - Sanjar jim. Kamera sekin Oqboshga buriladi va shu zahoti kesiladi.
+
+### 2.9 Saroy
+- **Boshlanishi:** 2.8 dan keyin, 10 000 tanga bilan Samarqandda. Pul oldin yig'ilsa, kundalik 2.8 ni ko'rsatadi.
+- **Vazifa:** Nosirga 10 000 tanga berish.
+- **Burilish:** Nosir pulni oladi, keyin: "Shartda eski to'qim ham bor." Xolmat unga boshqa eski to'qimni
+  beradi. Nosir uni qo'lidan qo'ymay chiqib ketadi.
+  - *Agar 1.6 da to'qimni bergan bo'lsang:* Nosirning xizmatkori shivirlaydi: "Xo'jayin har kecha
+    to'qimga qarab o'tiradi. O'qiy olmayapti."
+- **Oxirgi sahna:** kech, hovli. Oqbosh uch yildan beri birinchi marta to'qimini yechdiradi. Eski chok
+  yoriladi. Ichida teri, terida yulduzlar.
+  - *To'qim Nosirda bo'lsa:* Oqboshning yelkasida to'qim izi: tikilgan yulduzlar naqshi bosilib qolgan.
+- **Yozuv:** "Qirqinchi tuya uyda ekan."
+- **Mukofot:** karvonsaroy qaytdi. Birinchi versiya shu yerda tugaydi, savdoni davom ettirsa bo'ladi.
+
+---
+
+# 3-bob. Qirqinchi tuya [2]
+
+**Hudud:** Qal'alar o'lkasi. **Hajmi:** 40–50 daqiqa. **Maqsad:** kitobni va otani topish.
+
+### 3.1 To'qimdagi xarita
+- Teridagi rasm: Yetti qaroqchi, uchta tepalik va bitta belgi. Salim: "Bu osmon yarim tunda, yozda,
+  baland joydan ko'rinadi." Baland joy: **Ayozqal'a**.
+
+### 3.1b Nosirning ombori (faqat 1.6 da rozi bo'lganlarga)
+- **Vazifa:** kechasi Samarqandda omborga kirib, to'qimni olib chiqish. Qorovul aylanadi, yashirinib
+  o'tiladi (3 daqiqa). Tutilsang, 500 tanga va qayta urinish.
+
+### 3.2 Ayozqal'a kechasi
+- **Vazifa:** yarim tungacha minoraga chiq. Teri xaritani osmonga tut va bur: undagi Yetti qaroqchi
+  osmondagisi bilan ustma-ust tushsin. Shunda belgi ufqdagi uch tepalikdan birining ustida turadi.
+- **Xato bo'lsa:** osmon aylanadi. Erta yoki kech qaralsa, belgi boshqa tepalikni ko'rsatadi va yo'l bo'sh
+  xarobaga olib boradi. Ertasi kechasi qayta urinasan. 3 ta yulduz toshi bor bo'lsa, to'g'ri vaqt yonadi.
+- **Natija:** Tuproqqal'aning yashirin eshigi xaritaga tushadi (kunbotar tomonda, taxminan 250°).
+- **Gaplar:** Salim: "Temirqoziqni o'ng yelkang orqasida tut. Qolganini tuya biladi."
+
+### 3.3 Tuproqqal'a
+- **Uch xona:**
+  1. **Yo'lak:** mash'ala 60 soniya yonadi, yangisini topib boriladi.
+  2. **Yetti tosh zali:** yettita toshni Yetti qaroqchi shakliga keltirish.
+  3. **Sandiq:** ichida yulduzlar jadvali va otaning xati: *"Buni o'qiyotgan bo'lsang, Oqbosh uyga yetibdi.
+     Tirik bo'lsam, kechuvda kutaman."*
+- **Chiqishda:** Merakning 9 kishisi kutib turibdi. To'lash, jang yoki bo'ronni kutib qochish.
+
+### 3.4 Kemachi
+- **Joy:** kechuv. Sanjar xatni ko'rsatadi. Kemachi eshkakni qo'yadi.
+- **Gaplar:**
+  - Rustam: "Qirqta va'da qilgan edim. Bittasini ulgurdim."
+  - Sanjar: "Bittasi yetdi."
+- **Natija:** ota saroyga qaytadi (yashirincha). Karvonboshi ko'nikmalari ochiladi.
+
+### 3.5 Qora Bo'rining xati
+- Qora Bo'rida Nosirning o'z qo'li bilan yozgan xati bor. **Narxi:** 1 500 tanga (qaroqchilar obro'si +1
+  bo'lsa, 750) yoki Buxoro zindonidagi ukasini chiqarish (hokimlar obro'si −1, qaroqchilar +2).
+
+### 3.6 Buxoro daftari
+- Zumrad Nosirning qora bozordagi hisob daftarini topadi. Uni kim oshdi savdosida olish kerak: narx
+  300 dan boshlanadi, raqib 3 marta oshiradi va 900 da to'xtaydi. Yutqazsang, keyin 1 200 ga olsa bo'ladi.
+- **Bob oxiri:** kitob va kamida bitta dalil (xat yoki daftar) qo'lda. Samarqanddan xabar: shahar
+  darvozalari yopilgan. Ikkinchi dalilni 4.3 gacha olsa bo'ladi.
+
+---
+
+# 4-bob. Yulduzlar kitobi [3]
+
+**Joy:** Samarqand, 1449-yil kuzi. Hokimiyat almashmoqda, yo'llarda navkarlar. **Hajmi:** 35–45 daqiqa.
+
+### 4.1 Yopiq darvoza
+- Kitobni Shohmurodning tekshiruvidan o'tkaz. Topib qolish ehtimoli:
+
+| Qayerda yashirding | Ehtimol | Bahosi |
+|---|---|---|
+| Tuz qopi ichida | 10% | 40 ta tuz ol, karvon sekinlashadi |
+| Gilam o'ramida | 25% | 5 ta gilam |
+| Oqboshning to'qimida | 15% | Oqboshni tekshirgan navkar tishlanadi, shubha oshadi |
+
+- **Topilsa:** kitob emas, 1 000 tanga ketadi: Zumrad navkarni chalg'itadi. Kitob hech qachon yo'qolmaydi.
+
+### 4.2 Rasadxona
+- Ali Qushchi nusxani asli bilan solishtiradi. O'yinchi 3 ta yulduzni topib, tekshiruvga yordam beradi.
+- **Gaplar:** Ali Qushchi: "Podsholar almashadi. Yulduzlar joyida turibdi. Biz ikkinchisini yozdik."
+- **Yangi vazifa:** ikkala nusxani ham shahardan olib chiqish.
+
+### 4.3 Qozi oldida
+- **Dalillar:** soxta muhr (1.7), Nosirning xati (3.5), hisob daftari (3.6). Muhrni sezgan o'yinchiga xat
+  yoki daftarning bittasi yetadi, sezmaganiga ikkalasi kerak.
+- **Tanlov:**
+  - **Sud** (kamida 2 dalil): Nosir yutqazadi, 10 000 tanga qaytadi, savdogarlar obro'si +2.
+  - **Kechirish:** Nosir 10 tuya beradi va Shohmurodning rejasini aytadi (5.2 osonlashadi).
+  - **Omborini qaroqchilarga ko'rsatish:** +3 000 tanga, savdogarlar obro'si −2, Saodat opa jim qoladi.
+
+### 4.4 Oxirgi tun
+- Rasadxona oldida olomon yig'ilmoqda. **5 daqiqa** ichida 7 narsadan 4 tasini yukla:
+  yulduzlar jadvali (majburiy), osmon globusi, quyosh soati, 200 jild kitob, hisob asboblari,
+  shogirdlarning yozuvlari, Ulug'bekning qo'lyozma xati.
+- Tanlaganlaring oxirgi sahnada va karvonsaroy hovlisida ko'rinadi.
+
+---
+
+# 5-bob. Oxirgi karvon [3]
+
+**Hudud:** Samarqanddan Xivagacha. **Hajmi:** 40–50 daqiqa.
+
+### 5.1 Qirq tuya
+- Yana qirq tuyalik karvon tuzish kerak. O'zingniki yetmasa, obro'ing yordam beradi:
+  savdogarlar +2 da 8 tuya, ko'chmanchilar +2 da 8 tuya, qaroqchilar +2 da 6 qo'riqchi.
+- 40 ga yetmasa ham chiqsa bo'ladi, lekin quvg'in qiyinroq.
+
+### 5.2 Qumdagi quvg'in
+- 4 kunlik yo'l, 4 sahna: Quruq quduqda Fekdaning pistirmasi, qum bo'roni, suvsiz kun, tungi yulduz yo'li.
+  Shohmurod har kuni yarim kunlik yo'lga yaqinlashadi. Karvon qancha yengil bo'lsa, shuncha tez.
+
+### 5.3 Kechuv
+- Daryoda bitta kema. Rustam eshkakda. Karvon uch marta qatnaydi, har safar 60 soniya himoya kerak.
+  Obro'ing yetgan ittifoqchilar shu yerda keladi.
+- Shohmurod kechuvda to'xtaydi: "Kitobni ber. 50 000 tanga. Hammang uyga qaytasan."
+
+### 5.4 Tanlov
+
+| Tanlov | Nima bo'ladi | Oxirgi kadr |
+|---|---|---|
+| **G'arbga** | Kitob Ali Qushchi bilan ketadi | "1665-yil. Yulduzlar jadvali Angliyada nashr etildi." Osmonda Yetti qaroqchi |
+| **Qumga** | Kitob Tuproqqal'aga qaytadi, joyini faqat Sanjar biladi | Bugungi kun, xaroba, sayyoh bola qumdan qo'ng'iroq topadi |
+| **Oltinga** | 50 000 tanga, Shohmurod ketadi | Katta saroy, to'la xazina. Oqbosh ostonadan kirmaydi |
+
+- **Oltinga** tanlansa, hamrohlar ketadi (Xolmatdan tashqari). O'yin tugamaydi: "Qaytarib olish" yon
+  topshirig'i orqali kitobni qaytarsa bo'ladi.
+- Har uch oxirdan keyin erkin savdo davom etadi.
+
+---
+
+## Topshiriqlar tartibi
+
+Kod uchun: `quests.json` shu jadvaldan tuziladi. "Kerak" ustunidagi hammasi bajarilganda topshiriq ochiladi.
+
+| ID | Kerak | Qayerda boshlanadi | Asosiymi |
+|---|---|---|---|
+| 1.1 | M.3 | `samarqand` | ha |
+| 1.2 | 1.1 boshlangan | `dabusiya` | ha |
+| 1.3 | 1.1 | `buxoro` | ha |
+| 1.4 | 1.3 olingan | `buxoro` | ha |
+| 1.5 | 1.3 tugagan yoki muddati o'tgan | `raboti_malik` | ha |
+| 1.6 | 1.5 | `samarqand` | ha |
+| 1.7 | 1.6, 2 000 (yoki 1 000) tanga | `samarqand` | ha |
+| 2.1 | 1.7 | `buxoro` | ha |
+| 2.2 | 1.7 | `buxoro` | ha |
+| 2.3 | 1.7 | `eski_sardoba` | yo'q |
+| 2.4 | 2.1, Qizilqumga ikkinchi kirish | Qizilqum | iz A |
+| 2.5 | 2.1 | `kechuv` | iz B |
+| 2.6 | 1.7 | `xiva` | ha |
+| 2.7 | 2.6 | `kechuv` | iz C |
+| 2.8 | A, B, C dan 2 tasi | `qirq_tuya` | ha |
+| 2.9 | 2.8, 10 000 tanga | `samarqand` | ha |
+| 3.1 | 2.9 | `rustam_saroyi` | ha |
+| 3.1b | 3.1, to'qim Nosirda | `samarqand` | ha |
+| 3.2 | 3.1 (yoki 3.1b) | `ayozqala` | ha |
+| 3.3 | 3.2 | `tuproqqala` | ha |
+| 3.4 | 3.3 | `kechuv` | ha |
+| 3.5 | 3.4 | `bori_qarorgohi` | dalil |
+| 3.6 | 3.4 | `buxoro` | dalil |
+| 4.1 | 3.4, kamida bitta dalil | `samarqand` | ha |
+| 4.2 | 4.1 | `rasadxona` | ha |
+| 4.3 | 4.2 | `samarqand` | ha |
+| 4.4 | 4.3 | `rasadxona` | ha |
+| 5.1 | 4.4 | `samarqand` | ha |
+| 5.2 | 5.1 | Qizilqum | ha |
+| 5.3 | 5.2 | `kechuv` | ha |
+| 5.4 | 5.3 | `kechuv` | ha |
+
+- **Hech qayerda qotib qolinmaydi.** Yutqazish ham, muddat o'tishi ham hikoyani to'xtatmaydi.
+- **Pul yetmasa,** farqi mol bilan olinadi. Mol ham bo'lmasa, karvonsaroyda ishlaysan (`work`).
+- **Sudga dalil yetmasa,** 4.3 da qolgan ikki yo'l ochiq turadi.
+
+## Tanlovlar nimani o'zgartiradi
+
+| Tanlov | Keyin nima bo'ladi |
+|---|---|
+| 1.2 postni aylanib o'tish | Hokimlar obro'si −1 (ushlansang) |
+| 1.3 buyurtmani vaqtida yetkazish | 2.6 da savdogarlar kafil bo'ladi |
+| 1.4 qaroqchiga to'lash yoki jang | Qaroqchilar obro'si 0 yoki +1 |
+| 1.6 to'qimni berish | 2.9 sahnasi boshqacha, 3.1b qo'shiladi |
+| 1.7 soxta muhrni sezish | 4.3 da tayyor dalil: bitta kam qidirasan |
+| 2.4 Qora Bo'ri bilan munosabat | 3.5 narxi, 5.1 yordami |
+| 2.6 Shokirni fosh qilish | Hokimlar obro'si +1: tamg'a 2% ga tushadi |
+| 4.3 Nosirning taqdiri | 5.2 qiyinligi |
+| 4.4 nimani qutqarding | Oxirgi sahna va saroy ko'rinishi |
+
+## Tarix: nima rost, nima to'qima
+
+**Rost:**
+- Ulug'bek 1449-yil 27-oktabrda o'g'li Abdullatif buyrug'i bilan o'ldirilgan
+  ([Stanford](https://web.stanford.edu/~fparviz/introduction.html)).
+- Ali Qushchi Samarqanddan jadvallar qo'lyozmasini olib ketgan
+  ([maqola](https://arxiv.org/pdf/1804.08352)).
+- Jadval 1665-yilda Angliyada lotincha nashr etilgan ([Linda Hall](https://www.lindahall.org/ulugh-beg)).
+- Raboti Malik Samarqand–Buxoro yo'lida XVIII asr boshigacha karvonsaroy bo'lgan
+  ([manba](https://www.ancient-history-sites.com/sites/rabati-malik-caravanserai/)).
+- Registonda Ulug'bekning Mirzoyi karvonsaroyi bo'lgan
+  ([manba](https://www.bradtguides.com/the-registan/)). Sherdor va Tillakori madrasalari **hali yo'q**, chizilmasin.
+- Tamg'a: savdodan olinadigan soliq ([maqola](https://dergipark.org.tr/tr/download/article-file/4881797)).
+- Xiva XVII asrgacha poytaxt emas, kichik qal'a shahar edi
+  ([Iranica](https://www.iranicaonline.org/articles/khiva)). Pahlavon Mahmud Xivada hurmatlangan polvon va shoir.
+- Turkiy xalqlarda Katta Ayiq "yetti qaroqchi", Qutb yulduzi "temir qoziq" deyiladi
+  ([manba](https://cultural.kz/?p=3466)).
+
+**To'qima:** Sanjar, Rustam, Nosir, Shohmurod, Yetti qaroqchi to'dasi, 1446-yilgi karvon, Tuproqqal'aga
+yashirilgan nusxa. Masofa va kunlar o'yin uchun qisqartirilgan.
+
+## Matn yozish qoidasi
+
+- Bitta gap 90 belgidan oshmasin, bir oynada ko'pi bilan 2 gap.
+- Qahramon o'z xarakteri bilan gapiradi: Xolmat hazil, Bahrom qisqa, Salim yulduz, Zumrad narx haqida.
+- O'yinchi bilishi kerak bo'lgan narsa gapda emas, ekranda ko'rinsin.
+- Diniy targ'ibot, siyosat va qon yo'q. Masjid, madrasa faqat bino sifatida.
+- Tarixiy shaxslarga (Ulug'bek, Ali Qushchi) haqorat yoki shubhali ish yuklanmaydi.

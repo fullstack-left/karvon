@@ -1,0 +1,110 @@
+# Ish bosqichlari
+
+**Joriy vazifa: 2.1**
+
+Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
+
+**Yangi suhbatga yoziladigan gap:**
+
+> fullstack-left/karvon reposini ula. CLAUDE.md ni o'qi va BOSQICHLAR.md dagi joriy vazifani bajar.
+
+**Model:** Opus = yangi tizim, 3D, balans. Sonnet = oyna, matn, mayda tuzatish.
+
+**Kim nima qiladi:** AI kod yozadi, botlar bilan tekshiradi, hujjatni yangilaydi. Sen telefonda sinaysan,
+fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
+
+---
+
+## 1-bosqich. Qoidalar ✅
+
+- [x] 1.1 Savdo, yo'l, xavf, buyurtma qoidalari (`karvon.gd`, `world.json`)
+- [x] 1.2 Botlar bilan balans (`bots.gd`)
+- [x] 1.3 Dizayn, ssenariy, dunyo va voqealar hujjatlari
+
+## 2-bosqich. Birinchi ochiq hudud
+
+**Natija:** Zarafshon vohasida karvon bilan erkin yurasan. Bozor va hikoya hali yo'q.
+**Kerakli hujjat:** `DUNYO.md`.
+
+- [ ] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
+      Android APK yig'adi. *Tayyor:* havola yoki APK telefonda ochiladi, ekranda FPS ko'rinadi.
+- [ ] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
+      *Tayyor:* 1 800 metr uzilishsiz yuriladi, 30 FPS dan tushmaydi.
+- [ ] **2.3 Karvonboshi va kamera** (Opus). Otda yurish va chopish, joystik, orqadan kamera (avtodromdagi
+      `camera_rig.gd` asosida). *Tayyor:* bir qo'lda boshqarsa bo'ladi.
+- [ ] **2.4 Tuya** (Opus). Ikki o'rkachli yengil model, yurish harakati, yuk va to'qim. Oqbosh ajralib
+      turadi, o'yinchi uni minadi. *Tayyor:* 3 ming uchburchakdan oshmaydi, yaqindan ham tuyaga o'xshaydi.
+- [ ] **2.5 Karvon** (Opus). 4–20 tuya ortingdan izma-iz yuradi, to'xtaydi, dam oladi.
+      *Tayyor:* burilish va tepalikda bir-biriga kirib ketmaydi.
+- [ ] **2.6 Kun, tun va bo'ron** (Opus). 2 daqiqalik sutka, yulduzli osmon, Yetti qaroqchi va Temirqoziq
+      haqiqiy joyida, qum bo'roni. *Tayyor:* tunda shimolni yulduzdan topsa bo'ladi.
+- [ ] **2.7 Joylar** (Opus). 1-hududning 13 joyi: Samarqand va Buxoro darvozasi, Raboti Malik, Vobkent
+      minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi.
+- [ ] **2.8 Qoidalarni ulash** (Opus). Kun, xavf, `kunlik` tekshiruv, qaroqchi uchrashuvi (to'lash yoki
+      jang oynasi). *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
+- [ ] **2.9 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
+      *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
+- [ ] **2.10 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
+      *Tayyor:* oddiy telefonda 20 daqiqa 30 FPS, yuklanish 15 soniyadan oshmaydi.
+
+**O'tish sharti:** 4 GB xotirali telefonda 30 FPS **va** sen 10 daqiqa zerikmay yurasan. Zerikarli bo'lsa,
+3-bosqichga o'tmaymiz: joylar va voqealar sonini shu yerda to'g'rilaymiz.
+
+## 3-bosqich. Birinchi to'liq versiya
+
+**Natija:** muqaddima, 1-bob va 2-bob boshidan oxirigacha o'ynaladi.
+**Kerakli hujjat:** `SSENARIY.md`, `VOQEALAR.md`.
+
+- [ ] **3.1 Bozor oynasi** (Sonnet). Olish, sotish, buyurtmalar, tuya, qo'riqchi, mesh.
+      *Tayyor:* 15 ta qog'ozni olish yoki sotish 3 ta bosishdan oshmaydi.
+- [ ] **3.2 Xarita** (Sonnet). Kashf qilish, yo'l tanlash, kun, xarajat, xavf foizi, avto-yo'l.
+      *Tayyor:* joylar `DUNYO.md` koordinatasida, avto-yo'l botlar bilan bir xil natija beradi.
+- [ ] **3.3 Saqlash** (Opus). Har shahar va tunashda o'zi saqlaydi. *Tayyor:* ilova o'chirilib qayta
+      ochilsa, hammasi joyida.
+- [ ] **3.4 Suv, kema puli va obro'** (Opus). Qoidalar `karvon.gd` ga, botlar yangilanadi.
+      *Tayyor:* "XATO" yo'q, ehtiyotkor va aqlli bot 90% dan ko'p yutadi.
+- [ ] **3.5 Topshiriq va suhbat tizimi** (Opus). `SSENARIY.md` dagi "Topshiriqlar tartibi" jadvali
+      `quests.json` ga o'tadi, matn ham o'sha yerda. *Tayyor:* bot har tanlov bilan oxirigacha boradi.
+- [ ] **3.6 Voqealar tizimi** (Opus). V01–V12 `events.json` da. *Tayyor:* botlar har voqeani sinaydi.
+- [ ] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa jadvali soniyasigacha.
+      *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi.
+- [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
+      *Tayyor:* 4–6 safar, 30–40 daqiqada tugaydi.
+- [ ] **3.9 Qizilqum hududi** (Opus). 2-hududning 11 joyi, Amudaryo, kechuv.
+      *Tayyor:* Buxorodan Xivaga ikkala yo'l bilan uzilishsiz boriladi.
+- [ ] **3.10 2-bob, birinchi yarmi** (Opus). 2.1–2.5.
+      *Tayyor:* suvi tugagan yoki jangda yutqazgan o'yinchi ham 2.6 ga yetadi.
+- [ ] **3.11 2-bob, ikkinchi yarmi** (Opus). 2.6–2.9 va Y3, Y4, Y6, Y7, Y5 ning qolgani.
+      *Tayyor:* to'qimni bergan ham, bermagan ham 2.9 gacha boradi.
+- [ ] **3.12 Tillar** (Sonnet). O'zbek, rus, ingliz.
+      *Tayyor:* uch tilda ham matn tugma va oynaga sig'adi.
+
+**O'tish sharti:** sen boshidan oxirigacha xatosiz o'ynab chiqasan.
+
+## 4-bosqich. Odamlarda sinash
+
+- [ ] **4.1** 5–10 tanish. Yonida jim o'tirasan, hech narsa tushuntirmaysan. Qayerda to'xtab qolganini yozasan.
+- [ ] **4.2** Topilgan muammolar (Sonnet, qiyinlari Opus).
+- [ ] **4.3** itch.io'da brauzer versiyasi, 30–50 notanish odam.
+- [ ] **4.4** O'lchov: birinchi 2 daqiqada ketganlar, 1-bobni tugatganlar, ertasi kuni qaytganlar.
+
+**O'tish sharti:** yarmidan ko'pi 1-bobni tugatadi. Bu chegara taxminiy, birinchi natijadan keyin aniqlashtiramiz.
+
+## 5-bosqich. Chiqarish va davomi
+
+- [ ] **5.1** Google Play sahifasi: ikonka, 6 skrinshot, 30 soniyalik video.
+- [ ] **5.2** To'lov usuli (sen hal qilasan).
+- [ ] **5.3** 3-bob va Qal'alar o'lkasi [2].
+- [ ] **5.4** 4- va 5-bob, uch xil oxir [3].
+- [ ] **5.5** Steam: Windows versiya, 100 $ to'lov.
+- [ ] **5.6** `DIZAYN.md` dagi "Keyinga" ro'yxatidan bittadan.
+
+---
+
+## Limitni tejash qoidalari
+
+1. Bitta suhbat, bitta vazifa. Tugagach yangi suhbat.
+2. Kod to'g'ridan-to'g'ri GitHub'ga yoziladi, chatga ko'chirilmaydi.
+3. Xato va fikrlar 5–10 tasi bitta xabarda, skrinshot bilan.
+4. Raqam o'zgarsa, avval botlar, keyin telefon.
+5. Tayyor tekin model va ovoz bo'lsa, shuni olamiz. Litsenziyasi `LITSENZIYA.md` ga yoziladi.
