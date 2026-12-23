@@ -33,12 +33,13 @@ func _init(owner_game: Game, head: String, said: Array, options: Array, result: 
 
 
 func _build() -> void:
+	var line: Dictionary = lines[at] if at < lines.size() else {"who": "", "text": ""}
+	game.world.stage.speak(line.who, game.model(line.who))
 	var shade := ColorRect.new()
-	shade.color = Color(0.09, 0.05, 0.12, 0.45)
+	shade.color = Color(0.09, 0.05, 0.12, 0.0 if game.world.stage.open else 0.45)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.gui_input.connect(_tapped)
 	add_child(shade)
-	var line: Dictionary = lines[at] if at < lines.size() else {"who": "", "text": ""}
 	var last := at >= lines.size() - 1
 	var who: Dictionary = game.talk.people.get(line.who, {"name": "", "role": ""})
 	var body: Array = []

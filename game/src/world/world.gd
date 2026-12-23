@@ -10,6 +10,7 @@ var heaven := Heaven.new(clock)
 var storm := Storm.new()
 var rider: Rider
 var caravan: Caravan
+var stage: Stage
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
@@ -22,7 +23,8 @@ func _init(map: Dictionary) -> void:
 	rider.gallop = false
 	rig = CameraRig.new(rider)
 	caravan = Caravan.new(ground, rider.model)
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, shadows]:
+	stage = Stage.new(self)
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, shadows]:
 		add_child(node)
 
 
@@ -34,7 +36,15 @@ func look(from: Vector3, turn: Vector2, angle: float) -> void:
 	rig.camera.fov = angle
 
 
+## Back behind the caravan.
+func unlook() -> void:
+	still = false
+	rig.camera.fov = 60.0
+	rig.reset()
+
+
 func put(place: Vector2, way: float) -> void:
+	stage.clear()
 	still = false
 	rig.camera.fov = 60.0
 	rider.put(place, way)
@@ -69,4 +79,7 @@ func _shade() -> void:
 		var c := caravan.camels[i]
 		if c.position.distance_squared_to(rig.camera.position) < 3600.0:
 			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
+	for p: Person in stage.cast.values() + stage.gang + stage.guards:
+		if p.visible and stage.fire == null:
+			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)
 	shadows.finish(0.42 * smoothstep(-0.05, 0.12, sun.y) * (1.0 - heaven.storm) + 0.16)

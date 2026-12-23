@@ -37,6 +37,8 @@ func _initialize() -> void:
 		FileAccess.open(Save.FILE, FileAccess.WRITE).store_buffer(kept)
 	print("%d tugma bosildi, %d safar, oynalar: %d xil" % [pressed, trips, seen.size()])
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
+	game.free()
+	await create_timer(0.4).timeout # the sound server lets go of the last sounds
 	quit(mini(bad, 1))
 
 

@@ -15,6 +15,7 @@ var trip: Journey
 var hud: Hud
 var sound: Sound
 var at_fire := false
+var held := false # a scene without words is being played
 var touch: Touch
 var glass := CanvasLayer.new() # windows
 var windows: Array[Screen] = []
@@ -133,6 +134,22 @@ func save() -> void:
 func muster() -> void:
 	var n := k.camels - 1
 	world.caravan.size_up(n, ceili(k.fullness() * n))
+	world.caravan.crew(crew())
+
+
+## Who rides with the caravan now: [who, model], the leader first.
+func crew() -> Array:
+	var list: Array = [["sanjar", model("sanjar")]]
+	for who: String in ["xolmat", "bahrom", "oytoldi", "salim"]:
+		if k.flags.get(who):
+			list.append([who, model(who)])
+	for i in mini(k.guards, 4):
+		list.append(["", ["qoriqchi", "qoriqchi_2"][i % 2]])
+	return list
+
+
+func model(who: String) -> String:
+	return talk.people.get(who, {}).get("model", "savdogar")
 
 
 # --- the queue --------------------------------------------------------------
@@ -161,6 +178,8 @@ func _process(_delta: float) -> void:
 		trip.move(world.rider.place)
 		var region := Land.region(k.world.map, world.rider.place + Vector2.from_angle(world.rider.heading) * 70.0)
 		world.edge_storm = move_toward(world.edge_storm, 0.75 if region > int(k.flags.region) else 0.0, _delta * 0.5)
+	elif world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w is TalkScreen):
+		world.stage.clear()
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
 
@@ -174,6 +193,8 @@ func set_fast(on: bool) -> void:
 func open(screen: Screen) -> Screen:
 	Sound.play("interfeys/ui_qogoz" if screen is TalkScreen else "interfeys/ui_kigiz", 0.6)
 	screen.z_index = windows.size() * 4 # a raised patch must not show through the next window
+	for w in windows:
+		w.visible = not screen is TalkScreen # people talk in the open, not behind a stall
 	windows.append(screen)
 	glass.add_child(screen)
 	screen.closed.connect(close.bind(screen))
@@ -188,6 +209,8 @@ func close(screen: Screen) -> void:
 	if hud.visible:
 		hud.refresh()
 	elif not windows.is_empty() and is_instance_valid(windows[-1]):
+		for w in windows:
+			w.visible = true
 		windows[-1].refresh()
 
 

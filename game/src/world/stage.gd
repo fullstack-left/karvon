@@ -1,0 +1,202 @@
+class_name Stage
+extends Node3D
+## Every scene is played out in the open land, not on a painted card: people
+## step up to the caravan, sit down by the fire, draw their swords. The stage
+## puts them there and finds the camera a place; the words are TalkScreen's.
+##
+## Angles are measured from the way the caravan looks, in the ground plane.
+
+const EYE := 1.52
+const OTHERS := [0.05, -0.62, 0.72, -1.2, 1.3] # where those who come to talk stand
+const RING := [-1.15, -0.42, 0.42, 1.15, 0.0] # seats at the fire, seen from the camera
+const ARC := [0.0, 0.17, -0.17, 0.34, -0.34, 0.5, -0.5] # the gang, its chief in front
+
+var world: World
+var cast := {} # who -> Person, those who talk
+var gang: Array[Person] = []
+var guards: Array[Person] = []
+var fire: Fire
+var open := false
+var _place := Vector2.ZERO
+var _way := 0.0
+var _scene := 0 # a fight that was cut short must not go on in the next scene
+var _lamp := OmniLight3D.new()
+
+
+func _init(land: World) -> void:
+	world = land
+	_lamp.light_color = Color("#ffcf96")
+	_lamp.omni_range = 7.0
+	_lamp.visible = false
+	add_child(_lamp)
+
+
+func _process(delta: float) -> void:
+	var eye := world.rig.camera.position
+	for p: Person in cast.values() + gang + guards:
+		p.step(delta, eye.distance_to(p.global_position))
+
+
+## Somebody says something: he comes up if he is not here yet, and the camera
+## turns to him. `model` is one of the files in assets/odam.
+func speak(who: String, model: String) -> void:
+	if who == "" or fire != null:
+		return
+	_start()
+	if not gang.is_empty() and who != "sanjar" and not cast.has(who):
+		_face(gang[0], 0.0)
+		return
+	if not cast.has("sanjar"):
+		_enter("sanjar", "karvonboshi", _at(0.95, 1.75), _way)
+	if not cast.has(who):
+		var from: Vector2 = _at(0.95, 1.75)
+		var turn: float = OTHERS[(cast.size() - 1) % OTHERS.size()]
+		var spot := from + Vector2.from_angle(_way + turn) * 2.7
+		_enter(who, model, spot, (from - spot).angle())
+	for other: String in cast:
+		(cast[other] as Person).play("gaplashish" if other == who else "turish")
+	_face(cast[who], -0.36 if who == "sanjar" else 0.42)
+
+
+## The evening: a fire in front of the first camel, everybody round it.
+func camp(people: Array) -> void:
+	clear()
+	_start()
+	fire = Fire.new()
+	var middle := _at(6.2, 0.0)
+	fire.position = world.ground.spot(middle)
+	add_child(fire)
+	for i in mini(people.size(), RING.size()):
+		var spot := middle + Vector2.from_angle(_way + PI + RING[i]) * 1.75
+		var p := _enter(people[i][0], people[i][1], spot, (middle - spot).angle())
+		p.play("otirish", 0.0)
+	_aim(middle + Vector2.from_angle(_way + 0.3) * 5.4, 1.35, world.ground.spot(middle) + Vector3.UP * 0.75, 46.0, 0.16)
+
+
+## Riders bar the way: `count` of them, the chief a step ahead.
+func block(count: int, chief: String) -> void:
+	if not gang.is_empty():
+		return
+	clear()
+	_start()
+	for i in mini(count, ARC.size()):
+		var spot := _at(0.0, 0.0) + Vector2.from_angle(_way + ARC[i]) * (8.0 if i == 0 else 9.4 + 0.5 * (i % 2))
+		var model := chief if i == 0 else ["qaroqchi", "qaroqchi_2"][i % 2] as String
+		gang.append(_person(model, spot, _way + PI))
+	_aim(_at(-2.2, 2.9), 2.5, world.ground.spot(_at(8.6, 0.0)) + Vector3.UP * 1.3, 42.0, 0.3)
+
+
+## Blades. Waits until it is over; `won` says who is still standing.
+func clash(ours: int, won: bool) -> void:
+	_start()
+	_clear_people(cast.values())
+	cast.clear()
+	for i in clampi(ours, 1, 4):
+		var spot := _at(3.0 - 0.3 * (i % 2), (i - (ours - 1) / 2.0) * 1.5)
+		guards.append(_person(["qoriqchi", "qoriqchi_2"][i % 2], spot, _way))
+	_aim(_at(4.4, 6.6), 1.5, world.ground.spot(_at(5.0, 0.0)) + Vector3.UP * 1.05, 46.0, 0.0)
+	var run := create_tween().set_parallel()
+	for i in gang.size():
+		var to := _at(4.7 + 0.35 * (i % 2) + (1.2 if i > 3 else 0.0), (i - (mini(gang.size(), 5) - 1) / 2.0) * 1.35)
+		gang[i].play("yugurish", 0.15, 1.2)
+		gang[i].rotation.y = (_way + PI) - PI / 2.0
+		run.tween_property(gang[i], "position", world.ground.spot(to), 0.95 + 0.12 * (i % 3))
+	for i in guards.size():
+		guards[i].play("himoya", 0.2, 0.8)
+	var scene := _scene
+	await run.finished
+	if scene != _scene:
+		return
+	for i in gang.size():
+		gang[i].play("hujum", 0.12, 1.1 + 0.15 * (i % 2))
+	for i in guards.size():
+		guards[i].play("zarba", 0.1, 1.0, "himoya")
+	await _wait(0.9)
+	if scene != _scene:
+		return
+	var fall := gang if won else guards
+	for i in fall.size():
+		if won or i % 2 == 0:
+			fall[i].play("yiqilish", 0.12, 1.15)
+		await _wait(0.16)
+		if scene != _scene:
+			return
+	await _wait(1.5)
+
+
+func clear() -> void:
+	if not open:
+		return
+	open = false
+	_scene += 1
+	_clear_people(cast.values() + gang + guards)
+	cast.clear()
+	gang.clear()
+	guards.clear()
+	if fire:
+		fire.queue_free()
+		fire = null
+	_lamp.visible = false
+	for r in world.caravan.riders:
+		r.away = false
+	world.unlook()
+
+
+# --- putting things in their place ------------------------------------------
+
+func _start() -> void:
+	if open:
+		return
+	open = true
+	_place = world.rider.place
+	_way = world.rider.heading
+
+
+## `ahead` and `right` of the first camel, metres.
+func _at(ahead: float, right: float) -> Vector2:
+	return _place + Vector2.from_angle(_way) * ahead + Vector2.from_angle(_way - PI / 2.0) * right
+
+
+func _enter(who: String, model: String, spot: Vector2, way: float) -> Person:
+	var p := _person(model, spot, way)
+	cast[who] = p
+	for r in world.caravan.riders:
+		if r.who == who:
+			r.away = true
+	return p
+
+
+func _person(model: String, spot: Vector2, way: float) -> Person:
+	var p := Person.new(model)
+	p.position = world.ground.spot(spot)
+	p.rotation.y = way - PI / 2.0
+	add_child(p)
+	return p
+
+
+func _clear_people(list: Array) -> void:
+	for p: Person in list:
+		p.queue_free()
+
+
+## A close picture of one of them, from `side` radians off his nose.
+func _face(p: Person, side: float) -> void:
+	var at := Vector2(p.position.x, -p.position.z)
+	var nose := p.rotation.y + PI / 2.0
+	_aim(at + Vector2.from_angle(nose + side) * 2.15, EYE - 0.06, p.position + Vector3.UP * EYE, 37.0, 0.36)
+
+
+## Camera at `spot`, `tall` metres over the ground, with `target` at `up` of
+## the way from the middle of the screen to its top: below are the words.
+func _aim(spot: Vector2, tall: float, target: Vector3, angle: float, up: float) -> void:
+	var from := world.ground.spot(spot) + Vector3.UP * tall
+	var to := target - from
+	var pitch := atan2(to.y, Vector2(to.x, to.z).length()) - atan(up * tan(deg_to_rad(angle) / 2.0))
+	world.look(from, Vector2(pitch, atan2(-to.x, -to.z)), angle)
+	_lamp.visible = fire == null and world.clock.sun().y < 0.02
+	_lamp.position = from + Vector3.UP * 0.7
+	_lamp.light_energy = 1.1
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout

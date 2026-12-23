@@ -124,7 +124,7 @@ def rest():
     ok(10 <= len(TALK["camp"]) <= 14, "camp: 10–14 ta gap bo'lishi kerak")
     for p, who in TALK["people"].items():
         ok(p in speakers, "people: %s hech qayerda gapirmaydi" % p)
-        ok(set(who) == {"name", "role"} and (p == "" or who["name"] and who["role"]), "people: %s to'liq emas" % p)
+        ok(set(who) == ({"name", "role", "model"} if p else {"name", "role"}) and (p == "" or who["name"] and who["role"] and os.path.exists(os.path.join(ROOT, "game", "assets", "odam", who.get("model", "") + ".glb"))), "people: %s to'liq emas" % p)
 
 
 def repeats():

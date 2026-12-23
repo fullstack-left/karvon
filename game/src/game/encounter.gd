@@ -72,6 +72,8 @@ func bandits() -> void:
 		else:
 			await game.say(name, [{"who": "", "text": Loc.t("qaroqchi.tutildi")}])
 	var said: Array = words.say
+	if k.state == Karvon.State.BANDITS:
+		game.world.stage.block(k.gang.size, game.model(boss if boss != "" else "qaroqchi"))
 	while k.state == Karvon.State.BANDITS:
 		var options := _options()
 		var i := await game.ask("%s: %s" % [name, Loc.t("odam", {"n": k.gang.size})], said, options)
@@ -89,10 +91,21 @@ func bandits() -> void:
 				else:
 					said = [{"who": "", "text": Loc.t("qaroqchi.quvdi")}]
 			"jang":
+				var men := k.guards
 				var won := Bandits.fight(k)
-				Sound.play("tovush/qilich_sugurish")
-				Sound.any("tovush/qilich_zarba", 3)
+				await _fight(men, won)
 				await game.result(name, words.won if won else words.lost, before)
+
+
+func _fight(men: int, won: bool) -> void:
+	game.held = true
+	game.hud.visible = false
+	Sound.play("tovush/qilich_sugurish")
+	var blows := game.create_tween().set_loops(4)
+	blows.tween_interval(0.45)
+	blows.tween_callback(func() -> void: Sound.any("tovush/qilich_zarba", 3))
+	await game.world.stage.clash(men, won)
+	game.held = false
 
 
 func _options() -> Array:

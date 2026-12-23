@@ -11,6 +11,7 @@ const MOST := 19
 var ground: Ground
 var lead: Camel
 var camels: Array[Camel] = []
+var riders: Array[Person] = [] # the first on Oqbosh, each next one on the camel behind
 var places := PackedVector2Array() # where each one is, for the shadows
 var _trail := PackedVector2Array() # newest first
 var _speeds := PackedFloat32Array()
@@ -43,6 +44,8 @@ func size_up(count: int, loaded: int) -> void:
 		places.append(Vector2.ZERO)
 		_speeds.append(0.0)
 	while camels.size() > count:
+		if riders.size() > camels.size():
+			riders.pop_back()
 		camels.pop_back().queue_free()
 		places.remove_at(places.size() - 1)
 		_speeds.remove_at(_speeds.size() - 1)
@@ -50,6 +53,27 @@ func size_up(count: int, loaded: int) -> void:
 		camels[i].carry(i < loaded)
 	lead.carry(false)
 	_put(0.0, Vector3.ZERO)
+
+
+## Who rides along: [[who, model], ...], the caravan leader first.
+func crew(people: Array) -> void:
+	var seats: Array[Camel] = [lead]
+	seats.append_array(camels)
+	people = people.slice(0, seats.size())
+	var same := people.size() == riders.size()
+	for i in mini(people.size(), riders.size()):
+		same = same and is_instance_valid(riders[i]) and riders[i].who == people[i][0]
+	if same:
+		return
+	for r in riders:
+		if is_instance_valid(r):
+			r.get_parent().queue_free()
+	riders.clear()
+	for i in people.size():
+		var p := Person.new(people[i][1])
+		p.who = people[i][0]
+		p.mount(seats[i])
+		riders.append(p)
 
 
 func rest(on: bool) -> void:
@@ -67,6 +91,10 @@ func step(delta: float, place: Vector2, speed: float, eye: Vector3) -> void:
 	if _trail.size() > keep:
 		_trail.resize(keep)
 	lead.step(delta, speed, eye.distance_to(ground.spot(place)))
+	for i in riders.size():
+		var pace := speed if i == 0 else _speeds[i - 1]
+		riders[i].ride(pace)
+		riders[i].step(delta, eye.distance_to(ground.spot(place if i == 0 else places[i - 1])))
 	_put(delta, eye)
 
 
