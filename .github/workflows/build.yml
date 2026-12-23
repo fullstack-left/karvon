@@ -1,0 +1,129 @@
+name: Yig'ish
+
+# Har push'dan keyin Android APK va brauzer versiyasi.
+#   APK:     Releases bo'limidagi "sinov" (doim eng oxirgisi)
+#   Brauzer: GitHub Pages yoqilgan bo'lsa, sayt; bo'lmasa, faqat yig'iladi
+on:
+  push:
+    branches: [main]
+    paths: ["game/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  GODOT: 4.7.2
+  VERSION: "0.2.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # "sinov" relizini yangilash
+      pages: read
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot va shablonlar (kesh)
+        id: godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT }}-1
+      - name: Godot va shablonlar
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          url=https://github.com/godotengine/godot/releases/download/$GODOT-stable
+          to=~/.local/share/godot/export_templates/$GODOT.stable
+          mkdir -p "$to"
+          curl -fsSLo g.zip $url/Godot_v$GODOT-stable_linux.x86_64.zip
+          curl -fsSLo t.tpz $url/Godot_v$GODOT-stable_export_templates.tpz
+          unzip -q g.zip && mv Godot_v$GODOT-stable_linux.x86_64 ~/godot
+          unzip -qj t.tpz templates/version.txt templates/android_release.apk templates/web_nothreads_release.zip -d "$to"
+          rm g.zip t.tpz
+
+      # Sinov kaliti: ochiq repoga yozilmaydi. Kesh 7 kun ishlatilmasa o'chadi, shunda
+      # telefondagi eski sinov ilovasini o'chirib, yangisini o'rnatish kerak bo'ladi.
+      - name: Sinov kaliti (kesh)
+        uses: actions/cache@v4
+        with:
+          path: ~/sinov.keystore
+          key: sinov-kalit-1
+      - name: Android sozlamalari
+        run: |
+          [ -f ~/sinov.keystore ] || keytool -genkeypair -keystore ~/sinov.keystore -storepass android \
+            -keypass android -alias sinov -keyalg RSA -keysize 2048 -validity 9999 -dname "CN=Karvon sinov"
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.7.tres <<END
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME_17_X64"
+          END
+
+      - name: Yig'ish
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: /home/runner/sinov.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: sinov
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
+        run: |
+          v=$VERSION-$GITHUB_RUN_NUMBER
+          sed -i "s|^config/version=.*|config/version=\"$v\"|" game/project.godot
+          sed -i "s|^version/name=.*|version/name=\"$v\"|; s|^version/code=.*|version/code=$GITHUB_RUN_NUMBER|" game/export_presets.cfg
+          mkdir -p export/web
+          ~/godot --headless --path game --import 2>&1 | tee log.txt
+          ~/godot --headless --path game --export-release Web ../export/web/index.html 2>&1 | tee -a log.txt
+          ~/godot --headless --path game --export-release Android ../export/karvon.apk 2>&1 | tee -a log.txt
+          # Godot xato bo'lsa ham 0 qaytarishi mumkin
+          if grep -q "ERROR" log.txt; then echo "::error::Yig'ishda xato bor"; exit 1; fi
+          test -s export/web/index.wasm && test -s export/web/index.pck && test -s export/karvon.apk
+
+      - name: APK tekshiruvi
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs export/karvon.apk | head -3
+          "$tools/aapt2" dump badging export/karvon.apk | grep -E "^package|dkVersion|native-code|application-label:"
+          unzip -l export/karvon.apk | grep -E "world.json|map.json|story.json"
+          ls -la export export/web
+
+      - name: APK'ni relizga qo'yish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view sinov >/dev/null 2>&1 || gh release create sinov --prerelease --title "Karvon, sinov" --notes "-"
+          gh release edit sinov --title "Karvon, sinov $VERSION-$GITHUB_RUN_NUMBER" \
+            --notes "Eng oxirgi sinov versiyasi: $(git log -1 --format=%s). Telefonda karvon.apk ni yuklab, o'rnat."
+          gh release upload sinov export/karvon.apk --clobber
+
+      - name: Pages yoqilganmi?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo "on=yes" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Brauzer havolasi uchun: Settings, Pages, Source: GitHub Actions"; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.on == 'yes'
+        with:
+          path: export/web
+
+  sayt:
+    needs: build
+    if: needs.build.outputs.pages == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
