@@ -35,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		_move(event.index, event.position, event.relative)
 	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
-		rig.drag(event.relative, size.x)
+		rig.drag(event.relative * Options.turn, size.x)
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			rig.zoom_by(0.92)
@@ -44,9 +44,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _down(finger: int, at: Vector2) -> void:
-	if stick < 0 and at.x < size.x * SIDE and at.y > size.y * 0.25:
+	var from_side := size.x - at.x if Options.right_stick else at.x
+	if stick < 0 and from_side < size.x * SIDE and at.y > size.y * 0.25:
 		stick = finger
-		origin = Vector2(clampf(at.x, RADIUS + 12.0, size.x), clampf(at.y, 0.0, size.y - RADIUS - 12.0))
+		origin = Vector2(clampf(at.x, RADIUS + 12.0, size.x - RADIUS - 12.0), clampf(at.y, 0.0, size.y - RADIUS - 12.0))
 		knob = Vector2.ZERO
 		locked = false
 	else:
@@ -66,7 +67,7 @@ func _move(finger: int, at: Vector2, by: Vector2) -> void:
 			var other: Vector2 = fingers[fingers.keys().filter(func(f: int) -> bool: return f != finger)[0]]
 			rig.zoom_by(clampf(other.distance_to(fingers[finger]) / maxf(other.distance_to(at), 1.0), 0.8, 1.25))
 		else:
-			rig.drag(by, size.x)
+			rig.drag(by * Options.turn, size.x)
 		fingers[finger] = at
 
 
@@ -118,9 +119,10 @@ func order(want: Vector2) -> void:
 func _draw() -> void:
 	if stick < 0 and not locked:
 		return
-	var sand := Color(0.98, 0.93, 0.82)
-	draw_circle(origin, RADIUS, Color(sand, 0.10))
-	draw_arc(origin, RADIUS, 0, TAU, 48, Color(sand, 0.55), 3.0, true)
-	draw_circle(origin + knob * RADIUS, 34.0, Color(sand, 0.75))
+	var ring := Kit.icon_texture("joystik_asos")
+	var hand := Kit.icon_texture("joystik_dasta")
+	draw_texture(ring, origin - ring.get_size() / 2.0)
+	draw_texture(hand, origin + knob * RADIUS * 0.75 - hand.get_size() / 2.0)
 	var lock := origin + Vector2.UP * RADIUS * LOCK
-	draw_arc(lock, 20.0, 0, TAU, 32, Color(sand, 0.9 if locked or _near_lock else 0.35), 4.0, true)
+	draw_circle(lock, 24.0, Color(Kit.YELLOW if locked or _near_lock else Kit.DARK, 0.85))
+	draw_texture_rect(Kit.icon_texture("tuya_qora" if locked or _near_lock else "tuya_oq"), Rect2(lock - Vector2(17, 17), Vector2(34, 34)), false)

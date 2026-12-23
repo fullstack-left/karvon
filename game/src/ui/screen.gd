@@ -1,0 +1,74 @@
+class_name Screen
+extends Control
+## A window over the world. It shows what `game.k` knows, changes it only by
+## calling the rules, and rebuilds itself after every change.
+
+signal closed
+
+var game: Game
+var k: Karvon
+
+
+func _init(owner_game: Game) -> void:
+	game = owner_game
+	k = game.k
+	theme = Kit.theme()
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _ready() -> void:
+	refresh()
+
+
+## Builds the window anew. Windows are small, so nothing is patched in place.
+func refresh() -> void:
+	Kit.clear(self)
+	_build()
+
+
+func _build() -> void:
+	pass
+
+
+func close() -> void:
+	closed.emit()
+
+
+## The Android back button and Esc.
+func back() -> void:
+	close()
+
+
+## The frame most windows share: a red band with a title, and the content.
+func frame(title: String, content: Control, extra: Array = [], with_back := true) -> void:
+	var ground := ColorRect.new()
+	ground.color = Color("#2C1A36")
+	ground.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ground)
+	var bar: Array = []
+	if with_back:
+		var b := Kit.button("", "TugmaNil", back, "ortga_oq", 62)
+		b.custom_minimum_size = Vector2(72, 62)
+		bar.append(b)
+	bar.append(Kit.label(title, "Sarlavha"))
+	bar.append(Kit.space())
+	bar.append_array(extra)
+	var line := Kit.row(bar, 22)
+	line.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var band := Kit.panel("Tasma", Kit.margins(line, game.safe.x, 0, game.safe.y, 0))
+	band.custom_minimum_size.y = 100
+	var body := Kit.tall(Kit.margins(content, 20 + game.safe.x, 4, 20 + game.safe.y, 16))
+	var all := Kit.column([band, body], 0)
+	all.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(all)
+
+
+## Money, load and day: what one looks at before every decision.
+func purse() -> Array:
+	return [
+		Kit.label(Loc.t("kun", {"n": k.day})),
+		Kit.tag("tuya_oq", "%d / %d" % [k.load_weight(), k.capacity()]),
+		Kit.tag("tanga_oq", Loc.number(k.money)),
+	]

@@ -12,7 +12,7 @@ const TURN := 2.4 # radians per second at a walk
 const DEEP := 0.35 # how deep the animal wades, metres
 const CLIMB := 1.3 # how much a slope slows it down
 
-signal stopped_by(what: String) # "suv" or "chegara"
+signal stopped_by(what: String) # "suv", "chegara" or "hudud"
 
 var ground: Ground
 var edge: Rect2
@@ -20,6 +20,9 @@ var place := Vector2.ZERO # on the map: x east, y north
 var heading := 0.0 # radians, 0 = east, counter-clockwise
 var speed := 0.0
 var steer := Vector2.ZERO # wanted direction on the map; length 0..1, over RUN_FROM runs
+var top := WALK # as fast as the loaded caravan goes
+var gallop := true # alone on a horse he may run
+var gate := Callable() # says if a map position is open yet
 var model: Node3D # turned and tilted with the ground
 
 const RUN_FROM := 0.85
@@ -44,7 +47,7 @@ func step(delta: float) -> void:
 	var wish := steer.length()
 	var goal := 0.0
 	if wish > 0.05:
-		goal = RUN if wish >= RUN_FROM else WALK * clampf(wish / 0.55, 0.35, 1.0)
+		goal = RUN if gallop and wish >= RUN_FROM else top * clampf(wish / 0.55, 0.35, 1.0)
 		var off := angle_difference(heading, steer.angle())
 		# Quick turns on the spot, wide ones at a gallop
 		var rate := TURN * (1.6 if speed < 2.0 else (1.0 if speed < 7.0 else 0.75))
@@ -78,6 +81,8 @@ func _go(way: Vector2, far: float) -> void:
 func _closed(pos: Vector2) -> String:
 	if not edge.has_point(pos):
 		return "chegara"
+	if gate.is_valid() and not gate.call(pos + (pos - place).normalized() * 6.0) and gate.call(place):
+		return "hudud"
 	# Feel the ground a little ahead, so the head does not end up over the river
 	var ahead := pos + (pos - place).normalized() * 1.5
 	if ground.height(ahead) < Ground.WATER - DEEP and ground.height(ahead) <= ground.height(place):

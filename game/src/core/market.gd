@@ -80,6 +80,23 @@ static func quote(k: Karvon, side: String, good: String, count: int) -> Dictiona
 	return {"total": total, "profit": total - cost_of(k, good, count) if side == "sot" else 0}
 
 
+## Units one could pay for and load now.
+static func affordable(k: Karvon, good: String) -> int:
+	if not in_stock(k, good) or k.state != Karvon.State.TOWN:
+		return 0
+	var room := int((k.capacity() - k.load_weight()) / k.world.goods[good].weight)
+	var shift: float = k.shift[k.city][good]
+	var left := k.money
+	var n := 0
+	while n < room:
+		left -= _buy_unit(k, good, shift)
+		if left < 0:
+			break
+		shift += k.world.goods[good].depth
+		n += 1
+	return n
+
+
 ## Buys up to `count`, as far as the money and the camels allow. Returns units bought.
 static func buy(k: Karvon, good: String, count: int) -> int:
 	var done := 0

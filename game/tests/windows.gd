@@ -1,0 +1,184 @@
+extends SceneTree
+## Plays through the real windows: a hand that presses any button it sees.
+## Nothing may break, nobody may get stuck, no text may leave the screen.
+##   godot --headless --path game -s tests/windows.gd
+
+const SIZE := Vector2i(1280, 720)
+const TOWNS := {"samarqand": 1, "buxoro": 1, "xiva": 1}
+
+var bad := 0
+var game: Game
+var rng := RandomNumberGenerator.new()
+var seen := {}
+var pressed := 0
+var trips := 0
+var kept: PackedByteArray
+
+
+func _initialize() -> void:
+	root.size = SIZE
+	root.content_scale_size = SIZE
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE # the headless window is square
+	kept = FileAccess.get_file_as_bytes(Save.FILE) if Save.exists() else PackedByteArray()
+	Save.erase()
+	for seed_value in [1, 2, 3]:
+		await _play(seed_value, 700)
+	for screen: Screen in [PauseScreen.new(game), OptionsScreen.new(game), JournalScreen.new(game)]:
+		game.open(screen)
+		await process_frame
+		_see()
+		screen.back()
+	await _saved()
+	for name: String in ["TownScreen", "MarketScreen", "HaggleScreen", "CaravanScreen", "JournalScreen", "MapScreen", "TalkScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
+	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
+	Save.erase()
+	if not kept.is_empty():
+		FileAccess.open(Save.FILE, FileAccess.WRITE).store_buffer(kept)
+	print("%d tugma bosildi, %d safar, oynalar: %d xil" % [pressed, trips, seen.size()])
+	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
+	quit(mini(bad, 1))
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		bad += 1
+		if bad < 15:
+			print("XATO: ", what)
+
+
+func _start() -> void:
+	if game:
+		game.free()
+	game = load("res://scenes/main.tscn").instantiate()
+	root.add_child(game)
+	await process_frame
+
+
+func _play(seed_value: int, steps: int) -> void:
+	rng.seed = seed_value
+	seed(seed_value)
+	await _start()
+	_see()
+	game.new_game(seed_value)
+	var quiet := 0
+	var last_city := game.k.city
+	for i in steps:
+		await process_frame
+		if game.k == null:
+			game.new_game(seed_value + i)
+		if game.windows.is_empty():
+			_ride()
+			quiet += 1
+			_check(quiet < 4000, "oyna ochilmay qoldi: %s, %s" % [game.world.rider.place, game.k.state])
+			if quiet >= 4000:
+				return
+			continue
+		quiet = 0
+		_see()
+		if game.k.state == Karvon.State.TOWN and game.k.city != last_city:
+			last_city = game.k.city
+			trips += 1
+		_press()
+
+
+## Half a minute on the road in one go, straight towards the goal.
+func _ride() -> void:
+	var k := game.k
+	if k.state != Karvon.State.ROAD or game.busy:
+		return
+	if rng.randf() < 0.004:
+		game.camp()
+		return
+	var goal: Vector2 = k.world.map.places[game.goal].pos
+	var line: PackedVector2Array = k.world.map.roads[game.hud.road].line
+	if k.world.map.roads[game.hud.road].ends[0] == game.goal:
+		line = line.duplicate()
+		line.reverse()
+	for i in 25:
+		if game.busy or not game.windows.is_empty() or k.state != Karvon.State.ROAD:
+			return
+		var near := Land.nearest(line, game.world.rider.place)
+		var ahead := Land.point(line, near.along + 25.0) if near.far < 300.0 else goal
+		game.world.rider.steer = (ahead - game.world.rider.place).normalized()
+		game.world.riding = true
+		game.world._process(0.3)
+		game._process(0.0)
+
+
+func _press() -> void:
+	var top: Screen = game.windows[-1]
+	if top is TalkScreen and top.at < top.lines.size() - 1:
+		top._next()
+		return
+	var buttons := top.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
+		return b.is_visible_in_tree() and not b.disabled)
+	if buttons.size() > 1 and top is TownScreen and rng.randf() < 0.3: # do not stay in town for ever
+		buttons = [buttons[-1]]
+	if buttons.size() > 1 and top is MapScreen and rng.randf() < 0.7:
+		buttons = [buttons[-1]]
+	if buttons.is_empty():
+		if top is TalkScreen:
+			top._next()
+		elif not (top is MapScreen and top._moving):
+			_check(false, "bosadigan tugma yo'q: " + _name(top))
+			top.back()
+		return
+	pressed += 1
+	buttons[rng.randi() % buttons.size()].pressed.emit()
+
+
+func _name(screen: Screen) -> String:
+	return screen.get_script().get_global_name()
+
+
+## Looks at the window the way a tester does: sizes and edges.
+func _see() -> void:
+	var top: Screen = game.windows[-1]
+	seen[_name(top)] = true
+	if top is MenuScreen: # its tags fall onto the rope first
+		top._time = 9.0
+		top._process(0.0)
+	for node: Node in top.find_children("*", "Control", true, false):
+		var c := node as Control
+		if not c.is_visible_in_tree():
+			continue
+		var r := c.get_global_rect()
+		if c is Button:
+			_check(minf(r.size.x, r.size.y) >= 48.0, "%s: kichik tugma \"%s\" %s" % [_name(top), c.text, r.size])
+		var inside := false
+		var up := c.get_parent()
+		while up is Control:
+			inside = inside or up is ScrollContainer
+			up = up.get_parent()
+		if (c is Label or c is Button) and not inside and r.size.x > 1.0:
+			_check(r.position.x >= -1.0 and r.end.x <= SIZE.x + 1.0 and r.position.y >= -1.0 and r.end.y <= SIZE.y + 1.0,
+					"%s: ekrandan chiqib ketdi \"%s\" %s" % [_name(top), c.text, r])
+
+
+## Closed in the middle of the desert and opened again.
+func _saved() -> void:
+	await _start()
+	game.new_game(5)
+	for i in 400:
+		await process_frame
+		if not game.windows.is_empty():
+			if game.windows[-1] is TownScreen:
+				break
+			_press()
+	Market.buy(game.k, "qogoz", 10)
+	game.ride_out("shoh_yoli")
+	for i in 60:
+		await process_frame
+		_ride()
+	var place := game.world.rider.place
+	var time := game.world.clock.time
+	var before := var_to_str(game.k.to_save())
+	game.save()
+	await _start()
+	game.new_game(8)
+	game.leave_game()
+	_check(game.load_game(), "saqlangan safar ochilmadi")
+	_check(game.world.clock.dusk.get_connections().size() == 1, "eski safar hali ham kun sanayapti")
+	_check(game.world.rider.place.distance_to(place) < 0.1 and absf(game.world.clock.time - time) < 0.1, "boshqa joyda ochildi")
+	_check(var_to_str(game.k.to_save()) == before, "saqlangan safar boshqacha")

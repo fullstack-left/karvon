@@ -14,21 +14,21 @@ var slowest := 0.0
 
 
 func _ready() -> void:
-	# Counting the places also proves that data/*.json is inside the build.
-	var places: int = Karvon.load_world().map.places.size()
-	build = "Karvon %s, %d joy\n%s" % [
-		ProjectSettings.get_setting("application/config/version"), places,
+	build = "Karvon %s\n%s" % [
+		ProjectSettings.get_setting("application/config/version"),
 		RenderingServer.get_video_adapter_name(),
 	]
 	label.add_theme_font_size_override("font_size", 24)
 	label.add_theme_color_override("font_outline_color", Color(0.15, 0.10, 0.05))
 	label.add_theme_constant_override("outline_size", 8)
-	label.position = Vector2(56, 24) # clear of rounded corners and a side camera
+	label.position = Vector2(56, 150) # under the water flag
 	label.text = build
 	add_child(label)
 
 
 func _process(delta: float) -> void:
+	visible = Options.fps
+	delta /= Engine.time_scale
 	frames += 1
 	passed += delta
 	slowest = maxf(slowest, delta)

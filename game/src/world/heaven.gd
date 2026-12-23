@@ -25,9 +25,11 @@ var light := DirectionalLight3D.new()
 var dome := MeshInstance3D.new()
 var stars := MeshInstance3D.new()
 var moon := MeshInstance3D.new()
+var figure := MeshInstance3D.new() # the star camel of the emblem, only in the menu
 var _dome_paint := ShaderMaterial.new()
 var _star_paint := ShaderMaterial.new()
 var _moon_paint := ShaderMaterial.new()
+var _figure_paint := ShaderMaterial.new()
 
 
 func _init(time: Clock) -> void:
@@ -54,13 +56,17 @@ func _init(time: Clock) -> void:
 	ball.material = _dome_paint
 	dome.mesh = ball
 	_star_paint.shader = preload("res://src/world/stars.gdshader")
-	stars.mesh = _star_mesh()
+	var sky: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/stars.json"))
+	stars.mesh = _star_mesh(sky.stars + sky.dust, _star_paint)
+	_figure_paint.shader = _star_paint.shader
+	figure.mesh = _star_mesh(sky.camel.map(func(p: Array) -> Array: return p + [5.4, 9000]), _figure_paint)
+	figure.visible = false
 	var disc := QuadMesh.new()
 	disc.size = Vector2.ONE * 20.0
 	_moon_paint.shader = preload("res://src/world/moon.gdshader")
 	disc.material = _moon_paint
 	moon.mesh = disc
-	for node: MeshInstance3D in [dome, stars, moon]:
+	for node: MeshInstance3D in [dome, stars, moon, figure]:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.extra_cull_margin = 400.0
 		add_child(node)
@@ -76,6 +82,7 @@ func update(eye: Vector3) -> void:
 	stars.transform = Transform3D(clock.stars().scaled(Vector3.ONE * FAR * 0.9), eye)
 	stars.visible = night > 0.01 and storm < 0.95
 	_star_paint.set_shader_parameter("power", night * (1.0 - storm))
+	figure.transform = stars.transform
 
 	env.background_color = dust
 	env.fog_light_color = dust
@@ -118,13 +125,17 @@ static func colors(high: float) -> Array:
 	return range(1, 7).map(func(k: int) -> Variant: return lerp(a[k], b[k], t))
 
 
+func show_figure(power: float) -> void:
+	figure.visible = power > 0.01
+	_figure_paint.set_shader_parameter("power", power)
+
+
 ## Every star is a small square that the shader turns to the eye.
-func _star_mesh() -> ArrayMesh:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/stars.json"))
+func _star_mesh(list: Array, paint_with: Material) -> ArrayMesh:
 	var points := PackedVector3Array()
 	var corners := PackedVector2Array()
 	var paint := PackedColorArray()
-	for star: Array in data.stars + data.dust:
+	for star: Array in list:
 		var dir := Vector3(star[0], star[1], star[2])
 		var tone := Color(1.0, 0.80, 0.62).lerp(Color(0.72, 0.84, 1.0), clampf((star[4] - 3500.0) / 6500.0, 0.0, 1.0))
 		tone.a = clampf(pow(2.0, -star[3] * 0.50), 0.03, 1.0) # softer than the real scale
@@ -139,5 +150,5 @@ func _star_mesh() -> ArrayMesh:
 	parts[Mesh.ARRAY_COLOR] = paint
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts)
-	mesh.surface_set_material(0, _star_paint)
+	mesh.surface_set_material(0, paint_with)
 	return mesh

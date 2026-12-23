@@ -1,0 +1,31 @@
+class_name Options
+extends RefCounted
+## What the player has set for this phone, kept apart from the journey.
+
+const FILE := "user://sozlama.cfg"
+
+static var sound := 0.8
+static var music := 0.6
+static var turn := 1.0 # how fast a drag turns the camera
+static var right_stick := false
+static var fps := false
+
+
+static func load_file() -> void:
+	var file := ConfigFile.new()
+	if file.load(FILE) == OK:
+		sound = file.get_value("ovoz", "sadolar", sound)
+		music = file.get_value("ovoz", "musiqa", music)
+		turn = file.get_value("boshqaruv", "kamera", turn)
+		right_stick = file.get_value("boshqaruv", "ong_qol", right_stick)
+		fps = file.get_value("ekran", "fps", fps)
+
+
+static func save_file() -> void:
+	var file := ConfigFile.new()
+	file.set_value("ovoz", "sadolar", sound)
+	file.set_value("ovoz", "musiqa", music)
+	file.set_value("boshqaruv", "kamera", turn)
+	file.set_value("boshqaruv", "ong_qol", right_stick)
+	file.set_value("ekran", "fps", fps)
+	file.save(FILE)

@@ -111,10 +111,13 @@ func _camera_stays_above() -> void:
 
 
 func _one_thumb() -> void:
-	var main: Node3D = load("res://scenes/main.tscn").instantiate()
+	var main := World.new(map)
 	root.add_child(main)
+	var glass := Touch.new(main.rider, main.rig)
+	root.add_child(glass)
+	main.rider.gallop = true
 	await process_frame
-	var touch: Touch = main.touch
+	var touch := glass
 	var rider: Rider = main.rider
 	var thumb := Vector2(200, 520)
 	_finger(0, thumb, true)
@@ -139,6 +142,7 @@ func _one_thumb() -> void:
 	_finger(0, thumb, false)
 	touch._process(0)
 	_check(rider.steer == Vector2.ZERO, "bosganda to'xtamadi")
+	glass.free()
 	main.free()
 
 

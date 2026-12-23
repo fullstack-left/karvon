@@ -32,7 +32,7 @@ func _ride(k: Karvon, road: String, seen: Dictionary = {}) -> Dictionary:
 	var clock := Clock.new()
 	var trip := Journey.new(k, clock)
 	var line := Land.path(world.map, road, k.city)
-	var log := {"days": 0, "attacks": 0, "events": 0, "came": [], "found": [], "town": "", "post": 0, "trip": trip, "ferry": 0}
+	var log := {"days": 0, "attacks": 0, "events": 0, "came": [], "found": [], "town": "", "post": 0, "ferry": 0}
 	trip.day_over.connect(func(out: Dictionary) -> void:
 		log.days += 1
 		log.attacks += int(out.has("attack"))

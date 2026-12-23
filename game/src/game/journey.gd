@@ -47,8 +47,9 @@ func _init(karvon: Karvon, time: Clock) -> void:
 	k = karvon
 	map = k.world.map
 	clock = time
-	clock.dusk.connect(func(_day: int) -> void: evening(sheltered()))
-	clock.dawn.connect(func(_day: int) -> void: _morning())
+	# Plain methods, not lambdas: those would keep this ride alive for ever
+	clock.dusk.connect(_dusk)
+	clock.dawn.connect(_morning)
 
 
 ## Out of the gate at dawn, towards `goal`.
@@ -239,7 +240,11 @@ func _look_for_ferry() -> void:
 	_ferry = now
 
 
-func _morning() -> void:
+func _dusk(_day: int) -> void:
+	evening(sheltered())
+
+
+func _morning(_day: int) -> void:
 	asked = false
 	track = PackedVector2Array([pos])
 
