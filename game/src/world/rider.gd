@@ -40,10 +40,6 @@ func put(pos: Vector2, way: float) -> void:
 	_stand(1.0)
 
 
-func _process(delta: float) -> void:
-	step(delta)
-
-
 func step(delta: float) -> void:
 	var wish := steer.length()
 	var goal := 0.0

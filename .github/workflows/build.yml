@@ -1,6 +1,6 @@
 name: Yig'ish
 
-# Har push'dan keyin Android APK va brauzer versiyasi.
+# Android APK va brauzer versiyasi. Commit nomida [apk] bo'lsa yoki qo'lda ishga tushirilsa yig'iladi.
 #   APK:     Releases bo'limidagi "sinov" (doim eng oxirgisi)
 #   Brauzer: GitHub Pages yoqilgan bo'lsa, sayt; bo'lmasa, faqat yig'iladi
 on:
@@ -19,6 +19,7 @@ env:
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[apk]')
     runs-on: ubuntu-latest
     permissions:
       contents: write # "sinov" relizini yangilash

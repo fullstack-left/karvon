@@ -26,7 +26,7 @@ var _pivot := Vector3.ZERO
 
 func _init(who: Rider) -> void:
 	rider = who
-	camera.far = Terrain.SIGHT
+	camera.far = Heaven.FAR + 20.0
 	camera.near = 0.2
 	camera.fov = 60.0
 	add_child(camera)
@@ -48,10 +48,6 @@ func drag(pixels: Vector2, screen_width: float) -> void:
 
 func zoom_by(factor: float) -> void:
 	zoom = clampf(zoom * factor, 0.6, 2.2)
-
-
-func _process(delta: float) -> void:
-	step(delta)
 
 
 func step(delta: float) -> void:

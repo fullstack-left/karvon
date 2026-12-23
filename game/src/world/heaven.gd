@@ -1,0 +1,143 @@
+class_name Heaven
+extends Node3D
+## Sky, light and dust. Colours follow the height of the sun; the dust hides
+## the end of the world, so fog and horizon are always the same colour.
+
+const FAR := 380.0 # the dome, behind the last tile
+const CLEAR := [40.0, 330.0] # where the dust begins and where nothing is seen
+const STORM := [4.0, 46.0]
+
+## height of the sun (sine), sky above, horizon and dust, light, its power, shade, its power
+const TIMES := [
+	[-0.30, Color(0.035, 0.060, 0.140), Color(0.110, 0.140, 0.230), Color(0.55, 0.66, 0.95), 0.0, Color(0.36, 0.44, 0.74), 0.36],
+	[-0.12, Color(0.060, 0.090, 0.200), Color(0.270, 0.200, 0.240), Color(0.80, 0.50, 0.45), 0.0, Color(0.42, 0.42, 0.66), 0.32],
+	[0.00, Color(0.220, 0.300, 0.480), Color(0.860, 0.500, 0.310), Color(1.00, 0.52, 0.28), 0.25, Color(0.56, 0.52, 0.66), 0.38],
+	[0.16, Color(0.310, 0.470, 0.660), Color(0.900, 0.700, 0.490), Color(1.00, 0.76, 0.50), 1.05, Color(0.68, 0.68, 0.84), 0.40],
+	[0.45, Color(0.330, 0.540, 0.740), Color(0.890, 0.780, 0.610), Color(1.00, 0.90, 0.74), 1.25, Color(0.74, 0.76, 0.90), 0.40],
+	[1.00, Color(0.290, 0.520, 0.760), Color(0.870, 0.800, 0.680), Color(1.00, 0.95, 0.86), 1.15, Color(0.76, 0.80, 0.92), 0.44],
+]
+const STORM_DUST := Color(0.66, 0.47, 0.29)
+
+var clock: Clock
+var storm := 0.0 # 0..1, see Storm
+var env := Environment.new()
+var light := DirectionalLight3D.new()
+var dome := MeshInstance3D.new()
+var stars := MeshInstance3D.new()
+var moon := MeshInstance3D.new()
+var _dome_paint := ShaderMaterial.new()
+var _star_paint := ShaderMaterial.new()
+var _moon_paint := ShaderMaterial.new()
+
+
+func _init(time: Clock) -> void:
+	clock = time
+	env.background_mode = Environment.BG_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_curve = 1.0
+	env.fog_sky_affect = 0.0
+	var world := WorldEnvironment.new()
+	world.environment = env
+	add_child(world)
+	add_child(light) # no shadow map: phones would draw the scene three times
+
+	var ball := SphereMesh.new()
+	ball.radius = FAR
+	ball.height = FAR * 2.0
+	ball.radial_segments = 32
+	ball.rings = 24
+	ball.flip_faces = true
+	_dome_paint.shader = preload("res://src/world/dome.gdshader")
+	ball.material = _dome_paint
+	dome.mesh = ball
+	_star_paint.shader = preload("res://src/world/stars.gdshader")
+	stars.mesh = _star_mesh()
+	var disc := QuadMesh.new()
+	disc.size = Vector2.ONE * 20.0
+	_moon_paint.shader = preload("res://src/world/moon.gdshader")
+	disc.material = _moon_paint
+	moon.mesh = disc
+	for node: MeshInstance3D in [dome, stars, moon]:
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.extra_cull_margin = 400.0
+		add_child(node)
+
+
+## Call after the camera has moved.
+func update(eye: Vector3) -> void:
+	var sun := clock.sun()
+	var now := colors(sun.y)
+	var dust: Color = now[1].lerp(STORM_DUST * clampf(now[1].get_luminance() * 1.5, 0.10, 1.0), storm)
+	var night := clock.night()
+	dome.position = eye
+	stars.transform = Transform3D(clock.stars().scaled(Vector3.ONE * FAR * 0.9), eye)
+	stars.visible = night > 0.01 and storm < 0.95
+	_star_paint.set_shader_parameter("power", night * (1.0 - storm))
+
+	env.background_color = dust
+	env.fog_light_color = dust
+	env.fog_depth_begin = lerpf(CLEAR[0], STORM[0], storm)
+	env.fog_depth_end = lerpf(CLEAR[1], STORM[1], pow(storm, 0.35))
+	env.ambient_light_color = now[4].lerp(STORM_DUST, storm * 0.5)
+	env.ambient_light_energy = now[5]
+	_dome_paint.set_shader_parameter("top", now[0].lerp(dust, storm))
+	_dome_paint.set_shader_parameter("dust", dust)
+	_dome_paint.set_shader_parameter("sun", sun)
+	_dome_paint.set_shader_parameter("glow", now[2] * (1.0 - storm) * (1.0 - night))
+
+	var face := clock.moon()
+	moon.position = eye + face * FAR * 0.85
+	moon.visible = face.y > -0.08 and storm < 0.9
+	moon.look_at_from_position(moon.position, eye, Vector3.UP if absf(face.y) < 0.98 else Vector3.RIGHT, true)
+	_moon_paint.set_shader_parameter("age", clock.moon_age())
+	_moon_paint.set_shader_parameter("power", lerpf(0.25, 1.0, night) * (1.0 - storm))
+
+	# One lamp for both: it changes hands while the sun gives no light
+	var from := sun
+	light.light_color = now[2]
+	light.light_energy = now[3] * (1.0 - 0.75 * storm)
+	if sun.y < -0.05:
+		var high := smoothstep(0.02, 0.35, face.y) * clock.moon_light()
+		from = Vector3(0.25, 0.9, 0.35).lerp(face, high).normalized()
+		light.light_color = Color(0.58, 0.70, 1.0)
+		light.light_energy = (0.16 + 0.42 * high) * smoothstep(0.05, 0.25, -sun.y) * (1.0 - 0.6 * storm)
+	light.look_at_from_position(Vector3.ZERO, -from, Vector3.UP if absf(from.y) < 0.99 else Vector3.RIGHT)
+
+
+## [sky, dust, light, power, shade, shade power] for this height of the sun.
+static func colors(high: float) -> Array:
+	var i := 1
+	while i < TIMES.size() - 1 and high > TIMES[i][0]:
+		i += 1
+	var a: Array = TIMES[i - 1]
+	var b: Array = TIMES[i]
+	var t := clampf((high - a[0]) / (b[0] - a[0]), 0.0, 1.0)
+	return range(1, 7).map(func(k: int) -> Variant: return lerp(a[k], b[k], t))
+
+
+## Every star is a small square that the shader turns to the eye.
+func _star_mesh() -> ArrayMesh:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/stars.json"))
+	var points := PackedVector3Array()
+	var corners := PackedVector2Array()
+	var paint := PackedColorArray()
+	for star: Array in data.stars + data.dust:
+		var dir := Vector3(star[0], star[1], star[2])
+		var tone := Color(1.0, 0.80, 0.62).lerp(Color(0.72, 0.84, 1.0), clampf((star[4] - 3500.0) / 6500.0, 0.0, 1.0))
+		tone.a = clampf(pow(2.0, -star[3] * 0.50), 0.03, 1.0) # softer than the real scale
+		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+			points.append(dir)
+			corners.append(corner)
+			paint.append(tone)
+	var parts := []
+	parts.resize(Mesh.ARRAY_MAX)
+	parts[Mesh.ARRAY_VERTEX] = points
+	parts[Mesh.ARRAY_TEX_UV] = corners
+	parts[Mesh.ARRAY_COLOR] = paint
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts)
+	mesh.surface_set_material(0, _star_paint)
+	return mesh

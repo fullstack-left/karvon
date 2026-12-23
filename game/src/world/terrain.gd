@@ -24,12 +24,12 @@ var _rough: ArrayMesh
 func _init(land: Ground) -> void:
 	ground = land
 	scatter = Scatter.new(land)
-	var grain := _grain()
+	var noise := grain()
 	var paint := ShaderMaterial.new()
 	paint.shader = preload("res://src/world/ground.gdshader")
 	paint.set_shader_parameter("heights", land.height_picture())
 	paint.set_shader_parameter("marks", land.mark_picture())
-	paint.set_shader_parameter("grain", grain)
+	paint.set_shader_parameter("grain", noise)
 	paint.set_shader_parameter("map_start", land.start)
 	paint.set_shader_parameter("map_size", Vector2(land.wide, land.tall) * land.step)
 	paint.set_shader_parameter("map_step", land.step)
@@ -46,7 +46,7 @@ func _init(land: Ground) -> void:
 	plane.size = Vector2(SIGHT, SIGHT) * 2.0
 	var blue := ShaderMaterial.new()
 	blue.shader = preload("res://src/world/water.gdshader")
-	blue.set_shader_parameter("grain", grain)
+	blue.set_shader_parameter("grain", noise)
 	plane.material = blue
 	water.mesh = plane
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -102,11 +102,17 @@ func _mesh(n: int, paint: Material) -> ArrayMesh:
 	return mesh
 
 
-static func _grain() -> ImageTexture:
-	var noise := FastNoiseLite.new()
-	noise.seed = 3
-	noise.frequency = 0.025
-	noise.fractal_octaves = 4
-	var picture := noise.get_seamless_image(256, 256)
-	picture.generate_mipmaps()
-	return ImageTexture.create_from_image(picture)
+static var _grain: ImageTexture
+
+
+## The small noise that sand, water and storm share.
+static func grain() -> ImageTexture:
+	if _grain == null:
+		var noise := FastNoiseLite.new()
+		noise.seed = 3
+		noise.frequency = 0.025
+		noise.fractal_octaves = 4
+		var picture := noise.get_seamless_image(256, 256)
+		picture.generate_mipmaps()
+		_grain = ImageTexture.create_from_image(picture)
+	return _grain
