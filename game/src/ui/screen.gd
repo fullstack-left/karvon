@@ -41,8 +41,10 @@ func back() -> void:
 
 
 ## The frame most windows share: a red band with a title, and the content.
-func frame(title: String, content: Control, extra: Array = [], with_back := true) -> void:
+## `see_through`: the world behind is part of the picture.
+func frame(title: String, content: Control, extra: Array = [], with_back := true, see_through := false) -> void:
 	var ground := ColorRect.new()
+	ground.visible = not see_through
 	ground.color = Color("#2C1A36")
 	ground.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE

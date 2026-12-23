@@ -45,7 +45,7 @@ func _init(coat: String, main := false) -> void:
 	_far = skeleton.get_node("tuya_uzoq")
 	for mesh: MeshInstance3D in [_fine, _middle, _far]:
 		mesh.material_override = paint(COATS[coat])
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.cast_shadow = Quality.cast()
 	var pack: Node3D = PACK.instantiate()
 	for piece: MeshInstance3D in pack.get_children():
 		var bone: String = str(piece.name).split("__")[1]
@@ -70,6 +70,7 @@ func carry(bales: bool) -> void:
 ## `now` is the speed over the ground, `far` the distance to the camera.
 func step(delta: float, now: float, far: float) -> void:
 	speed = now
+	far /= float(Quality.of("fine"))
 	_fine.visible = far < NEAR
 	_middle.visible = far >= NEAR and far < MIDDLE
 	_far.visible = far >= MIDDLE
@@ -128,7 +129,7 @@ func _hang(mesh: Mesh, bone: String) -> MeshInstance3D:
 	var piece := MeshInstance3D.new()
 	piece.mesh = mesh
 	piece.material_override = paint(PACK_PICTURE)
-	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	piece.cast_shadow = Quality.cast() if bone == "egar" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	socket(bone).add_child(piece)
 	return piece
 
@@ -139,7 +140,8 @@ static func paint(picture: Texture2D) -> StandardMaterial3D:
 		p.albedo_texture = picture
 		p.roughness = 1.0
 		p.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
-		p.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP # soft wool
+		if Quality.level < 2:
+			p.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP # soft wool; too pale in Forward+
 		_paints[picture] = p
 	return _paints[picture]
 

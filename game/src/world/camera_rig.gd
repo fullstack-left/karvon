@@ -27,7 +27,7 @@ var _pivot := Vector3.ZERO
 
 func _init(who: Rider) -> void:
 	rider = who
-	camera.far = Heaven.FAR + 20.0
+	camera.far = Heaven.far() + 20.0
 	camera.near = 0.2
 	camera.fov = 60.0
 	add_child(camera)

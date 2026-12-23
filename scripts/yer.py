@@ -113,7 +113,7 @@ def hisobla(m):
     qum = tepalik(96, 10) + 0.28 * tepalik(41, 20)
     tekis = silliq(12, 48, yol)  # yo'l ustida 0
     for p in m["places"].values():
-        r = 150 if "sh" in p["type"] else 34
+        r = 190 if "sh" in p["type"] else (30 if "s" in p["type"] else 58)  # binolar tekis yerda tursin
         tekis = np.minimum(tekis, silliq(r, r + 60, np.hypot(X - p["at"][0], Y - p["at"][1])))
     kenglik = 5.0 + 4.0 * shovqin(620, 30) + 0.5 * shovqin(90, 31)
     h = np.maximum(kenglik, 1.0) * (0.12 + 0.88 * silliq(10, 260, qirgoq)) + 0.35
@@ -123,8 +123,14 @@ def hisobla(m):
     ton = gaussian_filter(h, 10) - h  # chuqurlik musbat, cho'qqi manfiy
     kokat = np.maximum(kokat, 0.95 * (1 - silliq(15, 130, qirgoq)))
     kokat = np.clip(kokat + 0.30 * shovqin(70, 40) * np.clip(kokat * 8, 0, 1), kokat * 0.6, 1)
+    # Shahar, rabot va ovulda yer bosilgan: buta o'smaydi, qum to'lqini yo'q
+    bosilgan = np.zeros(X.shape)
+    for p in m["places"].values():
+        tur = p["type"]
+        ich, chet, kuch = (92, 132, 0.62) if "sh" in tur else (22, 40, 0.5) if set(tur) & {"r", "o", "q"} else (0, 1, 0)
+        bosilgan = np.maximum(bosilgan, kuch * (1 - silliq(ich, chet, np.hypot(EX - p["at"][0], EY - p["at"][1]))))
     belgi = np.stack([
-        np.exp(-(yol / 5.0) ** 2) * silliq(0, 8, qirgoq),
+        np.maximum(np.exp(-(yol / 5.0) ** 2), bosilgan) * silliq(0, 8, qirgoq),
         kokat,
         1 - silliq(0, 14, qirgoq),
         np.clip(0.5 - ton / 7.0, 0, 1),

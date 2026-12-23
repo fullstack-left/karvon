@@ -9,6 +9,7 @@ static var music := 0.6
 static var turn := 1.0 # how fast a drag turns the camera
 static var right_stick := false
 static var fps := false
+static var quality := -1 # -1: whatever fits the device, else a level of Quality
 
 
 static func load_file() -> void:
@@ -19,6 +20,7 @@ static func load_file() -> void:
 		turn = file.get_value("boshqaruv", "kamera", turn)
 		right_stick = file.get_value("boshqaruv", "ong_qol", right_stick)
 		fps = file.get_value("ekran", "fps", fps)
+		quality = file.get_value("ekran", "sifat", quality)
 
 
 static func save_file() -> void:
@@ -28,4 +30,5 @@ static func save_file() -> void:
 	file.set_value("boshqaruv", "kamera", turn)
 	file.set_value("boshqaruv", "ong_qol", right_stick)
 	file.set_value("ekran", "fps", fps)
+	file.set_value("ekran", "sifat", quality)
 	file.save(FILE)

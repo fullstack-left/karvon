@@ -166,7 +166,8 @@ bir martalik, 1-versiyada jami 30 ta.
 - Relyef telefonda hisoblanmaydi. `scripts/yer.py` uni `map.json` dan oldindan `game/data/yer.bin` ga yozadi:
   har 4 metrda balandlik, yo'l, ko'kat, daryo bo'yi. Xarita o'zgarsa, skript qayta ishga tushiriladi.
 - Oyoq ostidagi balandlik: `Ground.height(joy)`. Buta va o'tlar rasmini `scripts/osimlik.py` chizadi.
-- Soya xaritasi o'chiq: u butun sahnani uch marta chizdiradi. Tuya va odam tagiga yumaloq soya qo'yiladi.
+- Yengil darajada soya xaritasi o'chiq: u butun sahnani uch marta chizdiradi. Tuya va odam tagiga yumaloq soya
+  qo'yiladi. "Yaxshi" va "yuqori" darajada haqiqiy soya bor (`quality.gd`).
 - Ko'rish masofasi 350 m. Shahar va minoralar uzoqdan sodda soya bo'lib ko'rinadi.
 - Bir kadrda: 120 ming uchburchak, 150 ta chizish chaqirig'i, 15 ta material atrofida.
 - Yaqin ko'rinadigan tuya 12 tagacha, qolgani yengil nusxa.
@@ -174,29 +175,14 @@ bir martalik, 1-versiyada jami 30 ta.
 
 ## Shahar qurish to'plami
 
-Manba: egasining "Mashinalar shahri" loyihasidagi Charxobod shaharchasi (o'z skriptlari bilan yasalgan).
-Butun shaharcha 3,85 million uchburchak va 307 material, telefonga to'g'ri kelmaydi. Shuning uchun tayyor
-shahar emas, binolar alohida olinadi: `python3 scripts/bino.py bino.blend chiqish_papkasi`.
+49 xil bino `game/assets/bino` da, manbasi va o'lchamlari `manba/bino` da. Hammasi ikkita material: `rang` va `naqsh`.
+Qaysi joyda nima turishi `game/data/joylar.json` da: `[model, x, y, burilish]`, x yo'l bo'ylab, y chapga.
 
-| Nusxa | Asli | Yaqin | Uzoq | Karvonda nima bo'ladi |
-|---|---|---|---|---|
-| `hovli` | 29 130 | 5 979 | 470 | Boy hovli, Rustam karvonsaroyi |
-| `ayvonli_uy` | 5 996 | 2 500 | 245 | Uy, choyxona |
-| `dokon` | 10 746 | 3 000 | 266 | Bozor do'koni, Nosirning do'koni |
-| `madrasa` | 43 606 | 7 000 | 460 | Madrasa, katta karvonsaroy |
-| `minora` | 25 982 | 4 000 | 377 | Shahar darvozasi ustidagi burj (soati olingan) |
-| `darvoza` | 7 452 | 1 800 | 183 | Hovli va mahalla darvozasi |
-| `devor`, `supa`, `ishkom` | 7 020 | 1 958 | 238 | Ko'chani to'ldirish |
+- **Shahar devori** qo'lda chizilmaydi: `plan.gd` xaritadagi yo'llarni topib, har biriga darvoza qo'yadi, orasini devor
+  va burj bilan yopadi. Yo'l o'zgarsa, darvoza ham ko'chadi.
+- **Uylar** devor bo'ylab o'zi joylashadi, ko'chaga va maydonga chiqmaydi.
+- **Bozor maydoni** (`view`, `stand`, `folk`): shahar oynasi ochilganda orqada shu maydon ko'rinadi.
+- `places.gd` 44 metrlik katakdagi binolarni bitta to'rga birlashtiradi, uzoqdagisini sodda nusxa bilan almashtiradi.
 
-- **Olib tashlandi:** asfalt, yo'l chizig'i, svetofor, soat, temir panjara, mashina ko'targich.
-  Mashinalar, yo'l belgilari va bekat umuman olinmaydi.
-- **Yo'l:** asfalt o'rniga bosilgan tuproq, chetida ariq. Bozor va Registonda pishiq g'isht.
-- **Yetishmaydi, yangidan yasaladi:** dumaloq minora (Vobkent va Minorai Kalon), qal'a devori, Raboti Malik
-  peshtoqi, sardoba gumbazi, quduq, bozor rastasi.
-- **Shaharlar farqi:** Buxoro qumrang g'isht va kam koshin, Samarqand moviy koshin va gumbaz, Xiva paxsa
-  devor va yog'och ustun.
-- **Shahar budjeti:** bir kadrda yaqin nusxa 8 tagacha, 60 metrdan uzog'i `_uzoq` nusxa. **Soya qimmat:**
-  sinov ko'chasi soyasiz 28 ming uchburchak va 18 chaqiriq, soya bilan 87 ming va 59. Shuning uchun soya
-  faqat eng yaqin binolardan, bitta bosqichli (`SHADOW_ORTHOGONAL`) qilinadi.
-- **Material:** jami ikkita, `rang` (nuqta rangi) va `naqsh` (koshin). Godot'da `rang` materialiga
-  `vertex_color_use_as_albedo` yoqiladi, aks holda binolar oppoq chiqadi.
+Egasining Charxobod binolari ham tayyor (`python3 scripts/bino.py bino.blend papka`): keyin boy hovli va
+karvonsaroy uchun ishlatiladi.

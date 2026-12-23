@@ -11,11 +11,13 @@ var storm := Storm.new()
 var rider: Rider
 var caravan: Caravan
 var stage: Stage
+var places: Places
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
 var edge_storm := 0.0 # near the end of the open land
 var still := false # the camera stands where a scene has put it
+var town_view: Array = [] # and where it goes back to while the caravan is in a town
 
 
 func _init(map: Dictionary) -> void:
@@ -24,7 +26,9 @@ func _init(map: Dictionary) -> void:
 	rig = CameraRig.new(rider)
 	caravan = Caravan.new(ground, rider.model)
 	stage = Stage.new(self)
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, shadows]:
+	places = Places.new(ground, map)
+	rider.solid = places.solid
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, shadows]:
 		add_child(node)
 
 
@@ -38,19 +42,38 @@ func look(from: Vector3, turn: Vector2, angle: float) -> void:
 
 ## Back behind the caravan.
 func unlook() -> void:
+	if not town_view.is_empty():
+		look(town_view[0], town_view[1], town_view[2])
+		return
 	still = false
 	rig.camera.fov = 60.0
 	rig.reset()
 
 
 func put(place: Vector2, way: float) -> void:
+	town_view = []
 	stage.clear()
+	stage.empty_square()
 	still = false
 	rig.camera.fov = 60.0
 	rider.put(place, way)
 	caravan.gather(place, way)
 	rig.reset()
+	places.follow(place, true)
 	_follow(0.0)
+
+
+## Into the square of a town: the caravan rests there, the bazaar is busy.
+func enter(town: String) -> void:
+	var plan := Plan.new(places.map, town)
+	var stand: Array = plan.spec.stand
+	put(plan.spot(stand[0], stand[1]), plan.way + deg_to_rad(stand[2]))
+	var v: Array = plan.spec.view
+	var from: Vector3 = ground.spot(plan.spot(v[0], v[1])) + Vector3.UP * v[2]
+	var to: Vector3 = ground.spot(plan.spot(v[3], v[4])) + Vector3.UP * v[5] - from
+	town_view = [from, Vector2(atan2(to.y, Vector2(to.x, to.z).length()), atan2(-to.x, -to.z)), v[6]]
+	unlook()
+	stage.fill_square(plan)
 
 
 func _process(delta: float) -> void:
@@ -66,6 +89,7 @@ func _process(delta: float) -> void:
 
 func _follow(delta: float) -> void:
 	terrain.follow(rider.place)
+	places.follow(rider.place)
 	storm.step(delta if riding else 0.0, rig.camera.position, heaven.env.fog_light_color)
 	heaven.storm = maxf(storm.strength, edge_storm)
 	heaven.update(rig.camera.position)
@@ -79,7 +103,9 @@ func _shade() -> void:
 		var c := caravan.camels[i]
 		if c.position.distance_squared_to(rig.camera.position) < 3600.0:
 			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
-	for p: Person in stage.cast.values() + stage.gang + stage.guards:
+	for p: Person in stage.cast.values() + stage.gang + stage.guards + stage.folk:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)
-	shadows.finish(0.42 * smoothstep(-0.05, 0.12, sun.y) * (1.0 - heaven.storm) + 0.16)
+	# With a real shadow map the patches are only the darkness right under the feet
+	var depth := 0.42 if Quality.of("shadow_size") == 0 else 0.0
+	shadows.finish(depth * smoothstep(-0.05, 0.12, sun.y) * (1.0 - heaven.storm) + 0.16)
