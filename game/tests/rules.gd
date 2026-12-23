@@ -1,0 +1,391 @@
+extends SceneTree
+## Checks the rules one by one, without a player:
+##   godot --headless --path game -s tests/rules.gd
+
+var world := Karvon.load_world()
+var failed := false
+
+
+func _init() -> void:
+	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky"]:
+		call(check)
+	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
+	quit(1 if failed else 0)
+
+
+func _map() -> void:
+	var m: Dictionary = world.map
+	for road: Array in [["shoh_yoli", 5], ["qum_yoli", 3], ["daryo_yoli", 7], ["qizilqum", 4]]:
+		var days := ceili((m.roads[road[0]].length - Road.SLACK) / m.speed)
+		_expect(days == road[1], "%s %d kun bo'lib qoldi" % [road[0], days])
+	for id: String in m.places:
+		var p: Vector2 = m.places[id].pos
+		_expect(p.x >= m.edge[0] and p.y >= m.edge[1] and p.x <= m.edge[2] and p.y <= m.edge[3], "chegaradan tashqarida: " + id)
+	for want: Array in [["samarqand", "shahar"], ["qarnob_qudugi", "qarnob"], ["karmana", "shoh"], ["eski_sardoba", "qizilqum"],
+			["hazorasp", "daryo"], ["tuproqqala", "qalalar"], ["oq_tepa", "qizilqum"], ["benetnash_jari", "qarnob"]]:
+		var z: String = Land.zone(m, m.places[want[0]].pos).id
+		_expect(z == want[1], "%s %s hududida chiqdi" % [want[0], z])
+	var hidden: Array = Land.stops(m, m.roads.shoh_yoli.line).map(func(s: Dictionary) -> String: return s.place)
+	_expect(not "tashlandiq_bog" in hidden, "sirli joy yo'l ustida turibdi")
+	var v: Vector2 = m.places.qirq_tuya.pos
+	_expect(absf(v.y - m.places.eski_sardoba.pos.y - 600.0) < 60.0, "A izi: sardobadan bir kun shimolda emas")
+	_expect(v.distance_to(m.places.kechuv.pos) < 620.0, "B izi: kechuvdan bir kunlik joyda emas")
+
+
+## A line on a phone: at most 100 letters, and every name in the data exists.
+func _texts() -> void:
+	var zones: Array = world.map.zones.map(func(z: Dictionary) -> String: return z.id)
+	for id: String in world.event_list:
+		var e: Dictionary = world.event_list[id]
+		_short(id, e.text)
+		for z: String in e.get("where", []):
+			_expect(z in zones, "%s: %s degan hudud yo'q" % [id, z])
+		for c: Dictionary in e.get("choices", [e]):
+			_short(id, c.text)
+			for o: Dictionary in c.out:
+				_short(id, o.text)
+	for id: String in world.story.quests:
+		var q: Dictionary = world.story.quests[id]
+		_short(id, q.journal)
+		_expect(world.map.places.has(q.place) or q.place in zones, "%s: %s degan joy yo'q" % [id, q.place])
+		for other: String in q.get("need", {}).get("done", []):
+			_expect(world.story.quests.has(other), "%s: %s degan topshiriq yo'q" % [id, other])
+		for e: String in q.ends:
+			_short(id, q.ends[e].text)
+	for id: String in world.news_list:
+		var n: Dictionary = world.news_list[id]
+		_short(id, n.text)
+		for where: String in n.get("cities", []):
+			_expect(world.cities.has(where), "%s: %s degan shahar yo'q" % [id, where])
+		for where: String in n.get("zones", []):
+			_expect(where in zones, "%s: %s degan hudud yo'q" % [id, where])
+		for where: String in n.get("roads", []):
+			_expect(world.map.roads.has(where), "%s: %s degan yo'l yo'q" % [id, where])
+
+
+func _short(id: String, text: String) -> void:
+	_expect(text.length() <= 100, "%s: matn uzun (%d): %s" % [id, text.length(), text])
+
+
+## Every choice of every event, in good and bad luck, leaves a sound caravan.
+func _events() -> void:
+	for id: String in world.event_list:
+		for i in 3:
+			for luck in 12:
+				var k := _on_road(luck)
+				k.guards = 4
+				k.flags.bahrom = true
+				Events.begin(k, id)
+				var list := Events.choices(k)
+				if i >= list.size() or not list[i].open:
+					continue
+				_expect(Events.choose(k, i) != "", id + ": javob matni yo'q")
+				if k.event.has("offer"):
+					Events.take_offer(k, 3)
+				_expect(k.event.is_empty() and k.state in [Karvon.State.ROAD, Karvon.State.WARNING], "%s %d: o'yin to'xtab qoldi" % [id, i])
+				_expect(k.money >= 0 and k.guards >= 0 and k.camels >= 2 and k.water >= 0.0 and k.water <= k.water_room(), "%s %d: noto'g'ri son" % [id, i])
+				for good: String in k.cargo:
+					_expect(k.cargo[good] >= 0 and k.paid[good] >= 0, "%s %d: yuk manfiy" % [id, i])
+
+
+## Buying and selling in one town on one day must never earn anything: not
+## with an order open, not in a week of high prices, not after a handshake.
+func _free_money() -> void:
+	for city: String in world.cities:
+		for good: String in world.goods:
+			for order: int in [0, 20]:
+				for news: String in ["", "toy", "gilam_kop"]:
+					for hand: String in ["", "ol", "sot"]:
+						var k := Karvon.new(world, 7)
+						k.city = city
+						k.orders = {city: {"good": good, "units": order, "until": 99, "promised": true}}
+						k.news = [] if news == "" else [{"id": news, "city": city, "until": 99, "known": true}]
+						k.haggle = {} if hand == "" else {"side": hand, "good": good, "won": 7, "tries": 0}
+						Market.buy(k, good, 20)
+						Market.sell(k, good, 99)
+						Market.give_back(k, good, 99)
+						_expect(k.money <= 1000, "%s, %s %s %s: tekin pul" % [city, good, news, hand])
+
+
+func _give_back() -> void:
+	var k := Karvon.new(world, 3)
+	var before: float = k.shift.samarqand.ipak
+	Market.buy(k, "ipak", 4)
+	Market.give_back(k, "ipak", 1)
+	Market.give_back(k, "ipak", 9)
+	_expect(k.money == 1000 and k.cargo.ipak == 0 and k.paid.ipak == 0, "qaytarilgan mol puli to'liq qaytmadi")
+	_expect(is_equal_approx(k.shift.samarqand.ipak, before), "qaytarilgandan keyin narx o'zgarib qoldi")
+
+
+func _handshake() -> void:
+	var sums := {2: 0, 4: 0, 6: 0}
+	for g in 300:
+		for a: int in sums:
+			var k := Karvon.new(world, g)
+			Deals.shake(k, "ol", "ipak")
+			_expect(Deals.shake(k, "ol", "ipak") == -1, "bir kunda ikki marta qo'l tashlandi")
+			while Deals.ask(k, a) == "yoq":
+				pass
+			sums[a] += roundi(Deals.gain(k, "ol", "ipak") * 100)
+			_expect(Deals.gain(k, "ol", "tuz") == 0.0 and Deals.gain(k, "sot", "ipak") == 0.0, "chegirma boshqa molga o'tib ketdi")
+	_expect(sums[2] > 300 and sums[6] < sums[4] * 2, "bitta javob doim eng yaxshi bo'lib qoldi: %s" % sums)
+
+
+func _promise() -> void:
+	var k := Karvon.new(world, 1)
+	k.orders = {"samarqand": {"good": "gilam", "units": 2, "until": 5, "promised": false}, "buxoro": {"good": "ipak", "units": 2, "until": 5, "promised": false}}
+	_expect(not Deals.promise(k, "samarqand"), "xaridor eshigida va'da berib bo'lmaydi")
+	_expect(Deals.promise(k, "buxoro") and not Deals.promise(k, "buxoro"), "va'da bir marta beriladi")
+	Market.buy(k, "ipak", 2)
+	k.today = {}
+	k.city = "buxoro"
+	Market.sell(k, "ipak", 2)
+	_expect(k.rep.savdogar == 0.5, "bajarilgan va'da obro' bermadi")
+	k.orders = {"xiva": {"good": "ipak", "units": 2, "until": k.day, "promised": true}}
+	k.pass_day()
+	_expect(k.rep.savdogar == -0.5, "buzilgan va'da obro'ni tushirmadi")
+
+
+## Every step of standing in docs/QOIDALAR.md changes something.
+func _standing() -> void:
+	var zone := {}
+	for z: Dictionary in world.map.zones:
+		zone[z.id] = z
+	for group in Karvon.GROUPS:
+		var before := ""
+		for step in [-2, 0, 1, 2, 3]:
+			var k := Karvon.new(world, 4)
+			k.news = []
+			k.cargo.gilam = 10
+			k.city = "buxoro"
+			k.orders = {"buxoro": {"good": "ipak", "units": 5, "until": 99, "promised": false}}
+			k.add_rep(group, step)
+			Deals.pay_toll(k)
+			k.money = 5000
+			k.city = "samarqand"
+			var facts := [Deals.credit_limit(k), Market.buy_price(k, "tuz"), Deals.toll_rate(k), k.tamga.until, k.water_room(),
+					k.places.has("qarnob_qudugi"), Road._well(k, "oq_tepa"), snappedf(Road.danger(k, zone.shoh), 0.1), snappedf(Road.danger(k, zone.qarnob), 0.1)]
+			Bandits.meet(k, 4)
+			facts.append(k.gang.size)
+			facts.append(k.rank("qaroqchi") >= 1)
+			facts.append(k.rank("qaroqchi") >= 2)
+			k.city = "buxoro"
+			facts.append(Market.sell_price(k, "ipak"))
+			_expect(str(facts) != before, "%s %+d: obro' hech narsani o'zgartirmadi" % [group, step])
+			before = str(facts)
+
+
+## Goods on credit are no gift: whoever does not pay loses the money anyway.
+func _credit() -> void:
+	var k := Karvon.new(world, 1)
+	_expect(Deals.buy_on_credit(k, "ipak", 9) == 0, "notanish odamga nasiya berildi")
+	k.rep.savdogar = 2.0
+	var n := Deals.buy_on_credit(k, "ipak", 9)
+	_expect(n > 0 and k.money == 1000 and k.credit.sum <= 800, "nasiya noto'g'ri")
+	_expect(Market.give_back(k, "ipak", 9) == 0 and Market.sell(k, "ipak", 9) == 0, "nasiyaga olingan mol naqd pulga aylandi")
+	_expect(Deals.credit_limit(k) == 0, "ikkinchi nasiya berildi")
+	var sum: int = k.credit.sum
+	for i in 14:
+		k.pass_day()
+	Market.arrive(k)
+	_expect(k.money == 1000 - sum and k.credit.is_empty() and k.rep.savdogar == 1.0, "muddati o'tgan nasiya undirilmadi")
+	_expect(not Deals.pay_credit(k), "yo'q qarz to'landi")
+
+
+func _toll() -> void:
+	var k := Karvon.new(world, 1)
+	k.cargo.ipak = 10
+	Deals.pay_toll(k)
+	_expect(k.money == 1000 - 72, "tamg'a 3%% emas: %d" % (1000 - k.money))
+	_expect(Deals.toll(k) == 0, "qog'oz borida yana soliq so'raldi")
+	k.cargo.ipak = 20
+	_expect(Deals.toll(k) == 72, "qog'oz ko'rsatilmagan yukni ham yopib ketdi")
+	k.day += 11
+	_expect(Deals.toll(k) == 144, "eskirgan qog'oz o'tib ketdi")
+
+
+## Four dry days on three days of water: the old cistern or one skin saves.
+func _water() -> void:
+	var k := Karvon.new(world, 1)
+	k.city = "buxoro"
+	_expect(Road.preview(k, "qizilqum").thirst == 0, "sardoba bilan ham Qizilqumdan o'tib bo'lmadi")
+	var well: float = world.map.wells.eski_sardoba
+	world.map.wells.erase("eski_sardoba")
+	_expect(Road.preview(k, "qizilqum").thirst == 1, "suvsiz ham Qizilqumdan bemalol o'tildi")
+	k.skins = 1
+	_expect(Road.preview(k, "qizilqum").thirst == 0, "mesh yordam bermadi")
+	world.map.wells.eski_sardoba = well
+
+
+## The chance on the screen is the chance that is rolled.
+func _chances() -> void:
+	for guards: int in [0, 3, 8]:
+		var won := 0
+		var shown := 0.0
+		for i in 1500:
+			var k := _on_road(i)
+			k.guards = guards
+			Bandits.meet(k, 5)
+			Bandits.brace(k)
+			shown = Bandits.win_chance(k)
+			won += int(Bandits.fight(k))
+		_expect(absf(won / 1500.0 - shown) < 0.04, "%d qo'riqchi: ko'rsatilgan %d%%, aslida %d%%" % [guards, shown * 100, won / 15])
+
+
+## So is the danger of a road: preview() against what really happens.
+func _risk() -> void:
+	for road: String in ["shoh_yoli", "qum_yoli"]:
+		var hit := 0
+		var shown := 0.0
+		for i in 900:
+			var k := Karvon.new(world, i)
+			k.news = []
+			k.cargo.ipak = 8
+			shown = Road.preview(k, road).risk / 100.0
+			Road.depart(k, road)
+			while k.state != Karvon.State.TOWN:
+				if Road.next_day(k).has("attack"):
+					hit += 1
+					break
+				if k.state == Karvon.State.EVENT: # keeps the other rules out of the measure
+					k.event = {}
+					k.state = Karvon.State.ROAD
+		_expect(absf(hit / 900.0 - shown) < 0.05, "%s: ko'rsatilgan xavf %d%%, aslida %d%%" % [road, shown * 100, hit / 9])
+
+
+## After any meeting, a chief's too, the road is quiet for a few days.
+func _calm() -> void:
+	for g in 60:
+		var k := Karvon.new(world, g, true)
+		k.flags.bahrom = true
+		k.cargo.ipak = 10
+		var last := -99
+		for trip in 4:
+			Road.depart(k, "qum_yoli")
+			while k.state != Karvon.State.TOWN:
+				if k.state == Karvon.State.ROAD:
+					if Road.next_day(k).has("attack"):
+						_expect(k.day - last >= int(world.risk.calm_days), "%d kunda yana hujum" % (k.day - last))
+						last = k.day
+				elif k.state == Karvon.State.EVENT: # keeps the other rules out of the measure
+					k.event = {}
+					k.state = Karvon.State.ROAD
+				elif k.state == Karvon.State.WARNING:
+					if g % 3 == 0:
+						Bandits.dodge(k)
+					else:
+						Bandits.brace(k)
+				elif g % 3 == 1:
+					Bandits.pay(k)
+				else:
+					Bandits.fight(k)
+
+
+## Off the roads the same rules hold: a month of walking across the open map.
+func _wander() -> void:
+	for g in 30:
+		var k := Karvon.new(world, g)
+		k.guards = 3
+		Road.wander(k)
+		for i in 30:
+			var pos := Vector2(k.rng.randf_range(-2300, 2000), k.rng.randf_range(-1100, 1400))
+			Road.day_at(k, pos, ["qarnob_qudugi"] if i % 7 == 6 else [])
+			if k.state == Karvon.State.EVENT:
+				Events.choose(k, 0)
+				if k.event.has("offer"):
+					Events.take_offer(k)
+			if k.state == Karvon.State.WARNING:
+				Bandits.brace(k)
+				Bandits.fight(k)
+			_expect(k.state == Karvon.State.ROAD and k.water >= 0.0 and k.money >= 0, "ochiq dunyoda o'yin to'xtab qoldi")
+		Road.enter(k, "xiva")
+		_expect(k.city == "xiva" and k.state == Karvon.State.TOWN and k.day >= 31, "ochiq dunyodan shaharga kirib bo'lmadi")
+		_expect(k.flags.get("kirdi_qizilqum", 0) >= 1, "qaysi yerga kirgani eslab qolinmadi")
+
+
+func _same_seed() -> void:
+	_expect(_later(5, false) == _later(5, false), "bir xil boshlanish bir xil natija bermadi")
+
+
+## Saved and loaded in the middle of anything, the game goes on the same, and
+## no field of the journey is left out of the saved game.
+func _save() -> void:
+	for p: Dictionary in Karvon.new(world).get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and not p.name in ["world", "rng"]:
+			_expect(p.name in Karvon.SAVED, "saqlanmaydigan maydon: " + p.name)
+	for g in 12:
+		_expect(_later(g, true) == _later(g, false), "saqlab ochilgan o'yin boshqacha ketdi: %d" % g)
+
+
+func _later(g: int, reload: bool) -> String:
+	var k := Karvon.new(world, g, true)
+	Market.buy(k, "qogoz", 15)
+	Road.depart(k, "qum_yoli")
+	var steps := 0
+	while steps < 60:
+		steps += 1
+		if reload:
+			k = Karvon.from_save(world, k.to_save())
+		match k.state:
+			Karvon.State.TOWN:
+				Market.sell(k, "qogoz", 99)
+				Market.buy(k, "gilam", 4)
+				Road.depart(k, "qum_yoli")
+			Karvon.State.ROAD:
+				Road.next_day(k)
+			Karvon.State.WARNING:
+				Bandits.dodge(k)
+			Karvon.State.BANDITS:
+				Bandits.fight(k)
+			Karvon.State.EVENT:
+				if k.event.has("offer"):
+					Events.take_offer(k)
+				else:
+					Events.choose(k, 0)
+	return str([k.day, k.money, k.camels, k.guards, k.cargo, k.paid, k.rep, k.xp, k.news, k.orders, k.quests, k.water])
+
+
+## Even with nothing left the caravan can work, trade and go on.
+func _unlucky() -> void:
+	for g in 20:
+		var k := Karvon.new(world, g)
+		k.money = 0
+		k.camels = 2
+		for trip in 6:
+			Road.depart(k, Road.options(k)[0])
+			while k.state != Karvon.State.TOWN:
+				if k.state == Karvon.State.ROAD:
+					Road.next_day(k)
+				elif k.state == Karvon.State.EVENT:
+					var list := Events.choices(k)
+					Events.choose(k, range(list.size()).filter(func(i: int) -> bool: return list[i].open)[-1])
+					if k.event.has("offer"):
+						Events.take_offer(k)
+				elif k.state == Karvon.State.WARNING:
+					Bandits.brace(k)
+				else:
+					Bandits.pay(k)
+			_expect(k.day < 200, "pulsiz karvon yo'lda qolib ketdi")
+		k.work()
+		_expect(k.money >= int(world.work.pay), "ishlab ham pul topilmadi")
+
+
+# --- inside -----------------------------------------------------------------
+
+func _on_road(seed_value: int) -> Karvon:
+	var k := Karvon.new(world, seed_value)
+	k.money = 500
+	k.city = "buxoro"
+	for good: String in k.cargo:
+		k.cargo[good] = 3
+		k.paid[good] = 300
+	Road.depart(k, "qizilqum")
+	return k
+
+
+func _expect(ok: bool, text: String) -> void:
+	if not ok:
+		if not failed or randf() < 0.05 or text.length() < 40:
+			print("XATO: ", text)
+		failed = true

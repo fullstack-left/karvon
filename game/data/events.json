@@ -1,0 +1,441 @@
+{
+  "V01": {
+    "name": "Qum bo'roni",
+    "storm": true,
+    "text": "Ufq qoraydi. Qum bo'roni kelyapti.",
+    "choices": [
+      {
+        "text": "Tuyalarni cho'ktirib, kutamiz",
+        "out": [{"text": "Bo'ron tongda tindi. Bir kunlik suv ketdi, yuk joyida.", "fx": {"days": 1}}]
+      },
+      {
+        "text": "Oqboshga ishonib, yuramiz",
+        "p": 0.7,
+        "mods": {"xafa": -0.3},
+        "out": [
+          {"text": "Oqbosh burnini shamolga tutdi va yo'lni topdi."},
+          {"text": "Ikki tuya adashdi. Yukning bir qismi qum ostida qoldi.", "fx": {"lose": 0.1}}
+        ]
+      }
+    ]
+  },
+  "V02": {
+    "name": "Suvsiz savdogar",
+    "where": ["qarnob", "qizilqum", "qalalar"],
+    "text": "Yo'l chetida savdogar qo'l silkiyapti. Suvi tugagan.",
+    "choices": [
+      {
+        "text": "Suv beramiz",
+        "need": {"water": 1},
+        "out": [
+          {
+            "text": "Savdogar o'ziga keldi va bozordagi yangi gapni aytdi.",
+            "fx": {"water": -1, "rep": {"savdogar": 1}, "hear": 1}
+          }
+        ]
+      },
+      {
+        "text": "To'xtamay o'tamiz",
+        "out": [{"text": "Xolmat ortiga qaradi: \"Cho'lda buni unutishmaydi.\"", "fx": {"rep": {"kochmanchi": -1}}}]
+      }
+    ]
+  },
+  "V03": {
+    "name": "Quruq quduq",
+    "where": ["qizilqum"],
+    "text": "Quduq quruq. Lekin tubidagi qum nam.",
+    "choices": [
+      {
+        "text": "Bir kun qaziymiz",
+        "p": 0.6,
+        "out": [
+          {"text": "Suv chiqdi! Hamma meshlar to'ldi.", "fx": {"days": 1, "water": "full"}},
+          {"text": "Quruq qum. Bir kun behuda ketdi.", "fx": {"days": 1}}
+        ]
+      },
+      {"text": "Vaqt yo'qotmaymiz", "out": [{"text": "Karvon yo'lida davom etdi."}]}
+    ]
+  },
+  "V04": {
+    "name": "Egasiz yuk",
+    "text": "Yo'l chetida qoplar yotibdi. Atrofda hech kim yo'q.",
+    "choices": [
+      {
+        "text": "Olamiz",
+        "p": 0.65,
+        "mods": {"iztoparlik": 0.05},
+        "out": [
+          {"text": "Ichida tuz va qog'oz bor ekan.", "fx": {"goods": {"tuz": [2, 4], "qogoz": [1, 2]}}},
+          {"text": "Tuzoq ekan! Tepadan otliqlar tushdi.", "fx": {"gang": 4}}
+        ]
+      },
+      {
+        "text": "Tegmaymiz",
+        "p": 0.5,
+        "out": [
+          {
+            "text": "Egasi yetib oldi: \"Halol karvon ekansizlar.\" Bu gap bozorga yetdi.",
+            "fx": {"rep": {"savdogar": 0.5}}
+          },
+          {"text": "Qoplar ortda qoldi."}
+        ]
+      }
+    ]
+  },
+  "V05": {
+    "name": "Kasal tuya",
+    "text": "Bir tuya cho'kkalab qoldi va turgisi yo'q.",
+    "choices": [
+      {
+        "text": "Bir kun dam olamiz",
+        "out": [{"text": "Xolmat tuz va suv berdi. Ertalab tuya o'zi turdi.", "fx": {"days": 1}}]
+      },
+      {
+        "text": "Yukini bo'lib, yuramiz",
+        "p": 0.65,
+        "mods": {"parvarish": 0.1},
+        "out": [
+          {"text": "Tuya oqsab bo'lsa ham yetib keldi."},
+          {"text": "Kechqurun tuya turmadi. Uni ovulda qoldirdik.", "fx": {"camels": -1}}
+        ]
+      }
+    ]
+  },
+  "V06": {
+    "name": "Tamg'a patruli",
+    "where": ["shoh", "daryo"],
+    "need": {"no_receipt": true},
+    "text": "Patrul yo'lni to'sdi: \"Tamg'a qog'ozing qani?\"",
+    "choices": [
+      {
+        "text": "To'laymiz",
+        "out": [{"text": "Qog'oz berildi. O'n kun boshqa hech kim so'ramaydi.", "fx": {"tax": 1.0}}]
+      },
+      {
+        "text": "Bahslashamiz",
+        "p": 0.5,
+        "mods": {"muzokara": 0.1},
+        "out": [
+          {"text": "Patrul boshlig'i qo'l siltadi: \"Mayli, o't.\""},
+          {"text": "\"Gap ko'p. Endi ikki baravar to'laysan.\"", "fx": {"tax": 2.0}}
+        ]
+      }
+    ]
+  },
+  "V07": {
+    "name": "Raqib karvon",
+    "text": "Raqib karvon yetib oldi. Shaharda birinchi kelganga 120 tanga atashgan.",
+    "choices": [
+      {
+        "text": "Poyga!",
+        "p": 0.9,
+        "mods": {"load": -0.6, "tungi_yurish": 0.05},
+        "out": [
+          {"text": "Birinchi bo'lib yetding. Raqib qo'l qisdi.", "fx": {"money": 120}},
+          {"text": "Raqib chang ko'tarib o'tib ketdi. Tuyalar charchadi.", "fx": {"delay": 300}}
+        ]
+      },
+      {"text": "Shoshmaymiz", "out": [{"text": "Raqib oldinda ko'zdan yo'qoldi."}]}
+    ]
+  },
+  "V08": {
+    "name": "Qo'riqchilar janjali",
+    "need": {"guards": 3},
+    "text": "Qo'riqchilar navbat talashib qoldi.",
+    "choices": [
+      {
+        "text": "Har biriga 10 tanga beramiz",
+        "out": [{"text": "Tanga ko'rindi, janjal tindi.", "fx": {"guard_pay": 10}}]
+      },
+      {"text": "Aybdorni haydaymiz", "out": [{"text": "Bir kishi kam, lekin tinch.", "fx": {"guards": -1}}]},
+      {
+        "text": "Bahrom gaplashsin",
+        "need": {"flag": "bahrom"},
+        "p": 0.65,
+        "out": [
+          {"text": "Bahrom ikki og'iz gapirdi. Hammasi tushundi."},
+          {"text": "Biri xafa bo'lib ketib qoldi.", "fx": {"guards": -1}}
+        ]
+      }
+    ]
+  },
+  "V09": {
+    "name": "Tungi olov",
+    "text": "Uzoqda olov ko'rinyapti. Kimligi noma'lum.",
+    "choices": [
+      {
+        "text": "Yaqinlashamiz",
+        "p": 0.65,
+        "mods": {"oytoldi": 0.2, "iztoparlik": 0.05},
+        "out": [
+          {
+            "text": "Savdogarlar ekan. Molini arzonroq berishga rozi.",
+            "fx": {"offer": {"good": "tasodifiy", "units": [3, 6], "cut": 0.25}}
+          },
+          {"text": "Olov atrofida qilich yaltiradi.", "fx": {"gang": 4}}
+        ]
+      },
+      {"text": "Aylanib o'tamiz", "out": [{"text": "Olov ortda qoldi."}]}
+    ]
+  },
+  "V10": {
+    "name": "Sozanda",
+    "text": "Dutorli yigit karvonga qo'shilmoqchi. Yo'l haqi 20 tanga.",
+    "choices": [
+      {
+        "text": "Qo'shil",
+        "need": {"money": 20},
+        "out": [{"text": "Kechasi kuy yangradi. Qo'riqchilarning yuragi to'ldi.", "fx": {"money": -20, "fight": 0.1}}]
+      },
+      {"text": "Joy yo'q", "out": [{"text": "Yigit kuylab, yo'lda qoldi."}]}
+    ]
+  },
+  "V11": {
+    "name": "Yulduz uchdi",
+    "text": "Osmonda yulduz uchdi. Ichingda tilak tut.",
+    "choices": [
+      {"text": "Savdom yurishsin", "out": [{"text": "Zumrad ham shuni so'ragan bo'lardi.", "fx": {"sell": 0.03}}]},
+      {"text": "Yo'lim tinch bo'lsin", "out": [{"text": "Bir necha kun cho'l jim turdi.", "fx": {"calm": 4}}]},
+      {
+        "text": "Otam tirik bo'lsin",
+        "out": [{"text": "Hamma jim qoldi. Oqbosh osmonga qarab bo'kirdi.", "fx": {"xp": 40}}]
+      }
+    ]
+  },
+  "V12": {
+    "name": "Otaning tanishi",
+    "once": true,
+    "where": ["shoh", "daryo"],
+    "need": {"done": ["1.5"]},
+    "text": "Rabotda bir sarbon Oqboshni tanib qoldi. U Rustam bilan yurgan ekan.",
+    "choices": [
+      {
+        "text": "Karvonga nima bo'lgan?",
+        "out": [{"text": "\"Qaroqchilar bizga tegmadi. Ular bitta sandiqni qidirdi.\"", "fx": {"xp": 50}}]
+      },
+      {
+        "text": "Nega yashirinib yuribsiz?",
+        "out": [{"text": "\"Kimdir yo'limizni oldindan sotgan. Qo'rqdim, o'g'lim.\"", "fx": {"xp": 50}}]
+      },
+      {
+        "text": "Otam qanday odam edi?",
+        "out": [{"text": "\"Tuyalarini ismi bilan chaqirardi. Qirqalasini.\"", "fx": {"xp": 50}}]
+      }
+    ]
+  },
+  "V21": {
+    "name": "Ko'chayotgan ovul",
+    "where": ["qarnob", "qizilqum", "qalalar"],
+    "text": "Ko'chmanchilar ovulni ko'chiryapti. Bolalar Oqboshga qo'l silkidi.",
+    "choices": [
+      {
+        "text": "Mehmon bo'lamiz",
+        "out": [
+          {
+            "text": "Ayron, issiq non va yangi gaplar. Yarim kun o'tdi.",
+            "fx": {"delay": 300, "water": "full", "rep": {"kochmanchi": 0.5}, "hear": 1}
+          }
+        ]
+      },
+      {
+        "text": "Arzon mesh olamiz (15 tanga)",
+        "need": {"money": 15, "skins_below": 5},
+        "out": [{"text": "Yangi mesh, narxi bozordagidan yarim.", "fx": {"money": -15, "skins": 1, "water": 1}}]
+      },
+      {"text": "Salom berib o'tamiz", "out": [{"text": "Ovul chang ichida qoldi."}]}
+    ]
+  },
+  "V22": {
+    "name": "Adashgan tuya",
+    "text": "Egasiz tuya karvonga ergashdi. Sonida ovul tamg'asi bor.",
+    "choices": [
+      {
+        "text": "Egasini topamiz",
+        "out": [
+          {
+            "text": "Egasi xursand: \"Endi ovulda senga joy bor.\"",
+            "fx": {"delay": 300, "money": 40, "rep": {"kochmanchi": 1}}
+          }
+        ]
+      },
+      {
+        "text": "Karvonda qolsin",
+        "p": 0.5,
+        "out": [
+          {"text": "Hech kim so'ramadi. Karvonda bitta tuya ko'paydi.", "fx": {"camels": 1}},
+          {"text": "Egasi izlab keldi. Tuya ham, yaxshi noming ham ketdi.", "fx": {"rep": {"kochmanchi": -1}}}
+        ]
+      }
+    ]
+  },
+  "V23": {
+    "name": "Yo'lovchi",
+    "text": "Bir yo'lovchi shahargacha joy so'rayapti. 60 tanga beradi.",
+    "choices": [
+      {
+        "text": "Joy beramiz",
+        "p": 0.8,
+        "mods": {"iztoparlik": 0.05},
+        "out": [
+          {"text": "Yo'l bo'yi ertak aytib bordi va haqini to'ladi.", "fx": {"money": 60}},
+          {"text": "Kechasi g'oyib bo'ldi. Ertalab otliqlar keldi.", "fx": {"gang": 4}}
+        ]
+      },
+      {"text": "Joy yo'q", "out": [{"text": "Yo'lovchi boshqa karvonni kutib qoldi."}]}
+    ]
+  },
+  "V24": {
+    "name": "Singan arava",
+    "text": "Savdogarning aravasi singan. Moli yerda sochilib yotibdi.",
+    "choices": [
+      {
+        "text": "Yordam beramiz",
+        "out": [
+          {
+            "text": "G'ildirak joyiga tushdi. U molidan ulush berdi.",
+            "fx": {"delay": 300, "rep": {"savdogar": 0.5}, "goods": {"tasodifiy": 1}}
+          }
+        ]
+      },
+      {
+        "text": "Molini arzonga olamiz",
+        "out": [
+          {
+            "text": "Savdogar noiloj rozi bo'ldi, lekin ismingni so'radi.",
+            "fx": {"offer": {"good": "tasodifiy", "units": [4, 6], "cut": 0.3}, "rep": {"savdogar": -0.5}}
+          }
+        ]
+      },
+      {"text": "O'tib ketamiz", "out": [{"text": "Savdogar yana g'ildirakka egildi."}]}
+    ]
+  },
+  "V25": {
+    "name": "Tor yo'l",
+    "text": "Tor joyda ikki karvon tiqilib qoldi. Biri dori, biri to'yga gilam olib ketyapti.",
+    "choices": [
+      {
+        "text": "Avval dori o'tsin",
+        "out": [
+          {
+            "text": "Ikkovi ham rozi. \"Adolatli karvonboshi\" degan gap ketdi.",
+            "fx": {"rep": {"savdogar": 0.5, "kochmanchi": 0.5}}
+          }
+        ]
+      },
+      {
+        "text": "Avval to'y o'tsin",
+        "out": [
+          {
+            "text": "To'y egasi 80 tanga berdi. Dori olib ketayotgan chol jim qoldi.",
+            "fx": {"money": 80, "rep": {"kochmanchi": -0.5}}
+          }
+        ]
+      },
+      {"text": "Aralashmaymiz", "out": [{"text": "Yarim kun kutib qolding.", "fx": {"delay": 300}}]}
+    ]
+  },
+  "V26": {
+    "name": "Karvondagi o'g'ri",
+    "once": true,
+    "need": {"guards": 2},
+    "text": "Kechasi quduqqa tushgan odam 30 tanga o'g'irlabdi. Uch kishi turibdi.",
+    "start": {"money": -30},
+    "choices": [
+      {
+        "text": "Etigi loy bo'lgani",
+        "out": [{"text": "Tanga qo'ynidan chiqdi. Endi hech kim o'g'irlamaydi.", "fx": {"money": 30, "fight": 0.05}}]
+      },
+      {
+        "text": "Qo'li yog' bo'lgani",
+        "out": [{"text": "U oshpaz ekan. Xafa bo'lib ketib qoldi.", "fx": {"guards": -1}}]
+      },
+      {
+        "text": "Ko'zi uyquli bo'lgani",
+        "out": [{"text": "U tuni bilan qorovul turgan ekan. Ketib qoldi.", "fx": {"guards": -1}}]
+      }
+    ]
+  },
+  "V27": {
+    "name": "Achchiq quduq",
+    "where": ["qarnob", "qizilqum", "qalalar"],
+    "text": "Quduq bor, lekin suvi achchiq.",
+    "choices": [
+      {
+        "text": "Shundoq ichamiz",
+        "p": 0.5,
+        "out": [
+          {"text": "Achchiq, lekin zarari yo'q ekan.", "fx": {"water": 2}},
+          {"text": "Yarim karvon qorin og'rig'i bilan yotib qoldi.", "fx": {"water": 2, "days": 1}}
+        ]
+      },
+      {
+        "text": "Qaynatib olamiz",
+        "out": [{"text": "Yarim kun ketdi, lekin suv toza.", "fx": {"delay": 300, "water": 2}}]
+      },
+      {"text": "Tegmaymiz", "out": [{"text": "Karvon yo'lida davom etdi."}]}
+    ]
+  },
+  "V28": {
+    "name": "Qumdagi ko'za",
+    "text": "Shamol qumni surib, eski ko'zaning og'zini ochibdi.",
+    "choices": [
+      {
+        "text": "Qaziymiz",
+        "p": 0.55,
+        "out": [
+          {"text": "Ichida eski tangalar bor ekan!", "fx": {"delay": 300, "money": [70, 130]}},
+          {"text": "Ko'za bo'sh. Faqat qum.", "fx": {"delay": 300}}
+        ]
+      },
+      {"text": "Qoldiramiz", "out": [{"text": "Shamol uni yana ko'mib qo'ydi."}]}
+    ]
+  },
+  "V29": {
+    "name": "Bo'rilar",
+    "text": "Kechasi bo'rilar uvladi. Tuyalar bezovta.",
+    "choices": [
+      {
+        "text": "Katta olov yoqamiz (10 tanga)",
+        "need": {"money": 10},
+        "p": 0.8,
+        "mods": {"iztoparlik": 0.05},
+        "out": [
+          {"text": "Olov tonggacha yondi. Bo'rilar yaqinlashmadi.", "fx": {"money": -10}},
+          {"text": "Bo'rilar ketdi, lekin olovni qaroqchilar ham ko'rdi.", "fx": {"money": -10, "gang": 3}}
+        ]
+      },
+      {
+        "text": "Qo'riqchilar navbat tursin",
+        "need": {"guards": 2},
+        "p": 0.9,
+        "out": [
+          {"text": "Hech kim uxlamadi, lekin hammasi joyida."},
+          {"text": "Bir tuya hurkib qochdi, yuki sochildi.", "fx": {"lose": 0.05}}
+        ]
+      },
+      {
+        "text": "Uxlayveramiz",
+        "p": 0.6,
+        "out": [
+          {"text": "Tong otdi. Bo'rilar ketibdi."},
+          {"text": "Tuyalar hurkib, yukni sochib yubordi.", "fx": {"lose": 0.06}}
+        ]
+      }
+    ]
+  },
+  "V30": {
+    "name": "Topishmoqchi chol",
+    "text": "Chol yo'lni to'sdi: \"{topishmoq} Bu nima?\"",
+    "quiz": [
+      {"q": "Pak-pakana bo'yi bor, yetti qavat to'ni bor.", "a": ["Piyoz", "Qovoq", "Sandiq"]},
+      {"q": "Kichkina dekcha, ichi to'la mixcha.", "a": ["Anor", "Qovun", "Yong'oq"]},
+      {"q": "Yer tagida oltin qoziq.", "a": ["Sabzi", "Xazina", "Ildiz"]},
+      {"q": "Bir parcha patir, olamga tatir.", "a": ["Oy", "Non", "Bulut"]},
+      {"q": "Qanoti bor, uchmaydi, quruqlikda yurmaydi.", "a": ["Baliq", "Tovuq", "Kapalak"]}
+    ],
+    "out": [
+      {"text": "Chol kuldi: \"Aqlli ekansan.\" Va bir yangi gapni aytdi.", "fx": {"xp": 60, "hear": 2}},
+      {"text": "\"Topolmading! Bir choy qarzdorsan.\"", "fx": {"money": -5}}
+    ]
+  }
+}

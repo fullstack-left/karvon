@@ -7,28 +7,37 @@ Godot 4.7.2, GDScript. Avval Android va brauzer, keyin Windows (Steam).
 
 ## Hujjatlar (keragini o'qi, hammasini emas)
 
-- `docs/DIZAYN.md`: umumiy ko'rinish va kelishilgan qarorlar.
 - `docs/BOSQICHLAR.md`: vazifalar va har birining tayyor bo'lish sharti.
-- `docs/DUNYO.md`: xarita, koordinatalar, vaqt, xavf, texnik chegara. 3D ishda kerak.
+- `docs/DIZAYN.md`: umumiy ko'rinish, kelishilgan qarorlar, versiyalar.
+- `docs/QOIDALAR.md`: o'yin qonunlari. Pul, savdo, xavf yoki jangga tegsa kerak.
+- `docs/DUNYO.md`: xarita, koordinatalar, vaqt, texnik chegara. 3D ishda kerak.
 - `docs/SSENARIY.md`: hikoya va topshiriqlar. Faqat aytilgan bobni o'qi.
-- `docs/VOQEALAR.md`: qaroqchilar, obro', voqealar, yon topshiriqlar.
+- `docs/VOQEALAR.md`: qaroqchi boshliqlari, yo'l voqealari, yon topshiriqlar.
+- `docs/TADQIQOT.md`: o'xshash o'yinlardan saboqlar. Yangi tizim o'ylashdan oldin qara.
 
 ## Kod
 
-- `game/data/world.json`: barcha raqamlar. Balans faqat shu yerda o'zgaradi.
-- `game/src/core/karvon.gd`: qoidalar, grafikasiz. 3D sahna va oynalar shu klassni chaqiradi, qoidani
-  o'zida takrorlamaydi.
-- `game/tests/bots.gd`: botlar yuzlab o'yin o'ynab, qoida va balansni tekshiradi.
+Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'zida takrorlamaydi.
+
+- `game/data/`: hamma raqam va matn. `world.json` raqamlar, `map.json` xarita, `news.json` xabarlar,
+  `events.json` voqealar, `story.json` topshiriqlar.
+- `game/src/core/karvon.gd`: bitta o'yinning holati. Yangi maydon `SAVED` ro'yxatiga ham yoziladi.
+- Shu papkada: `land.gd` xarita, `road.gd` kunlar, `bandits.gd` uchrashuv, `events.gd` voqea, `market.gd`
+  narx, `news.gd` xabar, `deals.gd` bitimlar, `story.gd` topshiriq, `effects.gd` tanlov oqibati.
+- 3D ochiq dunyo uchun: `Road.wander`, har kun oxirida `Road.day_at(k, joy, o'tilgan_joylar)`, shaharda
+  `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
 - Namuna: github.com/Hoffenuz/avtodrom-v300 (kamera `camera_rig.gd`, kichik xarita `minimap.gd`, ob-havo
-  `weather.gd`, tillar `loc.gd`, shader tayyorlash `shader_warmup.gd`, yig'ish `scripts/build.py`).
+  `weather.gd`, tillar `loc.gd`, shader tayyorlash `shader_warmup.gd`, yig'ish skripti `build.py`).
 
 ## Ish tartibi
 
-- Qoida yoki raqam o'zgargach: `godot --headless --path game --import` (birinchi marta), keyin
-  `godot --headless --path game -s tests/bots.gd`. "XATO" chiqsa, ish tugamagan.
-- Vazifa tugagach `BOSQICHLAR.md` da belgila va "Joriy vazifa" ni yangila.
+- Har o'zgarishdan keyin `scripts/test.sh /yo'l/godot`. "XATO" yoki "ERROR" chiqsa, ish tugamagan.
+- JSON o'zgarsa, `python3 scripts/hujjat.py --yoz` hujjatdagi jadvallarni yangilaydi.
+- Yangi xato topilsa, avval uni ushlaydigan sinov yoziladi, keyin tuzatiladi.
+- Vazifa tugagach `docs/BOSQICHLAR.md` da belgila va "Joriy vazifa" ni yangila.
 - Dizayn qarori o'zgarsa, hujjatni ham o'sha zahoti o'zgartir. Kod va hujjat bir-biriga zid bo'lmasin.
-- Joriy bosqichga kirmaydigan g'oyani qo'shma, `DIZAYN.md` dagi "Keyinga" ga yoz.
+- Joriy bosqichga kirmaydigan g'oyani qo'shma, `docs/DIZAYN.md` dagi "Keyinga" ga yoz.
 - O'yin matni va topshiriqlar JSON'da, kodda emas. Fayl 300 qatordan oshsa, bo'l.
-- Telefon byudjeti `DUNYO.md` oxirida. 30 FPS dan tushmasin.
+- GPL kodidan ko'chirma (`docs/TADQIQOT.md`).
+- Telefon byudjeti `docs/DUNYO.md` oxirida. 30 FPS dan tushmasin.
 - Foydalanuvchi ko'pincha telefondan ishlaydi: javob o'zbekcha, qisqa.

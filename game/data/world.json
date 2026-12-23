@@ -1,30 +1,83 @@
 {
-  "start": {"city": "samarqand", "money": 1000, "camels": 4, "guards": 0},
+  "start": {"city": "samarqand", "money": 1000, "camels": 4, "guards": 0, "skins": 0},
   "goal": 10000,
-  "camel": {"price": 240, "carries": 10, "feed": 3},
+  "camel": {"price": 240, "carries": 10, "feed": 3, "max": 12, "resale": 0.6},
   "guard": {"price": 40, "wage": 3},
-  "market": {"seller_cut": 0.06, "settle_per_day": 0.12, "news": 0.02},
-  "orders": {"every_days": 7, "bonus": 0.6, "units": [8, 18], "lasts": [4, 7]},
+  "water": {"base": 3, "skin_price": 30, "skins_max": 5, "thirst_speed": 0.6},
   "slow_when_full": 0.3,
   "work": {"days": 5, "pay": 150},
-  "risk": {"min": 3, "max": 70, "rich_cargo": 1500, "guards_half": 4, "guards_max_cut": 0.7},
-  "bandits": {"ransom": 0.3, "ransom_min": 40, "plunder": 0.4, "loot": 25, "extra_per_value": 2500},
+  "market": {"seller_cut": 0.06, "settle_per_day": 0.12, "noise": 0.02, "swing": 0.8},
+  "news": {"every_days": 3.5, "max": 4, "heard": 2},
+  "orders": {"every_days": 7, "bonus": 0.6, "lasts": [4, 7], "promise_bonus": 0.05, "promise_rep": 0.5},
+  "haggle": {"moods": [[1, 3], [2, 5], [3, 7]], "asks": [2, 4, 6], "tries": 2},
+  "credit": {"limit": [0, 300, 800, 2000], "extra": 0.1, "days": 12},
+  "tamga": {"rate": 0.03, "valid": 10, "caught": 0.35, "fine": 0.1},
+  "risk": {
+    "min": 3,
+    "max": 70,
+    "rich_cargo": 1500,
+    "guards_half": 4,
+    "guards_max_cut": 0.7,
+    "calm_days": 4,
+    "greed": [0.2, 1.3]
+  },
+  "bandits": {
+    "ransom": 0.5,
+    "ransom_min": 15,
+    "plunder": 0.4,
+    "loot": 25,
+    "extra_per_value": 2500,
+    "guards_lost": 0.3,
+    "camel_lost": 0.5,
+    "hurt": 0.3,
+    "power": 1.3,
+    "brace": 0.1,
+    "grudge": 0.15,
+    "max_chance": 0.95,
+    "dodge": 0.25,
+    "dodge_days": 0.5,
+    "flee": 0.6,
+    "flee_load": 0.5,
+    "ransom_less": 0.35,
+    "flee_camel": 0.025
+  },
+  "events": {"per_day": 0.2, "rest_days": 10},
+  "rep": {
+    "order_bonus": 0.1,
+    "dear": 0.05,
+    "tamga_low": 0.02,
+    "tamga_high": 0.04,
+    "patrol": 0.5,
+    "gang_more": 2,
+    "nomad_quiet": 0.8,
+    "receipt_longer": 2
+  },
+  "xp": [400, 1200, 2800, 5500, 9500, 15000, 23000, 33000],
+  "skills": {
+    "muzokara": {"name": "Muzokara", "levels": 3, "haggle": 1, "tamga": 0.007, "ransom": 0.06, "argue": 0.1, "order": 0.04},
+    "iztoparlik": {"name": "Iztoparlik", "levels": 3, "risk": 0.12, "dodge": 0.1},
+    "tungi_yurish": {"name": "Tungi yurish", "levels": 3, "slow": 0.08},
+    "parvarish": {"name": "Tuya parvarishi", "levels": 3, "carries": 1, "feed": 0.1}
+  },
   "goods": {
-    "tuz":   {"price": 20,  "weight": 2, "depth": 0.0035},
-    "qogoz": {"price": 60,  "weight": 1, "depth": 0.007},
-    "gilam": {"price": 150, "weight": 2, "depth": 0.011},
-    "moyna": {"price": 180, "weight": 1, "depth": 0.0125},
-    "ipak":  {"price": 240, "weight": 1, "depth": 0.014}
+    "tuz": {"name": "Tuz", "price": 20, "weight": 2, "depth": 0.0035, "heat": 0.5, "order": [15, 30]},
+    "qogoz": {"name": "Qog'oz", "price": 60, "weight": 1, "depth": 0.007, "heat": 0.7, "order": [10, 20]},
+    "gilam": {"name": "Gilam", "price": 150, "weight": 2, "depth": 0.011, "heat": 1.0, "order": [6, 12]},
+    "moyna": {"name": "Mo'yna", "price": 180, "weight": 1, "depth": 0.0125, "heat": 1.0, "order": [6, 12]},
+    "ipak": {"name": "Ipak", "price": 240, "weight": 1, "depth": 0.014, "heat": 1.4, "order": [5, 10]}
   },
   "cities": {
-    "samarqand": {"tuz": 1.5,  "qogoz": 0.6, "gilam": 1.3,  "moyna": 1.4, "ipak": 0.75},
-    "buxoro":    {"tuz": 1.05, "qogoz": 1.2, "gilam": 0.7,  "moyna": 1.1, "ipak": 1.1},
-    "xiva":      {"tuz": 0.55, "qogoz": 1.5, "gilam": 1.25, "moyna": 0.7, "ipak": 1.4}
+    "samarqand": {"tuz": 1.5, "qogoz": 0.6, "gilam": 1.3, "moyna": 1.4, "ipak": 0.75},
+    "buxoro": {"tuz": 1.05, "qogoz": 1.2, "gilam": 0.7, "moyna": 1.1, "ipak": 1.1},
+    "xiva": {"tuz": 0.55, "qogoz": 1.5, "gilam": 1.25, "moyna": 0.7, "ipak": 1.4}
   },
-  "roads": {
-    "shoh_yoli":  {"ends": ["samarqand", "buxoro"], "days": 5, "danger": 10, "tax": 0.03, "gang": [2, 4]},
-    "qum_yoli":   {"ends": ["samarqand", "buxoro"], "days": 3, "danger": 50, "tax": 0.0,  "gang": [3, 6]},
-    "daryo_yoli": {"ends": ["buxoro", "xiva"],      "days": 7, "danger": 12, "tax": 0.03, "gang": [2, 4]},
-    "qizilqum":   {"ends": ["buxoro", "xiva"],      "days": 4, "danger": 62, "tax": 0.0,  "gang": [3, 7]}
-  }
+  "asks": {"every_days": 6, "lasts": [6, 10], "price": 1.35, "units": [0.07, 0.12]},
+  "villages": {
+    "dabusiya": ["qogoz", "moyna", "tuz"],
+    "karmana": ["tuz", "gilam", "ipak"],
+    "amul": ["tuz", "gilam", "ipak"],
+    "hazorasp": ["qogoz", "gilam", "moyna"]
+  },
+  "freight": {"chance": 0.75, "rate": 1.0, "hurry": 1.5, "hurry_chance": 0.35, "most": 0.6, "broken": 0.5},
+  "broke": 250
 }

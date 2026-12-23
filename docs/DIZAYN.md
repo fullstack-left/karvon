@@ -10,32 +10,40 @@ birinchi versiya taxminan 1,5–2 soat (4-bosqichda o'lchanadi).
 
 | Hujjat | Ichida nima |
 |---|---|
+| [QOIDALAR.md](QOIDALAR.md) | O'yin qonunlari: narx, pul, xavf, jang, obro', ko'nikma |
 | [SSENARIY.md](SSENARIY.md) | Hikoya, qahramonlar, 5 bob, oxirlar |
-| [DUNYO.md](DUNYO.md) | Ochiq dunyo xaritasi, joylar, vaqt, xavf, ob-havo |
-| [VOQEALAR.md](VOQEALAR.md) | Qaroqchilar, obro', yo'l voqealari, yon topshiriqlar |
+| [DUNYO.md](DUNYO.md) | Ochiq dunyo xaritasi, joylar, vaqt, hududlar |
+| [VOQEALAR.md](VOQEALAR.md) | Qaroqchi boshliqlari, yo'l voqealari, yon topshiriqlar |
 | [BOSQICHLAR.md](BOSQICHLAR.md) | Ish rejasi va joriy vazifa |
+| [TADQIQOT.md](TADQIQOT.md) | O'xshash o'yinlar va GitHub'dan saboqlar |
 
 ## O'yin sikli
 
-1. **Shahar.** Narx va buyurtmalarni ko'rasan. Mol, tuya, qo'riqchi, suv olasan.
+1. **Shahar.** Narx, buyurtma va xabarlarni ko'rasan. Mol, tuya, qo'riqchi, suv olasan, qo'l tashlaysan.
 2. **Xarita.** Yo'l tanlaysan: uzoq va xavfsiz (soliqli), qisqa va xavfli yoki o'zing topgan yo'l.
 3. **Ochiq dunyo.** Karvon oldida o'zing yurasan. Yo'ldan chiqib, joylarni kashf qilasan.
 4. **Voqea.** Qaroqchi, bo'ron, uchrashuv. Har birida tanlov bor.
-5. **Yangi shahar.** Sotasan, karvonni kuchaytirasan, hikoya bir qadam oldinga siljiydi.
+5. **Yangi shahar.** Sotasan, ko'nikma o'rganasan, saroyni tiklaysan, hikoya bir qadam oldinga siljiydi.
 
 ## Zerikarli yuk tashish bo'lib qolmasligi uchun
 
 1. **Qaroring yo'lda voqea chiqaradi.** Qisqa yo'l, postni aylanib o'tish, suvsizga yordam: har birining
-   oqibati bor (20 ta voqea, to'rt guruhda obro').
+   oqibati bor (22 ta voqea, to'rt guruhda obro').
 2. **Yuk ham savol.** Og'iri sekinlashtiradi, yengil va qimmati qaroqchini chaqiradi.
-3. **Yo'l tekin emas.** Ozuqa, suv, maosh, soliq. Yo'l cho'zilsa, foyda yo'lda yeyiladi.
-4. **Tezlatsa bo'ladi.** 4× tezlik va avto-yo'l bor, lekin qaroqchi, post va bozorda boshqaruv senda.
+3. **Yo'l tekin emas.** Yem, suv, maosh, soliq. Yo'l cho'zilsa, foyda yo'lda yeyiladi.
+4. **Tezlatsa bo'ladi.** 4× tezlik va avto-yo'l bor, lekin qaroqchi, voqea va bozorda boshqaruv senda.
+
+O'xshash o'yinlardan olingan yana uch qoida ([TADQIQOT.md](TADQIQOT.md)):
+
+5. **Har o'zgarishning sababi ko'rinadi.** Narx, xavf, soliq nega o'zgargani doim yozib turiladi.
+6. **Pul biror narsaga aylanadi.** Saroy bo'lak-bo'lak qaytadi va ko'z oldingda tiriladi.
+7. **Hikoya va savdo navbatma-navbat.** Har 1–3 safarda bitta hikoya qadami.
 
 Bularga hikoya va ochiq dunyo qo'shiladi:
 
 - **Sir boshidan yoningda.** Kitob xaritasi birinchi daqiqadan minib yurgan tuyangning to'qimida.
 - **Yulduz bilan yo'l topish.** Tunda Yetti qaroqchi va Temirqoziqni osmondan o'zing topasan.
-- **Har 2–3 daqiqada yangi narsa:** joy, voqea, buyurtma yoki hikoya izi.
+- **Qo'l tashlash.** Dallol qo'lingni silkitadi, savdogarning yuzini o'qiysan. Bunaqasi boshqa o'yinda uchramadi.
 
 ## Birinchi versiya
 
@@ -43,20 +51,22 @@ Bularga hikoya va ochiq dunyo qo'shiladi:
 - **Dunyo:** Zarafshon vohasi va Qizilqum, 24 joy.
 - **Shaharlar:** Samarqand, Buxoro, Xiva. Bozor va 2–3 odam bilan suhbat, ko'cha bo'ylab yurish keyin.
 - **Mollar:** tuz (og'ir, arzon), qog'oz, gilam, mo'yna, ipak (yengil, qimmat).
-- **Tizimlar:** savdo, buyurtma, xavf, suv, obro', 12 voqea, 3 qaroqchi boshi, 7 yon topshiriq.
-- **Maqsad:** 1 000 tangadan boshlab, 2 000 qarzni uzish va 10 000 ga saroyni qaytarish.
+- **Tizimlar:** savdo, buyurtma, xabar, qo'l tashlash, kira yuk, nasiya, xavf, suv, obro', 4 ko'nikma, 22 voqea,
+  3 qaroqchi boshi, 7 yon topshiriq.
+- **Maqsad:** 1 000 tangadan boshlab, 2 000 qarzni uzish va saroyni 10 000 ga uch bo'lakda qaytarish.
 
-## Asosiy qoidalar
+## Balans qanday tekshiriladi
 
-Raqamlar `game/data/world.json` da, mantiq `game/src/core/karvon.gd` da.
+Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 
-- **Xavf** = hudud xavfi × (0,5 + yuk/(yuk + 1500)) × (1 − 0,7 × qo'riqchi/(qo'riqchi + 4)),
-  3–70% orasida. O'yinchi foizni oldindan ko'radi.
-- **Muddatli buyurtma.** Shahar bitta molga 60% ko'p to'laydi, lekin 4–7 kun ichida. Busiz xavfsiz
-  yo'l doim ustun bo'lardi.
-- **Bozor to'yinadi.** Ko'p sotsang narx tushadi, kunlar o'tib tiklanadi.
-- **Shahar buyurtma qilgan molini sotmaydi**, aks holda o'sha joyda olib-sotib tekin pul bo'ladi.
-- **O'yin tugab qolmaydi.** Yutqazsang yuk kamayadi, pulsiz qolsang karvonsaroyda ishlaysan.
+| Shart | Hozir |
+|---|---|
+| Tasodifiy bosgan yutmaydi | 200 kunda 0% |
+| Ehtiyotkor ham, tavakkalchi ham yetadi, o'ylagan tezroq | 10 000 tangaga 64, 55 va 46 kun |
+| Yangi o'yinchi ham hikoyani tugatadi | 10–18 safar |
+| Bir yo'lda ketma-ket qatnash shart emas | O'rtacha 3 safar |
+| Hech bir mol keraksiz emas | Har biri safarlarning 30% idan ko'pida |
+| Shaharning o'zida tekin pul yo'q | Hamma mol, buyurtma, xabar va qo'l tashlash bilan sinalgan |
 
 ## Kelishilgan qarorlar
 
@@ -72,9 +82,9 @@ Raqamlar `game/data/world.json` da, mantiq `game/src/core/karvon.gd` da.
 |---|---|---|---|
 | **Hikoya** | Muqaddima, 1–2-bob | 3-bob | 4–5-bob, uch xil oxir |
 | **Dunyo** | Zarafshon, Qizilqum, Xorazm: 24 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
-| **Savdo** | 5 mol, buyurtma, tamg'a | Meva (buziladi), chinni (sinadi), mish-mishlar | Kontrabanda, qora bozor, pora |
-| **Qaroqchi** | To'lash, jang, gaplashish; 3 boshliq | Qochish (yuk tashlash); yana 2 | Saf tortib taktik jang; yana 2 |
-| **Karvonboshi** | Hamrohlar, obro' | Ota ustoz bo'ladi, birinchi ko'nikmalar | To'liq daraxt: muzokara, iztoparlik, tungi yurish, tuya parvarishi |
+| **Savdo** | 5 mol, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva (buziladi), chinni (sinadi), ombor | Kontrabanda, qora bozor, pora |
+| **Qaroqchi** | To'lash, gaplashish, qochish, jang; 3 boshliq | Yana 2 boshliq | Saf tortib taktik jang; yana 2 |
+| **Karvonboshi** | Hamrohlar, obro', 4 ko'nikma | Ota ustoz: har ko'nikmaga maxsus usul | Yollanma ikkinchi karvon |
 
 ## Keyinga
 

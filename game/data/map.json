@@ -1,0 +1,151 @@
+{
+  "speed": 600,
+  "reach": 150,
+  "edge": [-2400, -1200, 2100, 2200],
+  "places": {
+    "samarqand": {"name": "Samarqand", "type": ["sh"], "at": [1800, -50], "region": 1},
+    "rustam_saroyi": {"name": "Rustam karvonsaroyi", "type": ["r"], "at": [1700, -80], "region": 1},
+    "rasadxona": {"name": "Ulug'bek rasadxonasi", "type": ["k"], "at": [1880, 120], "region": 1},
+    "dabusiya": {"name": "Dabusiya qal'asi", "type": ["r"], "at": [1400, 650], "region": 1},
+    "karmana": {"name": "Karmana", "type": ["r"], "at": [800, 1000], "region": 1},
+    "raboti_malik": {"name": "Raboti Malik", "type": ["r", "q"], "at": [450, 850], "region": 1},
+    "vobkent": {"name": "Vobkent minorasi", "type": ["k"], "at": [150, 450], "region": 1},
+    "buxoro": {"name": "Buxoro", "type": ["sh"], "at": [0, 0], "region": 1},
+    "qarnob_qudugi": {"name": "Qarnob qudug'i", "type": ["q"], "at": [900, -60], "region": 1},
+    "qorovul_tepa": {"name": "Qorovul tepa", "type": ["k", "x"], "at": [1300, 250], "region": 1},
+    "benetnash_jari": {"name": "Bo'ri jari", "type": ["y"], "at": [700, -420], "region": 1, "star": true},
+    "qarnob_ovuli": {"name": "Qarnob ovuli", "type": ["o"], "at": [1200, -500], "region": 1},
+    "tashlandiq_bog": {"name": "Tashlandiq bog'", "type": ["s"], "at": [950, 620], "region": 1, "star": true},
+    "amul": {"name": "Amul kechuvi", "type": ["r", "q"], "at": [-700, -900], "region": 2},
+    "tuyamoyin": {"name": "Tuyamo'yin darasi", "type": ["y"], "at": [-2100, 150], "region": 2, "star": true},
+    "hazorasp": {"name": "Hazorasp qal'asi", "type": ["r"], "at": [-2150, 800], "region": 2},
+    "xiva": {"name": "Xiva", "type": ["sh"], "at": [-2000, 1330], "region": 2},
+    "kechuv": {"name": "Xiva kechuvi", "type": ["r", "q"], "at": [-1750, 1180], "region": 2},
+    "eski_sardoba": {"name": "Eski sardoba", "type": ["q", "x"], "at": [-900, 650], "region": 2, "star": true},
+    "quruq_quduq": {"name": "Quruq quduq", "type": ["q"], "at": [-400, 250], "region": 2},
+    "oq_tepa": {"name": "Oq tepa va ovul", "type": ["o", "k"], "at": [-950, 1240], "region": 2},
+    "qirq_tuya": {"name": "Qirq tuya vodiysi", "type": ["s"], "at": [-1200, 1240], "region": 2},
+    "bori_qarorgohi": {"name": "Qora Bo'ri qarorgohi", "type": ["y"], "at": [-600, 1100], "region": 2, "star": true},
+    "sarob_vodiysi": {"name": "Sarob vodiysi", "type": ["s"], "at": [-1350, 700], "region": 2, "star": true},
+    "ayozqala": {"name": "Ayozqal'a", "type": ["k", "x"], "at": [-1500, 1900], "region": 3, "star": true},
+    "tuproqqala": {"name": "Tuproqqal'a", "type": ["x"], "at": [-1800, 1780], "region": 3, "star": true},
+    "jonbosqala": {"name": "Jonbosqal'a", "type": ["y"], "at": [-1100, 1750], "region": 3, "star": true},
+    "kohna_kanal": {"name": "Ko'hna kanal", "type": ["s"], "at": [-1350, 1600], "region": 3, "star": true}
+  },
+  "roads": {
+    "shoh_yoli": {
+      "name": "Shoh yo'li",
+      "via": ["samarqand", "dabusiya", "karmana", "raboti_malik", "vobkent", "buxoro"],
+      "post": "dabusiya"
+    },
+    "qum_yoli": {"name": "Qum yo'li", "via": ["samarqand", "qarnob_qudugi", "buxoro"]},
+    "daryo_yoli": {
+      "name": "Daryo yo'li",
+      "via": ["buxoro", "amul", [-1500, -600], "tuyamoyin", "hazorasp", "xiva"],
+      "post": "amul",
+      "fee": 60
+    },
+    "qizilqum": {"name": "Qizilqum yo'li", "via": ["buxoro", "eski_sardoba", "kechuv", "xiva"]}
+  },
+  "rivers": {
+    "zarafshon": [[2100, 200], [1400, 760], [800, 1090], [450, 950], [150, 560], [-150, 250]],
+    "amudaryo": [
+      [-500, -1000],
+      [-680, -830],
+      [-1450, -520],
+      [-2020, 190],
+      [-2060, 790],
+      [-1790, 1190],
+      [-1900, 1600],
+      [-1950, 2100]
+    ]
+  },
+  "wells": {
+    "qarnob_qudugi": 9,
+    "raboti_malik": 9,
+    "amul": 9,
+    "kechuv": 9,
+    "hazorasp": 9,
+    "qarnob_ovuli": 9,
+    "oq_tepa": 9,
+    "eski_sardoba": 1
+  },
+  "zones": [
+    {"id": "shahar", "name": "Shahar atrofi", "rule": "town", "reach": 250, "danger": 0, "days": 1},
+    {
+      "id": "shoh",
+      "name": "Shoh yo'li",
+      "rule": "road",
+      "road": "shoh_yoli",
+      "reach": 120,
+      "danger": 10,
+      "days": 5,
+      "gang": [2, 4]
+    },
+    {
+      "id": "daryo",
+      "name": "Daryo yo'li",
+      "rule": "road",
+      "road": "daryo_yoli",
+      "reach": 120,
+      "danger": 12,
+      "days": 7,
+      "gang": [2, 4]
+    },
+    {
+      "id": "qalalar",
+      "name": "Qal'alar o'lkasi",
+      "rule": "box",
+      "x": [-9999, -1000],
+      "y": [1500, 9999],
+      "danger": 45,
+      "days": 2,
+      "gang": [4, 8],
+      "dry": true,
+      "storm": 0.12
+    },
+    {
+      "id": "xorazm",
+      "name": "Xorazm qirg'og'i",
+      "rule": "west",
+      "river": "amudaryo",
+      "danger": 25,
+      "days": 3,
+      "gang": [2, 4]
+    },
+    {
+      "id": "qizilqum",
+      "name": "Qizilqum",
+      "rule": "box",
+      "x": [-9999, 0],
+      "y": [-9999, 9999],
+      "danger": 62,
+      "days": 4,
+      "gang": [3, 7],
+      "dry": true,
+      "storm": 0.12
+    },
+    {
+      "id": "zarafshon",
+      "name": "Zarafshon shimoli",
+      "rule": "box",
+      "x": [0, 9999],
+      "y": [300, 9999],
+      "danger": 25,
+      "days": 3,
+      "gang": [2, 4]
+    },
+    {
+      "id": "qarnob",
+      "name": "Qarnob cho'li",
+      "rule": "box",
+      "x": [0, 9999],
+      "y": [-9999, 300],
+      "danger": 50,
+      "days": 3,
+      "gang": [3, 6],
+      "dry": true,
+      "storm": 0.08
+    }
+  ]
+}

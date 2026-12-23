@@ -1,0 +1,342 @@
+{
+  "quests": {
+    "1.1": {
+      "title": "Birinchi yuk",
+      "main": true,
+      "at_once": true,
+      "place": "samarqand",
+      "journal": "Samarqandda 15 ta qog'oz ol va Shoh yo'lidan Buxoroga olib borib sot.",
+      "start": {"flag": {"xolmat": true}},
+      "wait": {"sold": {"city": "buxoro", "good": "qogoz", "units": 15}},
+      "ends": {"ulgurdi": {"text": "Xaridor vaqtida kelganing uchun yana 100 tanga qo'shdi.", "fx": {"money": 100}}}
+    },
+    "1.2": {
+      "title": "Tamg'a",
+      "place": "dabusiya",
+      "need": {"started": ["1.1"]},
+      "journal": "Dabusiya postida tamg'a to'la yoki postni qumdan aylanib o't.",
+      "ends": {
+        "tolash": {"text": "\"Qog'ozni yo'qotma. Keyingi post meni tanimaydi, qog'ozni taniydi.\""},
+        "aylanish": {"text": "Yo'ldan chiqsa ham bo'lar ekan. Faqat bahosi bor."}
+      }
+    },
+    "1.3": {
+      "title": "Zumrad",
+      "main": true,
+      "place": "buxoro",
+      "need": {"done": ["1.1"]},
+      "journal": "To'yga 5 ta gilam kerak: 4 kunda Samarqandga yetkaz. Qum yo'li 3 kun.",
+      "start": {"flag": {"zumrad": true}},
+      "order": {"city": "samarqand", "good": "gilam", "units": 5, "days": 4},
+      "wait": {"order": "samarqand"},
+      "ends": {
+        "ulgurdi": {
+          "text": "\"Vaqtida olib borganini eslab qolishadi.\" Endi Buxoroda isming bor.",
+          "fx": {"rep": {"savdogar": 1}}
+        },
+        "kechikdi": {"text": "To'y o'tib ketdi. Zumrad yelka qisdi: \"Keyingisiga ulgurasan.\""}
+      }
+    },
+    "1.4": {
+      "title": "Qisqa yo'l",
+      "main": true,
+      "place": "buxoro",
+      "need": {"started": ["1.3"]},
+      "journal": "Bahrom polvon Buxoro darvozasida kutyapti. U bilan Qum yo'liga chiq.",
+      "ends": {
+        "qoshildi": {
+          "text": "\"Rustam akadan qarzim bor edi. Birinchi oy tekin yuraman.\"",
+          "fx": {"guards": 2, "flag": {"bahrom": true, "ot": true, "bahrom_kuch": 0.1}, "for_days": {"tekin_kun": 30}}
+        }
+      }
+    },
+    "1.5": {
+      "title": "Raboti Malik kechasi",
+      "main": true,
+      "place": "raboti_malik",
+      "need": {"done": ["1.3"]},
+      "journal": "Shoh yo'lidagi Raboti Malikda tuna. Otangning belgisi o'sha yerda.",
+      "ends": {
+        "topildi": {
+          "text": "Devorda tuya, boshi ustida yulduz. Yonida: \"Temirqoziqqa qara.\"",
+          "fx": {"flag": {"muhr": true}, "xp": 60}
+        }
+      }
+    },
+    "1.6": {
+      "title": "Nosirning taklifi",
+      "main": true,
+      "place": "samarqand",
+      "need": {"done": ["1.5"]},
+      "journal": "Nosir sarrof Samarqandga qaytdi. U bilan gaplash.",
+      "ends": {
+        "rad": {"text": "\"Eskicha to'qimga minglik beradigan xotira ko'rmaganman\", dedi Xolmat."},
+        "rozi": {
+          "text": "Oqbosh bo'kirib yechdirdi. Qarz 1 000 ga tushdi, lekin ko'ngil g'ash.",
+          "fx": {"flag": {"qarz": 1000, "toqim_nosirda": true}, "for_days": {"xafa": 10}}
+        }
+      }
+    },
+    "1.7": {
+      "title": "Qarz uzildi",
+      "main": true,
+      "place": "samarqand",
+      "need": {"done": ["1.6"], "debt": true},
+      "journal": "Nosirga qarzni to'la.",
+      "ends": {
+        "tolandi": {
+          "text": "Qarz uzildi. Nosir ikkinchi qog'ozni chiqardi: saroy ham unga sotilgan ekan.",
+          "fx": {"pay_debt": true, "camels": 2, "flag": {"region": 2}}
+        }
+      }
+    },
+    "2.1": {
+      "title": "Suv",
+      "main": true,
+      "place": "buxoro",
+      "need": {"done": ["1.7"]},
+      "journal": "Buxorodan g'arbga yo'l ochildi. Qizilqum 4 kun, suving 3 kunga yetadi: mesh ol.",
+      "ends": {"tushundi": {"text": "\"Cho'lda ikki xil odam bor: suvni hisoblagan va men eslamaydigan.\""}}
+    },
+    "2.2": {
+      "title": "Yulduz yo'li",
+      "main": true,
+      "place": "buxoro",
+      "need": {"done": ["1.7"]},
+      "journal": "Mirzo Salimni Xivaga olib bor. Kechasi yo'lni yulduz ko'rsatadi.",
+      "start": {"flag": {"salim": true}},
+      "wait": {"reach": "xiva"},
+      "ends": {"ulgurdi": {"text": "Salim haqini to'ladi, lekin karvondan ketgisi kelmadi.", "fx": {"money": 150}}}
+    },
+    "2.3": {
+      "title": "Eski sardoba",
+      "place": "eski_sardoba",
+      "need": {"done": ["1.7"]},
+      "journal": "Qizilqum o'rtasidagi gumbazga kirib ko'r.",
+      "ends": {
+        "kirildi": {"text": "Gumbaz ostida bir kunlik suv va devorda yulduz toshi.", "fx": {"flag": {"tosh_sardoba": true}}}
+      }
+    },
+    "2.4": {
+      "title": "Qora Bo'ri",
+      "place": "qizilqum",
+      "need": {"done": ["2.1"], "entered": {"qizilqum": 2}},
+      "journal": "Qizilqumda Qora Bo'ri yo'lni to'sdi. U Oqboshni taniydi.",
+      "ends": {
+        "sora": {
+          "text": "\"Sardobadan Temirqoziqqa bir kun yurdik, keyin sal kunbotarga.\"",
+          "fx": {"money": -200, "clue": "A"}
+        },
+        "jang": {"fight": 7, "yes": "yengdi", "no": "yutqazdi", "text": ""},
+        "yengdi": {
+          "hidden": true,
+          "text": "\"Otangga o'xsharkansan.\" Qora Bo'ri yo'lni o'zi aytdi.",
+          "fx": {"rep": {"qaroqchi": 1}, "clue": "A"}
+        },
+        "yutqazdi": {
+          "hidden": true,
+          "text": "Yukning bir qismini oldi, lekin yo'lni baribir aytdi.",
+          "fx": {"lose": 0.4, "clue": "A"}
+        }
+      }
+    },
+    "2.5": {
+      "title": "Kemachi",
+      "main": true,
+      "place": "kechuv",
+      "need": {"done": ["1.7"]},
+      "journal": "Xivaga Qizilqum orqali bor. Yo'lda Amudaryo kechuvi bor.",
+      "ends": {
+        "korildi": {
+          "text": "\"O'sha yili bo'ron kunchiqardan keldi. Qo'ng'iroq bir kunlik yo'ldan eshitilgan.\"",
+          "fx": {"clue": "B"}
+        }
+      }
+    },
+    "2.6": {
+      "title": "Xivadagi qarzdor",
+      "main": true,
+      "place": "xiva",
+      "need": {"done": ["1.7"]},
+      "journal": "Xivada Shokir tarozidorni top. Nosir undan pul undirishni so'ragan.",
+      "ends": {
+        "jarima": {"text": "400 tanga to'lab chiqding. Darvozada Shohmurod Oqboshga uzoq qaradi.", "fx": {"money": -400}},
+        "kafolat": {"need": {"rep": {"savdogar": 1}}, "text": "Uch savdogar sen uchun qo'l qo'ydi. Shohmurod indamay kuzatdi."},
+        "ombor": {"p": 0.65, "mods": {"iztoparlik": 0.1}, "yes": "topildi", "no": "tutildi", "text": ""},
+        "topildi": {
+          "hidden": true,
+          "text": "Kumush qutilar topildi. Shokir ushlandi, senga tovon berildi.",
+          "fx": {"money": 300, "rep": {"hokim": 1}}
+        },
+        "tutildi": {"hidden": true, "text": "Qorovul ko'rib qoldi. 400 tanga jarima.", "fx": {"money": -400}}
+      }
+    },
+    "S1": {
+      "title": "Hovli",
+      "main": true,
+      "place": "samarqand",
+      "need": {"done": ["1.7"], "money": 1500},
+      "journal": "Saroyni bo'lib-bo'lib qaytar: hovli 1 500 tanga.",
+      "ends": {
+        "tolandi": {
+          "text": "Hovli o'zingniki. Devorda qirqta halqa: har tuyaga bittadan.",
+          "fx": {"money": -1500, "flag": {"hovli": true}}
+        }
+      }
+    },
+    "2.7": {
+      "title": "Oyto'ldi",
+      "main": true,
+      "place": "oq_tepa",
+      "need": {"done": ["2.6"]},
+      "journal": "Kechuvdagi chol yordam so'radi: Oq tepa ovulida bola adashgan.",
+      "ends": {
+        "topdi": {
+          "text": "Bola qorong'i tushmasdan topildi. Oyto'ldi karvonga qo'shildi.",
+          "fx": {"rep": {"kochmanchi": 1}, "flag": {"oytoldi": true}, "clue": "C"}
+        },
+        "kech": {
+          "text": "Bolani Oyto'ldi topdi. \"Izni yomon o'qiysan. O'rgataman\", dedi.",
+          "fx": {"flag": {"oytoldi": true}, "clue": "C"}
+        }
+      }
+    },
+    "2.8": {
+      "title": "Qirq tuya vodiysi",
+      "main": true,
+      "place": "qirq_tuya",
+      "need": {"clues": 2},
+      "journal": "Ikki iz bitta joyni ko'rsatyapti. Oq tepadan kunbotarga bor.",
+      "ends": {
+        "topildi": {"text": "O'ttiz to'qqizta qo'ng'iroq. Qirqinchisi yo'q.", "fx": {"flag": {"vodiy": true}, "xp": 200}}
+      }
+    },
+    "S2": {
+      "title": "Tuyaxona",
+      "main": true,
+      "place": "samarqand",
+      "need": {"done": ["S1", "2.6"], "money": 3000},
+      "journal": "Saroyning tuyaxonasini qaytar: 3 000 tanga.",
+      "ends": {
+        "tolandi": {
+          "text": "Oxur ostidan otangning yo'l daftari chiqdi: \"Sherik: Nosir, 4 000 tanga.\"",
+          "fx": {"money": -3000, "flag": {"tuyaxona": true}}
+        }
+      }
+    },
+    "2.9": {
+      "title": "Saroy",
+      "main": true,
+      "place": "samarqand",
+      "need": {"done": ["2.8", "S2"], "money": 5500},
+      "journal": "Oxirgi to'lov: 5 500 tanga. Shundan keyin saroy hujjati qaytadi.",
+      "ends": {
+        "tolandi": {
+          "text": "Saroy qaytdi. Kechqurun Oqboshning to'qimidagi chok yorildi. Ichida yulduzlar.",
+          "fx": {"money": -5500, "flag": {"saroy": true}}
+        }
+      }
+    },
+    "Y1": {
+      "title": "Uch qo'y",
+      "place": "qarnob_ovuli",
+      "journal": "Qarnob ovulining uchta qo'yini cho'ldan topib kel.",
+      "ends": {
+        "topildi": {
+          "text": "Cho'pon kuldi: \"To'rtko'z ham sen bilan ketmoqchi.\"",
+          "fx": {"rep": {"kochmanchi": 1}, "flag": {"tortkoz": true}}
+        }
+      }
+    },
+    "Y2": {
+      "title": "Minoradagi chol",
+      "place": "vobkent",
+      "journal": "Vobkent minorasiga chiqib, chol aytgan uch joyni ko'rsat.",
+      "ends": {"topildi": {"text": "Chol 120 tanga berdi: \"Ko'zing o'tkir ekan.\"", "fx": {"money": 120}}}
+    },
+    "Y3": {
+      "title": "Ming ot",
+      "place": "hazorasp",
+      "journal": "Hazoraspda kechasi oq otning izini uch marta ko'r.",
+      "ends": {"topildi": {"text": "Oq ot qo'lingdan non yedi. Endi u seniki.", "fx": {"flag": {"oq_ot": true}}}}
+    },
+    "Y4": {
+      "title": "Hayvak qudug'i",
+      "place": "xiva",
+      "need": {"done": ["2.6"]},
+      "days": 5,
+      "journal": "Hayvak suvini 5 kunda Buxorodagi kasalga yetkaz.",
+      "wait": {"reach": "buxoro"},
+      "ends": {
+        "ulgurdi": {"text": "Kasal ko'zini ochdi. Oilasi 200 tanga berdi.", "fx": {"money": 200, "rep": {"savdogar": 1}}},
+        "kechikdi": {"text": "Suv yo'lda isib, buzildi. Oila baribir rahmat aytdi."}
+      }
+    },
+    "Y5": {
+      "title": "Polvonlar",
+      "place": "karmana",
+      "need": {"flag": "bahrom"},
+      "journal": "Karmanada Bahrom kurash tushadi. Vaqtida tugma bos.",
+      "ends": {
+        "yutdi": {"text": "Bahrom g'olib. \"Endi Xivada kurashaman\", dedi.", "fx": {"flag": {"karmana_kurash": true}}}
+      }
+    },
+    "Y5b": {
+      "title": "Polvonlar: Xiva",
+      "place": "xiva",
+      "need": {"flag": "karmana_kurash"},
+      "journal": "Xivada Bahromning orzusidagi kurash.",
+      "ends": {
+        "yutdi": {
+          "text": "Bahrom Xivada yutdi. Qo'riqchilar endi unga boshqacha qaraydi.",
+          "fx": {"flag": {"bahrom_kuch": 0.15}}
+        }
+      }
+    },
+    "Y6": {
+      "title": "Tuz karvoni",
+      "place": "xiva",
+      "need": {"done": ["2.6"]},
+      "days": 9,
+      "journal": "9 kun ichida Samarqandda 30 ta tuz sot.",
+      "wait": {"sold": {"city": "samarqand", "good": "tuz", "units": 30}},
+      "ends": {
+        "ulgurdi": {"text": "Hokim 350 tanga mukofot berdi: shahar tuzsiz qolmadi.", "fx": {"money": 350, "rep": {"hokim": 1}}},
+        "kechikdi": {"text": "Boshqa karvon oldin yetib keldi."}
+      }
+    },
+    "Y7": {
+      "title": "Eski sardoba ta'miri",
+      "place": "eski_sardoba",
+      "need": {"done": ["2.3"], "money": 300},
+      "journal": "Ustalarga 300 tanga ber va sardobani tuzattir.",
+      "ends": {
+        "tuzatildi": {
+          "text": "Sardoba yana suvga to'ldi. Yo'lda karvonlar ko'paydi.",
+          "fx": {"money": -300, "delay": 600, "water": "full", "rep": {"kochmanchi": 1}, "flag": {"sardoba": true}}
+        }
+      }
+    },
+    "J1": {
+      "title": "Bo'ri jari",
+      "place": "benetnash_jari",
+      "need": {"flag_is": {"boshliq_benetnash": "yengildi"}},
+      "journal": "Benetnashning jarida sandiq va yulduz toshi bor.",
+      "ends": {
+        "olindi": {"text": "Sandiqda 90 tanga va birinchi yulduz toshi.", "fx": {"money": 90, "flag": {"tosh_jar": true}}}
+      }
+    },
+    "J2": {
+      "title": "Tuyamo'yin g'ori",
+      "place": "tuyamoyin",
+      "need": {"flag_is": {"boshliq_mizar": "yengildi"}},
+      "journal": "Mizarning g'orida sandiq va yulduz toshi bor.",
+      "ends": {"olindi": {"text": "G'orda 180 tanga va yulduz toshi.", "fx": {"money": 180, "flag": {"tosh_gor": true}}}}
+    }
+  },
+  "bosses": {
+    "benetnash": {"name": "Benetnash", "zone": "qarnob", "need": {"flag": "bahrom"}, "size": 3, "lair": "benetnash_jari"},
+    "mizar": {"name": "Mizar", "zone": "daryo", "near": "tuyamoyin", "need": {"done": ["1.7"]}, "size": 6, "lair": "tuyamoyin"}
+  },
+  "free": "Karvon yo'lda. Topilmagan joylar va yulduz toshlari seni kutyapti."
+}

@@ -1,0 +1,201 @@
+# O'yin qonunlari
+
+> Kod aynan shu qonunlarni bajaradi (`game/src/core/`), botlar har pushda tekshiradi. Raqamlar
+> `game/data/` dagi JSON fayllarda. Pul tanga hisobida. Bu yerda aytilgan hamma narsa 1-versiyada bor.
+
+## 1. Vaqt, yuk, tezlik
+
+- Karvon kuniga **600 metr** yuradi. Shahardagi savdo vaqt olmaydi.
+- Har tuya **10 og'irlik** ko'taradi. Boshida 4 tuya, ko'pi bilan 12 (tuyaxona qaytgach 20).
+- Yuk yarmidan oshsa, karvon sekinlashadi: to'la karvon **30% sekin**. 4 kunlik yo'l 6 kun bo'ladi.
+- Tuya 240 tangaga olinadi, 144 ga sotiladi. Oxirgi ikkitasi sotilmaydi.
+
+## 2. Narx
+
+`narx = odatiy narx × xabar × bozor to'lishi`
+
+- **Odatiy narx** har shaharda har xil: mol qayerda chiqsa, o'sha yerda arzon.
+
+<!-- narxlar -->
+
+| Mol | Og'irligi | Samarqand | Buxoro | Xiva | Qaroqchiga qiziqligi |
+|---|---|---|---|---|---|
+| Tuz | 2 | 30 | 21 | **11** | × 0,5 |
+| Qog'oz | 1 | **36** | 72 | 90 | × 0,7 |
+| Gilam | 2 | 195 | **105** | 188 | × 1 |
+| Mo'yna | 1 | 252 | 198 | **126** | × 1 |
+| Ipak | 1 | **180** | 264 | 336 | × 1,4 |
+
+<!-- /narxlar -->
+
+- **Bozor to'lishi.** Har sotilgan mol narxni tushiradi, har olingani ko'taradi. Kuniga 12% tiklanadi.
+  Narx odatiyning 20% idan past, 180% idan baland bo'lmaydi.
+- **Sotuvchi haqi:** sotganda 6% kam olasan.
+- **Har o'zgarishning sababi bor** va ekranda ko'rinadi: "to'y", "ko'p sotding", "buyurtma".
+- Jo'nashdan oldin jami narx va **foyda** ko'rsatiladi (olgan narxingga nisbatan).
+
+*Misol:* Samarqandda 10 ta ipak 1 914 tanga, 20 tasi 4 071. Xivada 10 tasi 2 956, 20 tasi 5 482.
+
+## 3. Savdo kuni
+
+- Bugun olgan molingni **shu shaharda bugun sotolmaysan**. Fikringdan qaytsang, olgan narxingda qaytarasan.
+- Shahar buyurtma qilgan molini o'zi sotmaydi.
+- **Qo'l tashlash.** Shaharda bir marta, bitta mol uchun. Dallol qo'llaringizni silkitadi, savdogarning
+  yuziga qaraysan: qovog'i soliq (1–3%), oddiy (2–5%), xursand (3–7%). 2, 4 yoki 6% so'raysan. Ko'p
+  so'rasang, "yo'q" deydi. Ikki marta "yo'q" bo'lsa, gap tugadi.
+
+## 4. Buyurtma va va'da
+
+- Har shaharda o'rtacha 7 kunda bitta buyurtma chiqadi: **60% qimmat** oladi, 4–7 kun kutadi.
+- Boshida faqat o'zing turgan shaharnikini ko'rasan. Zumrad bilan tanishgach, hammasini.
+- **Va'da berish** (boshqa shahardan): yana +5% va savdogarlar obro'si +0,5. Bajarmasang −1.
+
+*Misol:* Xivada 8 ta ipak oddiy kuni 2 400, buyurtmada 4 040, va'da bilan 4 168 tanga.
+
+## 5. Xabarlar
+
+O'rtacha 3–4 kunda bitta chiqadi, bir vaqtda ko'pi bilan 4 ta. Karvonsaroyda 2 tasini, Zumrad bilan
+hammasini eshitasan. Xabar **doim rost**, lekin sen yetguncha tugashi mumkin. Shuning uchun eng foydali
+yo'l har safar boshqacha.
+
+<!-- xabarlar -->
+
+| Xabar | Yana qayerda | Ta'siri | Kun |
+|---|---|---|---|
+| Samarqandda katta to'y: gilam va ipak talash. | Buxoro, Xiva | gilam × 1,35, ipak × 1,3 | 8–12 |
+| Samarqandga elchilar keldi. Sovg'aga ipak va mo'yna qidirishyapti. | Buxoro | ipak × 1,4, mo'yna × 1,25 | 7–11 |
+| Siyobdagi qog'oz ustaxonasi yondi. Samarqandda qog'oz yo'q hisobi. | – | qog'oz × 1,7 | 9–14 |
+| Buxoroda yangi madrasa ochildi, talabalarga qog'oz kerak. | Xiva | qog'oz × 1,5 | 9–14 |
+| Tuz karvoni kelmadi. Samarqandda tuz ikki baravar qimmat. | Buxoro | tuz × 1,9 | 8–12 |
+| Ko'lda tuz ko'p chiqdi. Xivada tuz suvtekin. | – | tuz × 0,55 | 8–12 |
+| Samarqandga shimol savdogarlari keldi, mo'yna so'rab yurishibdi. | Buxoro | mo'yna × 1,4 | 7–11 |
+| Ovchilar mo'ynani ko'p olib keldi. Xivada narxi tushdi. | – | mo'yna × 0,65 | 7–11 |
+| Xitoydan katta ipak karvoni keldi. Samarqandda ipak arzon. | – | ipak × 0,65 | 7–11 |
+| Gilamdo'zlar tayyor ishini chiqardi. Buxoroda gilam arzon. | – | gilam × 0,65 | 7–11 |
+| Samarqand bozorida yong'in bo'ldi, do'konlar gilam va qog'ozsiz qoldi. | Buxoro, Xiva | gilam × 1,5, qog'oz × 1,3 | 8–12 |
+| Samarqandda katta sayil: hamma narsa tez sotilyapti. | Buxoro, Xiva | hamma mol × 1,15 | 5–8 |
+| Qizilqumda yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti. | Qarnob cho'li | xavf +14 | 8–12 |
+| Hokim Qizilqumga otliq chiqardi. Qaroqchilar jimib qoldi. | Qarnob cho'li | xavf −22 | 8–12 |
+| Shoh yo'lida tamg'achi almashdi: soliq ikki baravar. | Daryo yo'li | tamg'a × 2 | 8–12 |
+| Amudaryo toshdi. Kemalar sekin, Daryo yo'li ikki kunga cho'zildi. | – | yo'l +2 kun | 8–12 |
+
+<!-- /xabarlar -->
+
+## 6. Yo'l bo'yidagi savdo
+
+Dabusiya, Karmana, Amul va Hazorasp vaqti-vaqti bilan ozgina mol so'raydi va o'rtacha narxdan **35%
+qimmat** oladi. Bu faqat uzoq, xavfsiz yo'llarda bor: ular sekin, lekin yo'l-yo'lakay savdo bo'ladi.
+
+## 7. Kira yuk
+
+Begona odam yukini haq evaziga tashish. **Pul kerak emas**, faqat bo'sh joy.
+
+- Haqi: og'irlik × kun. 20 og'irlikni Buxoroga eltish 100 tanga. Shoshilinch bo'lsa 1,5 baravar.
+- Yo'lda qancha qismi talansa, haqi shuncha kamayadi. Yarmi yo'qolsa yoki kechiksang, haq yo'q, obro' −0,5.
+
+## 8. Nasiya
+
+Savdogarlar obro'si +1 da 300, +2 da 800, +3 da 2 000 tangagacha mol olasan. Narxi 10% qimmat, muddati
+12 kun. Kechiksang, birinchi kirgan shahringda puli olib qo'yiladi va obro' −1.
+
+## 9. Xarajatlar
+
+| Nima | Qancha |
+|---|---|
+| Yem | Har tuyaga kuniga 3 |
+| Qo'riqchi | Yollash 40, kuniga 3 |
+| Mesh | 30, bir marta |
+| Tamg'a | Yuk qiymatining 3%. Qog'ozi 10 kun, ko'rsatilgan yukkagina o'tadi |
+| Postni aylanib o'tish | 35% ushlaydi: jarima 10%, hokimlar obro'si −1 |
+| Kema (Amul) | 60 |
+
+Pul yetmasa, qo'riqchilar ketadi. Yemga ham yetmasa, karvon 30% sekin yuradi.
+
+## 10. Suv
+
+- Boshida 3 kunlik. Har mesh +1 kun, ko'pi bilan 5 ta. Cho'lda kuniga 1 kunlik ketadi.
+- Quduq, daryo va shaharda to'ladi. Eski sardobada ta'mirgacha faqat 1 kunlik suv bor.
+- Suv tugasa: karvon 40% sekin yuradi, har kuni 1 qo'riqchi ketadi.
+- Qizilqum 4 kun: sardoba bilan zo'rg'a yetadi. Bitta bo'ron chiqsa, meshsiz yetmaydi.
+
+## 11. Xavf
+
+`xavf = hudud xavfi × (0,2 + 1,3 × yuk / (yuk + 1500)) × (1 − 0,7 × qo'riqchi / (qo'riqchi + 4))`
+
+Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DUNYO.md` da. Bo'sh karvon hech kimga kerak emas, boy karvon chaqiradi.
+
+| Yuk, tanga | Qo'riqchi | Shoh yo'li | Qarnob | Qizilqum |
+|---|---|---|---|---|
+| 0 | 0 | 3% | 10% | 12% |
+| 1 000 | 0 | 7% | 36% | 45% |
+| 1 000 | 5 | 4% | 22% | 27% |
+| 3 000 | 5 | 7% | 33% | 40% |
+| 8 000 | 10 | 6% | 32% | 40% |
+
+- Bir hujumdan keyin **4 kun tinch**. Bir kunda hujum ham, voqea ham bo'lmaydi.
+- Foizni jo'nashdan oldin ko'rasan va u aynan shu foiz.
+
+## 12. Qaroqchi bilan uchrashuv
+
+**1-qadam. Ufqda chang.** 10 soniya bor (Oyto'ldi bilan 30).
+- *Saf tortish:* yutish ehtimoli +10%.
+- *Aylanib o'tish:* 25% (Oyto'ldi bilan 45%), yarim kun ketadi. Tutilsang, saf tortishga ulgurmaysan.
+
+**2-qadam. Yuzma-yuz.**
+- *To'lash:* yuk qiymatining `50% − 35% × yutish ehtimoli`. Kuchli karvondan kam so'rashadi.
+- *Gaplashish:* qaroqchilar obro'si +1 da 50% ehtimol bilan, +2 da doim to'lov yarmiga tushadi.
+- *Qochish:* arzon va og'ir mol tashlanadi, karvon yarim bo'shaydi. 4 tuya bilan 50%, 12 tuya bilan 30%.
+- *Jang:* `yutish = q^1,3 / (q^1,3 + t^1,3)`, q = qo'riqchi + 0,3, t = to'da. Bahrom bilan +10%.
+
+| Qo'riqchi | 3 qaroqchi | 5 | 7 | 10 |
+|---|---|---|---|---|
+| 0 | 5% | 3% | 2% | 1% |
+| 3 | 53% | 37% | 27% | 19% |
+| 5 | 68% | 52% | 41% | 30% |
+| 8 | 79% | 66% | 56% | 44% |
+| 12 | 86% | 76% | 68% | 57% |
+
+**3-qadam. Oqibat.**
+- *Yutsang:* har qaroqchi uchun 25 tanga. 30% ehtimol bilan bitta qo'riqchi yaralanadi.
+- *Yutqazsang:* yukning 40% i, qo'riqchilarning 30% i, 50% ehtimol bilan bitta tuya ketadi.
+- **Alam:** ketma-ket har yutqazishdan keyin yutish ehtimoli +15%. Omadsizlik cheksiz davom etmaydi.
+
+## 13. Yo'l voqealari
+
+Xavfli yerda har kuni 20% ehtimol, bo'ron alohida. Avval ko'rilmagani chiqadi, bittasi 10 kun ichida
+qaytmaydi. Hammasi `VOQEALAR.md` da.
+
+## 14. Obro'
+
+To'rt guruh, −3 dan +3 gacha, boshida 0. Ekranda so'z bilan: −2 dan past *dushman*, −1…0 *begona*,
++1 *tanish*, +2 va yuqori *do'st*.
+
+| Guruh | +1 | +2 | +3 | −2 va past |
+|---|---|---|---|---|
+| **Savdogarlar** | Nasiya 300, kafolat (2.6) | Nasiya 800, buyurtma +10% | Nasiya 2 000 | Olish 5% qimmat |
+| **Ko'chmanchilar** | Quduqlar xaritada | Suv 1 kun ko'p yetadi | Cho'lda xavf 20% kam | Ovul suv bermaydi |
+| **Hokimlar** | Tamg'a 2% | Tamg'a qog'ozi 20 kun | Shoh va Daryo yo'lida xavf yarmi | Tamg'a 4% |
+| **Qaroqchilar** | Gaplashsa bo'ladi | Doim yarim to'lov | Qarnobda xavf yarmi | To'da 2 kishiga ko'p |
+
+## 15. Ko'nikmalar
+
+Tajriba = savdodan qilgan **foydang**. 400, 1 200, 2 800, 5 500, 9 500, 15 000 … tangada bitta ochko.
+To'rt yo'l, har birida 3 daraja. Birinchi versiyada 6–7 ochko yig'iladi, ya'ni hammasiga yetmaydi.
+
+| Ko'nikma | Har daraja nima beradi |
+|---|---|
+| **Muzokara** | Qo'l tashlashda +1%, tamg'a −0,7%, to'lov −6%, buyurtma +4% |
+| **Iztoparlik** | Hujum xavfi −12%, aylanib o'tish va postdan yashirinish +10% |
+| **Tungi yurish** | Og'ir yuk sekinlashtirishi −8% |
+| **Tuya parvarishi** | Har tuyaga +1 joy, yem −10% |
+
+## 16. Hech kim qotib qolmaydi
+
+Pul va yuk 250 tangadan kam qolsa, o'yin uch yo'lni eslatadi: **kira yuk**, **tuya sotish**,
+**karvonsaroyda ishlash** (5 kun, 150 tanga). Pul yetmagan to'lov mol bilan olinadi. O'yin "yutqazding" demaydi.
+
+## 17. Halollik
+
+- Ekrandagi foiz va aslidagi foiz bir xil. Yashirin aldash yo'q.
+- O'yin istalgan joyda saqlanadi, qayta ochilganda xuddi shu joydan davom etadi.
+- Pul tikiladigan o'yin yo'q: u yosh toifasini 13+ ga olib chiqishi mumkin.

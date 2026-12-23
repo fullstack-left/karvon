@@ -1,0 +1,98 @@
+{
+  "toy": {
+    "text": "{shahar}da katta to'y: gilam va ipak talash.",
+    "cities": ["samarqand", "buxoro", "xiva"],
+    "goods": {"gilam": 1.35, "ipak": 1.3},
+    "days": [8, 12]
+  },
+  "elchi": {
+    "text": "{shahar}ga elchilar keldi. Sovg'aga ipak va mo'yna qidirishyapti.",
+    "cities": ["samarqand", "buxoro"],
+    "goods": {"ipak": 1.4, "moyna": 1.25},
+    "days": [7, 11]
+  },
+  "ustaxona": {
+    "text": "Siyobdagi qog'oz ustaxonasi yondi. {shahar}da qog'oz yo'q hisobi.",
+    "cities": ["samarqand"],
+    "goods": {"qogoz": 1.7},
+    "days": [9, 14]
+  },
+  "madrasa": {
+    "text": "{shahar}da yangi madrasa ochildi, talabalarga qog'oz kerak.",
+    "cities": ["buxoro", "xiva"],
+    "goods": {"qogoz": 1.5},
+    "days": [9, 14]
+  },
+  "tuz_kam": {
+    "text": "Tuz karvoni kelmadi. {shahar}da tuz ikki baravar qimmat.",
+    "cities": ["samarqand", "buxoro"],
+    "goods": {"tuz": 1.9},
+    "days": [8, 12]
+  },
+  "tuz_kop": {
+    "text": "Ko'lda tuz ko'p chiqdi. {shahar}da tuz suvtekin.",
+    "cities": ["xiva"],
+    "goods": {"tuz": 0.55},
+    "days": [8, 12]
+  },
+  "shimol": {
+    "text": "{shahar}ga shimol savdogarlari keldi, mo'yna so'rab yurishibdi.",
+    "cities": ["samarqand", "buxoro"],
+    "goods": {"moyna": 1.4},
+    "days": [7, 11]
+  },
+  "ovchilar": {
+    "text": "Ovchilar mo'ynani ko'p olib keldi. {shahar}da narxi tushdi.",
+    "cities": ["xiva"],
+    "goods": {"moyna": 0.65},
+    "days": [7, 11]
+  },
+  "ipak_kop": {
+    "text": "Xitoydan katta ipak karvoni keldi. {shahar}da ipak arzon.",
+    "cities": ["samarqand"],
+    "goods": {"ipak": 0.65},
+    "days": [7, 11]
+  },
+  "gilam_kop": {
+    "text": "Gilamdo'zlar tayyor ishini chiqardi. {shahar}da gilam arzon.",
+    "cities": ["buxoro"],
+    "goods": {"gilam": 0.65},
+    "days": [7, 11]
+  },
+  "yongin": {
+    "text": "{shahar} bozorida yong'in bo'ldi, do'konlar gilam va qog'ozsiz qoldi.",
+    "cities": ["samarqand", "buxoro", "xiva"],
+    "goods": {"gilam": 1.5, "qogoz": 1.3},
+    "days": [8, 12]
+  },
+  "sayil": {
+    "text": "{shahar}da katta sayil: hamma narsa tez sotilyapti.",
+    "cities": ["samarqand", "buxoro", "xiva"],
+    "goods": {"tuz": 1.15, "qogoz": 1.15, "gilam": 1.15, "moyna": 1.15, "ipak": 1.15},
+    "days": [5, 8]
+  },
+  "yangi_toda": {
+    "text": "{yol}da yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti.",
+    "zones": ["qarnob", "qizilqum"],
+    "danger": 14,
+    "days": [8, 12]
+  },
+  "otliqlar": {
+    "text": "Hokim {yol}ga otliq chiqardi. Qaroqchilar jimib qoldi.",
+    "zones": ["qarnob", "qizilqum"],
+    "danger": -22,
+    "days": [8, 12]
+  },
+  "tamgachi": {
+    "text": "{yol}da tamg'achi almashdi: soliq ikki baravar.",
+    "roads": ["shoh_yoli", "daryo_yoli"],
+    "tax": 2.0,
+    "days": [8, 12]
+  },
+  "toshqin": {
+    "text": "Amudaryo toshdi. Kemalar sekin, {yol} ikki kunga cho'zildi.",
+    "roads": ["daryo_yoli"],
+    "longer": 1200,
+    "days": [8, 12]
+  }
+}

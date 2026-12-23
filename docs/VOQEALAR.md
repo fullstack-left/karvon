@@ -1,40 +1,15 @@
 # Voqealar, qaroqchilar va yon topshiriqlar
 
-> **[1]** birinchi versiya, **[2]** ikkinchi, **[3]** uchinchi. Raqamlar tanga hisobida.
-
-## Qaroqchi bilan uchrashuv
-
-Har uchrashuv uch qadam, 20–60 soniya.
-
-1. **Ogohlantirish.** 200 metrda chang ko'rinadi, musiqa o'zgaradi, vaqt 1× ga tushadi. 10 soniya bor
-   (Oyto'ldi bilan 30). Shu vaqtda ot bilan qarab, sonini bilsa bo'ladi.
-2. **Tanlov.** Oynada: ularning soni, sening qo'riqchilaring, yutish foizi, so'ralgan pul.
-   - **To'lash** [1]: yuk qiymatining 30%, kamida 40. Pul yetmasa, mol bilan.
-   - **Jang** [1]: foiz bo'yicha hal bo'ladi, 10 soniyalik sahna.
-   - **Gaplashish** [1]: qaroqchilar obro'si +1 da 50% ehtimol bilan, +2 da doim to'lov yarmiga tushadi.
-   - **Qochish** [2]: yukning og'irini tashlab, 20 soniya tezlashasan.
-3. **Oqibat.**
-   - *Yutsang:* har qaroqchi uchun 25 tanga, 30% ehtimol bilan 1 qo'riqchi yarador.
-   - *Yutqazsang:* yukning 40% i va qo'riqchilarning 30% i ketadi, 50% ehtimol bilan 1 tuya. O'yin
-     tugamaydi, eng kami 2 tuya qoladi.
-
-Yutish foizi (`win_chance`). Bahrom bilan har biriga +10% qo'shiladi:
-
-| Qo'riqchi | 3 qaroqchi | 5 | 7 | 10 |
-|---|---|---|---|---|
-| 0 | 5% | 3% | 2% | 1% |
-| 3 | 53% | 37% | 27% | 19% |
-| 5 | 68% | 52% | 41% | 30% |
-| 8 | 79% | 66% | 56% | 44% |
-| 12 | 86% | 76% | 68% | 57% |
+> **[1]** birinchi versiya, **[2]** ikkinchi, **[3]** uchinchi. Uchrashuv, xavf va obro' qoidalari
+> [QOIDALAR.md](QOIDALAR.md) da. Matnlar `game/data/events.json` va `game/data/story.json` da.
 
 ## Yetti qaroqchi
 
 To'da boshliqlari laqabini Katta Ayiq yulduzlaridan olgan. Har birining o'z uslubi bor. Hammasini
 yengish yoki o'ziga og'dirish ixtiyoriy, lekin 5-bobda foydasi katta.
 
-Boshliq yo'lda bir marta chiqadi: Benetnash 1.4 da, Qora Bo'ri 2.4 da, Mizar Tuyamo'yindan birinchi
-o'tishda, qolganlari o'z bobida. Boshqa hujumlarda nomsiz to'da keladi (soni `DUNYO.md` da).
+Boshliq yo'lda **bir marta** chiqadi: Benetnash 1.4 dan keyin Qarnobda, Mizar Tuyamo'yindan birinchi
+o'tishda, Qora Bo'ri 2.4 da, qolganlari o'z bobida. Boshqa hujumlarda nomsiz to'da keladi.
 
 | Laqabi | Joyi | Kishi | Uslubi | Yutish yo'li | Versiya |
 |---|---|---|---|---|---|
@@ -49,46 +24,56 @@ o'tishda, qolganlari o'z bobida. Boshqa hujumlarda nomsiz to'da keladi (soni `DU
 **Mukofot** qarorgohda turadi: yulduz toshi va sandiq (kishi soni × 30 tanga). Boshliqni yengsang yoki u
 bilan kelishsang, seniki. Yashirincha olib qochsang ham bo'ladi, lekin qaroqchilar obro'si −1.
 
-## Obro' [1]
-
-To'rtta guruh, har biri −3 dan +3 gacha, boshida 0. O'yinchi raqamni emas, so'zni ko'radi: −2 va past
-*dushman*, −1 va 0 *begona*, +1 *tanish*, +2 va +3 *do'st*.
-
-| Guruh | +1 | +2 | +3 | −2 va past |
-|---|---|---|---|---|
-| **Savdogarlar** | Kafolat (2.6) | Buyurtma +10% | Qarzga mol (500 gacha) | Sotib olish 5% qimmat |
-| **Ko'chmanchilar** | Quduqlar xaritada | Bepul suv va tunash | 2 yo'lboshchi | Ovulga kiritmaydi |
-| **Hokimlar** | Tamg'a 2% | Post kutmaydi | Yo'lda patrul himoyasi | Har postda tekshiruv |
-| **Qaroqchilar** | 50% ga arzon to'lov | Doim yarim to'lov | Benetnash va Mizar tegmaydi | To'da 2 kishiga ko'p |
-
-**Obro' qayerdan keladi:**
+## Obro' qayerdan keladi
 
 | Guruh | Oshiradi | Tushiradi |
 |---|---|---|
-| **Savdogarlar** | 1.3, V02, Y4 [1], V20, 4.3 sud +2 [3] | 4.3 omborni ko'rsatish −2 [3] |
-| **Ko'chmanchilar** | 2.7, Y1, Y7 [1], V20 [3] | V02 va V20 da o'tib ketish −1 |
-| **Hokimlar** | 2.6 fosh qilish, Y6 [1], V16 [2] | 1.2 da ushlanish −1 [1], V16 kechiksa −1, 3.5 zindon −1 [2] |
-| **Qaroqchilar** | Boshliqni jangda yengish, har biridan bir marta [1], 3.5 zindon +2 [2] | Qarorgohdan o'g'irlash −1 [1] |
+| **Savdogarlar** | 1.3 (+1), Y4 (+1), har bajarilgan va'da (+0,5), V02, V04, V24, V25 | Buzilgan va'da (−1), kechikkan nasiya (−1), yetkazilmagan kira yuk (−0,5) |
+| **Ko'chmanchilar** | 2.7 (+1), Y1 (+1), Y7 (+1), V21, V22, V25 | V02 da o'tib ketish (−1), V22 da tuyani olib qolish |
+| **Hokimlar** | 2.6 da fosh qilish (+1), Y6 (+1), V16 [2] | Postdan yashirincha o'tishda ushlanish (−1), 3.5 zindon (−1) [2] |
+| **Qaroqchilar** | Har boshliqni jangda yengish (+1), 3.5 zindon (+2) [2] | Qarorgohdan o'g'irlash (−1) |
 
-## Yo'l voqealari
+## Yo'l voqealari [1]
 
-Har kuni 20% ehtimol, bir kunda bittadan ortiq emas, bittasi 10 kun ichida qaytarilmaydi. V01 bunga
-kirmaydi: u ob-havodan keladi (`DUNYO.md`).
+Bir to'liq o'yinda 12–15 tasi chiqadi, bo'rondan boshqasi deyarli takrorlanmaydi. Hech birida bitta
+tanlov doim eng yaxshi emas: qo'riqching, suving va yukingga qaraydi.
+
+<!-- voqealar -->
 
 | ID | Voqea | Qayerda | Tanlov va natija |
 |---|---|---|---|
-| V01 [1] | **Qum bo'roni** | Cho'l | *Kutish:* +1 kun, 1 kunlik suv. *Yurish:* 50% hech narsa, 50% yukning 10% i |
-| V02 [1] | **Suvsiz savdogar** | Cho'l | *1 kunlik suv berish:* savdogarlar +1, bitta buyurtmani aytadi. *O'tib ketish:* ko'chmanchilar −1 |
-| V03 [1] | **Quruq quduq** | Qizilqum | *1 kun qazish:* 60% suv to'ladi. *Ketish* |
-| V04 [1] | **Egasiz yuk** | Istalgan | *Olish:* 3–5 ta tuz yoki qog'oz, 30% pistirma (3 kishi). *Tegmaslik* |
-| V05 [1] | **Kasal tuya** | Istalgan | *1 kun dam:* tuzaladi. *Yurish:* 10% tuya ketadi (Xolmatsiz 40%) |
-| V06 [1] | **Tamg'a patruli** | Shoh va Daryo yo'li | Qog'oz bo'lsa o'tasan. Bo'lmasa 3%, bahslashsang 50% ga bepul yoki 6% |
-| V07 [1] | **Raqib karvon** | Yo'l | *100 tangaga poyga:* kim birinchi yetsa, 200 oladi. *Rad etish* |
-| V08 [1] | **Qo'riqchilar janjali** | Istalgan, 3+ qo'riqchi | *Har biriga 10 tanga* yoki 1 qo'riqchi ketadi |
-| V09 [1] | **Tungi olov** | Kechasi | *Yaqinlashish:* 65% savdogar, 1 mol 30% arzon; 35% 4 qaroqchi. *Aylanib o'tish* |
-| V10 [1] | **Sozanda** | Yo'l, ovul | *20 tangaga birga olish:* keyingi jangda +10%, kechasi kuy. *Yo'q* |
-| V11 [1] | **Yulduz uchdi** | Tun | Tilak: keyingi savdoda sotuv +3% |
-| V12 [1] | **Otaning tanishi** | Rabot | Rustam haqida bir hikoya, tekin tunash. Bir marta |
+| V01 | **Qum bo'roni** | Cho'l | *Tuyalarni cho'ktirib, kutamiz:* 1 kun ketadi. *Oqboshga ishonib, yuramiz:* 70%: hech narsa; 30%: yuk −10% |
+| V02 | **Suvsiz savdogar** | Qarnob cho'li, Qizilqum | *Suv beramiz:* −1 kunlik suv, savdogarlar +1, yangi xabar. *To'xtamay o'tamiz:* ko'chmanchilar −1 |
+| V03 | **Quruq quduq** | Qizilqum | *Bir kun qaziymiz:* 60%: 1 kun ketadi, suv to'ladi; 40%: 1 kun ketadi. *Vaqt yo'qotmaymiz:* hech narsa |
+| V04 | **Egasiz yuk** | Hamma yo'l | *Olamiz:* 65%: 2–4 tuz, 1–2 qog'oz; 35%: 4 qaroqchi. *Tegmaymiz:* 50%: savdogarlar +0,5; 50%: hech narsa |
+| V05 | **Kasal tuya** | Hamma yo'l | *Bir kun dam olamiz:* 1 kun ketadi. *Yukini bo'lib, yuramiz:* 65%: hech narsa; 35%: −1 tuya |
+| V06 | **Tamg'a patruli** | Shoh yo'li, Daryo yo'li | *To'laymiz:* tamg'a. *Bahslashamiz:* 50%: hech narsa; 50%: 2 baravar tamg'a |
+| V07 | **Raqib karvon** | Hamma yo'l | *Poyga!* 90%: +120 tanga; 10%: yarim kun ketadi. *Shoshmaymiz:* hech narsa |
+| V08 | **Qo'riqchilar janjali** | Hamma yo'l | *Har biriga 10 tanga beramiz:* har qo'riqchiga 10 tanga. *Aybdorni haydaymiz:* −1 qo'riqchi. *Bahrom gaplashsin:* 65%: hech narsa; 35%: −1 qo'riqchi |
+| V09 | **Tungi olov** | Hamma yo'l | *Yaqinlashamiz:* 65%: 3–6 ta mol 25% arzon; 35%: 4 qaroqchi. *Aylanib o'tamiz:* hech narsa |
+| V10 | **Sozanda** | Hamma yo'l | *Qo'shil:* −20 tanga, keyingi jangda +10%. *Joy yo'q:* hech narsa |
+| V11 | **Yulduz uchdi** | Hamma yo'l | *Savdom yurishsin:* keyingi savdoda +3%. *Yo'lim tinch bo'lsin:* 4 kun tinch. *Otam tirik bo'lsin:* +40 tajriba |
+| V12 | **Otaning tanishi** | Shoh yo'li, Daryo yo'li | *Karvonga nima bo'lgan?* +50 tajriba. *Nega yashirinib yuribsiz?* +50 tajriba. *Otam qanday odam edi?* +50 tajriba |
+| V21 | **Ko'chayotgan ovul** | Qarnob cho'li, Qizilqum | *Mehmon bo'lamiz:* yarim kun ketadi, suv to'ladi, ko'chmanchilar +0,5, yangi xabar. *Arzon mesh olamiz (15 tanga):* −15 tanga, +1 mesh, +1 kunlik suv. *Salom berib o'tamiz:* hech narsa |
+| V22 | **Adashgan tuya** | Hamma yo'l | *Egasini topamiz:* yarim kun ketadi, +40 tanga, ko'chmanchilar +1. *Karvonda qolsin:* 50%: +1 tuya; 50%: ko'chmanchilar −1 |
+| V23 | **Yo'lovchi** | Hamma yo'l | *Joy beramiz:* 80%: +60 tanga; 20%: 4 qaroqchi. *Joy yo'q:* hech narsa |
+| V24 | **Singan arava** | Hamma yo'l | *Yordam beramiz:* yarim kun ketadi, savdogarlar +0,5, 1 ta mol. *Molini arzonga olamiz:* 4–6 ta mol 30% arzon, savdogarlar −0,5. *O'tib ketamiz:* hech narsa |
+| V25 | **Tor yo'l** | Hamma yo'l | *Avval dori o'tsin:* savdogarlar +0,5, ko'chmanchilar +0,5. *Avval to'y o'tsin:* +80 tanga, ko'chmanchilar −0,5. *Aralashmaymiz:* yarim kun ketadi |
+| V26 | **Karvondagi o'g'ri** | Hamma yo'l | *Etigi loy bo'lgani:* +30 tanga, keyingi jangda +5%. *Qo'li yog' bo'lgani:* −1 qo'riqchi. *Ko'zi uyquli bo'lgani:* −1 qo'riqchi |
+| V27 | **Achchiq quduq** | Qarnob cho'li, Qizilqum | *Shundoq ichamiz:* 50%: +2 kunlik suv; 50%: +2 kunlik suv, 1 kun ketadi. *Qaynatib olamiz:* yarim kun ketadi, +2 kunlik suv. *Tegmaymiz:* hech narsa |
+| V28 | **Qumdagi ko'za** | Hamma yo'l | *Qaziymiz:* 55%: yarim kun ketadi, +70–130 tanga; 45%: yarim kun ketadi. *Qoldiramiz:* hech narsa |
+| V29 | **Bo'rilar** | Hamma yo'l | *Katta olov yoqamiz (10 tanga):* 80%: −10 tanga; 20%: −10 tanga, 3 qaroqchi. *Qo'riqchilar navbat tursin:* 90%: hech narsa; 10%: yuk −5%. *Uxlayveramiz:* 60%: hech narsa; 40%: yuk −6% |
+| V30 | **Topishmoqchi chol** | Hamma yo'l | 5 ta topishmoqdan biri, 3 javob. *To'g'ri:* +60 tajriba, yangi xabar. *Xato:* −5 tanga |
+
+<!-- /voqealar -->
+
+Ko'nikma va hamrohlar foizni o'zgartiradi: Bahrom janjalda, Oyto'ldi olovda, iztoparlik tuzoqda, muzokara
+patrulda yordam beradi. V07 poygada yuk qancha og'ir bo'lsa, yutish shuncha qiyin.
+
+## Keyingi versiyalar voqealari
+
+| ID | Voqea | Qayerda | Tanlov va natija |
+|---|---|---|---|
 | V13 [2] | **Sarob** | Qizilqum, kunduz | *Borish:* yarim kun yo'qoladi, 20% haqiqiy quduq. *Ishonmaslik* |
 | V14 [2] | **Izlar** | Cho'l, Oyto'ldi bilan | *Quvish:* 60% kichik lager, 100–250 tanga; 40% pistirma |
 | V15 [2] | **Kema navbati** | Kechuv | *1 kun kutish*, *navbatsiz: yana 60 tanga* yoki *suzish:* 30% yukning 20% i ho'l bo'ladi |
@@ -102,13 +87,13 @@ kirmaydi: u ob-havodan keladi (`DUNYO.md`).
 
 | ID | Nomi | Kim, qayerda | Qadamlar | Mukofot |
 |---|---|---|---|---|
-| Y1 [1] | **Uch qo'y** | Qarnob ovuli | Cho'ldan 3 ta qo'yni topib, haydab kelish (3 daqiqa) | **To'rtko'z** (cho'l iti): 150 m ichidagi topilmani hurib ko'rsatadi. Ko'chmanchi +1 |
+| Y1 [1] | **Uch qo'y** | Qarnob ovuli | Cho'ldan 3 ta qo'yni topib, haydab kelish | **To'rtko'z** (cho'l iti): 150 m ichidagi topilmani hurib ko'rsatadi. Ko'chmanchi +1 |
 | Y2 [1] | **Minoradagi chol** | Vobkent | Minoraga chiqib, chol aytgan 3 joyni xaritadan ko'rsatish | 120 tanga, 3 joy ochiladi |
 | Y3 [1] | **Ming ot** | Hazorasp | Afsonadagi oq otning izini kechasi 3 marta ko'rish, qo'lga o'rgatish | Oq ot: 10 o'rniga 13 m/s |
-| Y4 [1] | **Hayvak qudug'i** | Xiva | Xivaning eski qudug'idan suvni Buxorodagi kasalga 5 kunda yetkazish | 200 tanga, savdogar +1 |
-| Y5 [1] | **Polvonlar** | Karmana, keyin Xiva | Bahrom 2 kurash tushadi, o'yinchi vaqtida tugma bosadi | Bahrom bonusi +10% dan +15% ga |
-| Y6 [1] | **Tuz karvoni** | Xiva | 9 kun ichida Samarqandga 30 ta tuz (kamida 7 tuya kerak) | Tuz narxi ustiga 350 tanga, hokimlar +1 |
-| Y7 [1] | **Eski sardoba** | Eski sardoba | 300 tanga va Buxorodan g'isht yetkazish (karvonda 20 og'irlik joy) | Doimiy suv, Qizilqum xavfi 62 dan 55 ga, ko'chmanchi +1 |
+| Y4 [1] | **Hayvak qudug'i** | Xiva | Eski quduq suvini Buxorodagi kasalga 5 kunda yetkazish | 200 tanga, savdogar +1 |
+| Y5, Y5b [1] | **Polvonlar** | Karmana, keyin Xiva | Bahrom 2 kurash tushadi, o'yinchi vaqtida tugma bosadi | Bahrom bonusi +10% dan +15% ga |
+| Y6 [1] | **Tuz karvoni** | Xiva | 9 kun ichida Samarqandda 30 ta tuz sotish (kamida 7 tuya kerak) | Tuz narxi ustiga 350 tanga, hokimlar +1 |
+| Y7 [1] | **Eski sardoba ta'miri** | Eski sardoba | Ustalarga 300 tanga va 1 kun | Doimiy suv, Qizilqum xavfi 62 dan 55 ga, ko'chmanchi +1 |
 | Y8 [2] | **Qog'oz siri** | Samarqand, Siyob | Usta uchun tut po'stlog'ini topish, shogirdini qidirish | Qog'oz 5% arzon |
 | Y9 [2] | **Zumradning qarzi** | Buxoro | Uch shaharda uch kishidan qarz undirish: pul, gap yoki kechirish | Buyurtmalar muddati +1 kun |
 | Y10 [2] | **Oyto'ldining akasi** | Oq tepa | Aliot to'dasidan akasini qaytarish | Ogohlantirish 45 soniya |
@@ -117,6 +102,5 @@ kirmaydi: u ob-havodan keladi (`DUNYO.md`).
 
 ## Mukofotlar me'yori
 
-Topshiriq va topilmadan keladigan pul savdo foydasining **30% idan oshmasin**, aks holda savdo keraksiz
-bo'lib qoladi. 1-versiyada hammasi yig'ilsa, taxminan 3 300 tanga chiqadi, savdodan esa kamida 11 000
-kerak: 30%. Yangi mukofot qo'shilsa, shu hisob yangilanadi.
+Topshiriq, voqea va jangdan keladigan pul hamma daromadning **30% idan oshmasin**, aks holda savdo
+keraksiz bo'lib qoladi. Hozir 4%. Yo'l bo'yidagi topilmalar bilan ham 10% atrofida bo'ladi.

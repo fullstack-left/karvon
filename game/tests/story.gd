@@ -1,0 +1,190 @@
+extends SceneTree
+## Bots play the first version from the first cargo to the caravanserai with
+## every choice there is, and check that nobody ever gets stuck:
+##   godot --headless --path game -s tests/story.gd
+
+const PLACES_ON_ROADS := { # quest -> road that passes it
+	"1.5": "shoh_yoli", "2.5": "qizilqum", "2.7": "qizilqum", "2.8": "qizilqum",
+}
+const RESERVE := {"1.7": 400, "S1": 700, "S2": 900, "2.9": 0} # money left to trade with
+
+var world := Karvon.load_world()
+var failed := false
+var gaps: Array[int] = []
+var ends := {}
+
+
+func _init() -> void:
+	var one: Array[int] = []
+	var two: Array[int] = []
+	var days: Array[int] = []
+	var gifts := 0.0
+	var runs := 0
+	var slow: Array[int] = []
+	for style: String in ["aqlli", "ehtiyotkor", "yangi"]:
+		for cloth: String in ["rad", "rozi"]:
+			for shokir: String in ["jarima", "kafolat", "ombor"]:
+				for wolf: String in ["sora", "jang"]:
+					for child: String in ["topdi", "kech"]:
+						for explorer: bool in [false, true]:
+							var plan := {"1.6": cloth, "2.6": shokir, "2.4": wolf, "2.7": child}
+							var k := _play(style, plan, explorer, runs)
+							runs += 1
+							if not Story.is_done(k, "2.9"):
+								_expect(false, "hikoya tugamadi: %s %s, kundalik: %s, pul %d, kun %d" % [style, plan, Story.journal(k), k.money, k.day])
+								continue
+							one.append(k.log.chapter1)
+							two.append(k.log.trips - k.log.chapter1)
+							days.append(k.day)
+							gifts += float(k.log.gifts) / (k.log.gifts + k.xp) / 144.0
+							if style == "yangi":
+								slow.append(k.log.trips)
+	for list: Array[int] in [one, two, days, gaps, slow]:
+		list.sort()
+	print("%d o'yin: 1-bob %s safar, 2-bob %s safar, jami %s kun, hikoyasiz ketma-ket safar %s, sovg'a ulushi %d%%, yangi o'yinchi %s safar" % [
+			runs, _spread(one), _spread(two), _spread(days), _spread(gaps), gifts * 100, _spread(slow)])
+	_expect(_middle(one) >= 4 and _middle(one) <= 6, "1-bob 4–6 safar bo'lishi kerak")
+	_expect(_middle(two) >= 8 and _middle(two) <= 14, "2-bob 8–14 safar bo'lishi kerak")
+	_expect(_middle(gaps) <= 3, "hikoya uch safardan ortiq jim turmasligi kerak")
+	_expect(slow[slow.size() * 9 / 10] <= 30, "yangi o'yinchi uchun juda uzoq")
+	_expect(gifts <= 0.3, "sovg'alar savdodan muhim bo'lib ketdi")
+	for id: String in world.story.quests:
+		for e: String in world.story.quests[id].ends:
+			var spec: Dictionary = world.story.quests[id].ends[e]
+			if not spec.has("p") and not spec.has("fight"):
+				_expect(ends.has(id + " " + e), "hech kim bormagan yo'l: %s %s" % [id, e])
+	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
+	quit(1 if failed else 0)
+
+
+func _play(style: String, plan: Dictionary, explorer: bool, seed_value: int) -> Karvon:
+	var k := Karvon.new(world, seed_value + 1, true)
+	var bot := Bot.new(k, style, seed_value)
+	bot.skill_order = [["iztoparlik", "parvarish"], ["muzokara", "parvarish"], ["tungi_yurish", "muzokara"], []][seed_value % 4]
+	var last := 0 # trips when the story moved last
+	var done := 0
+	while k.day < 400 and not Story.is_done(k, "2.9"):
+		_scenes(k, k.city, plan, explorer)
+		bot.keep = {"tuz": 30} if k.quests.get("Y6", {}).get("done") == false and k.city != "samarqand" else {}
+		bot.sell_all()
+		_scenes(k, k.city, plan, explorer)
+		if not bot.keep.is_empty() and k.city == "xiva":
+			while k.capacity() < 70 and k.money > 900 and k.buy_camel():
+				pass
+			if Market.buy(k, "tuz", 30) == 30: # nothing else on board, or the salt is late
+				bot.travel_light("qizilqum")
+				continue
+		if bot.keep.get("tuz", 0) <= k.cargo.tuz and not bot.keep.is_empty() and k.city == "buxoro":
+			bot.travel_light("qum_yoli")
+			continue
+		var now := _main_done(k)
+		if now > done:
+			gaps.append(k.log.trips - last)
+			last = k.log.trips
+			done = now
+		if Story.is_done(k, "2.9"):
+			break
+		var road := _next_road(k)
+		var through := _through(k, road, explorer)
+		if k.quests.get("1.1", {}).get("done") == false:
+			Market.buy(k, "qogoz", 15)
+		if k.quests.get("1.3", {}).get("done") == false and k.city == "buxoro":
+			Market.buy(k, "gilam", 5)
+		var options := Road.options(k)
+		if road != "":
+			options = [road]
+		elif style == "ehtiyotkor":
+			var quiet := options.filter(func(r: String) -> bool: return world.map.roads[r].has("post"))
+			options = quiet if not quiet.is_empty() else options
+		if not bot.set_off(options, through):
+			k.work()
+			continue
+		bot.travel(func(out: Dictionary) -> void:
+			for place: String in out.places + [out.get("zone", "")]:
+				_scenes(k, place, plan, explorer))
+		if Story.is_done(k, "1.7") and not k.log.has("chapter1"):
+			k.log.chapter1 = k.log.trips
+	if Story.is_done(k, "1.7") and not k.log.has("chapter1"):
+		k.log.chapter1 = k.log.trips
+	for id: String in k.quests:
+		if k.quests[id].done:
+			ends[id + " " + k.quests[id].end] = true
+	return k
+
+
+## Plays every scene that can begin here.
+func _scenes(k: Karvon, place: String, plan: Dictionary, explorer: bool) -> void:
+	if place == "" or (k.state != Karvon.State.TOWN and k.state != Karvon.State.ROAD and k.state != Karvon.State.WARNING and k.state != Karvon.State.EVENT):
+		return
+	for id: String in Story.open(k, place):
+		var q: Dictionary = world.story.quests[id]
+		if not q.get("main") and id != "2.4" and id != "1.2" and id != "2.3" and not explorer:
+			continue
+		var price: int = int(q.get("need", {}).get("money", k.flags.qarz if id == "1.7" else 0))
+		if price > 0 and k.money < price + RESERVE.get(id, 300):
+			continue
+		Story.start(k, id)
+		var open := Story.endings(k, id)
+		if open.is_empty():
+			continue
+		var end: String = plan.get(id, open[0])
+		if id == "1.2" and explorer:
+			end = "aylanish"
+		Story.finish(k, id, end if end in open else open[0])
+		if id == "1.7":
+			k.log.chapter1 = k.log.trips
+
+
+func _main_done(k: Karvon) -> int:
+	return k.quests.keys().filter(func(id: String) -> bool:
+		return k.quests[id].done and (world.story.quests[id].get("main", false) or id == "2.4")).size()
+
+
+## Where the story leads next, "" if it only waits for money.
+func _next_road(k: Karvon) -> String:
+	if k.quests.get("1.1", {}).get("done") == false:
+		return "shoh_yoli" if k.city == "samarqand" else ""
+	if k.quests.get("1.3", {}).get("done") == false:
+		return "qum_yoli"
+	if k.quests.get("Y6", {}).get("done") == false and k.cargo.tuz >= 30:
+		return "qizilqum" if k.city == "xiva" else "qum_yoli"
+	for id: String in ["1.5", "2.5", "2.7", "2.8"]:
+		if Story.is_done(k, id):
+			continue
+		var need: Dictionary = world.story.quests[id].need
+		var ready := Effects.fits(k, need)
+		if ready:
+			var road: String = PLACES_ON_ROADS[id]
+			if road in Road.options(k):
+				return road
+			return "qum_yoli" if k.city == "samarqand" else ""
+	return ""
+
+
+func _through(k: Karvon, road: String, explorer: bool) -> Array:
+	var list := []
+	if road == "qizilqum":
+		if Effects.fits(k, world.story.quests["2.7"].need) and not Story.is_done(k, "2.7"):
+			list.append("oq_tepa")
+		if k.clues.size() >= 2 and not Story.is_done(k, "2.8"):
+			list.append("qirq_tuya")
+	elif road == "qum_yoli" and explorer:
+		if not k.quests.has("Y1") and k.city == "samarqand":
+			list.append("qarnob_ovuli")
+		if Effects.fits(k, world.story.quests["J1"].need) and not k.quests.has("J1"):
+			list.append("benetnash_jari")
+	return list
+
+
+func _spread(list: Array[int]) -> String:
+	return "%d (%d–%d)" % [_middle(list), list[list.size() / 10], list[list.size() * 9 / 10]] if not list.is_empty() else "-"
+
+
+func _middle(list: Array[int]) -> int:
+	return list[list.size() / 2] if not list.is_empty() else 0
+
+
+func _expect(ok: bool, text: String) -> void:
+	if not ok:
+		failed = true
+		print("XATO: ", text)

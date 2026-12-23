@@ -20,11 +20,15 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
 - [x] 1.1 Savdo, yo'l, xavf, buyurtma qoidalari (`karvon.gd`, `world.json`)
 - [x] 1.2 Botlar bilan balans (`bots.gd`)
 - [x] 1.3 Dizayn, ssenariy, dunyo va voqealar hujjatlari
+- [x] 1.4 O'xshash o'yinlar va GitHub manbalarini o'rganish (`TADQIQOT.md`)
+- [x] 1.5 Pul va savdo tizimi: xabar, buyurtma, qo'l tashlash, kira yuk, nasiya, ko'nikma
+- [x] 1.6 Yo'l mantig'i: kunma-kun yurish, suv, obro', uchrashuv, 22 voqea, saqlash
+- [x] 1.7 Muqaddimadan keyingi 1–2-bob va yon topshiriqlar mantig'i, botlar bilan oxirigacha
 
 ## 2-bosqich. Birinchi ochiq hudud
 
 **Natija:** Zarafshon vohasida karvon bilan erkin yurasan. Bozor va hikoya hali yo'q.
-**Kerakli hujjat:** `DUNYO.md`.
+**Kerakli hujjat:** `DUNYO.md`. Qoida yozilmaydi: hammasi `game/src/core/` da tayyor, sahna shuni chaqiradi.
 
 - [ ] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
       Android APK yig'adi. *Tayyor:* havola yoki APK telefonda ochiladi, ekranda FPS ko'rinadi.
@@ -40,8 +44,7 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
       haqiqiy joyida, qum bo'roni. *Tayyor:* tunda shimolni yulduzdan topsa bo'ladi.
 - [ ] **2.7 Joylar** (Opus). 1-hududning 13 joyi: Samarqand va Buxoro darvozasi, Raboti Malik, Vobkent
       minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi.
-- [ ] **2.8 Qoidalarni ulash** (Opus). Kun, xavf, `kunlik` tekshiruv, qaroqchi uchrashuvi (to'lash yoki
-      jang oynasi). *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
+- [ ] **2.8 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi. *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
 - [ ] **2.9 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
       *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
 - [ ] **2.10 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
@@ -53,19 +56,21 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
 ## 3-bosqich. Birinchi to'liq versiya
 
 **Natija:** muqaddima, 1-bob va 2-bob boshidan oxirigacha o'ynaladi.
-**Kerakli hujjat:** `SSENARIY.md`, `VOQEALAR.md`.
+**Kerakli hujjat:** `SSENARIY.md`, `QOIDALAR.md`. Mantiq va matnlar tayyor, bu yerda oyna va sahnalar quriladi.
 
-- [ ] **3.1 Bozor oynasi** (Sonnet). Olish, sotish, buyurtmalar, tuya, qo'riqchi, mesh.
+- [ ] **3.1 Bozor oynasi** (Sonnet). Olish, sotish, foyda, narx sababi, buyurtma, kira yuk, nasiya, tuya,
+      qo'riqchi, mesh.
       *Tayyor:* 15 ta qog'ozni olish yoki sotish 3 ta bosishdan oshmaydi.
 - [ ] **3.2 Xarita** (Sonnet). Kashf qilish, yo'l tanlash, kun, xarajat, xavf foizi, avto-yo'l.
       *Tayyor:* joylar `DUNYO.md` koordinatasida, avto-yo'l botlar bilan bir xil natija beradi.
-- [ ] **3.3 Saqlash** (Opus). Har shahar va tunashda o'zi saqlaydi. *Tayyor:* ilova o'chirilib qayta
+- [ ] **3.3 Saqlash** (Sonnet). `Karvon.to_save` ni faylga yozish: har shahar va tunashda o'zi. *Tayyor:* ilova o'chirilib qayta
       ochilsa, hammasi joyida.
-- [ ] **3.4 Suv, kema puli va obro'** (Opus). Qoidalar `karvon.gd` ga, botlar yangilanadi.
-      *Tayyor:* "XATO" yo'q, ehtiyotkor va aqlli bot 90% dan ko'p yutadi.
-- [ ] **3.5 Topshiriq va suhbat tizimi** (Opus). `SSENARIY.md` dagi "Topshiriqlar tartibi" jadvali
-      `quests.json` ga o'tadi, matn ham o'sha yerda. *Tayyor:* bot har tanlov bilan oxirigacha boradi.
-- [ ] **3.6 Voqealar tizimi** (Opus). V01–V12 `events.json` da. *Tayyor:* botlar har voqeani sinaydi.
+- [ ] **3.4 Qo'l tashlash sahnasi** (Opus). Dallol, uch xil yuz, uch tugma. *Tayyor:* 10 soniyadan
+      oshmaydi, yuzdan kayfiyat bilinadi.
+- [ ] **3.5 Suhbat va kundalik** (Sonnet). `Story.journal`, `Story.endings` va gaplar oynasi, obro' va
+      ko'nikma sahifasi. *Tayyor:* kundalik doim keyingi qadamni ko'rsatadi.
+- [ ] **3.6 Voqea oynasi** (Sonnet). `Events.text` va `Events.choices`. *Tayyor:* 22 voqeaning hammasi
+      telefonda ochilib, tanlanadi.
 - [ ] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa jadvali soniyasigacha.
       *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi.
 - [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
@@ -106,5 +111,5 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
 1. Bitta suhbat, bitta vazifa. Tugagach yangi suhbat.
 2. Kod to'g'ridan-to'g'ri GitHub'ga yoziladi, chatga ko'chirilmaydi.
 3. Xato va fikrlar 5–10 tasi bitta xabarda, skrinshot bilan.
-4. Raqam o'zgarsa, avval botlar, keyin telefon.
+4. Raqam o'zgarsa, avval `scripts/test.sh`, keyin telefon.
 5. Tayyor tekin model va ovoz bo'lsa, shuni olamiz. Litsenziyasi `LITSENZIYA.md` ga yoziladi.
