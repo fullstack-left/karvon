@@ -95,14 +95,16 @@ static func next_day(k: Karvon) -> Dictionary:
 
 ## One day anywhere on the open map, for a caravan that leaves the roads. The
 ## 3D world moves it and tells which places it passed; `pace` in the answer
-## says how much slower hunger and thirst make it tomorrow.
-static func day_at(k: Karvon, pos: Vector2, passed: Array) -> Dictionary:
+## says how much slower hunger and thirst make it tomorrow. `safe` is a night
+## behind the walls of a rabot or in a village: nobody attacks there.
+static func day_at(k: Karvon, pos: Vector2, passed: Array, safe := false) -> Dictionary:
 	var zone := _step_into(k, pos)
 	var out := {"zone": zone.id, "places": passed, "pace": _spend(k, zone)}
 	k.pass_day()
 	for place: String in passed:
 		find(k, place)
-	_something_happens(k, zone, out)
+	if not safe:
+		_something_happens(k, zone, out)
 	return out
 
 

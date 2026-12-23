@@ -73,7 +73,7 @@
   "zones": [
     {"id": "shahar", "name": "Shahar atrofi", "rule": "town", "reach": 250, "danger": 0, "days": 1},
     {
-      "id": "shoh",
+      "id": "shoh", "region": 1,
       "name": "Shoh yo'li",
       "rule": "road",
       "road": "shoh_yoli",
@@ -83,7 +83,7 @@
       "gang": [2, 4]
     },
     {
-      "id": "daryo",
+      "id": "daryo", "region": 2,
       "name": "Daryo yo'li",
       "rule": "road",
       "road": "daryo_yoli",
@@ -93,7 +93,7 @@
       "gang": [2, 4]
     },
     {
-      "id": "qalalar",
+      "id": "qalalar", "region": 3,
       "name": "Qal'alar o'lkasi",
       "rule": "box",
       "x": [-9999, -1000],
@@ -105,7 +105,7 @@
       "storm": 0.12
     },
     {
-      "id": "xorazm",
+      "id": "xorazm", "region": 2,
       "name": "Xorazm qirg'og'i",
       "rule": "west",
       "river": "amudaryo",
@@ -114,7 +114,7 @@
       "gang": [2, 4]
     },
     {
-      "id": "qizilqum",
+      "id": "qizilqum", "region": 2,
       "name": "Qizilqum",
       "rule": "box",
       "x": [-9999, 0],
@@ -126,7 +126,7 @@
       "storm": 0.12
     },
     {
-      "id": "zarafshon",
+      "id": "zarafshon", "region": 1,
       "name": "Zarafshon shimoli",
       "rule": "box",
       "x": [0, 9999],
@@ -136,7 +136,7 @@
       "gang": [2, 4]
     },
     {
-      "id": "qarnob",
+      "id": "qarnob", "region": 1,
       "name": "Qarnob cho'li",
       "rule": "box",
       "x": [0, 9999],

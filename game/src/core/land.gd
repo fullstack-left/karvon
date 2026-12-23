@@ -103,6 +103,21 @@ static func zone(map: Dictionary, pos: Vector2) -> Dictionary:
 	return map.zones[-1]
 
 
+## The chapter that opens this land: 1 is the Zarafshon oasis, 2 the desert and
+## the Amudaryo beyond Buxoro, 3 the land of the old forts.
+static func region(map: Dictionary, pos: Vector2) -> int:
+	var z := zone(map, pos)
+	if z.rule != "town":
+		return int(z.region)
+	var best := INF
+	var r := 1
+	for id: String in map.places:
+		if "sh" in map.places[id].type and pos.distance_to(map.places[id].pos) < best:
+			best = pos.distance_to(map.places[id].pos)
+			r = int(map.places[id].region)
+	return r
+
+
 ## The rivers in the data run from south to north, so one y has one x.
 static func _river_x(line: PackedVector2Array, y: float) -> float:
 	for i in range(1, line.size()):

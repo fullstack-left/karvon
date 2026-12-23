@@ -1,0 +1,711 @@
+{
+  "people": {
+    "": {"name": "", "role": ""},
+    "sanjar": {"name": "Sanjar", "role": "karvonboshi"},
+    "xolmat": {"name": "Xolmat sarbon", "role": "bosh sarbon"},
+    "bahrom": {"name": "Bahrom polvon", "role": "qo'riqchilar boshi"},
+    "zumrad": {"name": "Zumrad", "role": "buxorolik savdogar"},
+    "salim": {"name": "Mirzo Salim", "role": "rasadxona shogirdi"},
+    "oytoldi": {"name": "Oyto'ldi", "role": "iztopar"},
+    "saodat": {"name": "Saodat opa", "role": "onang"},
+    "nosir": {"name": "Nosir sarrof", "role": "qarz egasi"},
+    "shohmurod": {"name": "Amir Shohmurod", "role": "bojxona boshlig'i"},
+    "shokir": {"name": "Shokir tarozidor", "role": "Xiva bozori"},
+    "kemachi": {"name": "Kemachi", "role": "Xiva kechuvi"},
+    "qora_bori": {"name": "Qora Bo'ri", "role": "Yetti qaroqchi boshi"},
+    "benetnash": {"name": "Benetnash", "role": "Qarnob qaroqchisi"},
+    "mizar": {"name": "Mizar", "role": "Tuyamo'yin qaroqchisi"},
+    "qaroqchi": {"name": "Qaroqchi", "role": "yo'lto'sar"},
+    "rustam": {"name": "Rustam", "role": "karvonboshi"},
+    "sarbon": {"name": "Sarbon", "role": "Rustam karvonidan"},
+    "qogozgar": {"name": "Qog'ozgar usta", "role": "Siyob ustaxonasi"},
+    "xaridor": {"name": "Xaridor", "role": "Buxoro bozori"},
+    "tamgachi": {"name": "Tamg'achi", "role": "Dabusiya posti"},
+    "toy_egasi": {"name": "To'y egasi", "role": "Samarqand"},
+    "oqsoqol": {"name": "Oqsoqol", "role": "Oq tepa ovuli"},
+    "xizmatkor": {"name": "Xizmatkor", "role": "Nosirning odami"},
+    "chopon": {"name": "Cho'pon", "role": "Qarnob ovuli"},
+    "chol": {"name": "Chol", "role": "Vobkent minorasi"},
+    "otboqar": {"name": "Otboqar", "role": "Hazorasp qal'asi"},
+    "suvchi": {"name": "Suvchi", "role": "Hayvak qudug'i"},
+    "bakovul": {"name": "Bakovul", "role": "kurash hakami"},
+    "hokim_odami": {"name": "Hokim odami", "role": "Samarqanddan"},
+    "gumbazchi": {"name": "Gumbazchi usta", "role": "Eski sardoba"}
+  },
+  "quests": {
+    "1.1": {
+      "say": [
+        {"who": "qogozgar", "text": "Buxoroda xaridorim bor, 15 ta qog'oz so'ragan. Bu yerda ol, o'sha yerda sot."},
+        {"who": "xolmat", "text": "Boraman. Faqat bitta safarga, keyin tizzamni davolayman."},
+        {"who": "xolmat", "text": "Tuyaning ikkita ishi bor: yurish va meni so'kish."},
+        {"who": "sanjar", "text": "Oqboshning to'qimi titilib ketibdi."},
+        {"who": "xolmat", "text": "To'qimini almashtiraylik desam, tishlaydi. Otang tikkan-da."}
+      ],
+      "ends": {
+        "ulgurdi": {
+          "say": [
+            {"who": "xaridor", "text": "O'n beshtasi ham quruq. O'tgan safar menga ho'lini \"yangi\" deb sotishgan edi."},
+            {"who": "xolmat", "text": "Tuyani ham maqtang. Qog'oz o'zi yurib kelmadi."}
+          ]
+        }
+      }
+    },
+    "1.2": {
+      "say": [
+        {"who": "tamgachi", "text": "To'xta. Yuking nima? To'g'ri ayt, baribir ochib ko'raman."},
+        {"who": "xolmat", "text": "Bu odam bir marta nonimdan ham ulush olgan. Yuzdan uchini, o'lchab."},
+        {"who": "sanjar", "text": "Postni qumdan aylanib o'tsak-chi?"},
+        {"who": "xolmat", "text": "Bo'ladi. Faqat patrul ham o'sha qumda yuradi."}
+      ],
+      "ends": {
+        "tolash": {
+          "label": "Tamg'ani to'layman",
+          "hint": "Odatda yuk narxidan 3%. Qog'oz 10 kun yaraydi",
+          "say": [{"who": "", "text": "Tamg'achi qog'ozga muhr bosdi va puflab quritdi."}]
+        },
+        "aylanish": {
+          "label": "Qumdan aylanib o'taman",
+          "hint": "Tutilsang: yuk narxidan 10%, hokimlar obro'si -1",
+          "say": [{"who": "xolmat", "text": "Sekin yur. Tuyaga ham ayt, so'kinmasin."}]
+        }
+      }
+    },
+    "1.3": {
+      "say": [
+        {"who": "zumrad", "text": "Qog'oz olib kelgan karvon senikimi? Bozor buni sendan oldin bildi."},
+        {"who": "zumrad", "text": "Samarqandda to'y bor: beshta gilam kerak. To'rt kundan keyin esa kerak bo'lmaydi."},
+        {"who": "sanjar", "text": "Shoh yo'li besh kun-ku."},
+        {"who": "zumrad", "text": "Qum yo'li uch kun. Nega hamma undan yurmasligini yo'lda bilib olasan."},
+        {"who": "zumrad", "text": "Bu yerda gilam arzon. To'y egasi qariyb uch baravar to'laydi."},
+        {"who": "zumrad", "text": "Arzon narsani hamma topadi. Vaqtida olib borganini esa eslab qolishadi."}
+      ],
+      "ends": {
+        "ulgurdi": {
+          "say": [
+            {"who": "toy_egasi", "text": "Gilam keldimi? Xayriyat, qudalarni bo'yraga o'tqazmoqchi edik."},
+            {"who": "xolmat", "text": "Buni ham o'sha safarga qo'shdim. Borish-kelish bitta safar-da."},
+            {"who": "xolmat", "text": "Otang Raboti Malikda tunardi. Belgisi qolgandir."}
+          ]
+        },
+        "kechikdi": {
+          "say": [
+            {"who": "xolmat", "text": "To'rt kun o'tdi. To'y gilamni kutib turmaydi."},
+            {"who": "sanjar", "text": "Gilamni bozorda sotamiz."},
+            {"who": "xolmat", "text": "Otang Raboti Malikda tunardi. Belgisi qolgandir."}
+          ]
+        }
+      }
+    },
+    "1.4": {
+      "say": [
+        {"who": "", "text": "Darvoza yonida bir polvon otini yetaklab turibdi. Orqasida ikki qo'riqchi."},
+        {"who": "bahrom", "text": "Rustam akaning o'g'limisan?"},
+        {"who": "sanjar", "text": "Ha. Siz kimsiz?"},
+        {"who": "bahrom", "text": "Bahrom. Qum yo'liga yolg'iz chiqilmaydi."},
+        {"who": "xolmat", "text": "Uni ko'pdan beri taniyman. Shuncha gapirganini endi eshityapman."}
+      ],
+      "ends": {
+        "qoshildi": {
+          "label": "Birga yuramiz",
+          "hint": "2 qo'riqchi qo'shiladi, birinchi 30 kun haqsiz",
+          "say": [{"who": "bahrom", "text": "Otim bor. Oldinni ko'rib kelsa bo'ladi."}]
+        }
+      }
+    },
+    "1.5": {
+      "say": [
+        {"who": "xolmat", "text": "Otang shu burchakda yotardi. Xurragidan tuyalar uyg'onib ketardi."},
+        {"who": "sanjar", "text": "Belgisi qayerda bo'lishi mumkin?"},
+        {"who": "xolmat", "text": "Devorda-da. Mash'alani menga emas, devorga tut."}
+      ],
+      "ends": {
+        "topildi": {
+          "label": "Devorlarni ko'raman",
+          "hint": "Mash'ala faqat yaqinni yoritadi",
+          "say": [
+            {"who": "sanjar", "text": "\"Yetti qaroqchidan so'rama, Temirqoziqqa qara.\""},
+            {"who": "xolmat", "text": "Yozuvi o'zi. U har rabotda bitta tuya chizardi."},
+            {"who": "xolmat", "text": "Yozuv qoldirganini birinchi ko'rishim."}
+          ]
+        }
+      }
+    },
+    "1.6": {
+      "say": [
+        {"who": "nosir", "text": "Keldingmi, o'g'lim? Choy tayyor. Hisob ham."},
+        {"who": "", "text": "Nosir tuyaga bir marta qaradi, to'qimga uch marta."},
+        {"who": "nosir", "text": "Eski to'qimni ber, qarzdan 1 000 kechaman. Xotira uchun."},
+        {"who": "sanjar", "text": "Titilgan to'qimga ming tanga?"},
+        {"who": "nosir", "text": "Xotiraning bahosi yo'q, o'g'lim. Shuning uchun o'zim baholadim."}
+      ],
+      "ends": {
+        "rad": {
+          "label": "To'qim sotilmaydi",
+          "hint": "Qarz 2 000 tanga bo'lib qoladi",
+          "say": [{"who": "nosir", "text": "Ixtiyoring, o'g'lim. Unda qarz ikki mingligicha turadi."}]
+        },
+        "rozi": {
+          "label": "Roziman, oling",
+          "hint": "Qarz 1 000 ga tushadi, Oqbosh 10 kun xafa yuradi",
+          "say": [
+            {"who": "nosir", "text": "Barakalla, o'g'lim. Mana, yozdim: ming tanga qoldi."},
+            {"who": "xolmat", "text": "Uni otang tikkan edi. Qiyshiqroq, lekin o'z qo'li bilan."}
+          ]
+        }
+      }
+    },
+    "1.7": {
+      "say": [
+        {"who": "nosir", "text": "Xurjuning og'ir ko'rinadi, o'g'lim. O'tir, yengillatamiz."},
+        {"who": "sanjar", "text": "Kuzgacha degandim. Bahorda olib keldim."},
+        {"who": "xolmat", "text": "Bitta safarga chiqqandim. Qarz uzilsa, ikki tuyam bilan qolaman."}
+      ],
+      "ends": {
+        "tolandi": {
+          "label": "Qarzni to'layman",
+          "hint": "Qarz uziladi, Xolmat 2 tuyasini qo'shadi",
+          "say": [
+            {"who": "nosir", "text": "Qarzing uzildi. Endi saroy haqida gaplashamiz."},
+            {"who": "nosir", "text": "Otang uni menga sotgan. Bo'lib-bo'lib to'lasang ham bo'ladi, men shoshmayman."},
+            {"who": "nosir", "text": "Xivada Shokir tarozidorda 1 500 tanga haqim bor. Undirib kelsang, o'shancha kechaman."}
+          ]
+        }
+      }
+    },
+    "2.1": {
+      "say": [
+        {"who": "xolmat", "text": "Meshsiz suv uch kunga yetadi, Qizilqum esa to'rt kun. Hisobni o'zing qil."},
+        {"who": "sanjar", "text": "Yo'lda sardoba bor deyishadi."},
+        {"who": "xolmat", "text": "Bor, yarmi qulagan. Suvi bir kunlik, bo'ron chiqsa yetmaydi."},
+        {"who": "xolmat", "text": "Ikkita mesh ol: biri yo'lga, biri bo'ronga."}
+      ],
+      "ends": {
+        "tushundi": {
+          "label": "Tushundim",
+          "hint": "Mesh bozorda 30 tanga, har biri +1 kunlik suv",
+          "say": [{"who": "sanjar", "text": "Hisobda adashsak-chi?"}]
+        }
+      }
+    },
+    "2.2": {
+      "say": [
+        {"who": "salim", "text": "Men Mirzo Salim, rasadxonadan. Xivadagi eski asturlobni olib kelishim kerak."},
+        {"who": "salim", "text": "Haqi 150 tanga. O'zim borardim-u, kunduzi cho'ldan qo'rqaman."},
+        {"who": "sanjar", "text": "Kechasi-chi?"},
+        {"who": "salim", "text": "Kechasi yulduz bor. Yetti qaroqchi aylanadi, Temirqoziq turadi."},
+        {"who": "salim", "text": "Shuning uchun karvon qaroqchiga emas, qoziqqa ishonadi."},
+        {"who": "sanjar", "text": "Otam ham shunday yozgan."}
+      ],
+      "ends": {
+        "ulgurdi": {
+          "say": [
+            {"who": "salim", "text": "Asturlob butun. Men ham butunman, shunisiga hayronman."},
+            {"who": "salim", "text": "Rasadxonaga yozdim: biroz kechikaman. Qancha kechikishimni yozmadim."}
+          ]
+        }
+      }
+    },
+    "2.3": {
+      "say": [
+        {"who": "", "text": "Qum orasida g'isht gumbaz. Yarmi qulagan, yarmi hali soya beradi."},
+        {"who": "xolmat", "text": "Quloq sol. Ichkarida suv tomyapti."}
+      ],
+      "ends": {
+        "kirildi": {
+          "label": "Ichkariga kiramiz",
+          "hint": "Bir kunlik suv bor",
+          "say": [{"who": "sanjar", "text": "Devorda nimadir yaltirayapti."}]
+        }
+      }
+    },
+    "2.4": {
+      "say": [
+        {"who": "", "text": "Tepada yetti otliq qator turibdi. Boshlig'i Oqboshni ko'rib, qilichini tushirdi."},
+        {"who": "qora_bori", "text": "Bu tuyani bilaman. Uch yil oldin undan oltin so'raganmiz."},
+        {"who": "sanjar", "text": "Otam qani?"},
+        {"who": "qora_bori", "text": "Bizga oltin deyishgan edi. Qum topdik. Pul bergan odam hali ham qarzdor."},
+        {"who": "qora_bori", "text": "Qaysi yo'ldan yurganini aytaman. Pulga yoki qilichga, tanla."}
+      ],
+      "ends": {
+        "sora": {
+          "label": "Otam haqida so'rayman",
+          "hint": "200 tanga oladi va yo'lni aytadi",
+          "say": [{"who": "", "text": "Qora Bo'ri tangani sanamadi. Kaftida salmoqlab ko'rdi, xolos."}]
+        },
+        "jang": {
+          "label": "Qilich bilan so'rayman",
+          "hint": "7 kishi. Yutqazsang, yukdan 40% ketadi",
+          "say": [{"who": "bahrom", "text": "Gap cho'zildi. Saf torting.", "need": "bahrom"}]
+        },
+        "yengdi": {
+          "say": [{"who": "", "text": "Qora Bo'ri qumdan turib, changini qoqdi va kulib yubordi."}]
+        },
+        "yutqazdi": {
+          "say": [{"who": "qora_bori", "text": "Yukni oldim. So'zim ham so'z: yo'lni aytaman."}]
+        }
+      }
+    },
+    "2.5": {
+      "say": [
+        {"who": "", "text": "Oqbosh kema oldida o'zi cho'kkaladi va boshini cholning kaftiga qo'ydi."},
+        {"who": "kemachi", "text": "Bu tuyadan pul olmayman. U meni bir marta o'tkazib qo'ygan."},
+        {"who": "sanjar", "text": "Uch yil oldin qirq tuyali karvonni ko'rganmisiz?"},
+        {"who": "", "text": "Qirg'oqda bir navkar turibdi. Chol eshkakni uzoq artdi."}
+      ],
+      "ends": {
+        "korildi": {
+          "label": "Gapiring, otaxon",
+          "hint": "",
+          "say": [{"who": "kemachi", "text": "Men karvonni emas, shamolni eslab qolaman."}]
+        }
+      }
+    },
+    "2.6": {
+      "say": [
+        {"who": "sanjar", "text": "Nosir sarrofdan keldim. Unga 1 500 tanga qarzingiz bor ekan."},
+        {"who": "shokir", "text": "Qarz qochmaydi. Avval yukingni tarozida bir ko'raylik."},
+        {"who": "", "text": "Shokir qopingdan muhrli kumush quti chiqardi. Uni sen solmagansan."},
+        {"who": "shokir", "text": "Kumush! Tamg'asi to'lanmagan. Qo'riqchilar!"},
+        {"who": "shokir", "text": "Tuya qolsin, o'zing ketaver. Eski to'qim ham qolsin.", "unless": "toqim_nosirda"},
+        {"who": "shokir", "text": "Tuya qolsin. Xo'jayin uning yelkasini ko'rmoqchi.", "need": "toqim_nosirda"},
+        {"who": "bahrom", "text": "Qo'riqchi ko'p. Bu yerda jang yo'q.", "need": "bahrom"}
+      ],
+      "ends": {
+        "jarima": {
+          "label": "Jarimani to'layman",
+          "hint": "400 tanga ketadi",
+          "say": [
+            {"who": "", "text": "Darvozada bir otliq to'xtadi. Kulib, Oqboshning bo'ynini siladi."},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi eskiribdi.", "unless": "toqim_nosirda"},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi yangi ekan.", "need": "toqim_nosirda"},
+            {"who": "bahrom", "text": "Uni taniyman. Kulsa, yomon.", "need": "bahrom"}
+          ]
+        },
+        "kafolat": {
+          "label": "Savdogarlar kafil bo'lsin",
+          "hint": "Pul ketmaydi, savdogarlar seni taniydi",
+          "say": [
+            {"who": "", "text": "Darvozada bir otliq yo'lingni to'sdi. Kulib, Oqboshning bo'ynini siladi."},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi eskiribdi.", "unless": "toqim_nosirda"},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi yangi ekan.", "need": "toqim_nosirda"},
+            {"who": "bahrom", "text": "Uni taniyman. Kulsa, yomon.", "need": "bahrom"}
+          ]
+        },
+        "ombor": {
+          "label": "Kechasi omborga kiraman",
+          "hint": "Topsang, +300 tanga. Tutilsang, 400 tanga jarima",
+          "say": [
+            {"who": "sanjar", "text": "Bunaqa quti bitta bo'lmaydi. Qolgani omborida bo'lsa kerak."},
+            {"who": "", "text": "Kech kirdi. Qorovul mash'ala bilan omborni aylanyapti."}
+          ]
+        },
+        "topildi": {
+          "say": [
+            {"who": "", "text": "Yana olti quti, muhri bir xil. Darvozada esa bir otliq kulib qarab turibdi."},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi eskiribdi.", "unless": "toqim_nosirda"},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi yangi ekan.", "need": "toqim_nosirda"},
+            {"who": "bahrom", "text": "Uni taniyman. Kulsa, yomon.", "need": "bahrom"}
+          ]
+        },
+        "tutildi": {
+          "say": [
+            {"who": "", "text": "Ertalab seni darvozadan chiqarib yuborishdi. U yerda bir otliq kulib turardi."},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi eskiribdi.", "unless": "toqim_nosirda"},
+            {"who": "shohmurod", "text": "Yaxshi tuya. To'qimi yangi ekan.", "need": "toqim_nosirda"},
+            {"who": "bahrom", "text": "Uni taniyman. Kulsa, yomon.", "need": "bahrom"}
+          ]
+        }
+      }
+    },
+    "S1": {
+      "say": [
+        {"who": "nosir", "text": "Hovli 1 500 tanga. Eshigining g'ijirlashi tekinga qo'shiladi."},
+        {"who": "saodat", "text": "Supurgim tayyor, o'g'lim. Begonaning hovlisini supurmayman deb turgandim."}
+      ],
+      "ends": {
+        "tolandi": {
+          "label": "Hovlini qaytaraman",
+          "hint": "1 500 tanga. Yem 20% arzonlashadi",
+          "say": [
+            {"who": "", "text": "Nosir pulni ikki marta sanadi, keyin kalitni berdi."},
+            {"who": "", "text": "Oqbosh to'g'ri borib, zanglamagan yagona halqaning tagiga cho'kkaladi."},
+            {"who": "saodat", "text": "Halqalarni otang o'zi qoqqan. Birontasini oldirmadim."}
+          ]
+        }
+      }
+    },
+    "2.7": {
+      "say": [
+        {"who": "oqsoqol", "text": "Nabiram bo'ronda adashdi. Izini shamol hali o'chirib ulgurmagan."},
+        {"who": "oytoldi", "text": "Men Oyto'ldi. Iz o'qiyman. Qorong'igacha vaqt oz."},
+        {"who": "sanjar", "text": "Iz qayerda?"},
+        {"who": "oytoldi", "text": "Ustida turibsan."}
+      ],
+      "ends": {
+        "topdi": {
+          "label": "Izdan o'zim yuraman",
+          "hint": "Topsang, ko'chmanchilar obro'si +1",
+          "say": [
+            {"who": "", "text": "Bola uyida. O'tovda qo'ng'iroq osig'liq turibdi, unda otangning muhri bor."},
+            {"who": "oqsoqol", "text": "Oq tepaning kunbotar etagidan topganmiz."},
+            {"who": "oytoldi", "text": "Karvoningda iz o'qiydigan odam yo'q. Endi bor."}
+          ]
+        },
+        "kech": {
+          "label": "Oyto'ldi oldinda yursin",
+          "hint": "Bola topiladi, lekin obro' oshmaydi",
+          "say": [
+            {"who": "oytoldi", "text": "Bola mana bu yerda. Sen yonidan ikki marta o'tding."},
+            {"who": "", "text": "Ovuldagi o'tovda qo'ng'iroq osig'liq turibdi. Unda otangning muhri bor."},
+            {"who": "oqsoqol", "text": "Oq tepaning kunbotar etagidan topganmiz."}
+          ]
+        }
+      }
+    },
+    "2.8": {
+      "say": [
+        {"who": "", "text": "Shamol turdi. Qum tagidan qo'ng'iroq ovozi keldi, keyin yana bittasi."},
+        {"who": "xolmat", "text": "Men ham borishim kerak edi. Kasalman dedim. Kasal emasdim, qo'rqqandim."},
+        {"who": "sanjar", "text": "Bugun-chi?"},
+        {"who": "xolmat", "text": "Bugun ham qo'rqyapman. Lekin shu yerdaman."}
+      ],
+      "ends": {
+        "topildi": {
+          "label": "Qo'ng'iroqlarni sanaymiz",
+          "hint": "",
+          "say": [
+            {"who": "", "text": "Qumdan otangning varag'i chiqdi: \"Oqboshni uyga yubordim. Yo'lni u biladi.\""},
+            {"who": "xolmat", "text": "O'ttiz to'qqizta. Qirqinchisi qani?"}
+          ]
+        }
+      }
+    },
+    "S2": {
+      "say": [
+        {"who": "nosir", "text": "Tuyaxona 3 000 tanga. Oxurlari butun, hidi ham joyida."},
+        {"who": "xolmat", "text": "Shu yerda ko'p yotganman. Hidi menga yoqadi."}
+      ],
+      "ends": {
+        "tolandi": {
+          "label": "Tuyaxonani qaytaraman",
+          "hint": "3 000 tanga. Tuya 25% arzon, joy 20 tagacha",
+          "say": [
+            {"who": "", "text": "Oxur tozalanayotganda tagidagi taxta ko'chib chiqdi."},
+            {"who": "sanjar", "text": "Nosir otamga sherik ekan. Buni bizga hech aytmagan."},
+            {"who": "xolmat", "text": "Hozir aytma. Daftarni ko'rsatsang, saroy ham ketadi, daftar ham."}
+          ]
+        }
+      }
+    },
+    "2.9": {
+      "say": [
+        {"who": "nosir", "text": "Oxirgi bo'lak, o'g'lim. 5 500 tanga, keyin hujjat seniki."},
+        {"who": "sanjar", "text": "Avval hujjatni ko'rsating."},
+        {"who": "nosir", "text": "Ishonmaysanmi? To'g'ri qilasan, men ham ishonmasdim."}
+      ],
+      "ends": {
+        "tolandi": {
+          "label": "Saroyni qaytaraman",
+          "hint": "5 500 tanga. Mehmonlardan kuniga 10 tanga tushadi",
+          "say": [
+            {"who": "nosir", "text": "Shartda eski to'qim ham bor.", "unless": "toqim_nosirda"},
+            {"who": "", "text": "Xolmat unga boshqa eski to'qimni berdi. Nosir uni quchoqlab chiqib ketdi.", "unless": "toqim_nosirda"},
+            {"who": "xizmatkor", "text": "Xo'jayin har kecha to'qimga qarab o'tiradi. O'qiy olmayapti.", "need": "toqim_nosirda"},
+            {"who": "", "text": "Oqboshning yelkasida eski to'qimning izi qolibdi: tikilgan yulduzlar.", "need": "toqim_nosirda"}
+          ]
+        }
+      }
+    },
+    "Y1": {
+      "say": [
+        {"who": "chopon", "text": "Uchta qo'yim cho'lga ketib qoldi. Itim ularni kuzatib o'tirdi, xolos."},
+        {"who": "chopon", "text": "Orqasidan borsang, oldinga yuradi. Boshqa gapga tushunmaydi."}
+      ],
+      "ends": {
+        "topildi": {
+          "label": "Qo'ylarni topib kelaman",
+          "hint": "Ko'chmanchilar obro'si +1",
+          "say": [{"who": "chopon", "text": "Uchalasi ham shu. Bittasi semiribdi, qayerda yurgan ekan?"}]
+        }
+      }
+    },
+    "Y2": {
+      "say": [
+        {"who": "chol", "text": "Ko'zim xira, minora esa baland. Mening o'rnimga sen chiqib qara."},
+        {"who": "chol", "text": "Uchta joyni aytaman, qayerdaligini ko'rsatasan. Bilaman, lekin tekshiraman."}
+      ],
+      "ends": {
+        "topildi": {
+          "label": "Minoraga chiqaman",
+          "hint": "To'g'ri ko'rsatsang, 120 tanga",
+          "say": [{"who": "chol", "text": "Tepada shamol bormi? Yoshligimda bor edi."}]
+        }
+      }
+    },
+    "Y3": {
+      "say": [
+        {"who": "otboqar", "text": "Hazorasp degani ming ot. To'qqiz yuz to'qson to'qqiztasini sotib bo'lishgan."},
+        {"who": "otboqar", "text": "Bittasi qolgan, oq. Kechasi chiqadi. Senga qarasa, qimirlama."}
+      ],
+      "ends": {
+        "topildi": {
+          "label": "Kechasi poylayman",
+          "hint": "Oq ot boshqa otlardan tez chopadi",
+          "say": [{"who": "", "text": "Uchinchi kecha ot qochmadi. O'zi yaqin keldi."}]
+        }
+      }
+    },
+    "Y4": {
+      "say": [
+        {"who": "suvchi", "text": "Buxoroda bir kasal Hayvak suvini so'ragan. Besh kunda yetkazsang, dori."},
+        {"who": "suvchi", "text": "Olti kunda yetkazsang, shunchaki suv. Meshni soyada olib yur."},
+        {"who": "xolmat", "text": "Meshga \"sirka\" deb yozib qo'yamiz. Shunda hech kim ichmaydi."}
+      ],
+      "ends": {
+        "ulgurdi": {
+          "say": [{"who": "xolmat", "text": "Meshning og'zi ochilmagan. Men ham ichmadim, guvoh bo'l."}]
+        },
+        "kechikdi": {
+          "say": [{"who": "xolmat", "text": "Oltinchi kun ketdi. Endi bu dori emas, iliq suv."}]
+        }
+      }
+    },
+    "Y5": {
+      "say": [
+        {"who": "bakovul", "text": "Davra ochiq! Karmana polvoni ikki yozdan beri yiqilmagan."},
+        {"who": "bahrom", "text": "Yiqiladi."},
+        {"who": "xolmat", "text": "Men ham chiqardim-u, tuyalarga birov qarashi kerak."}
+      ],
+      "ends": {
+        "yutdi": {
+          "label": "Bahrom davraga chiqsin",
+          "hint": "G'olib bo'lsa, Xivadagi kurashga yo'l ochiladi",
+          "say": [{"who": "bakovul", "text": "Yelkasi yerda! Halol!"}]
+        }
+      }
+    },
+    "Y5b": {
+      "say": [
+        {"who": "bakovul", "text": "Xiva davrasida yiqilganni ham hurmat qilishadi. Turib qolganni ko'proq."},
+        {"who": "bahrom", "text": "Bolaligimdan shu davrani o'ylayman."},
+        {"who": "xolmat", "text": "Bu uning bugungi ikkinchi gapi. Hayajonlanyapti."}
+      ],
+      "ends": {
+        "yutdi": {
+          "label": "Kurash boshlansin",
+          "hint": "G'olib bo'lsa, jangda yutish ehtimoli yana +5%",
+          "say": [
+            {"who": "", "text": "Davra jim qoldi, keyin hamma birdan baqirib yubordi."},
+            {"who": "bahrom", "text": "Bo'ldi. Ketdik."}
+          ]
+        }
+      }
+    },
+    "Y6": {
+      "say": [
+        {"who": "hokim_odami", "text": "Samarqandda tuz tugagan. To'qqiz kun ichida 30 ta tuz olib borib sot."},
+        {"who": "hokim_odami", "text": "Tuzning puli o'zingga, hokimdan yana 350 tanga."},
+        {"who": "xolmat", "text": "Kamida yetti tuya kerak. Yetmasa, qolganini men ko'tarmayman."}
+      ],
+      "ends": {
+        "ulgurdi": {
+          "say": [{"who": "xolmat", "text": "O'ttizta tuz sotildi. Soqolim hali ham sho'r."}]
+        },
+        "kechikdi": {
+          "say": [{"who": "xolmat", "text": "To'qqiz kun o'tdi. Tuz buzilmaydi, va'da buziladi."}]
+        }
+      }
+    },
+    "Y7": {
+      "say": [
+        {"who": "gumbazchi", "text": "G'isht bor, ganch bor. 300 tanga va bir kun bersang, suv ketmaydigan bo'ladi."},
+        {"who": "xolmat", "text": "Bir kun soyada o'tirish kerakmi? Mayli, chidayman."}
+      ],
+      "ends": {
+        "tuzatildi": {
+          "label": "Ustalarga pul beraman",
+          "hint": "300 tanga va 1 kun. Suv doim to'la, Qizilqum tinchroq",
+          "say": [{"who": "gumbazchi", "text": "Ichida bir qichqirib ko'r. Aks sadosi ham qaytdi."}]
+        }
+      }
+    },
+    "J1": {
+      "say": [
+        {"who": "", "text": "Benetnash jar devoriga o'z rasmini chizibdi. Otidan ham katta."},
+        {"who": "xolmat", "text": "Qo'liga qara. Sandiq qayerdaligini o'zi ko'rsatib turibdi."}
+      ],
+      "ends": {
+        "olindi": {
+          "label": "Sandiqni ochaman",
+          "hint": "",
+          "say": [{"who": "xolmat", "text": "Shuncha gapirib, yiqqani shumi?"}]
+        }
+      }
+    },
+    "J2": {
+      "say": [
+        {"who": "", "text": "G'orda hamma narsa taxlab qo'yilgan: arqon, egar, sandiq."},
+        {"who": "xolmat", "text": "Tartibli qaroqchi ekan. Mening xurjunim bunaqa emas."}
+      ],
+      "ends": {
+        "olindi": {
+          "label": "Sandiqqa qarayman",
+          "hint": "",
+          "say": [{"who": "", "text": "Qulfi moylangan ekan, ovozsiz ochildi."}]
+        }
+      }
+    }
+  },
+  "bosses": {
+    "benetnash": {
+      "warning": "Ufqda chang. Uch otliq, bittasi ataylab ko'proq chang ko'taryapti.",
+      "say": [
+        {"who": "benetnash", "text": "Men Benetnashman. Eshitmagan bo'lsang, endi eshitding."},
+        {"who": "benetnash", "text": "Bu yo'l qisqa. Chunki uzunini biz olib qo'yganmiz."},
+        {"who": "bahrom", "text": "Uch kishi. Yo to'laymiz, yo tushlikka kech qolamiz."}
+      ],
+      "won": "Benetnash qilichini qinga soldi: \"Sandig'im jarda. Baribir topib olarding.\"",
+      "lost": "Benetnash qoplarni sanadi: \"Yarmidan kam oldim. Saxiyligimni hammaga ayt.\"",
+      "paid": "Benetnash har tangani tishlab ko'rdi. Bahrom osmonga qarab turdi.",
+      "fled": "Benetnash ortingdan qichqirdi: \"Qisqa yo'lni uzun qilding!\""
+    },
+    "mizar": {
+      "warning": "Dara og'zida chang. Olti otliq yo'lni ko'ndalang to'sib oldi.",
+      "say": [
+        {"who": "mizar", "text": "Men hech kimni quvmayman. Dara tor, hamma o'zi keladi."},
+        {"who": "xolmat", "text": "Orqaga qaytardik-ku, tuya orqaga yurishni bilmaydi."},
+        {"who": "mizar", "text": "Bilaman. Joyni shunga qarab tanlaganman."}
+      ],
+      "won": "Mizar taslim bo'ldi: \"G'orda sandiq bor. Tartibini buzma.\"",
+      "lost": "Mizarning odamlari yukni g'orga tashidi. Shoshgani ham yo'q.",
+      "paid": "Mizar pulni sanadi, daftariga yozdi, keyin chetga surildi.",
+      "fled": "Mizar quvmadi. Quvish uchun daradan chiqish kerak."
+    },
+    "": {
+      "warning": [
+        "Ufqda chang. Shamol bunaqa to'g'ri yurmaydi.",
+        "Qushlar birdan ko'tarildi. Tepaning ortida otliqlar bor.",
+        "Xolmat kaftini peshonasiga qo'ydi: \"Chang. Bizga qarab kelyapti.\"",
+        "Oqbosh to'xtadi va qulog'ini uzoqdagi changga burdi."
+      ],
+      "say": [
+        [
+          {"who": "qaroqchi", "text": "Shuncha yuk bitta karvonga ko'p. Bo'lishamiz."},
+          {"who": "xolmat", "text": "Rahmat, tuyalar shikoyat qilgani yo'q."}
+        ],
+        [
+          {"who": "qaroqchi", "text": "To'xta. Yo'l haqini to'la."},
+          {"who": "sanjar", "text": "Tamg'achi boshqa joyda turadi."},
+          {"who": "qaroqchi", "text": "U qog'oz beradi. Biz bermaymiz."}
+        ],
+        [
+          {"who": "qaroqchi", "text": "Kechadan beri kutyapmiz. Sal tezroq yursang bo'lardi."},
+          {"who": "xolmat", "text": "Buni tuyaga ayting. Men aytib charchadim."}
+        ],
+        [
+          {"who": "qaroqchi", "text": "Karvonning egasi kim?"},
+          {"who": "xolmat", "text": "Orqada kelyapti. Yonida yigirmata qo'riqchi."},
+          {"who": "qaroqchi", "text": "Hamma shunday deydi."}
+        ]
+      ],
+      "won": [
+        "Qaroqchilar otiga chopdi. Bittasi etigini ham olmadi.",
+        "To'da tarqaldi. Qumda tanga to'la xalta qoldi.",
+        "Ular chekindi. Xolmat tuya ortidan chiqib, hammani maqtadi.",
+        "Chang endi teskari tomonga ketyapti. Yuk joyida."
+      ],
+      "lost": [
+        "Ular tanlab oldi. Qolganini qaytadan bog'lashga to'g'ri keldi.",
+        "Yuk kamaydi, yo'l kamaymadi.",
+        "Xolmat indamay uzilgan arqonlarni yig'di.",
+        "Qaroqchilar shoshmay ortishdi. Qoplarni o'zingga tuttirib turishdi."
+      ],
+      "paid": [
+        "Ular haqini sanab oldi va yo'lni bo'shatdi.",
+        "To'da boshlig'i bosh irg'adi: \"Bir necha kun tinch yurasan.\"",
+        "Haq qo'ldan qo'lga o'tdi. Hech kim rahmat demadi.",
+        "Xolmat ularning ortidan qarab qoldi: \"Qo'riqchi bundan arzon edi.\""
+      ],
+      "fled": [
+        "Chang ortda qoldi. Endi faqat o'zingniki ko'tarilyapti.",
+        "Qutulding. Tuyalar buni ancha vaqt kechirmaydi.",
+        "Ular orqada qoldi. Xolmat negadir hammadan oldinda.",
+        "Karvon tepaning ortiga o'tdi. Ot dupuri tindi."
+      ]
+    }
+  },
+  "prologue": {
+    "M.1": [
+      {"who": "", "text": "Qizilqum, 1446"},
+      {"who": "rustam", "text": "Sanab chiq, Xolmat akamga va'da berganman. Qirqta kelgan, qirqta qaytadi."},
+      {"who": "", "text": "Temirqoziqqa qarab yur"},
+      {"who": "sarbon", "text": "Orqamizda otliqlar, karvonboshi!"},
+      {"who": "rustam", "text": "Bo'ronga kiramiz. U yerda ular ham bizdek ko'r."}
+    ],
+    "M.2": [
+      {"who": "", "text": "Rustam Oqboshning arqonini yechdi."},
+      {"who": "rustam", "text": "Yo'lni sen mendan yaxshi bilasan. Uyga, Oqbosh."},
+      {"who": "", "text": "Oqbosh bir marta orqasiga qaradi va qumga singib ketdi."}
+    ],
+    "M.3": [
+      {"who": "", "text": "Uch yildan keyin. Samarqand, Rustam karvonsaroyi."},
+      {"who": "sanjar", "text": "Tur, Oqbosh. To'qimingni ham bir qoqib olaylik."},
+      {"who": "", "text": "Oqbosh bo'kirdi. To'qimini yechdirmadi."},
+      {"who": "nosir", "text": "Otang yaxshi odam edi. Qarzi ham yaxshigina."},
+      {"who": "nosir", "text": "2 000 tanga, o'g'lim. Karvonsaroy garovda, esingdami?"},
+      {"who": "sanjar", "text": "Kuzgacha to'layman."},
+      {"who": "nosir", "text": "Men safarga ketyapman. Qarz shu yerda qoladi, zerikmaysan."},
+      {"who": "saodat", "text": "Mana, 1 000 tanga. Taqinchoqlarimni sotdim. Karvonga yetadi."},
+      {"who": "sanjar", "text": "Bilaguzukni ham sotdingizmi?"},
+      {"who": "saodat", "text": "Bilaguzuk qo'lda turmaydi, o'g'lim. Yo'lda turadi."}
+    ]
+  },
+  "towns": {
+    "samarqand": [
+      "Siyobda qog'oz arzon. Unga yozadigan gap topilmayapti.",
+      "Rasadxonada tuni bilan chiroq yonadi. Ular qachon uxlaydi?",
+      "Dallol qo'limni shunday silkitdiki, narx esimdan chiqdi.",
+      "Registonda bir tuya yotib oldi. Egasi ham yoniga yotdi.",
+      "Nosir sarrof choyni tekin quyadi. Qolganini yozib qo'yadi.",
+      "Tuz qimmat. Oshni ko'z yoshi bilan tuzlayapmiz.",
+      "Shoh yo'li besh kun, Qum yo'li uch kun. Farqini qaroqchidan so'ra.",
+      "Ipakni Buxoroga olib bor. Bu yerda hammaning sandig'ida bor."
+    ],
+    "buxoro": [
+      "Gilamning guliga qarama. Orqasini ag'dar, tugunini sana.",
+      "Qog'oz olib keldim, gilam olib ketyapman. Tuyaga farqi yo'q.",
+      "Minoraning soyasi mening do'konim. Soya ketsa, men ham ketaman.",
+      "Qizilqumga ikkita mesh bilan chiq. Men bitta bilan chiqqanman.",
+      "Zumraddan so'ra. U bilmasa, demak hali bo'lmagan.",
+      "Hovuz suvi kecha yashil edi. Bugun ham yashil, lekin sovuqroq.",
+      "Vobkentda bir chol bor. Minoraga doim boshqani chiqaradi.",
+      "Tuyam bozorga kirdi, endi chiqmayapti. Unga hamma narsa yoqibdi."
+    ],
+    "xiva": [
+      "Tuz bu yerda qumdan sal qimmat. Ko'proq olib ket.",
+      "Mo'ynani yozda ol. Qishda hamma aqlli bo'lib qoladi.",
+      "Devorimiz loydan. Yomg'ir yog'sa, yana suvaymiz.",
+      "Hayvak qudug'idan ichgan odam yana qaytadi. Boshqa quduq uzoq.",
+      "Pahlavon Mahmud ham she'r yozgan, ham kurash tushgan. Men faqat yiqilaman.",
+      "Daryodan o'tdim, qumdan o'tdim. Hamyonimni shu bozorda yo'qotdim.",
+      "Qog'oz yo'q, hisobni devorga yozyapman. Devor ham tugayapti.",
+      "Kemani kutdim. U ham meni kutgan ekan, narigi qirg'oqda."
+    ]
+  },
+  "camp": [
+    {"who": "xolmat", "text": "Olovga yaqinroq o'tir. Men qo'rqoqman, sen to'sib turasan."},
+    {"who": "xolmat", "text": "Tuya bir hafta suvsiz yuradi. Men bir soat gapsiz yurolmayman."},
+    {"who": "xolmat", "text": "Bu non kechagimi? Kecha ham kechagi edi."},
+    {"who": "xolmat", "text": "Otang olov yonida jim o'tirardi. Keyin birdan kulib yuborardi."},
+    {"who": "bahrom", "text": "Birinchi navbat meniki.", "need": "bahrom"},
+    {"who": "bahrom", "text": "Ertalab etigingni silkit. Chayon.", "need": "bahrom"},
+    {"who": "bahrom", "text": "Xivada polvon ko'p. Hammasi bilan bir martadan.", "need": "bahrom"},
+    {"who": "zumrad", "text": "Yo'lda ikki savdogardan narx so'radim. Qaysi biri aldaganini ham bilaman.", "need": "zumrad"},
+    {"who": "zumrad", "text": "Tuz arzon deb kulishadi. Tuzsiz osh berib ko'r, kulishmaydi.", "need": "zumrad"},
+    {"who": "salim", "text": "Kunduzi har tepaning ortida odam bor edi. Kechasi faqat yulduz.", "need": "salim"},
+    {"who": "salim", "text": "Temirqoziqni topdingmi? Men har kecha topaman, baribir xursand bo'laman.", "need": "salim"},
+    {"who": "oytoldi", "text": "Xolmat ota \"tuya meni so'kadi\" deydi. Eshitib turdim, tuya gapirmaydi.", "need": "oytoldi"},
+    {"who": "oytoldi", "text": "Atrofda uch xil iz bor. Ikkitasi bizniki.", "need": "oytoldi"},
+    {"who": "oytoldi", "text": "Sizlar olovga qaraysizlar. Shuning uchun qorong'ini ko'rmaysizlar.", "need": "oytoldi"}
+  ]
+}
