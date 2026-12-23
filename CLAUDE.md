@@ -28,6 +28,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
 - 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Shahar binolari: `scripts/bino.py`, ro'yxati
   `docs/DUNYO.md` oxirida. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
+- Bosh sahna `game/scenes/main.tscn`, ekrandagi FPS `game/src/ui/fps.gd`. `game/` o'zgarib push qilinsa, GitHub
+  APK yig'adi: Releases, "sinov" (`.github/workflows/build.yml`).
 - Namuna: github.com/Hoffenuz/avtodrom-v300 (kamera `camera_rig.gd`, kichik xarita `minimap.gd`, ob-havo
   `weather.gd`, tillar `loc.gd`, shader tayyorlash `shader_warmup.gd`, yig'ish skripti `build.py`).
 

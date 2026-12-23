@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 2.1**
+**Joriy vazifa: 2.2** (2.1 yig'ildi, telefonda ochilishi hali tasdiqlanmagan)
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -37,6 +37,7 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
 
 - [ ] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
       Android APK yig'adi. *Tayyor:* havola yoki APK telefonda ochiladi, ekranda FPS ko'rinadi.
+      *Holat:* APK va brauzer versiyasi yig'ilyapti, brauzerda tekshirildi. Telefonda ochilsa, belgilanadi.
 - [ ] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
       *Tayyor:* 1 800 metr uzilishsiz yuriladi, 30 FPS dan tushmaydi.
 - [ ] **2.3 Karvonboshi va kamera** (Opus). Otda yurish va chopish, joystik, orqadan kamera (avtodromdagi

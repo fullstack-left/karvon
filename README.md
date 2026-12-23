@@ -19,3 +19,10 @@ Hamma sinov (Godot 4.7.2 va Python 3):
 ```
 scripts/test.sh /yo'l/godot
 ```
+
+## Sinab ko'rish
+
+- **Android:** [karvon.apk](https://github.com/fullstack-left/karvon/releases/download/sinov/karvon.apk). Har
+  push'dan keyin yangilanadi (`.github/workflows/build.yml`).
+- **Brauzer:** Settings, Pages, Source: "GitHub Actions" tanlansa, keyingi yig'ishdan
+  https://fullstack-left.github.io/karvon/ da ochiladi.
