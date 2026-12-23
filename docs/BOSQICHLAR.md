@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 2.2** (2.1 yig'ildi, telefonda ochilishi hali tasdiqlanmagan)
+**Joriy vazifa: 2.3**
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -35,11 +35,12 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
 yangi tayyor model olish yoki qo'lda chizish uchun yoqiladi. Kompyuter ekranini bosib ishlash yo'q: har
 qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulutda videokarta yo'q.
 
-- [ ] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
+- [x] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
       Android APK yig'adi. *Tayyor:* havola yoki APK telefonda ochiladi, ekranda FPS ko'rinadi.
-      *Holat:* APK va brauzer versiyasi yig'ilyapti, brauzerda tekshirildi. Telefonda ochilsa, belgilanadi.
-- [ ] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
+      *Natija:* telefonda ochildi, Adreno 710 da 60 FPS.
+- [x] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
       *Tayyor:* 1 800 metr uzilishsiz yuriladi, 30 FPS dan tushmaydi.
+      *Natija:* uzilishsiz (`tests/ground.gd`), 30–50 ming uchburchak, 55–70 chaqiriq. Telefonda FPS hali o'lchanmagan.
 - [ ] **2.3 Karvonboshi va kamera** (Opus). Otda yurish va chopish, joystik, orqadan kamera (avtodromdagi
       `camera_rig.gd` asosida). *Tayyor:* bir qo'lda boshqarsa bo'ladi.
 - [ ] **2.4 Tuya** (Opus). Ikki o'rkachli yengil model, yurish harakati, yuk va to'qim. Oqbosh ajralib

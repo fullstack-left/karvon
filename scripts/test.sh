@@ -1,12 +1,12 @@
 #!/bin/sh
-# Hamma sinov: qoidalar, bozor balansi, hikoya va hujjatlar.
+# Hamma sinov: qoidalar, bozor balansi, hikoya, cho'l relyefi va hujjatlar.
 #   scripts/test.sh [godot]      (godot topilmasa, yo'lini ber)
 # Godot'dagi har qanday xato yozuvi ham sinovni yiqitadi.
 cd "$(dirname "$0")/.." || exit 1
 godot="${1:-godot}"
 bad=0
 "$godot" --headless --path game --import >/dev/null 2>&1
-for t in rules bots story; do
+for t in rules bots story ground; do
 	echo "== $t"
 	"$godot" --headless --path game -s "tests/$t.gd" >/tmp/karvon_test.txt 2>&1 || bad=1
 	grep -v '^Godot Engine\|^$' /tmp/karvon_test.txt | head -40
@@ -14,5 +14,6 @@ for t in rules bots story; do
 done
 echo "== hujjatlar"
 python3 -I scripts/hujjat.py || bad=1
+python3 -I scripts/yer.py --tekshir || bad=1
 [ $bad = 0 ] && echo "HAMMASI JOYIDA" || echo "XATO BOR"
 exit $bad

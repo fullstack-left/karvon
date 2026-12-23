@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="Karvon"
-; GitHub yig'ayotganda oxiriga yig'ish raqamini qo'shadi (0.2.0-15)
-config/version="0.2.0"
+; GitHub yig'ayotganda oxiriga yig'ish raqamini qo'shadi (0.2.2-15)
+config/version="0.2.2"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"

@@ -1,100 +1,93 @@
 extends Node3D
-## The first 3D scene: sand, sun and dust, with a camera that turns slowly.
-## It only proves that the build runs on a phone; task 2.2 replaces the ground.
+## The open world. Until the rider of task 2.3 the camera itself travels along
+## the Sand road from Samarqand to Buxoro, at the speed of a horse.
+## Hold the screen: 4 times faster. Drag: look around.
 
-const SAND := Color(0.72, 0.55, 0.37)
 const DUST := Color(0.89, 0.78, 0.61)
-const SIGHT := 350.0 # metres, docs/DUNYO.md
-const TURN := 0.12 # radians per second
+const PACE := 10.0 # metres per second
+const EYE := 3.2 # metres above the ground
 
+var ground := Ground.load_file()
+var terrain := Terrain.new(ground)
 var camera := Camera3D.new()
+var way: PackedVector2Array
+var gone := 0.0
+var look := Vector2.ZERO
+var held := false
+var _eye := 0.0
 
 
 func _ready() -> void:
+	var map: Dictionary = Karvon.load_world().map
+	way = Land.path(map, "qum_yoli", "samarqand")
 	add_child(_sky())
 	add_child(_sun())
-	add_child(_ground())
-	add_child(_stones())
-	camera.far = SIGHT
-	camera.fov = 60.0
+	add_child(terrain)
+	camera.far = Terrain.SIGHT
+	camera.near = 0.2
+	camera.fov = 62.0
 	add_child(camera)
-	_turn_to(0.0)
+	_eye = ground.height(way[0]) + EYE
+	_travel(0.0)
 
 
-func _process(_delta: float) -> void:
-	_turn_to(Time.get_ticks_msec() / 1000.0 * TURN)
+func _process(delta: float) -> void:
+	_travel(delta)
 
 
-func _turn_to(angle: float) -> void:
-	var from := Vector3(sin(angle) * 14.0, 4.0, cos(angle) * 14.0)
-	camera.look_at_from_position(from, Vector3(0, 1.5, 0))
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventMouseButton:
+		held = event.pressed
+	elif event is InputEventScreenDrag or (event is InputEventMouseMotion and held):
+		look.x = wrapf(look.x - event.relative.x * 0.004, -PI, PI)
+		look.y = clampf(look.y - event.relative.y * 0.003, -0.5, 0.5)
+
+
+func _travel(delta: float) -> void:
+	gone = fmod(gone + PACE * (4.0 if held else 1.0) * delta, Land.length(way))
+	var pos := Land.point(way, gone)
+	var ahead := Land.point(way, gone + 30.0) - pos
+	terrain.follow(pos)
+	var high := maxf(ground.height(pos), Ground.WATER) + EYE
+	_eye = high if absf(high - _eye) > 5.0 else lerpf(_eye, high, 1.0 - exp(-4.0 * delta))
+	camera.position = Vector3(pos.x, _eye, -pos.y)
+	camera.rotation = Vector3(look.y - 0.03, ahead.angle() - PI / 2.0 + look.x, 0)
 
 
 func _sky() -> WorldEnvironment:
+	var paint := ProceduralSkyMaterial.new()
+	paint.sky_top_color = Color(0.36, 0.56, 0.74)
+	paint.sky_horizon_color = DUST
+	paint.sky_curve = 0.12
+	paint.ground_horizon_color = DUST
+	paint.ground_bottom_color = DUST
+	paint.sun_angle_max = 12.0
+	var sky := Sky.new()
+	sky.sky_material = paint
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = DUST
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.80, 0.80, 0.92)
-	env.ambient_light_energy = 0.32
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_color = Color(0.74, 0.76, 0.90)
+	env.ambient_light_energy = 0.40
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
 	env.fog_light_color = DUST
-	env.fog_depth_begin = 60.0
-	env.fog_depth_end = SIGHT - 10.0
+	env.fog_depth_begin = 40.0
+	env.fog_depth_end = Terrain.SIGHT - 20.0
+	env.fog_depth_curve = 1.0
 	env.fog_sky_affect = 0.0
 	var node := WorldEnvironment.new()
 	node.environment = env
 	return node
 
 
+## No shadow map: on phones it draws the whole scene three times.
 func _sun() -> DirectionalLight3D:
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38, 50, 0)
-	sun.light_color = Color(1.0, 0.92, 0.80)
-	sun.light_energy = 0.5
-	sun.shadow_enabled = true
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 60.0
+	sun.rotation_degrees = Vector3(-24, 38, 0)
+	sun.light_color = Color(1.0, 0.90, 0.74)
+	sun.light_energy = 1.25
 	return sun
-
-
-func _ground() -> MeshInstance3D:
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(SIGHT, SIGHT) * 2.0
-	plane.material = _paint(SAND)
-	var node := MeshInstance3D.new()
-	node.mesh = plane
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return node
-
-
-## Stones show that the camera moves and how far the dust lets you see.
-func _stones() -> MultiMeshInstance3D:
-	var stone := SphereMesh.new()
-	stone.radial_segments = 7
-	stone.rings = 3
-	stone.material = _paint(Color(0.62, 0.45, 0.29))
-	var many := MultiMesh.new()
-	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.mesh = stone
-	many.instance_count = 200
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in many.instance_count:
-		var way := rng.randf() * TAU
-		var far := 3.0 if i == 0 else rng.randf_range(18.0, SIGHT * 0.8)
-		var size := rng.randf_range(0.5, 2.4)
-		var form := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * 0.7, size))
-		many.set_instance_transform(i, Transform3D(form, Vector3(cos(way) * far, 0.0, sin(way) * far)))
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = many
-	return node
-
-
-func _paint(color: Color) -> StandardMaterial3D:
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.roughness = 1.0
-	return paint

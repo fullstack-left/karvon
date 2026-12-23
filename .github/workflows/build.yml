@@ -15,7 +15,7 @@ concurrency:
 
 env:
   GODOT: 4.7.2
-  VERSION: "0.2.0"
+  VERSION: "0.2.2"
 
 jobs:
   build:
@@ -90,7 +90,7 @@ jobs:
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$tools/apksigner" verify --print-certs export/karvon.apk | head -3
           "$tools/aapt2" dump badging export/karvon.apk | grep -E "^package|dkVersion|native-code|application-label:"
-          unzip -l export/karvon.apk | grep -E "world.json|map.json|story.json"
+          unzip -l export/karvon.apk | grep -E "world.json|map.json|story.json|yer.bin"
           ls -la export export/web
 
       - name: APK'ni relizga qo'yish

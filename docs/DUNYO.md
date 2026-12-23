@@ -161,7 +161,12 @@ bir martalik, 1-versiyada jami 30 ta.
 
 ## Telefon uchun texnik chegara
 
-- Yer 128 metrli bo'laklarga bo'linadi, atrofdagi 3 bo'lak masofa yuklanadi, uzog'i chang ichida yo'qoladi.
+- Yer 128 metrli bo'laklarga bo'linadi (7×7 ta), uzog'i chang ichida yo'qoladi. Yurganda hech narsa
+  yaratilmaydi: ortda qolgan bo'lak oldinga ko'chadi (`terrain.gd`).
+- Relyef telefonda hisoblanmaydi. `scripts/yer.py` uni `map.json` dan oldindan `game/data/yer.bin` ga yozadi:
+  har 4 metrda balandlik, yo'l, ko'kat, daryo bo'yi. Xarita o'zgarsa, skript qayta ishga tushiriladi.
+- Oyoq ostidagi balandlik: `Ground.height(joy)`. Buta va o'tlar rasmini `scripts/osimlik.py` chizadi.
+- Soya xaritasi o'chiq: u butun sahnani uch marta chizdiradi. Tuya va odam tagiga yumaloq soya qo'yiladi.
 - Ko'rish masofasi 350 m. Shahar va minoralar uzoqdan sodda soya bo'lib ko'rinadi.
 - Bir kadrda: 120 ming uchburchak, 150 ta chizish chaqirig'i, 15 ta material atrofida.
 - Yaqin ko'rinadigan tuya 12 tagacha, qolgani yengil nusxa.
