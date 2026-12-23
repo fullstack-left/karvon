@@ -10,7 +10,7 @@ const NAMES := ["yengil", "orta", "yuqori"]
 const TABLE := {
 	# what: [light, good, high]
 	"shadow_size": [0, 2048, 4096], # 0: soft patches under everybody instead
-	"shadow_far": [0.0, 60.0, 160.0], # metres
+	"shadow_far": [0.0, 45.0, 160.0], # metres
 	"shadow_parts": [1, 2, 4],
 	"msaa": [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X],
 	"detail": [0.0, 1.0, 1.0], # relief on sand, stone and cloth (normal maps)
@@ -18,7 +18,7 @@ const TABLE := {
 	"air": [false, false, true], # beams of light in the dust, contact shade, indirect light
 	"plants": [1.0, 2.0, 5.0], # how many times more grass and bushes
 	"sight": [1.0, 1.0, 1.6], # how much farther the land is drawn
-	"fine": [1.0, 1.4, 3.0], # how much farther the fine meshes are used
+	"fine": [1.0, 1.2, 3.0], # how much farther the fine meshes are used
 	"rich": [false, false, true], # the models with twice the detail (_hd)
 }
 

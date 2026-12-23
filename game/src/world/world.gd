@@ -89,6 +89,7 @@ func _process(delta: float) -> void:
 
 func _follow(delta: float) -> void:
 	terrain.follow(rider.place)
+	terrain.shine(clock.sun())
 	places.follow(rider.place)
 	storm.step(delta if riding else 0.0, rig.camera.position, heaven.env.fog_light_color)
 	heaven.storm = maxf(storm.strength, edge_storm)

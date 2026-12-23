@@ -301,7 +301,7 @@ func ride_out(road: String) -> void:
 ## Only the first camels come to the square, the others wait at the inn.
 func _stand_in_square() -> void:
 	world.enter(k.city)
-	world.clock.time = 17.0
+	world.clock.time = Plan.all().places[k.city].hour # when the square is lit best
 	muster()
 
 

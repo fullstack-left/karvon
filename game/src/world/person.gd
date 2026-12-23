@@ -6,7 +6,7 @@ extends Node3D
 
 const FOLDER := "res://assets/odam/%s"
 const MOVES := preload("res://assets/odam/harakatlar.glb")
-const NEAR := 16.0 # metres to the camera: the fine mesh
+const NEAR := 11.0 # metres to the camera: the fine mesh
 const LOST := 90.0 # farther than this nobody is drawn
 const WALK := 1.35 # speeds the clips were made for
 const RUN := 3.6
@@ -38,7 +38,7 @@ func _init(model: String, clip := "turish") -> void:
 	skeleton.add_child(_far)
 	for mesh: MeshInstance3D in _fine + [_far]:
 		mesh.material_override = skin
-		mesh.cast_shadow = Quality.cast()
+		mesh.cast_shadow = Quality.cast() if mesh != _far else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(player)
 	player.root_node = NodePath("..")
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
