@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 2.3**
+**Joriy vazifa: 2.4** (2.6 parallel)
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -41,8 +41,10 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
 - [x] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
       *Tayyor:* 1 800 metr uzilishsiz yuriladi, 30 FPS dan tushmaydi.
       *Natija:* uzilishsiz (`tests/ground.gd`), 30–50 ming uchburchak, 55–70 chaqiriq. Telefonda FPS hali o'lchanmagan.
-- [ ] **2.3 Karvonboshi va kamera** (Opus). Otda yurish va chopish, joystik, orqadan kamera (avtodromdagi
+- [x] **2.3 Karvonboshi va kamera** (Opus). Otda yurish va chopish, joystik, orqadan kamera (avtodromdagi
       `camera_rig.gd` asosida). *Tayyor:* bir qo'lda boshqarsa bo'ladi.
+      *Natija:* chap bosh barmoq yetadi, kamera o'zi ergashadi. Joystik yuqoriga surib qo'yib yuborilsa,
+      qulflanadi va karvon o'zi yuradi (`tests/ride.gd`).
 - [ ] **2.4 Tuya** (Opus). Ikki o'rkachli yengil model, yurish harakati, yuk va to'qim. Oqbosh ajralib
       turadi, o'yinchi uni minadi. *Tayyor:* 3 ming uchburchakdan oshmaydi, yaqindan ham tuyaga o'xshaydi.
 - [ ] **2.5 Karvon** (Opus). 4–20 tuya ortingdan izma-iz yuradi, to'xtaydi, dam oladi.

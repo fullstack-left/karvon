@@ -28,7 +28,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
 - 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Shahar binolari: `scripts/bino.py`, ro'yxati
   `docs/DUNYO.md` oxirida. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
-- Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `scatter.gd` buta va tosh.
+- Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `scatter.gd` buta va tosh,
+  `rider.gd` yurish, `camera_rig.gd` kamera; barmoqlar `game/src/ui/touch.gd`.
   `map.json` o'zgarsa, `python3 scripts/yer.py`.
 - Bosh sahna `game/scenes/main.tscn`, ekrandagi FPS `game/src/ui/fps.gd`. `game/` o'zgarib push qilinsa, GitHub
   APK yig'adi: Releases, "sinov" (`.github/workflows/build.yml`).

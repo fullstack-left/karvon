@@ -1,57 +1,48 @@
 extends Node3D
-## The open world. Until the rider of task 2.3 the camera itself travels along
-## the Sand road from Samarqand to Buxoro, at the speed of a horse.
-## Hold the screen: 4 times faster. Drag: look around.
+## The open world: ground, sky, sun, the rider and the camera behind.
+## A new journey starts at the gate of Samarqand, on the Sand road.
 
 const DUST := Color(0.89, 0.78, 0.61)
-const PACE := 10.0 # metres per second
-const EYE := 3.2 # metres above the ground
 
+var map: Dictionary = Karvon.load_world().map
 var ground := Ground.load_file()
 var terrain := Terrain.new(ground)
-var camera := Camera3D.new()
-var way: PackedVector2Array
-var gone := 0.0
-var look := Vector2.ZERO
-var held := false
-var _eye := 0.0
+var rider := Rider.new(ground, map.edge)
+var rig := CameraRig.new(rider)
+var touch := Touch.new(rider, rig)
 
 
 func _ready() -> void:
-	var map: Dictionary = Karvon.load_world().map
-	way = Land.path(map, "qum_yoli", "samarqand")
 	add_child(_sky())
 	add_child(_sun())
 	add_child(terrain)
-	camera.far = Terrain.SIGHT
-	camera.near = 0.2
-	camera.fov = 62.0
-	add_child(camera)
-	_eye = ground.height(way[0]) + EYE
-	_travel(0.0)
+	add_child(rider)
+	add_child(rig)
+	var glass := CanvasLayer.new()
+	glass.add_child(touch)
+	add_child(glass)
+	var way := Land.path(map, "qum_yoli", "samarqand")
+	rider.put(Land.point(way, 260.0), (Land.point(way, 300.0) - Land.point(way, 260.0)).angle())
+	rider.model.add_child(_stand_in())
+	rig.reset()
+	terrain.follow(rider.place)
 
 
-func _process(delta: float) -> void:
-	_travel(delta)
+func _process(_delta: float) -> void:
+	terrain.follow(rider.place)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch or event is InputEventMouseButton:
-		held = event.pressed
-	elif event is InputEventScreenDrag or (event is InputEventMouseMotion and held):
-		look.x = wrapf(look.x - event.relative.x * 0.004, -PI, PI)
-		look.y = clampf(look.y - event.relative.y * 0.003, -0.5, 0.5)
-
-
-func _travel(delta: float) -> void:
-	gone = fmod(gone + PACE * (4.0 if held else 1.0) * delta, Land.length(way))
-	var pos := Land.point(way, gone)
-	var ahead := Land.point(way, gone + 30.0) - pos
-	terrain.follow(pos)
-	var high := maxf(ground.height(pos), Ground.WATER) + EYE
-	_eye = high if absf(high - _eye) > 5.0 else lerpf(_eye, high, 1.0 - exp(-4.0 * delta))
-	camera.position = Vector3(pos.x, _eye, -pos.y)
-	camera.rotation = Vector3(look.y - 0.03, ahead.angle() - PI / 2.0 + look.x, 0)
+## Shows where the rider is until the camel of task 2.4 arrives.
+func _stand_in() -> Node3D:
+	var node := Node3D.new()
+	for part: Array in [[Vector3(0, 1.5, 0), Vector3(0.7, 0.8, 2.0)], [Vector3(0, 2.2, -1.3), Vector3(0.3, 0.9, 0.3)], [Vector3(0, 2.4, 0), Vector3(0.45, 1.1, 0.35)]]:
+		var piece := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[1]
+		piece.mesh = box
+		piece.position = part[0]
+		node.add_child(piece)
+	return node
 
 
 func _sky() -> WorldEnvironment:
