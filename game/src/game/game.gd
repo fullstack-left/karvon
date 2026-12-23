@@ -13,16 +13,18 @@ var k: Karvon
 var world: World
 var trip: Journey
 var hud: Hud
+var sound: Sound
+var at_fire := false
 var touch: Touch
 var glass := CanvasLayer.new() # windows
 var windows: Array[Screen] = []
 var jobs: Array[Callable] = []
 var busy := false
-var told: Array = [] # finished quests the player has read about
+var tale: Tale
+var stops: Stops
 var goal := "" # the town chosen on the map
 var fast := false
 var safe := Vector2.ZERO # camera cut-outs left and right, in design pixels
-var _camp := {} # camp lines already said
 
 
 func _ready() -> void:
@@ -31,6 +33,8 @@ func _ready() -> void:
 	Options.load_file()
 	world = World.new(data.map)
 	add_child(world)
+	sound = Sound.new(self)
+	add_child(sound)
 	touch = Touch.new(world.rider, world.rig)
 	hud = Hud.new(self)
 	var low := CanvasLayer.new()
@@ -68,7 +72,7 @@ func new_game(seed_value := 0) -> void:
 	rng.randomize()
 	_begin(Karvon.new(data, seed_value if seed_value != 0 else int(rng.randi()), true), {})
 	later(func() -> void: await say("", talk.prologue["M.3"], Loc.t("boshi")))
-	later(scenes.bind(k.city))
+	later(tale.scenes.bind(k.city))
 	later(town)
 
 
@@ -88,16 +92,17 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	_drop_windows()
 	jobs.clear()
 	k = journey
-	told = extra.get("told", [])
 	goal = extra.get("goal", "")
 	fast = false
 	trip = Journey.new(k, world.clock)
+	tale = Tale.new(self, extra.get("told", []))
+	stops = Stops.new(self)
 	trip.found.connect(func(id: String) -> void: hud.note(Loc.t("topildi", {"joy": place_name(id)}), "xarita"))
-	trip.came.connect(func(id: String) -> void: later(_at_place.bind(id)))
-	trip.post_near.connect(func(id: String) -> void: later(_toll.bind(id)))
+	trip.came.connect(func(id: String) -> void: later(stops.at_place.bind(id)))
+	trip.post_near.connect(func(id: String) -> void: later(stops.toll.bind(id)))
 	trip.post_dodged.connect(func(_id: String, seen: bool) -> void:
 		hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
-	trip.ferry_near.connect(func(id: String) -> void: later(_ferry.bind(id)))
+	trip.ferry_near.connect(func(id: String) -> void: later(stops.ferry.bind(id)))
 	trip.at_gate.connect(func(id: String) -> void: later(arrive.bind(id)))
 	trip.day_over.connect(_day_over)
 	trip.closed.connect(func(_region: int) -> void: hud.note(Loc.t("yopiq_yer"), "xavf", false))
@@ -120,7 +125,7 @@ func save() -> void:
 		return
 	Save.write(k, {
 		"place": world.rider.place, "way": world.rider.heading, "time": world.clock.time, "asked": trip.asked,
-		"told": told, "goal": goal,
+		"told": tale.told, "goal": goal,
 	})
 
 
@@ -167,6 +172,7 @@ func set_fast(on: bool) -> void:
 # --- windows ----------------------------------------------------------------
 
 func open(screen: Screen) -> Screen:
+	Sound.play("interfeys/ui_qogoz" if screen is TalkScreen else "interfeys/ui_kigiz", 0.6)
 	screen.z_index = windows.size() * 4 # a raised patch must not show through the next window
 	windows.append(screen)
 	glass.add_child(screen)
@@ -218,7 +224,7 @@ func arrive(id: String) -> void:
 	var before := Tally.take(k)
 	Road.enter(k, id)
 	_stand_at_gate()
-	await _tell_quests(before)
+	await tale.report(before)
 	save()
 	await town()
 
@@ -264,7 +270,7 @@ func _day_over(out: Dictionary) -> void:
 	later(func() -> void:
 		await settle()
 		for id: String in Story.open(k, out.zone):
-			await quest(id)
+			await tale.quest(id)
 		save())
 
 
@@ -279,192 +285,11 @@ func settle() -> void:
 	trip.lose_time()
 
 
-func _at_place(id: String) -> void:
-	var name := place_name(id)
-	if k.world.map.wells.has(id):
-		hud.note(Loc.t("suv_toldi", {"joy": name}), "suv")
-	if k.asks.has(id) and k.day <= k.asks[id].until:
-		await _village(id)
-	await scenes(id)
-
-
-func _village(id: String) -> void:
-	var a: Dictionary = k.asks[id]
-	var good: String = k.world.goods[a.good].name.to_lower()
-	var n := mini(a.units, k.cargo[a.good])
-	if n < 1:
-		hud.note(Loc.t("ovul.soraydi", {"joy": place_name(id), "n": a.units, "mol": good, "narx": a.price}), "buyurtma")
-		return
-	var i := await ask(place_name(id), [{"who": "", "text": Loc.t("ovul.taklif", {"n": a.units, "mol": good, "narx": a.price})}], [
-		{"text": Loc.t("ovul.sotaman", {"n": n, "jami": Loc.number(n * int(a.price))}), "kind": "", "hint": Loc.t("ovul.foyda", {"n": Loc.signed(n * int(a.price) - Market.cost_of(k, a.good, n))})},
-		{"text": Loc.t("yoq_rahmat"), "kind": "TugmaKul"}])
-	if i == 0:
-		Deals.sell_to_village(k, id)
-
-
-func _toll(id: String) -> void:
-	var sum := Deals.toll(k)
-	var caught: int = roundi((k.world.tamga.caught - k.world.skills.iztoparlik.dodge * k.skills.iztoparlik) * 100.0)
-	var fine: int = roundi(k.cargo_value() * k.world.tamga.fine)
-	var scene: bool = "1.2" in Story.open(k, id)
-	var lines: Array = talk.quests["1.2"].say if scene else [{"who": "tamgachi", "text": Loc.t("post.soz", {"n": Loc.number(sum)})}]
-	var i := await ask(place_name(id), lines, [
-		{"text": Loc.t("post.tolayman", {"n": Loc.number(sum)}), "kind": "", "hint": Loc.t("post.qogoz", {"n": roundi(k.world.tamga.valid * (k.world.rep.receipt_longer if k.rank("hokim") >= 2 else 1.0))})},
-		{"text": Loc.t("post.aylanaman"), "hint": Loc.t("post.xavf", {"p": caught, "n": Loc.number(fine)})}])
-	var before := Tally.take(k)
-	var end: String = ["tolash", "aylanish"][i]
-	var text: String = k.world.story.quests["1.2"].ends[end].text if scene else Loc.t("post.muhr")
-	if i == 0:
-		Deals.pay_toll(k)
-	elif not Deals.slip_past(k):
-		text = Loc.t("post.tutildi")
-	elif not scene:
-		text = Loc.t("post.otdi")
-	if scene:
-		Story.start(k, "1.2")
-		Story.finish(k, "1.2", end)
-		told.append("1.2")
-	await result(place_name(id), text, before, talk.quests["1.2"].ends[end].say if scene else [])
-
-
-func _ferry(id: String) -> void:
-	var fee := 0
-	for road: String in k.world.map.roads:
-		if k.world.map.roads[road].get("post") == id:
-			fee = int(k.world.map.roads[road].get("fee", 0))
-	var i := await ask(place_name(id), [{"who": "kemachi" if fee == 0 else "", "text": Loc.t("kema.tekin" if fee == 0 else "kema.haq", {"n": fee})}], [
-		{"text": Loc.t("kema.otaman"), "kind": ""}, {"text": Loc.t("kema.yoq"), "kind": "TugmaKul"}])
-	if i != 0:
-		return
-	Effects.pay(k, fee)
-	var there := trip.other_bank(id, world.ground)
-	world.put(there, (there - world.rider.place).angle())
-	trip.pos = there
-
-
-## The fire is lit: the rest of the day and the night go by.
-func camp() -> void:
-	if k.state != Karvon.State.ROAD or busy:
-		return
-	later(func() -> void:
-		var clock := world.clock
-		if clock.time < Clock.LIGHT:
-			clock.time = Clock.LIGHT - 0.01
-			clock.step(0.02) # the evening, with everything it brings
-		var lines: Array = talk.camp.filter(func(line: Dictionary) -> bool:
-			return (not line.has("need") or k.flags.get(line.need)) and not _camp.has(line.text))
-		if lines.is_empty():
-			_camp.clear()
-			lines = talk.camp.filter(func(line: Dictionary) -> bool: return not line.has("need"))
-		var line: Dictionary = lines[randi() % lines.size()]
-		_camp[line.text] = true
-		await say(Loc.t("gulxan"), [line])
-		later(func() -> void:
-			if k.state == Karvon.State.ROAD:
-				clock.step(Clock.DAY - clock.time + 0.5)
-				hud.note(Loc.t("tong", {"n": k.day}), "kun")
-				save()))
-
-
 func _stopped(what: String) -> void:
 	if what == "suv":
 		hud.note(Loc.t("suv_yol_bermadi"), "suv", false)
 	elif what == "chegara":
 		hud.note(Loc.t("chegara"), "xavf", false)
-
-
-# --- the story --------------------------------------------------------------
-
-## Every scene that can begin at this place now.
-func scenes(place: String) -> void:
-	for id: String in Story.open(k, place):
-		if id != "1.2":
-			await quest(id)
-
-
-## Quests of this town the player can walk up to.
-func people() -> Array:
-	return Story.open(k, k.city)
-
-
-## One quest from the first word to the last. A quest that costs money can be
-## put off; everything else begins at once.
-func quest(id: String) -> void:
-	if not id in Story.open(k, k.world.story.quests[id].place):
-		return
-	var q: Dictionary = k.world.story.quests[id]
-	var words: Dictionary = talk.quests[id]
-	var title: String = q.title
-	var dear: bool = q.get("need", {}).has("money") or q.get("need", {}).has("debt")
-	if not dear:
-		Story.start(k, id)
-	if q.has("wait"):
-		await say(title, words.say)
-		hud.note(q.journal, "buyurtma")
-		save()
-		return
-	var ends: Array = q.ends.keys().filter(func(e: String) -> bool: return not q.ends[e].get("hidden"))
-	var choices: Array = []
-	for e: String in ends:
-		var w: Dictionary = words.ends[e]
-		choices.append({
-			"text": w.get("label", Loc.t("davom")), "hint": _odds(q.ends[e], w.get("hint", "")),
-			"open": Effects.fits(k, q.ends[e].get("need", {})), "kind": "" if choices.is_empty() else "TugmaNil"})
-	if dear:
-		choices.append({"text": Loc.t("keyinroq"), "kind": "TugmaKul"})
-	if choices.size() == 1 and not words.ends[ends[0]].has("label"):
-		choices = []
-	var i := await ask(title, words.say, choices)
-	if i >= ends.size():
-		return
-	if dear:
-		Story.start(k, id)
-	var before := Tally.take(k)
-	var picked: String = ends[maxi(i, 0)]
-	var text := Story.finish(k, id, picked)
-	var end: String = k.quests[id].end
-	var more: Array = words.ends[picked].say if end == picked else words.ends[picked].say + words.ends[end].say
-	told.append(id)
-	await result(title, text, before, more)
-	await settle_if_met()
-	save()
-
-
-## A scene may end with riders on the horizon.
-func settle_if_met() -> void:
-	if k.state in [Karvon.State.WARNING, Karvon.State.BANDITS, Karvon.State.EVENT]:
-		await settle()
-
-
-## Chances belong on the button, before the choice.
-func _odds(end: Dictionary, hint: String) -> String:
-	var chance := -1.0
-	if end.has("p"):
-		chance = Events.chance(k, end)
-	elif end.has("fight"):
-		chance = Bandits.duel_chance(k, int(end.fight))
-	if chance < 0.0:
-		return hint
-	var odds := Loc.t("ehtimol", {"p": roundi(clampf(chance, 0.0, 1.0) * 100.0)})
-	return odds if hint == "" else odds + ". " + hint
-
-
-## Quests that ended by themselves: goods sold, an order filled, a day too late.
-func _tell_quests(before: Dictionary) -> void:
-	for id: String in k.quests:
-		if not k.quests[id].done or id in told:
-			continue
-		told.append(id)
-		var q: Dictionary = k.world.story.quests[id]
-		var end: String = k.quests[id].end
-		await result(q.title, q.ends[end].text, before, talk.quests[id].ends.get(end, {}).get("say", []))
-		before = Tally.take(k)
-
-
-## A window has changed something: tell what came of it.
-func after(before: Dictionary) -> void:
-	if k.quests.keys().any(func(id: String) -> bool: return k.quests[id].done and not id in told):
-		later(_tell_quests.bind(before))
 
 
 # --- small things -----------------------------------------------------------

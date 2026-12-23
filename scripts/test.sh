@@ -16,5 +16,6 @@ echo "== hujjatlar"
 python3 -I scripts/hujjat.py || bad=1
 python3 -I scripts/yer.py --tekshir || bad=1
 python3 -I scripts/gaplar.py || bad=1
+python3 -I scripts/tekshir.py || bad=1
 [ $bad = 0 ] && echo "HAMMASI JOYIDA" || echo "XATO BOR"
 exit $bad

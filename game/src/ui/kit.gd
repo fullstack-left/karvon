@@ -49,6 +49,7 @@ static func button(text: String, kind: String, press: Callable, picture := "", h
 	b.focus_mode = Control.FOCUS_NONE
 	if picture != "":
 		b.icon = icon_texture(picture)
+	b.pressed.connect(func() -> void: Sound.play("interfeys/ui_yogoch_orqaga" if picture == "ortga_oq" else "interfeys/ui_yogoch", 0.7))
 	if press.is_valid():
 		b.pressed.connect(press)
 	return b

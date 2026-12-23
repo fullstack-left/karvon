@@ -225,9 +225,10 @@ func _trade() -> void:
 		Market.sell(k, good, count)
 	else:
 		Market.buy(k, good, count)
+	Sound.any("tovush/tanga", 4, 0.9)
 	count = _usual()
 	refresh()
-	game.after(before)
+	game.tale.after(before)
 
 
 func _credit() -> void:

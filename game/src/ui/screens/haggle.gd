@@ -47,6 +47,7 @@ func _build() -> void:
 
 
 func _ask(percent: int) -> void:
+	Sound.any("tovush/qop", 2, 0.8)
 	match Deals.ask(k, percent):
 		"ha":
 			said = Loc.t("qol.ha", {"n": percent})

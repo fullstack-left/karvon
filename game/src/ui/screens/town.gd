@@ -10,7 +10,7 @@ func _build() -> void:
 	tiles.columns = 2
 	tiles.add_theme_constant_override("h_separation", -8)
 	tiles.add_theme_constant_override("v_separation", -12)
-	var people := game.people()
+	var people := game.tale.people()
 	var kinds := ["KatakBinafsha", "KatakYashil", "KatakNil", "KatakBinafsha"]
 	var i := 0
 	for t: Array in [
@@ -69,17 +69,17 @@ func _speaker(id: String) -> String:
 
 
 func _meet() -> void:
-	var people := game.people()
+	var people := game.tale.people()
 	game.later(func() -> void:
 		if people.is_empty():
 			var said: Array = game.talk.towns[k.city]
 			await game.say(game.place_name(k.city), [{"who": "", "text": said[(k.day + randi()) % said.size()]}])
 		elif people.size() == 1:
-			await game.quest(people[0])
+			await game.tale.quest(people[0])
 		else:
 			var i := await game.ask(Loc.t("shahar.kim"), [{"who": "", "text": Loc.t("shahar.kim_izoh")}], people.map(func(id: String) -> Dictionary:
 				return {"text": _speaker(id), "hint": k.world.story.quests[id].title, "kind": "TugmaNil"}))
-			await game.quest(people[i])
+			await game.tale.quest(people[i])
 		refresh())
 
 

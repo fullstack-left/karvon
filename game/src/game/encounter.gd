@@ -90,6 +90,8 @@ func bandits() -> void:
 					said = [{"who": "", "text": Loc.t("qaroqchi.quvdi")}]
 			"jang":
 				var won := Bandits.fight(k)
+				Sound.play("tovush/qilich_sugurish")
+				Sound.any("tovush/qilich_zarba", 3)
 				await game.result(name, words.won if won else words.lost, before)
 
 

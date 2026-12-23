@@ -11,6 +11,7 @@ var _tags: Array[Control] = []
 
 func _ready() -> void:
 	super()
+	Sound.play("tovush/qongiroq_katta_1", 0.5)
 	game.world.heaven.show_figure(0.0)
 
 
@@ -62,6 +63,7 @@ func _tag(shape: String, text: String, line: String, press: Callable) -> void:
 	b.focus_mode = Control.FOCUS_NONE
 	b.size = load(TAGS % shape).get_size() / 2.0
 	b.pivot_offset = Vector2(b.size.x / 2.0, 14)
+	b.pressed.connect(func() -> void: Sound.play("interfeys/ui_charm"))
 	b.pressed.connect(press)
 	var words: Array = [Kit.label(text, "SarlavhaQora" if big else "Nom", HORIZONTAL_ALIGNMENT_LEFT if big else HORIZONTAL_ALIGNMENT_CENTER)]
 	words[0].add_theme_font_size_override("font_size", 40 if big else 27)

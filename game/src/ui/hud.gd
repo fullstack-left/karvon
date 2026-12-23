@@ -71,7 +71,7 @@ func _ready() -> void:
 	map.add_child(face)
 	_under(map, 86).text = Loc.t("xarita")
 
-	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", Loc.t("qonish"), 80, game.camp)
+	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", Loc.t("qonish"), 80, func() -> void: game.stops.camp())
 	_camp_label = _camp.get_child(1)
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))
 	_fast.toggle_mode = true
@@ -130,6 +130,7 @@ func _process(delta: float) -> void:
 			_paper.visible = true
 			_paper.reset_size()
 			_note_left = NOTE_TIME
+			Sound.play("interfeys/ui_qongiroq", 0.6)
 	if visible and Engine.get_process_frames() % 10 == 0:
 		refresh()
 
@@ -189,6 +190,7 @@ func _diamond(shape: String, offset: Vector2, picture: String, text: String, big
 	b.texture_pressed = Kit.icon_texture(shape + "_bosilgan")
 	b.texture_disabled = Kit.icon_texture(shape + "_ochiq_emas")
 	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(func() -> void: Sound.play("interfeys/ui_charm", 0.8))
 	b.pressed.connect(press)
 	add_child(b)
 	b.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)

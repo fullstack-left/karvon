@@ -1,0 +1,108 @@
+class_name Stops
+extends RefCounted
+## What waits at the places on the way: villages that buy, the toll post, the
+## ferry, the camp fire.
+
+var game: Game
+var k: Karvon
+var trip: Journey
+var world: World
+var _said := {} # camp lines already heard
+
+
+func _init(owner_game: Game) -> void:
+	game = owner_game
+	k = game.k
+	trip = game.trip
+	world = game.world
+
+
+func at_place(id: String) -> void:
+	var name := game.place_name(id)
+	if k.world.map.wells.has(id):
+		game.hud.note(Loc.t("suv_toldi", {"joy": name}), "suv")
+	if k.asks.has(id) and k.day <= k.asks[id].until:
+		await _village(id)
+	await game.tale.scenes(id)
+
+
+func _village(id: String) -> void:
+	var a: Dictionary = k.asks[id]
+	var good: String = k.world.goods[a.good].name.to_lower()
+	var n := mini(a.units, k.cargo[a.good])
+	if n < 1:
+		game.hud.note(Loc.t("ovul.soraydi", {"joy": game.place_name(id), "n": a.units, "mol": good, "narx": a.price}), "buyurtma")
+		return
+	var i := await game.ask(game.place_name(id), [{"who": "", "text": Loc.t("ovul.taklif", {"n": a.units, "mol": good, "narx": a.price})}], [
+		{"text": Loc.t("ovul.sotaman", {"n": n, "jami": Loc.number(n * int(a.price))}), "kind": "", "hint": Loc.t("ovul.foyda", {"n": Loc.signed(n * int(a.price) - Market.cost_of(k, a.good, n))})},
+		{"text": Loc.t("yoq_rahmat"), "kind": "TugmaKul"}])
+	if i == 0:
+		Deals.sell_to_village(k, id)
+
+
+func toll(id: String) -> void:
+	var sum := Deals.toll(k)
+	var caught: int = roundi((k.world.tamga.caught - k.world.skills.iztoparlik.dodge * k.skills.iztoparlik) * 100.0)
+	var fine: int = roundi(k.cargo_value() * k.world.tamga.fine)
+	var scene: bool = "1.2" in Story.open(k, id)
+	var lines: Array = game.talk.quests["1.2"].say if scene else [{"who": "tamgachi", "text": Loc.t("post.soz", {"n": Loc.number(sum)})}]
+	var i := await game.ask(game.place_name(id), lines, [
+		{"text": Loc.t("post.tolayman", {"n": Loc.number(sum)}), "kind": "", "hint": Loc.t("post.qogoz", {"n": roundi(k.world.tamga.valid * (k.world.rep.receipt_longer if k.rank("hokim") >= 2 else 1.0))})},
+		{"text": Loc.t("post.aylanaman"), "hint": Loc.t("post.xavf", {"p": caught, "n": Loc.number(fine)})}])
+	var before := Tally.take(k)
+	var end: String = ["tolash", "aylanish"][i]
+	var text: String = k.world.story.quests["1.2"].ends[end].text if scene else Loc.t("post.muhr")
+	if i == 0:
+		Deals.pay_toll(k)
+	elif not Deals.slip_past(k):
+		text = Loc.t("post.tutildi")
+	elif not scene:
+		text = Loc.t("post.otdi")
+	if scene:
+		Story.start(k, "1.2")
+		Story.finish(k, "1.2", end)
+		game.tale.told.append("1.2")
+	await game.result(game.place_name(id), text, before, game.talk.quests["1.2"].ends[end].say if scene else [])
+
+
+func ferry(id: String) -> void:
+	var fee := 0
+	for road: String in k.world.map.roads:
+		if k.world.map.roads[road].get("post") == id:
+			fee = int(k.world.map.roads[road].get("fee", 0))
+	var i := await game.ask(game.place_name(id), [{"who": "kemachi" if fee == 0 else "", "text": Loc.t("kema.tekin" if fee == 0 else "kema.haq", {"n": fee})}], [
+		{"text": Loc.t("kema.otaman"), "kind": ""}, {"text": Loc.t("kema.yoq"), "kind": "TugmaKul"}])
+	if i != 0:
+		return
+	Effects.pay(k, fee)
+	var there := trip.other_bank(id, world.ground)
+	world.put(there, (there - world.rider.place).angle())
+	trip.pos = there
+
+
+## The fire is lit: the rest of the day and the night go by.
+func camp() -> void:
+	if k.state != Karvon.State.ROAD or game.busy:
+		return
+	game.later(func() -> void:
+		var clock := world.clock
+		if clock.time < Clock.LIGHT:
+			clock.time = Clock.LIGHT - 0.01
+			clock.step(0.02) # the evening, with everything it brings
+		var lines: Array = game.talk.camp.filter(func(line: Dictionary) -> bool:
+			return (not line.has("need") or k.flags.get(line.need)) and not _said.has(line.text))
+		if lines.is_empty():
+			_said.clear()
+			lines = game.talk.camp.filter(func(line: Dictionary) -> bool: return not line.has("need"))
+		var line: Dictionary = lines[randi() % lines.size()]
+		_said[line.text] = true
+		game.at_fire = true
+		world.caravan.rest(true)
+		await game.say(Loc.t("gulxan"), [line])
+		game.at_fire = false
+		world.caravan.rest(false)
+		game.later(func() -> void:
+			if k.state == Karvon.State.ROAD:
+				clock.step(Clock.DAY - clock.time + 0.5)
+				game.hud.note(Loc.t("tong", {"n": k.day}), "kun")
+				game.save()))

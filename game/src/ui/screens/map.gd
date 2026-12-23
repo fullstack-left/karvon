@@ -138,14 +138,14 @@ func _send() -> void:
 			await sheet.walk(line, from, to)
 			refresh()
 			for place: String in out.get("places", []):
-				await game.scenes(place)
+				await game.tale.scenes(place)
 			if out.has("attack") or out.has("event"):
 				await game.settle()
 			elif out.has("zone") and k.state == Karvon.State.ROAD:
-				await game.scenes(out.zone)
+				await game.tale.scenes(out.zone)
 		_moving = false
 		game._stand_at_gate()
-		await game._tell_quests(before)
+		await game.tale.report(before)
 		game.save()
 		game.back_to_town())
 

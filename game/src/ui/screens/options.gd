@@ -5,12 +5,17 @@ extends Screen
 
 func _build() -> void:
 	var list := Kit.column([
-		_slider(Loc.t("sozlama.sado"), Options.sound, 0.0, 1.0, func(v: float) -> void: Options.sound = v),
-		_slider(Loc.t("sozlama.musiqa"), Options.music, 0.0, 1.0, func(v: float) -> void: Options.music = v),
+		_slider(Loc.t("sozlama.sado"), Options.sound, 0.0, 1.0, func(v: float) -> void:
+			Options.sound = v
+			game.sound.set_levels()),
+		_slider(Loc.t("sozlama.musiqa"), Options.music, 0.0, 1.0, func(v: float) -> void:
+			Options.music = v
+			game.sound.set_levels()),
 		_slider(Loc.t("sozlama.kamera"), Options.turn, 0.4, 2.0, func(v: float) -> void: Options.turn = v),
 		_switch(Loc.t("sozlama.qol"), Loc.t("sozlama.chap"), Loc.t("sozlama.ong"), Options.right_stick, func(on: bool) -> void: Options.right_stick = on),
 		_switch(Loc.t("sozlama.fps"), Loc.t("yoq"), Loc.t("ha"), Options.fps, func(on: bool) -> void: Options.fps = on),
-	], 22, BoxContainer.ALIGNMENT_CENTER)
+		Kit.button(Loc.t("mualliflar.nom"), "TugmaKul", func() -> void: game.open(CreditsScreen.new(game)), "", 60),
+	], 16, BoxContainer.ALIGNMENT_CENTER)
 	frame(Loc.t("sozlama.nom"), Kit.panel("PanelOq", Kit.margins(list, 60, 0, 60, 0)))
 
 

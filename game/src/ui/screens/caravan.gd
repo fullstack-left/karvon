@@ -78,6 +78,6 @@ func _work() -> void:
 		var before := Tally.take(k)
 		k.work()
 		await game.result(Loc.t("ish.nom"), Loc.t("ish.boldi"), before)
-		game.after(before)
+		game.tale.after(before)
 		game.save()
 		refresh())

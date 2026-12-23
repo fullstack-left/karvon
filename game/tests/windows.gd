@@ -88,7 +88,7 @@ func _ride() -> void:
 	if k.state != Karvon.State.ROAD or game.busy:
 		return
 	if rng.randf() < 0.004:
-		game.camp()
+		game.stops.camp()
 		return
 	var goal: Vector2 = k.world.map.places[game.goal].pos
 	var line: PackedVector2Array = k.world.map.roads[game.hud.road].line
