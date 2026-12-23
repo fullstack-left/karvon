@@ -26,6 +26,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   narx, `news.gd` xabar, `deals.gd` bitimlar, `story.gd` topshiriq, `effects.gd` tanlov oqibati.
 - 3D ochiq dunyo uchun: `Road.wander`, har kun oxirida `Road.day_at(k, joy, o'tilgan_joylar)`, shaharda
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
+- 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Shahar binolari: `scripts/bino.py`, ro'yxati
+  `docs/DUNYO.md` oxirida. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
 - Namuna: github.com/Hoffenuz/avtodrom-v300 (kamera `camera_rig.gd`, kichik xarita `minimap.gd`, ob-havo
   `weather.gd`, tillar `loc.gd`, shader tayyorlash `shader_warmup.gd`, yig'ish skripti `build.py`).
 
@@ -39,5 +41,5 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
 - Joriy bosqichga kirmaydigan g'oyani qo'shma, `docs/DIZAYN.md` dagi "Keyinga" ga yoz.
 - O'yin matni va topshiriqlar JSON'da, kodda emas. Fayl 300 qatordan oshsa, bo'l.
 - GPL kodidan ko'chirma (`docs/TADQIQOT.md`).
-- Telefon byudjeti `docs/DUNYO.md` oxirida. 30 FPS dan tushmasin.
+- Telefon byudjeti `docs/DUNYO.md` da ("Telefon uchun texnik chegara"). 30 FPS dan tushmasin.
 - Foydalanuvchi ko'pincha telefondan ishlaydi: javob o'zbekcha, qisqa.

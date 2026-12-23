@@ -166,3 +166,32 @@ bir martalik, 1-versiyada jami 30 ta.
 - Bir kadrda: 120 ming uchburchak, 150 ta chizish chaqirig'i, 15 ta material atrofida.
 - Yaqin ko'rinadigan tuya 12 tagacha, qolgani yengil nusxa.
 - Boshlang'ich sinov telefoni: 4 GB xotira. Shart: 30 FPS.
+
+## Shahar qurish to'plami
+
+Manba: egasining "Mashinalar shahri" loyihasidagi Charxobod shaharchasi (o'z skriptlari bilan yasalgan).
+Butun shaharcha 3,85 million uchburchak va 307 material, telefonga to'g'ri kelmaydi. Shuning uchun tayyor
+shahar emas, binolar alohida olinadi: `python3 scripts/bino.py bino.blend chiqish_papkasi`.
+
+| Nusxa | Asli | Yaqin | Uzoq | Karvonda nima bo'ladi |
+|---|---|---|---|---|
+| `hovli` | 29 130 | 5 979 | 470 | Boy hovli, Rustam karvonsaroyi |
+| `ayvonli_uy` | 5 996 | 2 500 | 245 | Uy, choyxona |
+| `dokon` | 10 746 | 3 000 | 266 | Bozor do'koni, Nosirning do'koni |
+| `madrasa` | 43 606 | 7 000 | 460 | Madrasa, katta karvonsaroy |
+| `minora` | 25 982 | 4 000 | 377 | Shahar darvozasi ustidagi burj (soati olingan) |
+| `darvoza` | 7 452 | 1 800 | 183 | Hovli va mahalla darvozasi |
+| `devor`, `supa`, `ishkom` | 7 020 | 1 958 | 238 | Ko'chani to'ldirish |
+
+- **Olib tashlandi:** asfalt, yo'l chizig'i, svetofor, soat, temir panjara, mashina ko'targich.
+  Mashinalar, yo'l belgilari va bekat umuman olinmaydi.
+- **Yo'l:** asfalt o'rniga bosilgan tuproq, chetida ariq. Bozor va Registonda pishiq g'isht.
+- **Yetishmaydi, yangidan yasaladi:** dumaloq minora (Vobkent va Minorai Kalon), qal'a devori, Raboti Malik
+  peshtoqi, sardoba gumbazi, quduq, bozor rastasi.
+- **Shaharlar farqi:** Buxoro qumrang g'isht va kam koshin, Samarqand moviy koshin va gumbaz, Xiva paxsa
+  devor va yog'och ustun.
+- **Shahar budjeti:** bir kadrda yaqin nusxa 8 tagacha, 60 metrdan uzog'i `_uzoq` nusxa. **Soya qimmat:**
+  sinov ko'chasi soyasiz 28 ming uchburchak va 18 chaqiriq, soya bilan 87 ming va 59. Shuning uchun soya
+  faqat eng yaqin binolardan, bitta bosqichli (`SHADOW_ORTHOGONAL`) qilinadi.
+- **Material:** jami ikkita, `rang` (nuqta rangi) va `naqsh` (koshin). Godot'da `rang` materialiga
+  `vertex_color_use_as_albedo` yoqiladi, aks holda binolar oppoq chiqadi.

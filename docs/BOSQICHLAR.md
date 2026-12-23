@@ -30,6 +30,11 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
 **Natija:** Zarafshon vohasida karvon bilan erkin yurasan. Bozor va hikoya hali yo'q.
 **Kerakli hujjat:** `DUNYO.md`. Qoida yozilmaydi: hammasi `game/src/core/` da tayyor, sahna shuni chaqiradi.
 
+**3D qanday yasaladi:** bulutda, telefondan turib. AI Blender'ni oynasiz, skript bilan ishlatadi
+(`pip install bpy`), natijani Godot'da rasmga olib tekshiradi, GitHub APK yig'adi. Kompyuter faqat
+yangi tayyor model olish yoki qo'lda chizish uchun yoqiladi. Kompyuter ekranini bosib ishlash yo'q: har
+qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulutda videokarta yo'q.
+
 - [ ] **2.1 Loyiha va yig'ish** (Opus). Bo'sh 3D sahna. Push qilinsa, GitHub Actions brauzer versiyasi va
       Android APK yig'adi. *Tayyor:* havola yoki APK telefonda ochiladi, ekranda FPS ko'rinadi.
 - [ ] **2.2 Cho'l** (Opus). 128 metrli bo'laklar, qum tepalari, yo'l izi, chang ichida yo'qoladigan ufq.
@@ -42,12 +47,17 @@ fikrlaringni to'plab bitta xabarda yozasan, do'konga qo'yasan.
       *Tayyor:* burilish va tepalikda bir-biriga kirib ketmaydi.
 - [ ] **2.6 Kun, tun va bo'ron** (Opus). 2 daqiqalik sutka, yulduzli osmon, Yetti qaroqchi va Temirqoziq
       haqiqiy joyida, qum bo'roni. *Tayyor:* tunda shimolni yulduzdan topsa bo'ladi.
-- [ ] **2.7 Joylar** (Opus). 1-hududning 13 joyi: Samarqand va Buxoro darvozasi, Raboti Malik, Vobkent
-      minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi.
-- [ ] **2.8 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi. *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
-- [ ] **2.9 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
+- [ ] **2.7 Shahar to'plami** (Opus). Charxobod binolari `scripts/bino.py` bilan yengillashtirildi va Godot'da
+      sinab ko'rildi (9 tur). Qolgani: ularni o'yinga qo'shish, asfalt o'rniga bosilgan tuproq va g'isht yo'lak,
+      yangi qismlar: dumaloq minora, qal'a devori va darvozasi, peshtoq, sardoba, quduq, bozor rastasi.
+      *Tayyor:* sinov ko'chasi telefonda 30 FPS, zamonaviy narsa ko'rinmaydi.
+- [ ] **2.8 Joylar** (Opus). 1-hududning 13 joyi shu to'plamdan teriladi: Samarqand va Buxoro, Raboti Malik,
+      Vobkent minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi, shaharlar bir-biriga o'xshamaydi.
+- [ ] **2.9 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi.
+      *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
+- [ ] **2.10 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
       *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
-- [ ] **2.10 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
+- [ ] **2.11 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
       *Tayyor:* oddiy telefonda 20 daqiqa 30 FPS, yuklanish 15 soniyadan oshmaydi.
 
 **O'tish sharti:** 4 GB xotirali telefonda 30 FPS **va** sen 10 daqiqa zerikmay yurasan. Zerikarli bo'lsa,
