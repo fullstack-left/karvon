@@ -26,14 +26,17 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   narx, `news.gd` xabar, `deals.gd` bitimlar, `story.gd` topshiriq, `effects.gd` tanlov oqibati.
 - 3D ochiq dunyo uchun: `Road.wander`, har kun oxirida `Road.day_at(k, joy, o'tilgan_joylar)`, shaharda
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
-- 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Shahar binolari: `scripts/bino.py`, ro'yxati
-  `docs/DUNYO.md` oxirida. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
+- 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Binolar
+  `assets/bino` (manbasi `manba/bino`), qaysi joyda nima turishi `data/joylar.json`. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
 - Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `scatter.gd` buta va tosh,
   `rider.gd` yurish, `camera_rig.gd` kamera, `clock.gd` vaqt, `heaven.gd` osmon, `storm.gd` bo'ron; barmoqlar `game/src/ui/touch.gd`.
   `map.json` o'zgarsa, `python3 scripts/yer.py`.
 - O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;
   `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `save.gd`, `options.gd`.
 - Oynalar `game/src/ui/screens/`, bo'laklari `kit.gd`, matni `data/ui.json`, suhbatlar `data/talk.json`.
+- Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga
+  birlashtirib chizadi. Sahnalar `stage.gd` (suhbat, gulxan, jang, bozor maydoni), odam `person.gd` (`assets/odam`).
+- Sifat `quality.gd`: 0 yengil, 1 yaxshi (soya), 2 yuqori (desktop, Forward+). Chizishga oid har bir son shu jadvaldan.
 - Karvon `caravan.gd`, tuya `camel.gd` (`assets/tuya`, manbasi `manba/tuya`). Yangi 3D fayldan keyin `scripts/import.py`.
 - Bosh sahna `game/scenes/main.tscn`, ekrandagi FPS `game/src/ui/fps.gd`. Commit nomida `[apk]` bo'lsa, GitHub
   APK yig'adi: Releases, "sinov" (`.github/workflows/build.yml`). Har pushda emas, katta qism bitganda.

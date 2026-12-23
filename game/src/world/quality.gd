@@ -22,11 +22,13 @@ const TABLE := {
 	"rich": [false, false, true], # the models with twice the detail (_hd)
 }
 
-static var level := -1
+static var level := guess()
 
 
 ## What this device can carry, if the player has not chosen himself.
 static func guess() -> int:
+	if DisplayServer.get_name() == "headless":
+		return 0 # tests
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
 		return 2
 	if OS.has_feature("web"):
@@ -39,7 +41,20 @@ static func guess() -> int:
 	return 1
 
 
+## Before the world is made: the player's own choice, or what fits the device.
+static func choose(own: int) -> void:
+	level = own if own >= 0 else guess()
+
+
+static func apply(screen: Viewport) -> void:
+	screen.msaa_3d = of("msaa")
+	screen.use_debanding = level > 0
+
+
+## Do bodies near the camera throw a real shadow?
+static func cast() -> GeometryInstance3D.ShadowCastingSetting:
+	return GeometryInstance3D.SHADOW_CASTING_SETTING_ON if of("shadow_size") > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 static func of(what: String) -> Variant:
-	if level < 0:
-		level = guess()
 	return TABLE[what][level]

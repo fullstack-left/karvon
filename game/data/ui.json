@@ -40,6 +40,11 @@
     "sozlama.chap": "Chap",
     "sozlama.ong": "O'ng",
     "sozlama.fps": "Tezlikni ko'rsatish",
+    "sifat.nom": "Grafika",
+    "sifat.ozi": "O'zi",
+    "sifat.yengil": "Yengil",
+    "sifat.orta": "Yaxshi",
+    "sifat.yuqori": "Yuqori",
 
     "mualliflar.nom": "Mualliflar",
     "mualliflar.matn": "Karvon: Qirqinchi tuya. G'oya va egasi: Karvon jamoasi. Kod, modellar va dizayn Claude bilan yasalgan.|Yurish tovushlari, yuk g'ijiri, eshik va qilich: \"Oculus Audio Pack 01\" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0. Changes: cut, slowed down, filtered and layered.|Boshqa tovushlar CC0: Freesound (craigsmith, felix.blume, Anthousai, IENBA, juanforeromusic, lucabia va boshqalar), Kenney, rubberduck, VCSL va VSCO 2 CE cholg'ulari.|Yulduzlar: Yale Bright Star Catalogue, 1449-yilga keltirilgan.|Shrift: Commissioner, SIL Open Font License 1.1.|Dvigatel: Godot Engine, MIT litsenziyasi.",

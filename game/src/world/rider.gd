@@ -23,6 +23,7 @@ var steer := Vector2.ZERO # wanted direction on the map; length 0..1, over RUN_F
 var top := WALK # as fast as the loaded caravan goes
 var gallop := true # alone on a horse he may run
 var gate := Callable() # says if a map position is open yet
+var solid := Callable() # says if there is a wall at a map position
 var model: Node3D # turned and tilted with the ground
 
 const RUN_FROM := 0.85
@@ -83,6 +84,8 @@ func _closed(pos: Vector2) -> String:
 		return "chegara"
 	if gate.is_valid() and not gate.call(pos + (pos - place).normalized() * 6.0) and gate.call(place):
 		return "hudud"
+	if solid.is_valid() and solid.call(pos) and not solid.call(place):
+		return "devor"
 	# Feel the ground a little ahead, so the head does not end up over the river
 	var ahead := pos + (pos - place).normalized() * 1.5
 	if ground.height(ahead) < Ground.WATER - DEEP and ground.height(ahead) <= ground.height(place):

@@ -38,7 +38,7 @@ func _init(model: String, clip := "turish") -> void:
 	skeleton.add_child(_far)
 	for mesh: MeshInstance3D in _fine + [_far]:
 		mesh.material_override = skin
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.cast_shadow = Quality.cast()
 	body.add_child(player)
 	player.root_node = NodePath("..")
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
@@ -85,6 +85,7 @@ func ride(speed: float) -> void:
 
 
 func step(delta: float, far: float) -> void:
+	far /= float(Quality.of("fine"))
 	visible = far < LOST and not away
 	for mesh in _fine:
 		mesh.visible = far < NEAR

@@ -144,7 +144,7 @@ func _send() -> void:
 			elif out.has("zone") and k.state == Karvon.State.ROAD:
 				await game.tale.scenes(out.zone)
 		_moving = false
-		game._stand_at_gate()
+		game._stand_in_square()
 		await game.tale.report(before)
 		game.save()
 		game.back_to_town())

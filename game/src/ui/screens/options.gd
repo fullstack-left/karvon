@@ -14,9 +14,29 @@ func _build() -> void:
 		_slider(Loc.t("sozlama.kamera"), Options.turn, 0.4, 2.0, func(v: float) -> void: Options.turn = v),
 		_switch(Loc.t("sozlama.qol"), Loc.t("sozlama.chap"), Loc.t("sozlama.ong"), Options.right_stick, func(on: bool) -> void: Options.right_stick = on),
 		_switch(Loc.t("sozlama.fps"), Loc.t("yoq"), Loc.t("ha"), Options.fps, func(on: bool) -> void: Options.fps = on),
+		_quality(),
 		Kit.button(Loc.t("mualliflar.nom"), "TugmaKul", func() -> void: game.open(CreditsScreen.new(game)), "", 60),
-	], 16, BoxContainer.ALIGNMENT_CENTER)
+	], 10, BoxContainer.ALIGNMENT_CENTER)
 	frame(Loc.t("sozlama.nom"), Kit.panel("PanelOq", Kit.margins(list, 60, 0, 60, 0)))
+
+
+## Automatic, light, good, high. The browser and phones cannot draw the high one.
+func _quality() -> Control:
+	var row := Kit.row([], 6)
+	for level: int in [-1, 0, 1, 2]:
+		if level == 2 and RenderingServer.get_current_rendering_method() != "forward_plus":
+			continue
+		var b := Kit.button(Loc.t("sifat.%s" % (["ozi"] + Quality.NAMES)[level + 1]), "TugmaKul", func() -> void:
+			if Options.quality == level:
+				refresh()
+				return
+			Options.quality = level
+			Options.save_file()
+			game.rebuild(), "", 62)
+		b.toggle_mode = true
+		b.set_pressed_no_signal(Options.quality == level)
+		row.add_child(Kit.wide(b))
+	return Kit.row([Kit.wide(Kit.label(Loc.t("sifat.nom"), "NomQora")), Kit.wide(row, 1.6)], 30)
 
 
 func _slider(text: String, value: float, least: float, most: float, set_to: Callable) -> Control:
@@ -25,7 +45,7 @@ func _slider(text: String, value: float, least: float, most: float, set_to: Call
 	s.max_value = most
 	s.step = 0.05
 	s.value = value
-	s.custom_minimum_size.y = 64
+	s.custom_minimum_size.y = 54
 	s.value_changed.connect(func(v: float) -> void:
 		set_to.call(v)
 		Options.save_file())

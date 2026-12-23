@@ -7,6 +7,8 @@ extends Node
 
 const MENU_PLACE := Vector2(-560, 820)
 
+static var _go_on := false # after the quality was changed: straight back into the journey
+
 var data: Dictionary = Karvon.load_world()
 var talk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/talk.json"))
 var k: Karvon
@@ -32,6 +34,8 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	get_tree().quit_on_go_back = false
 	Options.load_file()
+	Quality.choose(Options.quality)
+	Quality.apply(get_viewport())
 	world = World.new(data.map)
 	add_child(world)
 	sound = Sound.new(self)
@@ -53,6 +57,9 @@ func _ready() -> void:
 	_safe_area()
 	get_viewport().size_changed.connect(_safe_area)
 	menu()
+	if _go_on:
+		_go_on = false
+		load_game()
 
 
 # --- a journey begins, goes on, ends ----------------------------------------
@@ -113,7 +120,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	hud.visible = true
 	touch.visible = true
 	if k.state == Karvon.State.TOWN:
-		_stand_at_gate()
+		_stand_in_square()
 	else:
 		world.clock.time = extra.get("time", 10.0)
 		trip.asked = extra.get("asked", false)
@@ -133,7 +140,8 @@ func save() -> void:
 ## As many camels behind as the caravan has, with bales as it is loaded.
 func muster() -> void:
 	var n := k.camels - 1
-	world.caravan.size_up(n, ceili(k.fullness() * n))
+	var loaded := ceili(k.fullness() * n)
+	world.caravan.size_up(n if k.state != Karvon.State.TOWN else mini(n, 1), loaded)
 	world.caravan.crew(crew())
 
 
@@ -246,7 +254,7 @@ func result(title: String, text: String, before: Dictionary, more: Array = []) -
 func arrive(id: String) -> void:
 	var before := Tally.take(k)
 	Road.enter(k, id)
-	_stand_at_gate()
+	_stand_in_square()
 	await tale.report(before)
 	save()
 	await town()
@@ -260,6 +268,15 @@ func town() -> void:
 func back_to_town() -> void:
 	_drop_windows()
 	town()
+
+
+## Another quality means other meshes and shaders: the world is made anew.
+func rebuild() -> void:
+	_go_on = k != null
+	save()
+	var fresh: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	get_parent().add_child.call_deferred(fresh)
+	queue_free()
 
 
 func leave_game() -> void:
@@ -281,10 +298,11 @@ func ride_out(road: String) -> void:
 	save()
 
 
-func _stand_at_gate() -> void:
-	var home: Vector2 = k.world.map.places[k.city].pos
-	world.put(home + Vector2(0, -90), PI / 2.0)
-	world.clock.time = 14.0
+## Only the first camels come to the square, the others wait at the inn.
+func _stand_in_square() -> void:
+	world.enter(k.city)
+	world.clock.time = 17.0
+	muster()
 
 
 # --- on the road ------------------------------------------------------------

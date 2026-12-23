@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 2.7** (parallel: odamlar, ovoz, binolar)
+**Joriy vazifa: 3.7** (parallel: tabiat, ot, qahramonlar yuzi, desktop sifati)
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -51,16 +51,17 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       *Tayyor:* burilish va tepalikda bir-biriga kirib ketmaydi.
 - [x] **2.6 Kun, tun va bo'ron** (Opus). 2 daqiqalik sutka, yulduzli osmon, Yetti qaroqchi va Temirqoziq
       haqiqiy joyida, qum bo'roni. *Tayyor:* tunda shimolni yulduzdan topsa bo'ladi.
-- [ ] **2.7 Shahar to'plami** (Opus). Charxobod binolari `scripts/bino.py` bilan yengillashtirildi va Godot'da
-      sinab ko'rildi (9 tur). Qolgani: ularni o'yinga qo'shish, asfalt o'rniga bosilgan tuproq va g'isht yo'lak,
-      yangi qismlar: dumaloq minora, qal'a devori va darvozasi, peshtoq, sardoba, quduq, bozor rastasi.
-      *Tayyor:* sinov ko'chasi telefonda 30 FPS, zamonaviy narsa ko'rinmaydi.
-- [ ] **2.8 Joylar** (Opus). 1-hududning 13 joyi shu to'plamdan teriladi: Samarqand va Buxoro, Raboti Malik,
-      Vobkent minorasi, quduq va boshqalar. *Tayyor:* har biri uzoqdan taniladi, shaharlar bir-biriga o'xshamaydi.
+- [x] **2.7 Shahar to'plami** (Opus). 49 xil bino, devor, minora, rasta, daraxt (`assets/bino`). Devor va darvozalar
+      yo'llarga qarab o'zi quriladi (`plan.gd`). *Tayyor:* zamonaviy narsa yo'q, bozor maydoni 100–137 ming
+      uchburchak, 130–150 chaqiriq. Telefonda FPS hali o'lchanmagan.
+- [x] **2.8 Joylar** (Opus). 28 joyning hammasi terilgan (`joylar.json`), 3-hudud ham. *Tayyor:* `tests/places.gd`: binolar
+      bir-biriga va yo'lga kirmaydi.
 - [x] **2.9 Qoidalarni ulash** (Opus). Quyosh botganda `Road.day_at`, qaroqchi uchrashuvi va voqea oynasi.
       *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
-- [ ] **2.10 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
+- [x] **2.10 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
       *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
+- [ ] **2.12 Uch xil sifat** (Opus). Yengil, yaxshi, yuqori (`quality.gd`), Windows versiya, 2K model va tabiat.
+      *Tayyor:* desktopda soya, tuman va o'simlik to'liq, telefonda 30 FPS saqlanadi.
 - [ ] **2.11 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
       *Tayyor:* oddiy telefonda 20 daqiqa 30 FPS, yuklanish 15 soniyadan oshmaydi.
 

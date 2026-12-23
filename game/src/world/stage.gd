@@ -15,6 +15,7 @@ var world: World
 var cast := {} # who -> Person, those who talk
 var gang: Array[Person] = []
 var guards: Array[Person] = []
+var folk: Array[Person] = [] # the people of the town the caravan is in
 var fire: Fire
 var open := false
 var _place := Vector2.ZERO
@@ -33,7 +34,7 @@ func _init(land: World) -> void:
 
 func _process(delta: float) -> void:
 	var eye := world.rig.camera.position
-	for p: Person in cast.values() + gang + guards:
+	for p: Person in cast.values() + gang + guards + folk:
 		p.step(delta, eye.distance_to(p.global_position))
 
 
@@ -122,6 +123,35 @@ func clash(ours: int, won: bool) -> void:
 		if scene != _scene:
 			return
 	await _wait(1.5)
+
+
+## Sellers behind their stalls, some buyers in front, others where the plan
+## puts them.
+func fill_square(plan: Plan) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(plan.id)
+	for piece: Dictionary in plan.pieces:
+		if not piece.model.begins_with("rasta"):
+			continue
+		var front := Vector2.from_angle(piece.way)
+		_settle(["savdogar", "savdogar_2", "chol"][rng.randi() % 3], "sotish", piece.at - front * 0.9, piece.way)
+		if rng.randf() < 0.6:
+			_settle(["ayol", "savdogar_2", "karvonboshi", "savdogar"][rng.randi() % 4], "gaplashish" if rng.randf() < 0.5 else "turish",
+					piece.at + front * 2.3 + front.orthogonal() * rng.randf_range(-0.8, 0.8), piece.way + PI)
+	for p: Array in plan.spec.get("folk", []):
+		_settle(p[0], p[1], plan.spot(p[2], p[3]), plan.way + deg_to_rad(p[4]))
+
+
+func _settle(model: String, clip: String, at: Vector2, way: float) -> void:
+	var p := _person(model, at, way)
+	p.play(clip, 0.0)
+	p.player.seek(randf() * p.player.current_animation_length)
+	folk.append(p)
+
+
+func empty_square() -> void:
+	_clear_people(folk)
+	folk.clear()
 
 
 func clear() -> void:

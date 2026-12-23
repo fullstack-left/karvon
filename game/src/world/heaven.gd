@@ -3,7 +3,7 @@ extends Node3D
 ## Sky, light and dust. Colours follow the height of the sun; the dust hides
 ## the end of the world, so fog and horizon are always the same colour.
 
-const FAR := 380.0 # the dome, behind the last tile
+const FAR := 380.0 # the dome, behind the last tile; times Quality "sight"
 const CLEAR := [40.0, 330.0] # where the dust begins and where nothing is seen
 const STORM := [4.0, 46.0]
 
@@ -16,6 +16,9 @@ const TIMES := [
 	[0.45, Color(0.330, 0.540, 0.740), Color(0.890, 0.780, 0.610), Color(1.00, 0.90, 0.74), 1.25, Color(0.74, 0.76, 0.90), 0.40],
 	[1.00, Color(0.290, 0.520, 0.760), Color(0.870, 0.800, 0.680), Color(1.00, 0.95, 0.86), 1.15, Color(0.76, 0.80, 0.92), 0.44],
 ]
+## The same light looks different with a shadow map (Compatibility) and in
+## Forward+, where colours are mixed as in nature: [light, shade] for each level.
+const BALANCE := [[1.0, 1.0], [0.40, 1.0], [1.25, 0.55]]
 const STORM_DUST := Color(0.66, 0.47, 0.29)
 
 var clock: Clock
@@ -39,16 +42,17 @@ func _init(time: Clock) -> void:
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_curve = 1.0
+	env.fog_depth_curve = 1.7 # clear up to the walls of a town, then quickly closed
 	env.fog_sky_affect = 0.0
 	var world := WorldEnvironment.new()
 	world.environment = env
 	add_child(world)
-	add_child(light) # no shadow map: phones would draw the scene three times
+	add_child(light)
+	_spend()
 
 	var ball := SphereMesh.new()
-	ball.radius = FAR
-	ball.height = FAR * 2.0
+	ball.radius = far()
+	ball.height = far() * 2.0
 	ball.radial_segments = 32
 	ball.rings = 24
 	ball.flip_faces = true
@@ -62,7 +66,7 @@ func _init(time: Clock) -> void:
 	figure.mesh = _star_mesh(sky.camel.map(func(p: Array) -> Array: return p + [5.4, 9000]), _figure_paint)
 	figure.visible = false
 	var disc := QuadMesh.new()
-	disc.size = Vector2.ONE * 20.0
+	disc.size = Vector2.ONE * far() * 0.053
 	_moon_paint.shader = preload("res://src/world/moon.gdshader")
 	disc.material = _moon_paint
 	moon.mesh = disc
@@ -72,6 +76,46 @@ func _init(time: Clock) -> void:
 		add_child(node)
 
 
+static func far() -> float:
+	return FAR * float(Quality.of("sight"))
+
+
+## As much light and shade as this device can draw.
+func _spend() -> void:
+	if Quality.of("glow"):
+		env.adjustment_enabled = true
+		env.adjustment_contrast = 1.05 if Quality.level == 1 else 1.14
+		env.adjustment_saturation = 1.08 if Quality.level == 1 else 1.18
+		env.glow_enabled = true
+		env.glow_intensity = 0.35
+		env.glow_bloom = 0.0
+		env.glow_hdr_threshold = 1.0
+		env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
+	var size: int = Quality.of("shadow_size")
+	if size > 0:
+		RenderingServer.directional_shadow_atlas_set_size(size, true)
+		light.shadow_enabled = true
+		light.directional_shadow_max_distance = Quality.of("shadow_far")
+		light.directional_shadow_mode = [DirectionalLight3D.SHADOW_ORTHOGONAL, DirectionalLight3D.SHADOW_ORTHOGONAL,
+				DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, 0, DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS][Quality.of("shadow_parts")]
+		light.directional_shadow_blend_splits = Quality.level > 1
+		light.shadow_blur = 1.4
+		light.shadow_normal_bias = 2.2
+		light.shadow_bias = 0.06
+		light.light_angular_distance = 0.3 if Quality.level > 1 else 0.0 # soft far from its owner
+		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH if Quality.level > 1 else RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+	if Quality.of("air"):
+		env.ssao_enabled = true
+		env.ssao_radius = 1.4
+		env.ssao_intensity = 2.2
+		env.volumetric_fog_enabled = true
+		env.volumetric_fog_density = 0.0007
+		env.volumetric_fog_length = 180.0
+		env.volumetric_fog_anisotropy = 0.65
+		env.volumetric_fog_ambient_inject = 0.0
+		env.volumetric_fog_sky_affect = 0.0
+
+
 ## Call after the camera has moved.
 func update(eye: Vector3) -> void:
 	var sun := clock.sun()
@@ -79,7 +123,7 @@ func update(eye: Vector3) -> void:
 	var dust: Color = now[1].lerp(STORM_DUST * clampf(now[1].get_luminance() * 1.5, 0.10, 1.0), storm)
 	var night := clock.night()
 	dome.position = eye
-	stars.transform = Transform3D(clock.stars().scaled(Vector3.ONE * FAR * 0.9), eye)
+	stars.transform = Transform3D(clock.stars().scaled(Vector3.ONE * far() * 0.9), eye)
 	stars.visible = night > 0.01 and storm < 0.95
 	_star_paint.set_shader_parameter("power", night * (1.0 - storm))
 	figure.transform = stars.transform
@@ -87,16 +131,19 @@ func update(eye: Vector3) -> void:
 	env.background_color = dust
 	env.fog_light_color = dust
 	env.fog_depth_begin = lerpf(CLEAR[0], STORM[0], storm)
-	env.fog_depth_end = lerpf(CLEAR[1], STORM[1], pow(storm, 0.35))
+	env.fog_depth_end = lerpf(CLEAR[1] * float(Quality.of("sight")), STORM[1], pow(storm, 0.35))
+	if env.volumetric_fog_enabled:
+		env.volumetric_fog_albedo = dust
+		env.volumetric_fog_density = 0.0007 + 0.05 * storm * storm
 	env.ambient_light_color = now[4].lerp(STORM_DUST, storm * 0.5)
-	env.ambient_light_energy = now[5]
+	env.ambient_light_energy = now[5] * BALANCE[Quality.level][1]
 	_dome_paint.set_shader_parameter("top", now[0].lerp(dust, storm))
 	_dome_paint.set_shader_parameter("dust", dust)
 	_dome_paint.set_shader_parameter("sun", sun)
 	_dome_paint.set_shader_parameter("glow", now[2] * (1.0 - storm) * (1.0 - night))
 
 	var face := clock.moon()
-	moon.position = eye + face * FAR * 0.85
+	moon.position = eye + face * far() * 0.85
 	moon.visible = face.y > -0.08 and storm < 0.9
 	moon.look_at_from_position(moon.position, eye, Vector3.UP if absf(face.y) < 0.98 else Vector3.RIGHT, true)
 	_moon_paint.set_shader_parameter("age", clock.moon_age())
@@ -111,6 +158,7 @@ func update(eye: Vector3) -> void:
 		from = Vector3(0.25, 0.9, 0.35).lerp(face, high).normalized()
 		light.light_color = Color(0.58, 0.70, 1.0)
 		light.light_energy = (0.16 + 0.42 * high) * smoothstep(0.05, 0.25, -sun.y) * (1.0 - 0.6 * storm)
+	light.light_energy *= BALANCE[Quality.level][0]
 	light.look_at_from_position(Vector3.ZERO, -from, Vector3.UP if absf(from.y) < 0.99 else Vector3.RIGHT)
 
 
