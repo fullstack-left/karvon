@@ -57,7 +57,7 @@
       "stand": [2.2, -4.3, 3],
       "folk": [
         ["savdogar", "gaplashish", -4.2, 2.2, 49], ["chol", "tayoq_turish", -2.9, 3.4, -131], ["ayol", "turish", 2.0, 2.7, 64], ["savdogar_2", "salom", -1.9, -4.2, 9],
-        ["ayol", "gaplashish", 7.9, 1.9, 84], ["qoriqchi", "tayoq_turish", 16.0, -1.3, 169], ["qoriqchi_2", "tayoq_turish", 14.5, -9.1, 164], ["karvonboshi", "turish", 9.7, -1.9, -171]
+        ["ayol", "gaplashish", 7.9, 1.9, 84], ["qoriqchi", "tayoq_turish", 16.0, -1.3, 169], ["qoriqchi_2", "tayoq_turish", 14.5, -9.1, 164], ["dehqon", "turish", 9.7, -1.9, -171]
       ],
       "square": [0, 0, 30],
       "pieces": [
@@ -78,7 +78,7 @@
       "stand": [-6.0, -1.9, -36],
       "folk": [
         ["savdogar", "gaplashish", -6.9, 7.2, 10], ["chol", "tayoq_turish", -5.1, 7.2, -170], ["ayol", "turish", -1.7, 3.7, 25], ["savdogar_2", "salom", -9.1, 0.7, -30],
-        ["ayol", "gaplashish", 2.4, -0.7, 45], ["qoriqchi", "tayoq_turish", 6.7, -8.2, 130], ["qoriqchi_2", "tayoq_turish", 0.6, -13.4, 125], ["karvonboshi", "turish", 1.4, -4.8, -210]
+        ["ayol", "gaplashish", 2.4, -0.7, 45], ["qoriqchi", "tayoq_turish", 6.7, -8.2, 130], ["qoriqchi_2", "tayoq_turish", 0.6, -13.4, 125], ["dehqon", "turish", 1.4, -4.8, -210]
       ],
       "square": [0, 0, 30],
       "pieces": [
@@ -99,7 +99,7 @@
       "stand": [3.2, -4.0, 58],
       "folk": [
         ["savdogar", "gaplashish", -5.8, -5.4, 104], ["chol", "tayoq_turish", -6.0, -3.7, -76], ["ayol", "turish", -2.7, -0.0, 119], ["savdogar_2", "salom", 0.7, -7.2, 64],
-        ["ayol", "gaplashish", 1.4, 4.3, 139], ["qoriqchi", "tayoq_turish", 8.6, 9.1, 224], ["qoriqchi_2", "tayoq_turish", 14.2, 3.4, 219], ["karvonboshi", "turish", 5.6, 3.6, -116]
+        ["ayol", "gaplashish", 1.4, 4.3, 139], ["qoriqchi", "tayoq_turish", 8.6, 9.1, 224], ["qoriqchi_2", "tayoq_turish", 14.2, 3.4, 219], ["dehqon", "turish", 5.6, 3.6, -116]
       ],
       "square": [0, 0, 30],
       "pieces": [

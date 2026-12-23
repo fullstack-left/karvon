@@ -8,7 +8,7 @@ static var sound := 0.8
 static var music := 0.6
 static var turn := 1.0 # how fast a drag turns the camera
 static var right_stick := false
-static var fps := false
+static var fps := "-" in str(ProjectSettings.get_setting("application/config/version")) # test builds have a number after the dash
 static var quality := -1 # -1: whatever fits the device, else a level of Quality
 
 

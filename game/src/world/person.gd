@@ -13,6 +13,7 @@ const RUN := 3.6
 
 static var _library: AnimationLibrary
 static var _far_meshes := {}
+static var _skins := {}
 
 var player := AnimationPlayer.new()
 var skeleton: Skeleton3D
@@ -20,24 +21,31 @@ var who := "" # set for those who also take part in scenes
 var away := false # is somewhere else now: not drawn
 var _fine: Array[MeshInstance3D] = []
 var _far: MeshInstance3D
+var talking := false # moves the lips
+var _face: MeshInstance3D
+var _blink := randf_range(0.5, 4.0) # seconds until the eyes close
+var _time := randf() * 9.0
 var _clip := ""
 var _owed := 0.0
 var _wait := 0.0
 
 
 func _init(model: String, clip := "turish") -> void:
-	var body: Node3D = (load(FOLDER % (model + ".glb")) as PackedScene).instantiate()
+	var file := model + "_hd" if Quality.of("rich") and ResourceLoader.exists(FOLDER % (model + "_hd.glb")) else model
+	var body: Node3D = (load(FOLDER % (file + ".glb")) as PackedScene).instantiate()
 	body.rotation.y = PI # made facing +z, the world looks towards -z
 	add_child(body)
 	skeleton = body.find_child("Skeleton3D", true, false)
-	var skin := Camel.paint(load(FOLDER % (model + ".png")))
 	for piece: Node in skeleton.get_children():
 		if piece is MeshInstance3D:
 			_fine.append(piece)
+			piece.material_override = _skin(file)
+			if piece.get_blend_shape_count() > 0:
+				_face = piece
 	_far = _far_piece(model)
+	_far.material_override = _skin(model)
 	skeleton.add_child(_far)
 	for mesh: MeshInstance3D in _fine + [_far]:
-		mesh.material_override = skin
 		mesh.cast_shadow = Quality.cast() if mesh != _far else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.add_child(player)
 	player.root_node = NodePath("..")
@@ -90,12 +98,56 @@ func step(delta: float, far: float) -> void:
 	for mesh in _fine:
 		mesh.visible = far < NEAR
 	_far.visible = far >= NEAR
+	if _face and _face.visible and visible:
+		_live(delta)
 	_owed += delta
 	_wait -= delta
 	if visible and _wait <= 0.0:
 		player.advance(_owed)
 		_owed = 0.0
 		_wait = 0.0 if far < NEAR * 1.5 else 0.06
+
+
+## Eyes that close and lips that move, only on faces one can see.
+func _live(delta: float) -> void:
+	_time += delta
+	_blink -= delta
+	if _blink < -0.16:
+		_blink = randf_range(1.6, 5.5)
+	_shape("kiprik", 1.0 - absf(_blink + 0.08) / 0.08 if _blink < 0.0 else 0.0)
+	var word := maxf(0.0, sin(_time * 13.0) * 0.6 + sin(_time * 7.3) * 0.5) if talking else 0.0
+	_shape("ogiz", word * 0.75)
+	_shape("qovoq", 0.5 + 0.5 * sin(_time * 0.9) if talking else 0.0)
+
+
+func _shape(name: String, much: float) -> void:
+	var i := _face.find_blend_shape_by_name(name)
+	if i >= 0:
+		_face.set_blend_shape_value(i, clampf(much, 0.0, 1.0))
+
+
+func smile(much: float) -> void:
+	if _face:
+		_shape("jilmay", much)
+
+
+## Colour, and on better devices the weave of the cloth and the wrinkles.
+static func _skin(file: String) -> StandardMaterial3D:
+	if not _skins.has(file):
+		var end := ".webp" if file.ends_with("_hd") else ".png"
+		var p: StandardMaterial3D = Camel.paint(load(FOLDER % (file + end)))
+		if Quality.of("detail") > 0.0 and ResourceLoader.exists(FOLDER % (file + "_n" + end)):
+			p.normal_enabled = true
+			p.normal_texture = load(FOLDER % (file + "_n" + end))
+		if ResourceLoader.exists(FOLDER % (file + "_orm" + end)):
+			var three: Texture2D = load(FOLDER % (file + "_orm" + end))
+			p.ao_enabled = true
+			p.ao_texture = three
+			p.roughness_texture = three
+			p.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+			p.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+		_skins[file] = p
+	return _skins[file]
 
 
 static func _moves() -> AnimationLibrary:

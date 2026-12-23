@@ -15,7 +15,7 @@ concurrency:
 
 env:
   GODOT: 4.7.2
-  VERSION: "0.2.3"
+  VERSION: "0.3.0"
 
 jobs:
   build:

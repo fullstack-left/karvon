@@ -41,7 +41,13 @@ func _process(delta: float) -> void:
 ## Somebody says something: he comes up if he is not here yet, and the camera
 ## turns to him. `model` is one of the files in assets/odam.
 func speak(who: String, model: String) -> void:
-	if who == "" or fire != null:
+	if fire != null:
+		for other: String in cast:
+			var p: Person = cast[other]
+			p.talking = other == who
+			p.play("otirish_gap" if other == who else "otirish")
+		return
+	if who == "":
 		return
 	_start()
 	if not gang.is_empty() and who != "sanjar" and not cast.has(who):
@@ -55,7 +61,9 @@ func speak(who: String, model: String) -> void:
 		var spot := from + Vector2.from_angle(_way + turn) * 2.7
 		_enter(who, model, spot, (from - spot).angle())
 	for other: String in cast:
-		(cast[other] as Person).play("gaplashish" if other == who else "turish")
+		var p: Person = cast[other]
+		p.talking = other == who
+		p.play(["gaplashish", "gaplashish_2"][hash(who) % 2] if other == who else "tinglash")
 	_face(cast[who], -0.36 if who == "sanjar" else 0.42)
 
 
@@ -134,9 +142,9 @@ func fill_square(plan: Plan) -> void:
 		if not piece.model.begins_with("rasta"):
 			continue
 		var front := Vector2.from_angle(piece.way)
-		_settle(["savdogar", "savdogar_2", "chol"][rng.randi() % 3], "sotish", piece.at - front * 0.9, piece.way)
+		_settle(["savdogar", "savdogar_2", "usta"][rng.randi() % 3], "sotish", piece.at - front * 0.9, piece.way)
 		if rng.randf() < 0.6:
-			_settle(["ayol", "savdogar_2", "karvonboshi", "savdogar"][rng.randi() % 4], "gaplashish" if rng.randf() < 0.5 else "turish",
+			_settle(["ayol", "savdogar_2", "dehqon", "savdogar", "ayol"][rng.randi() % 5], "gaplashish" if rng.randf() < 0.5 else "turish",
 					piece.at + front * 2.3 + front.orthogonal() * rng.randf_range(-0.8, 0.8), piece.way + PI)
 	for p: Array in plan.spec.get("folk", []):
 		_settle(p[0], p[1], plan.spot(p[2], p[3]), plan.way + deg_to_rad(p[4]))
