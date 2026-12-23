@@ -270,10 +270,10 @@ def shoxbarg(soni, yoy, uzun, past, tepa, bu, be, bogich="6b5a44", osilish=0.0, 
 
 def tol():
     """Osilgan shoda: karta tepaga qarab chiziladi, daraxtda pastga osiladi."""
-    for k in range(17):
-        q = yur(r.gauss(0, 26), 0, U + r.gauss(0, 0.30), r.uniform(330, 480), r.gauss(0, 0.2), 0.02, 22)
+    for k in r.sample(range(34), 34):
+        q = yur((k % 17 - 8) * 25 + r.gauss(0, 10), 0, U + r.gauss(0, 0.06), r.uniform(230, 490), r.gauss(0, 0.12), 0.015, 22)
         chiz(q, 3, rgb("7d7a3e"), 0.4)
-        t = k / 17
+        t = r.random()
         for p in q[1:]:
             for s in (-1, 1):
                 barg(p[0], p[1], p[2] + s * r.uniform(0.25, 0.6), r.uniform(30, 46), r.uniform(6, 9),

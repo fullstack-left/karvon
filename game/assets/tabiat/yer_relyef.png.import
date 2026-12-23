@@ -2,7 +2,7 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://np3224aqotay"
+uid="uid://bipuwq16tm06o"
 path.s3tc="res://.godot/imported/yer_relyef.png-e71fad88eac39a34c390200606a70e5c.s3tc.ctexarray"
 path.etc2="res://.godot/imported/yer_relyef.png-e71fad88eac39a34c390200606a70e5c.etc2.ctexarray"
 metadata={
@@ -27,4 +27,4 @@ compress/channel_pack=1
 mipmaps/generate=true
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=8
+slices/vertical=9

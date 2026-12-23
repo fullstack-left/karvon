@@ -4,7 +4,7 @@
 
 #include "res://src/world/map.gdshaderinc"
 
-// Layers of assets/tabiat/yer_rang.webp: sand, smooth, steppe, clay, gravel, road, grass, mud
+// Layers of assets/tabiat/yer_rang.webp: sand, smooth, steppe, clay, gravel, road, grass, mud, yard
 #if LEVEL > 0
 uniform sampler2DArray skin : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray relief : filter_linear_mipmap_anisotropic, repeat_enable; // shade, slope z, wet, slope x
@@ -15,7 +15,7 @@ uniform sampler2DArray skin : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec2 eye; // where the mesh is centred, before it snaps to the grid
 
 const float PATCH = 4.0; // metres of one texture
-const vec3 PALE = vec3(1.13, 1.32, 1.50); // red sand into the pale one of Qarnob (linear)
+const vec3 PALE = vec3(0.93, 1.06, 1.17); // red sand into the pale one of Qarnob (linear)
 
 varying vec3 place;
 varying vec2 broad; // two slow noises
@@ -63,20 +63,23 @@ void fragment() {
 	float steep = length(slope);
 
 	// What lies here
-	float w[8];
+	float w[9];
 	float green = k.r + rough.x * 0.05;
-	float sand = 1.0 - smoothstep(0.02, 0.09, green);
-	float dune = smoothstep(0.10, 0.24, steep) * smoothstep(0.30, 0.18, green);
-	sand = max(sand, dune * 0.9 * smoothstep(-0.15, 0.10, rough.y));
+	float sand = 1.0 - smoothstep(0.015, 0.10, green);
+	float dune = smoothstep(0.08, 0.30, steep) * smoothstep(0.30, 0.16, green);
+	sand = max(sand, dune * 0.8 * smoothstep(-0.25, 0.22, rough.y + fine * 0.3));
 	float slip = smoothstep(-0.2, 0.6, over) * smoothstep(0.17, 0.30, steep);
 	float road_far = abs(s.a - 0.5) * 16.0;
 	float road = (1.0 - smoothstep(2.0, 3.8, road_far + fine * 2.4)) * smoothstep(0.50, 0.62, k.b);
+	float worn = (k.b - 0.5) * 2.0 - exp(-road_far * road_far / 25.0); // more than the road explains: a yard
+	float yard = smoothstep(0.10, 0.34, worn + fine * 0.10);
 	float mud = smoothstep(0.42, 0.12, k.b + fine * 0.18);
 	float lawn = smoothstep(0.30, 0.62, k.r + rough.x * 0.55 + rough.y * 0.35 + fine * 0.2) * (1.0 - smoothstep(0.2, 0.4, steep));
 	float clay = smoothstep(0.36, 0.20, k.g + fine * 0.10);
 	float stones = smoothstep(0.62, 0.84, k.g + fine * 0.22);
 	float left = 1.0;
 	w[5] = road; left -= road;
+	w[8] = yard * left; left -= w[8];
 	w[4] = stones * left; left -= w[4];
 	w[7] = mud * left; left -= w[7];
 	w[3] = clay * left; left -= w[3];
@@ -92,7 +95,7 @@ void fragment() {
 	float wa = -1.0;
 	float wb = -1.0;
 	float wc = 0.0;
-	for (int i = 0; i < 8; i++) {
+	for (int i = 0; i < 9; i++) {
 		if (w[i] > wa) {
 			wc = wb; wb = wa; b = a;
 			wa = w[i]; a = i;
@@ -119,7 +122,7 @@ void fragment() {
 	float t = wb / max(wa + wb, 1e-4);
 	float ha = ca.a + (1.0 - t) * 1.6;
 	float hb = cb.a + t * 1.6;
-	float top = max(ha, hb) - 0.30;
+	float top = max(ha, hb) - 0.45;
 	ha = max(ha - top, 0.0);
 	hb = max(hb - top, 0.0);
 	t = hb / (ha + hb);
@@ -130,7 +133,7 @@ void fragment() {
 	float sandy = mix(a < 2 ? 1.0 : 0.0, b < 2 ? 1.0 : 0.0, t);
 	color *= mix(vec3(1.0), PALE, sandy * smoothstep(0.01, 0.08, k.r));
 	color *= mix(vec3(0.80, 0.76, 0.76), vec3(1.06, 1.05, 1.03), smoothstep(0.10, 0.75, k.a));
-	color *= 1.0 + rough.x * 0.34 + rough.y * 0.26;
+	color *= 1.0 + rough.x * 0.30 + rough.y * 0.22;
 	color = mix(color, color * vec3(1.10, 0.98, 0.84), clamp(rough.y * 1.6, 0.0, 1.0));
 
 	// Two wheel tracks and the camels' path between them
@@ -151,7 +154,7 @@ void fragment() {
 	AO = r.r;
 #else
 	// No relief picture: the lit side of a ripple is its upper side
-	color *= 0.80 + 0.40 * lift;
+	color *= 0.80 + 0.40 * mix(lift, 0.5, smoothstep(12.0, 50.0, far));
 	ROUGHNESS = 1.0;
 #endif
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);

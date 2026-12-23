@@ -101,7 +101,7 @@ def qum_tolqinli():
     don = shovqin(8, 160, 512, -0.4)
     h = h * 0.013 + 0.0009 * shovqin(9, 12, 60) + 0.00025 * don
     baland = silliq(0.0, 0.014, h)
-    r = aralash(rang(192, 136, 88), rang(238, 186, 130), baland * 0.85 + 0.1)
+    r = aralash(rang(184, 130, 84), rang(226, 174, 120), baland * 0.85 + 0.1)
     r = r * (1 + 0.045 * don[..., None]) * (1 + 0.03 * shovqin(10, 6, 40)[..., None])
     qora = silliq(2.3, 3.2, shovqin(11, 180, 512, -0.5))  # og'ir qora donlar chuqurda yig'iladi
     r = aralash(r, rang(110, 76, 54), qora * (1 - baland) * 0.6)
@@ -247,6 +247,40 @@ def yol():
     return h + kesak * 0.002, r * (1 + 0.03 * don[..., None]), 0.10
 
 
+def maydon():
+    """Rabot va shahar atrofidagi bosilgan maydon: supurgi izi, somon, kul va mayda go'ng."""
+    r_ = np.random.default_rng(100)
+    asos = shovqin(101, 2, 60, 0.9)
+    fx, fy = chastota()
+    k = np.maximum(np.hypot(fx, fy), 1)
+    izlar = np.zeros((N, N))
+    for i, (a, b) in enumerate(((0.9, 0.43), (-0.35, 0.94), (0.6, -0.8))):  # supurgi yoysimon izlari, uch tomonga
+        s = np.exp(-((fx * a + fy * b) / 2.2) ** 2) * (k > 14) * (k < 150) / k ** 0.5
+        z = fft.ifft2(fft.fft2(np.random.default_rng(102 + i).standard_normal((N, N))) * s).real
+        izlar += z / z.std() * silliq(0.2, 1.0, shovqin(105 + i, 1, 4))
+    izlar = suril(izlar, 10 * shovqin(108, 1, 5), 10 * shovqin(109, 1, 5))
+    don = shovqin(110, 150, 512, -0.3)
+    h = 0.0022 * asos + 0.0007 * izlar + 0.0010 * shovqin(111, 16, 160, 0.3) + 0.0002 * don
+    r = aralash(rang(186, 156, 114), rang(216, 188, 145), silliq(-2.2, 2.2, asos + 0.5 * izlar))
+    r = aralash(r, rang(140, 116, 88), silliq(1.3, 2.6, shovqin(112, 3, 30)) * 0.45)
+    # Somon
+    m = 2300
+    p = r_.random((m * 4, 2)) * N
+    p = p[r_.random(len(p)) < 0.15 + 0.85 * silliq(0.0, 1.6, shovqin(113, 2, 14))[p[:, 1].astype(int), p[:, 0].astype(int)]][:m]
+    k = len(p)
+    hh, t, tus = np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N))
+    maysa(hh, t, tus, p[:, 0], p[:, 1], r_.uniform(0, 6.3, k), r_.uniform(8, 26, k), r_.uniform(0.4, 0.9, k), r_.normal(0, 0.012, k), r_.random(k))
+    r = np.where((hh > 0)[..., None], r * 0.2 + aralash(rang(196, 164, 98), rang(238, 214, 152), tus) * 0.8, r)
+    h = h + (hh > 0) * 0.0012
+    gong = sochma(114, 150, 26)
+    hh2, kim = h * M + 1, np.full((N, N), -1, np.int64)
+    n = len(gong)
+    R = r_.uniform(2.0, 4.6, n)
+    toshlar(hh2, kim, gong[:, 0], gong[:, 1], R, r_.uniform(0.9, 1.3, n), r_.uniform(0, 6.3, n), 1 - R * 0.15)
+    r = np.where((kim >= 0)[..., None], rang(104, 80, 54) * (1 + 0.1 * don[..., None]), r)
+    return (hh2 - 1) / M, r * (1 + 0.03 * don[..., None]), 0.08
+
+
 def maysazor():
     r_ = np.random.default_rng(80)
     n = 52000
@@ -260,7 +294,7 @@ def maysazor():
     maysa(h, t, tus, p[:, 0], p[:, 1], r_.uniform(0, 6.3, n), uzun, r_.uniform(0.7, 1.7, n), r_.normal(0, 0.035, n), r_.random(n))
     don = shovqin(83, 140, 512, -0.3)
     r = aralash(rang(96, 76, 46), rang(134, 108, 68), silliq(-1.5, 1.5, asos))
-    past, tepa = rang(70, 78, 32), aralash(rang(144, 148, 66), rang(200, 186, 112), silliq(0.45, 1.0, tus))
+    past, tepa = rang(82, 90, 40), aralash(rang(152, 158, 72), rang(204, 192, 116), silliq(0.45, 1.0, tus))
     o = past * (1 - np.clip(t, 0, 1)[..., None]) + tepa * np.clip(t, 0, 1)[..., None]
     r = np.where((t > 0)[..., None], o, r)
     # Sebarga va mayda gullar
@@ -298,7 +332,7 @@ def loy():
 
 QATLAM = [("qum", qum_tolqinli, 1.0, 0.65), ("silliq", qum_silliq, 1.0, 0.5), ("dasht", dasht, 1.0, 0.22),
           ("taqir", taqir, 1.0, 0.6), ("shagal", shagal, 0.9, 0.35), ("yol", yol, 1.0, 0.4), ("maysa", maysazor, 0.7, 0.25),
-          ("loy", loy, 1.0, 0.35)]
+          ("loy", loy, 1.0, 0.35), ("maydon", maydon, 1.0, 0.4)]
 
 
 def main():

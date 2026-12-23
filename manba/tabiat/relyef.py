@@ -95,7 +95,7 @@ chet = 1 - silliq(0, 14, np.where(belgi[..., 2] > 0, 14 * (1 - belgi[..., 2]), 9
 daryo_yoni = silliq(0.35, 0.8, belgi[..., 2]) * silliq(-0.1, 0.25, shovqin(90, 64))  # keng shag'alli qirg'oq
 turi = 0.5 - 0.5 * taqir * quruq + 0.5 * np.maximum(shagal * quruq * (1 - taqir), daryo_yoni)
 
-yol_kuch = np.exp(-(yol / 5.0) ** 2) * (1 - belgi[..., 2])
+yol_kuch = belgi[..., 0] * (1 - belgi[..., 2])  # yo'l va joylar atrofidagi bosilgan yer
 B = np.where(yol_kuch > belgi[..., 2], 0.5 + 0.5 * yol_kuch, 0.5 - 0.5 * belgi[..., 2])
 
 

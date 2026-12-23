@@ -16,7 +16,7 @@ MODEL = {"gltf/embedded_image_handling": "0", "meshes/generate_lods": "false", "
 # Tabiat papkasi: xaritalar siqilmaydi (har nuqtasi son), yer materiallari bitta fayldan qatlam-qatlam o'qiladi
 XARITA = {"compress/mode": "0", "mipmaps/generate": "true", "process/fix_alpha_border": "false", "detect_3d/compress_to": "0"}
 XARITALAR = ("yer_shakl.png", "yer_tur.png", "oqim.png")
-QATLAMLI = {"yer_rang.webp": 8, "yer_relyef.png": 8}
+QATLAMLI = {"yer_rang.webp": 9, "yer_relyef.png": 9}
 QATLAM = """[remap]
 
 importer="2d_array_texture"
@@ -38,7 +38,7 @@ slices/vertical={soni}
 
 for nom, qatlam in QATLAMLI.items():
     fayl = os.path.join(ILDIZ, "tabiat", nom + ".import")
-    if not os.path.exists(fayl) or "2d_array_texture" not in open(fayl, encoding="utf-8").read():
+    if not os.path.exists(fayl) or f"slices/vertical={qatlam}\n" not in open(fayl, encoding="utf-8").read():
         open(fayl, "w", encoding="utf-8").write(QATLAM.format(nom=nom, soni=qatlam))
 
 soni = 0

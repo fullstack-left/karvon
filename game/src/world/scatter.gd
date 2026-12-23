@@ -1,135 +1,226 @@
 class_name Scatter
-extends RefCounted
-## Stones, saxaul and grass on the tiles of Terrain. The same tile always gets
-## the same plants, so a landmark is still there on the way back.
+extends Node3D
+## Bushes and trees around the caravan. Flora says what grows in every square
+## of two endless grids. Far ones are single pictures in one draw call; those
+## close by get their real mesh, one draw call for every kind in sight.
+## Nothing is created on the way: a square left behind gives its place away.
 
-const STONES := 12
-const PLANTS := 40
-
-## Column of assets/osimlik.png (drawn by scripts/osimlik.py) and size in metres.
-const SAXAUL := [0.0, 2.6]
-const THORN := [1.0, 1.1]
-const GRASS := [2.0, 1.0]
-const REED := [3.0, 2.2]
-
-var ground: Ground
-var stones: Array[MultiMesh] = []
-var plants: Array[MultiMesh] = []
-var _stone := _stone_mesh()
-var _plant := _plant_mesh()
+## [metres between two bushes at most, how far bushes are seen, how far their
+## meshes, trees' meshes, and where the meshes with all their twigs end]
+const SPEND := [[8.5, 230.0, 30.0, 42.0, 0.0], [6.5, 290.0, 46.0, 70.0, 0.0], [5.0, 330.0, 90.0, 130.0, 48.0]]
+const TREE_GAP := 7.5
+const MOVE := 4.0 # metres between two choices of what is close
+const BUDGET := 700 # microseconds in one frame for the squares that come into sight
 
 
-func _init(land: Ground) -> void:
-	ground = land
+## One endless grid of squares, `n` in every direction.
+class Grid:
+	var trees: bool
+	var gap: float
+	var n: int
+	var base := Vector2i(1 << 20, 0)
+	var cells: Array[Vector2i] = [] # which square is held now
+	var slots := PackedInt32Array() # its picture, or -1
 
 
-func add_tile(tile: Node3D) -> void:
-	stones.append(_many(tile, _stone, STONES, false))
-	plants.append(_many(tile, _plant, PLANTS, true))
+var flora: Flora
+var grids: Array[Grid] = []
+var cards := MultiMeshInstance3D.new()
+var used := 0
+var _spend: Array
+var _homes := PackedInt32Array() # picture -> grid and square that own it
+var _kind := PackedByteArray()
+var _spot: Array[Transform3D] = []
+var _dice := PackedColorArray()
+var _near: Array[MultiMeshInstance3D] = [] # meshes: light ones, then those with all twigs
+var _set := Vector2(1e9, 0) # where the meshes were last chosen from
+var _card_paint: ShaderMaterial
+var _shade: Shadows # soft patches, where there is no shadow map
+var _sun := Vector3.UP
 
 
-func empty(i: int) -> void:
-	stones[i].visible_instance_count = 0
-	plants[i].visible_instance_count = 0
+func _init(land: Ground, card_paint: ShaderMaterial, plant_paint: ShaderMaterial) -> void:
+	_spend = SPEND[Quality.level]
+	flora = Flora.new(land)
+	_card_paint = card_paint
+	card_paint.set_shader_parameter("picture", load("res://assets/tabiat/karta.png"))
+	card_paint.set_shader_parameter("near_bush", _spend[2])
+	card_paint.set_shader_parameter("near_tree", _spend[3])
+	plant_paint.set_shader_parameter("picture", load("res://assets/tabiat/barg.png"))
+	var most := 0
+	for trees: bool in [false, true]:
+		var g := Grid.new()
+		g.trees = trees
+		g.gap = TREE_GAP if trees else _spend[0]
+		g.n = int(ceil((Terrain.sight() - 20.0 if trees else _spend[1]) * 2.0 / g.gap))
+		g.cells.resize(g.n * g.n)
+		g.cells.fill(Vector2i(1 << 20, 0))
+		g.slots.resize(g.n * g.n)
+		g.slots.fill(-1)
+		grids.append(g)
+		most += g.n * g.n * 6 / 10
+	_homes.resize(most)
+	_kind.resize(most)
+	_spot.resize(most)
+	_dice.resize(most)
+	cards.multimesh = _many(_card(card_paint), most)
+	cards.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cards.custom_aabb = AABB(Vector3(-5000, -100, -5000), Vector3(10000, 300, 10000))
+	add_child(cards)
+	_load_meshes(plant_paint)
+	if Quality.of("shadow_size") == 0:
+		_shade = Shadows.new(land)
+		add_child(_shade)
 
 
-func fill(i: int, cell: Vector2i) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(cell)
-	var corner := Vector2(cell) * Terrain.TILE
-	_place(stones[i], rng, corner, 0.35)
-	_place(plants[i], rng, corner, 0.6)
+## `eye` is a map position. Everything at once after a jump, else a little in every frame.
+func follow(eye: Vector2) -> void:
+	var start := Time.get_ticks_usec()
+	var jump := eye.distance_to(_set) > 60.0
+	for g in grids:
+		var base := Vector2i((eye / g.gap).round()) - Vector2i.ONE * (g.n / 2)
+		if base != g.base:
+			var behind := _slide(g, base, start, jump)
+			if behind:
+				g.base = base
+	if eye.distance_to(_set) > MOVE:
+		_set = eye
+		_choose(eye)
 
 
-## Puts as many as fit; one that would stand on the road or in water is left out.
-func _place(many: MultiMesh, rng: RandomNumberGenerator, corner: Vector2, steep: float) -> void:
-	var used := 0
-	for i in many.instance_count:
-		var pos := corner + Vector2(rng.randf(), rng.randf()) * Terrain.TILE
-		var size := rng.randf_range(0.25, 1.1)
-		var turn := rng.randf() * TAU
-		var dice := rng.randf()
-		var mark := ground.mark(pos)
-		if mark.r > 0.04 or ground.height(pos) < Ground.WATER + 0.3 or ground.slope(pos).length() > steep:
-			continue
-		if many.use_custom_data:
-			var kind := _kind(mark, dice)
-			size = kind[1] * rng.randf_range(0.7, 1.25)
-			many.set_instance_custom_data(used, Color(kind[0], rng.randf(), 0, 0))
-		elif mark.b > 0.15:
-			continue
-		var at := Vector3(pos.x - corner.x - Terrain.TILE / 2.0, ground.height(pos) - 0.06,
-				-(pos.y - corner.y - Terrain.TILE / 2.0))
-		many.set_instance_transform(used, Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size), at))
+func shine(sun: Vector3) -> void:
+	_sun = sun
+	if _shade != null and _shade.multimesh.visible_instance_count > 0:
+		_shade.finish(0.10 + 0.34 * smoothstep(-0.05, 0.12, sun.y))
+
+
+## Renews the squares that are not the right ones yet. False if time ran out.
+func _slide(g: Grid, base: Vector2i, start: int, jump: bool) -> bool:
+	var moved := base - g.base
+	var full := jump or absi(moved.x) >= g.n or absi(moved.y) >= g.n
+	for y in range(base.y, base.y + g.n):
+		# Only the rows and the ends of rows that came into sight
+		var new_row := full or y < g.base.y or y >= g.base.y + g.n
+		var from := base.x if new_row or moved.x < 0 else g.base.x + g.n
+		var to := base.x + g.n if new_row or moved.x > 0 else g.base.x
+		for x in range(from, to):
+			var i := posmod(y, g.n) * g.n + posmod(x, g.n)
+			if g.cells[i] != Vector2i(x, y):
+				_renew(g, i, Vector2i(x, y))
+		if not jump and Time.get_ticks_usec() - start > BUDGET:
+			return false
+	return true
+
+
+func _renew(g: Grid, i: int, cell: Vector2i) -> void:
+	g.cells[i] = cell
+	var kind := flora.tree(cell.x, cell.y, g.gap) if g.trees else flora.bush(cell.x, cell.y, g.gap)
+	var slot := g.slots[i]
+	if kind == Flora.NONE or (slot < 0 and used == _homes.size()):
+		if slot >= 0: # the last picture takes the free place
+			used -= 1
+			if slot != used:
+				_homes[slot] = _homes[used]
+				_kind[slot] = _kind[used]
+				_spot[slot] = _spot[used]
+				_dice[slot] = _dice[used]
+				grids[_homes[slot] & 1].slots[_homes[slot] >> 1] = slot
+				_show(slot)
+			g.slots[i] = -1
+			cards.multimesh.visible_instance_count = used
+		return
+	if slot < 0:
+		slot = used
 		used += 1
-	many.visible_instance_count = used
+		g.slots[i] = slot
+		_homes[slot] = i << 1 | int(g.trees)
+		cards.multimesh.visible_instance_count = used
+	_kind[slot] = kind
+	_dice[slot] = Color(kind / 13.0, flora.tint, flora.view, 0.0)
+	_spot[slot] = Transform3D(Basis(Vector3.UP, flora.turn).scaled(Vector3.ONE * flora.size), flora.ground.spot(flora.pos))
+	_show(slot)
 
 
-static func _kind(mark: Color, dice: float) -> Array:
-	if mark.b > 0.05:
-		return REED
-	if mark.g > 0.4:
-		return THORN if dice < 0.2 else GRASS
-	if mark.g > 0.03: # Qarnob: dry steppe
-		return SAXAUL if dice < 0.15 else (THORN if dice < 0.6 else GRASS)
-	return SAXAUL if dice < 0.6 else THORN
+func _show(slot: int) -> void:
+	var side: float = Flora.KINDS.values()[_kind[slot]]
+	var at := _spot[slot]
+	cards.multimesh.set_instance_transform(slot, Transform3D(Basis.from_scale(Vector3.ONE * at.basis.y.y * side), at.origin))
+	cards.multimesh.set_instance_custom_data(slot, _dice[slot])
 
 
-func _many(tile: Node3D, mesh: Mesh, count: int, kinds: bool) -> MultiMesh:
+## Hands the real meshes to what stands close.
+func _choose(eye: Vector2) -> void:
+	_card_paint.set_shader_parameter("near_eye", Vector2(eye.x, -eye.y))
+	var counts := PackedInt32Array()
+	counts.resize(_near.size())
+	if _shade != null:
+		_shade.begin()
+	for g in grids:
+		var reach: float = _spend[3] if g.trees else _spend[2]
+		var low := Vector2i(((eye - Vector2.ONE * reach) / g.gap).floor())
+		var top := Vector2i(((eye + Vector2.ONE * reach) / g.gap).ceil())
+		for y in range(low.y, top.y + 1):
+			for x in range(low.x, top.x + 1):
+				var slot := g.slots[posmod(y, g.n) * g.n + posmod(x, g.n)]
+				if slot < 0:
+					continue
+				var at := _spot[slot]
+				var far := Vector2(at.origin.x, -at.origin.z).distance_to(eye)
+				if far >= reach:
+					continue
+				var k := _kind[slot] + (Flora.KINDS.size() if far < _spend[4] else 0)
+				var many := _near[k].multimesh
+				if counts[k] < many.instance_count:
+					many.set_instance_transform(counts[k], at)
+					many.set_instance_custom_data(counts[k], _dice[slot])
+					counts[k] += 1
+				if _shade != null and far < 34.0:
+					var wide: float = Flora.KINDS.values()[_kind[slot]] * at.basis.y.y
+					_shade.add(Vector2(at.origin.x, -at.origin.z), 0.0, Vector2.ONE * minf(wide * 0.34, 2.4), wide * 0.6, _sun)
+	for k in _near.size():
+		_near[k].multimesh.visible_instance_count = counts[k]
+		_near[k].visible = counts[k] > 0
+	if _shade != null:
+		_shade.finish(0.10 + 0.34 * smoothstep(-0.05, 0.12, _sun.y))
+
+
+func _load_meshes(paint: ShaderMaterial) -> void:
+	var file: Node = load("res://assets/tabiat/osimlik.glb").instantiate()
+	for rich: bool in ([false, true] if _spend[4] > 0.0 else [false]):
+		for name: String in Flora.KINDS:
+			var mesh: Mesh = file.get_node(name if rich else name + "_yengil").mesh
+			mesh.surface_set_material(0, paint)
+			var node := MultiMeshInstance3D.new()
+			node.multimesh = _many(mesh, [40, 90, 600][Quality.level])
+			node.cast_shadow = Quality.cast()
+			node.custom_aabb = AABB(Vector3(-5000, -100, -5000), Vector3(10000, 300, 10000))
+			node.visible = false
+			_near.append(node)
+			add_child(node)
+	file.free()
+
+
+static func _many(mesh: Mesh, count: int) -> MultiMesh:
 	var many := MultiMesh.new()
 	many.transform_format = MultiMesh.TRANSFORM_3D
-	many.use_custom_data = kinds
+	many.use_custom_data = true
+	many.use_colors = true # without it Compatibility loses the colours of the mesh
 	many.mesh = mesh
 	many.instance_count = count
+	for i in count:
+		many.set_instance_color(i, Color.WHITE)
 	many.visible_instance_count = 0
-	many.custom_aabb = AABB(Vector3(-66, -5, -66), Vector3(132, 34, 132))
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = many
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	tile.add_child(node)
 	return many
 
 
-## Three crossed pictures, one metre high and wide.
-static func _plant_mesh() -> Mesh:
-	var points := PackedVector3Array()
-	var uvs := PackedVector2Array()
-	for i in 3:
-		var side := Vector3(cos(i * PI / 3), 0, sin(i * PI / 3)) * 0.5
-		var a := [-side, side, side + Vector3.UP, -side, side + Vector3.UP, -side + Vector3.UP]
-		points.append_array(PackedVector3Array(a))
-		uvs.append_array(PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 1), Vector2(1, 0), Vector2(0, 0)]))
+## A picture one metre high and wide.
+static func _card(paint: Material) -> ArrayMesh:
 	var parts := []
 	parts.resize(Mesh.ARRAY_MAX)
-	parts[Mesh.ARRAY_VERTEX] = points
-	parts[Mesh.ARRAY_TEX_UV] = uvs
+	parts[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3(-0.5, 0, 0), Vector3(0.5, 0, 0), Vector3(0.5, 1, 0), Vector3(-0.5, 1, 0)])
+	parts[Mesh.ARRAY_TEX_UV] = PackedVector2Array([Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)])
+	parts[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts)
-	var paint := ShaderMaterial.new()
-	paint.shader = preload("res://src/world/plant.gdshader")
-	paint.set_shader_parameter("picture", preload("res://assets/osimlik.png"))
 	mesh.surface_set_material(0, paint)
 	return mesh
-
-
-static func _stone_mesh() -> Mesh:
-	var ball := SphereMesh.new()
-	ball.radial_segments = 8
-	ball.rings = 4
-	var tool := SurfaceTool.new()
-	var data := ball.get_mesh_arrays()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(-1)
-	for i: int in data[Mesh.ARRAY_INDEX]:
-		var p: Vector3 = data[Mesh.ARRAY_VERTEX][i]
-		var bump := 1.0 + 0.22 * sin(p.x * 9.0 + p.z * 5.0) + 0.15 * sin(p.y * 13.0 + p.x * 4.0)
-		tool.set_color(Color(0.45, 0.36, 0.28).lerp(Color(0.70, 0.58, 0.44), clampf(p.y * 1.4 + 0.4, 0.0, 1.0)))
-		tool.add_vertex(Vector3(p.x * 1.5 * bump, p.y * 0.95 * bump + 0.1, p.z * 1.1 * bump))
-	tool.generate_normals()
-	var paint := StandardMaterial3D.new()
-	paint.vertex_color_use_as_albedo = true
-	paint.vertex_color_is_srgb = true
-	paint.roughness = 1.0
-	paint.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
-	tool.set_material(paint)
-	return tool.commit()
