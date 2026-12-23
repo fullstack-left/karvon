@@ -1,6 +1,12 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3.7** (parallel: tabiat, ot, qahramonlar yuzi, desktop sifati)
+**Joriy vazifa: 0.3.0 ni telefonda sinash (2.11), keyin 2.12 va 3.7**
+
+**Yarim qolgan ishlar (24-dekabr):**
+- Tabiat: `muhit` tarmog'i. 1–2-bosqich main'da, 3-bosqich (o'simliklar) tugallanmagan. Keyin tosh, suv, bulut.
+- Ot: `manba/ot` (model, 4 rang, egar, harakatlar). O'yinga ulanmagan: qaroqchilar, Bahrom, razvedka.
+- Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
+- 3.7 muqaddima: matni tayyor (`talk.json`, M.1–M.2), sahnasi yozilmagan.
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
