@@ -1,3 +1,4 @@
 .godot/
 export/
 *.keystore
+__pycache__/

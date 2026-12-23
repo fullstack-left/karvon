@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_roads_are_smooth()
 	_rivers_are_deep()
 	_lands_differ()
+	_pictures_match_the_land()
 	_tiles_never_leave_a_hole()
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
 	quit(mini(bad, 1))
@@ -103,6 +104,20 @@ func _lands_differ() -> void:
 	_check(green.zarafshon > 0.4 and green.qizilqum < 0.15, "ko'kat noto'g'ri hududda")
 
 
+## What is drawn (assets/tabiat, made by manba/tabiat/relyef.py) is what is walked on.
+func _pictures_match_the_land() -> void:
+	var shape: Image = load("res://assets/tabiat/yer_shakl.png").get_image()
+	_check(shape.get_size() == Vector2i(ground.wide, ground.tall), "yer_shakl.png o'lchami boshqa")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2
+	var off := 0.0
+	for i in 2000:
+		var at := Vector2i(rng.randi_range(2, ground.wide - 3), rng.randi_range(2, ground.tall - 3))
+		var seen := shape.get_pixelv(at)
+		off += (Vector2(seen.r - 0.5, 0.5 - seen.g) * 1.6).distance_to(ground.slope(ground.start + Vector2(at) * ground.step))
+	_check(off / 2000.0 < 0.02, "yer_shakl.png eskirgan (%.3f): python3 manba/tabiat/relyef.py" % (off / 2000.0))
+
+
 ## Walks 1 800 metres at 4 x speed and looks for the ground in every direction.
 func _tiles_never_leave_a_hole() -> void:
 	var terrain := Terrain.new(ground)
@@ -117,6 +132,8 @@ func _tiles_never_leave_a_hole() -> void:
 		terrain.follow(pos)
 		if gone > 0.0:
 			slowest = maxi(slowest, Time.get_ticks_usec() - before)
+		var from := (terrain.land.position - ground.spot(pos)).abs()
+		_check(terrain.land.get_aabb().size.x / 2.0 - maxf(from.x, from.z) >= Terrain.sight(), "%s dan yer cheti ko'rinadi" % pos)
 		var covered := {}
 		for tile in terrain.tiles:
 			covered[Vector2i((Ground.flat(tile.position) / Terrain.TILE).floor())] = true
