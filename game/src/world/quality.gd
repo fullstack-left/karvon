@@ -12,9 +12,12 @@ const TABLE := {
 	"shadow_size": [0, 2048, 4096], # 0: soft patches under everybody instead
 	"shadow_far": [0.0, 45.0, 160.0], # metres
 	"shadow_parts": [1, 2, 4],
+	# Compatibility on Android leaks some 100 KB in every frame when MSAA meets anything that
+	# draws through the inner buffer: glow, colour adjustments, a 3D scale (godot#126228).
+	# So levels 0 and 1 may have MSAA or those, never both; tests/quality.gd watches it.
 	"msaa": [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X],
 	"detail": [0.0, 1.0, 1.0], # relief on sand, stone and cloth (normal maps)
-	"glow": [false, true, true],
+	"glow": [false, false, true],
 	"air": [false, false, true], # beams of light in the dust, contact shade, indirect light
 	"plants": [1.0, 2.0, 5.0], # how many times more grass and bushes
 	"sight": [1.0, 1.0, 1.6], # how much farther the land is drawn

@@ -31,6 +31,7 @@ func _quality() -> Control:
 				refresh()
 				return
 			Options.quality = level
+			Options.eased = 0
 			Options.save_file()
 			game.rebuild(), "", 62)
 		b.toggle_mode = true

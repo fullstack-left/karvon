@@ -82,10 +82,10 @@ static func far() -> float:
 
 ## As much light and shade as this device can draw.
 func _spend() -> void:
-	if Quality.of("glow"):
+	if Quality.of("glow"): # Forward+ only, see Quality
 		env.adjustment_enabled = true
-		env.adjustment_contrast = 1.05 if Quality.level == 1 else 1.14
-		env.adjustment_saturation = 1.08 if Quality.level == 1 else 1.18
+		env.adjustment_contrast = 1.14
+		env.adjustment_saturation = 1.18
 		env.glow_enabled = true
 		env.glow_intensity = 0.35
 		env.glow_bloom = 0.0
@@ -136,7 +136,8 @@ func update(eye: Vector3) -> void:
 		env.volumetric_fog_albedo = dust
 		env.volumetric_fog_density = 0.0007 + 0.05 * storm * storm
 	env.ambient_light_color = now[4].lerp(STORM_DUST, storm * 0.5)
-	env.ambient_light_energy = now[5] * BALANCE[Quality.level][1]
+	var balance: Array = BALANCE[Quality.level if light.shadow_enabled else 0]
+	env.ambient_light_energy = now[5] * balance[1]
 	_dome_paint.set_shader_parameter("top", now[0].lerp(dust, storm))
 	_dome_paint.set_shader_parameter("dust", dust)
 	_dome_paint.set_shader_parameter("sun", sun)
@@ -158,7 +159,7 @@ func update(eye: Vector3) -> void:
 		from = Vector3(0.25, 0.9, 0.35).lerp(face, high).normalized()
 		light.light_color = Color(0.58, 0.70, 1.0)
 		light.light_energy = (0.16 + 0.42 * high) * smoothstep(0.05, 0.25, -sun.y) * (1.0 - 0.6 * storm)
-	light.light_energy *= BALANCE[Quality.level][0]
+	light.light_energy *= balance[0]
 	light.look_at_from_position(Vector3.ZERO, -from, Vector3.UP if absf(from.y) < 0.99 else Vector3.RIGHT)
 
 

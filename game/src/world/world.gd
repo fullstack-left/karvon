@@ -65,7 +65,7 @@ func put(place: Vector2, way: float) -> void:
 
 ## Into the square of a town: the caravan rests there, the bazaar is busy.
 func enter(town: String) -> void:
-	var plan := Plan.new(places.map, town)
+	var plan := Plan.new(places.map, town, false)
 	var stand: Array = plan.spec.stand
 	put(plan.spot(stand[0], stand[1]), plan.way + deg_to_rad(stand[2]))
 	var v: Array = plan.spec.view
@@ -108,5 +108,5 @@ func _shade() -> void:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)
 	# With a real shadow map the patches are only the darkness right under the feet
-	var depth := 0.42 if Quality.of("shadow_size") == 0 else 0.0
+	var depth := 0.0 if heaven.light.shadow_enabled else 0.42
 	shadows.finish(depth * smoothstep(-0.05, 0.12, sun.y) * (1.0 - heaven.storm) + 0.16)

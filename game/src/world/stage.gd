@@ -17,6 +17,7 @@ var gang: Array[Person] = []
 var guards: Array[Person] = []
 var folk: Array[Person] = [] # the people of the town the caravan is in
 var fire: Fire
+var _late: Array[Callable] = [] # townspeople still to come, one in a frame
 var open := false
 var _place := Vector2.ZERO
 var _way := 0.0
@@ -33,6 +34,8 @@ func _init(land: World) -> void:
 
 
 func _process(delta: float) -> void:
+	if not _late.is_empty():
+		_late.pop_front().call()
 	var eye := world.rig.camera.position
 	for p: Person in cast.values() + gang + guards + folk:
 		p.step(delta, eye.distance_to(p.global_position))
@@ -142,12 +145,12 @@ func fill_square(plan: Plan) -> void:
 		if not piece.model.begins_with("rasta"):
 			continue
 		var front := Vector2.from_angle(piece.way)
-		_settle(["savdogar", "savdogar_2", "usta"][rng.randi() % 3], "sotish", piece.at - front * 0.9, piece.way)
+		_late.append(_settle.bind(["savdogar", "savdogar_2", "usta"][rng.randi() % 3], "sotish", piece.at - front * 0.9, piece.way))
 		if rng.randf() < 0.6:
-			_settle(["ayol", "savdogar_2", "dehqon", "savdogar", "ayol"][rng.randi() % 5], "gaplashish" if rng.randf() < 0.5 else "turish",
-					piece.at + front * 2.3 + front.orthogonal() * rng.randf_range(-0.8, 0.8), piece.way + PI)
+			_late.append(_settle.bind(["ayol", "savdogar_2", "dehqon", "savdogar", "ayol"][rng.randi() % 5], "gaplashish" if rng.randf() < 0.5 else "turish",
+					piece.at + front * 2.3 + front.orthogonal() * rng.randf_range(-0.8, 0.8), piece.way + PI))
 	for p: Array in plan.spec.get("folk", []):
-		_settle(p[0], p[1], plan.spot(p[2], p[3]), plan.way + deg_to_rad(p[4]))
+		_late.append(_settle.bind(p[0], p[1], plan.spot(p[2], p[3]), plan.way + deg_to_rad(p[4])))
 
 
 func _settle(model: String, clip: String, at: Vector2, way: float) -> void:
@@ -158,6 +161,7 @@ func _settle(model: String, clip: String, at: Vector2, way: float) -> void:
 
 
 func empty_square() -> void:
+	_late.clear()
 	_clear_people(folk)
 	folk.clear()
 

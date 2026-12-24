@@ -13,6 +13,11 @@ func _initialize() -> void:
 	root.add_child(places)
 	for id: String in map.places:
 		_check(Plan.all().places.has(id), id + ": binolari yozilmagan (joylar.json)")
+	for id: String in map.places:
+		var ready: Node = (load(Places.FILE % id) as PackedScene).instantiate()
+		_check(ready.get_meta("made_from") == load("res://tools/joylar.gd").fingerprint(),
+				id + ": eskirgan, `godot --headless --path game -s tools/joylar.gd`")
+		ready.free()
 	for id: String in Plan.all().places:
 		_check(map.places.has(id), id + ": xaritada yo'q")
 		_plan(Plan.new(map, id))

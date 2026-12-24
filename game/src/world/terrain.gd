@@ -24,6 +24,7 @@ var center := Vector2i(1 << 20, 0) # no real place, so the first follow() fills 
 var land := MeshInstance3D.new()
 var water := MeshInstance3D.new()
 var scatter: Scatter
+var _bare: Array = [] # tiles that wait for their plants
 var _paints: Array[ShaderMaterial] = [] # all that read the baked maps
 
 
@@ -93,6 +94,7 @@ func follow(pos: Vector2) -> void:
 	land.position = Vector3(snap.x, 0.0, snap.y)
 	land.mesh.surface_get_material(0).set_shader_parameter("eye", eye)
 	var now := Vector2i((pos / TILE).floor())
+	_plant(3)
 	if now == center:
 		return
 	center = now
@@ -103,7 +105,17 @@ func follow(pos: Vector2) -> void:
 			if cells[i] != cell or tiles[i].position == Vector3.ZERO:
 				cells[i] = cell
 				tiles[i].position = Vector3((x + 0.5) * TILE, 0.0, -(y + 0.5) * TILE)
-				scatter.fill(i, cell)
+				if not i in _bare:
+					_bare.append(i)
+				scatter.empty(i)
+	_bare.sort_custom(func(a: int, b: int) -> bool: return tiles[a].position.distance_squared_to(land.position) < tiles[b].position.distance_squared_to(land.position))
+
+
+## A few tiles in every frame, the nearest first: a full round takes 20 ms.
+func _plant(most: int) -> void:
+	for n in mini(most, _bare.size()):
+		var i: int = _bare.pop_front()
+		scatter.fill(i, cells[i])
 
 
 ## Flat squares inside each other, the near ones first so they hide the far.

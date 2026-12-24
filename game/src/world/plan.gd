@@ -29,7 +29,9 @@ static func all() -> Dictionary:
 	return _all
 
 
-func _init(world_map: Dictionary, place: String) -> void:
+## `whole`: with walls and houses, as tools/joylar.gd needs it. The game itself
+## only asks where the stalls, the caravan and the camera stand.
+func _init(world_map: Dictionary, place: String, whole := true) -> void:
 	map = world_map
 	id = place
 	spec = all().places.get(place, {})
@@ -38,6 +40,8 @@ func _init(world_map: Dictionary, place: String) -> void:
 	way = deg_to_rad(spec.get("way", 0.0))
 	for p: Array in spec.get("pieces", []):
 		_add(p[0], spot(p[1], p[2]), way + deg_to_rad(p[3]))
+	if not whole:
+		return
 	if spec.has("wall"):
 		_ring()
 	if spec.has("houses"):

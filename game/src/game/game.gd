@@ -56,6 +56,15 @@ func _ready() -> void:
 	world.rider.stopped_by.connect(_stopped)
 	_safe_area()
 	get_viewport().size_changed.connect(_safe_area)
+	add_child(Guard.new(self))
+	if DisplayServer.get_name() == "headless":
+		begin()
+	else:
+		add_child(Warm.new(self))
+
+
+## Everything is read: the menu, or straight on after a change of quality.
+func begin() -> void:
 	menu()
 	if _go_on:
 		_go_on = false
@@ -181,13 +190,14 @@ func _work() -> void:
 
 func _process(_delta: float) -> void:
 	world.riding = k != null and not busy and windows.is_empty() and k.state == Karvon.State.ROAD
+	# The last word is said: back behind the caravan before it moves on
+	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w is TalkScreen):
+		world.stage.clear()
 	if world.riding:
 		world.rider.top = trip.speed()
 		trip.move(world.rider.place)
 		var region := Land.region(k.world.map, world.rider.place + Vector2.from_angle(world.rider.heading) * 70.0)
 		world.edge_storm = move_toward(world.edge_storm, 0.75 if region > int(k.flags.region) else 0.0, _delta * 0.5)
-	elif world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w is TalkScreen):
-		world.stage.clear()
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
 

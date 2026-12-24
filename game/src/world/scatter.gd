@@ -28,6 +28,11 @@ func add_tile(tile: Node3D) -> void:
 	plants.append(_many(tile, _plant, PLANTS, true))
 
 
+func empty(i: int) -> void:
+	stones[i].visible_instance_count = 0
+	plants[i].visible_instance_count = 0
+
+
 func fill(i: int, cell: Vector2i) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cell)

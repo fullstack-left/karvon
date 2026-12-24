@@ -11,7 +11,6 @@ var build := ""
 var frames := 0
 var passed := 0.0
 var slowest := 0.0
-var _since := 0
 
 
 func _ready() -> void:
@@ -37,30 +36,14 @@ func _process(delta: float) -> void:
 		return
 	var fps := frames / passed
 	label.modulate = Color.WHITE if fps >= GOAL else Color(1.0, 0.55, 0.45)
-	label.text = "%d FPS, eng sekin kadr %d ms\n%d ming uchburchak, %d chaqiriq\nGrafika: %s. %s" % [
+	label.text = "%d FPS, eng sekin kadr %d ms\n%d ming uchburchak, %d chaqiriq\nXotira %d MB. Grafika: %s%s. %s%s" % [
 		roundi(fps), roundi(slowest * 1000.0),
 		roundi(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0),
-		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Loc.t("sifat." + Quality.NAMES[Quality.level]).to_lower(), build,
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Guard.memory,
+		Loc.t("sifat." + Quality.NAMES[Quality.level]).to_lower(), "-%d" % Options.eased if Options.eased > 0 else "", build,
+		"\nO'tgan safar uzildi: " + Guard.crash if Guard.crash != "" else "",
 	]
-	_log(fps)
 	frames = 0
 	passed = 0.0
 	slowest = 0.0
 
-
-## Test builds write to the phone's log, so a ride can be read afterwards:
-##   adb logcat -s godot
-func _log(fps: float) -> void:
-	_since += 1
-	if _since < 6:
-		return
-	_since = 0
-	var game := get_parent() as Game
-	var where := "menyu"
-	if game and game.k:
-		where = game.k.city if game.k.state == Karvon.State.TOWN else "%d,%d" % [game.world.rider.place.x, game.world.rider.place.y]
-		if not game.windows.is_empty():
-			where += " " + game.windows[-1].get_script().get_global_name()
-	print("KARVON fps=%d sekin=%d uch=%d chaqiriq=%d xotira=%d sifat=%d joy=%s" % [roundi(fps), roundi(slowest * 1000.0),
-			Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
-			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, Quality.level, where])

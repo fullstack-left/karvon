@@ -14,6 +14,7 @@ const RUN := 3.6
 static var _library: AnimationLibrary
 static var _far_meshes := {}
 static var _skins := {}
+static var _bodies := {} # kept, so that nobody is read from the disk twice
 
 var player := AnimationPlayer.new()
 var skeleton: Skeleton3D
@@ -31,8 +32,8 @@ var _wait := 0.0
 
 
 func _init(model: String, clip := "turish") -> void:
-	var file := model + "_hd" if Quality.of("rich") and ResourceLoader.exists(FOLDER % (model + "_hd.glb")) else model
-	var body: Node3D = (load(FOLDER % (file + ".glb")) as PackedScene).instantiate()
+	var file := best(model)
+	var body: Node3D = _body(file).instantiate()
 	body.rotation.y = PI # made facing +z, the world looks towards -z
 	add_child(body)
 	skeleton = body.find_child("Skeleton3D", true, false)
@@ -54,6 +55,23 @@ func _init(model: String, clip := "turish") -> void:
 	play(clip, 0.0)
 	player.seek(randf() * player.current_animation_length)
 	step(0.0, 0.0)
+
+
+static func best(model: String) -> String:
+	return model + "_hd" if Quality.of("rich") and ResourceLoader.exists(FOLDER % (model + "_hd.glb")) else model
+
+
+static func _body(file: String) -> PackedScene:
+	if not _bodies.has(file):
+		_bodies[file] = load(FOLDER % (file + ".glb"))
+	return _bodies[file]
+
+
+## Everything one face needs, read ahead of time.
+static func warm(model: String) -> void:
+	_body(best(model))
+	_skin(best(model))
+	_far_piece(model).free()
 
 
 ## Starts a movement; `after` follows when it is over.
