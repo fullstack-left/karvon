@@ -190,10 +190,11 @@ func _quiet() -> void:
 
 func _measure(place: String) -> void:
 	seed(place.hash())
+	if game.world.terrain.scatter.has_method("done"): # every bush in its place, however slow this computer is
+		while not game.world.terrain.scatter.done(game.world.rider.place):
+			game.world.terrain.scatter.follow(game.world.rider.place)
 	RenderingServer.render_loop_enabled = false # only the last pictures are needed, and a server draws slowly
 	for i in SETTLE:
-		await process_frame
-	while not _grown():
 		await process_frame
 	RenderingServer.render_loop_enabled = true
 	var script := PackedFloat32Array()
@@ -225,18 +226,11 @@ func _measure(place: String) -> void:
 		root.get_texture().get_image().save_png("%s/%s_%d.png" % [folder, place, Quality.level])
 
 
-## Is every bush in its place? They are planted a few in each frame.
-func _grown() -> bool:
-	for g: Scatter.Grid in game.world.terrain.scatter.grids:
-		if g.base != Vector2i((game.world.rider.place / g.gap).round()) - Vector2i.ONE * (g.n / 2):
-			return false
-	return true
-
-
 ## Milliseconds all threads of this process have worked (Linux only).
 func _spent() -> int:
-	var parts := FileAccess.get_file_as_string("/proc/self/stat").get_slice(")", 1).split(" ", false)
-	return (int(parts[11]) + int(parts[12])) * 10 if parts.size() > 12 else 0
+	var file := FileAccess.open("/proc/self/stat", FileAccess.READ)
+	var parts := file.get_line().get_slice(") ", 1).split(" ") if file else PackedStringArray()
+	return (int(parts[11]) + int(parts[12])) * 10 if parts.size() > 12 else 0 # in hundredths of a second
 
 
 func _count(kind: RenderingServer.ViewportRenderInfoType, what: RenderingServer.ViewportRenderInfo) -> int:

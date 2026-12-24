@@ -8,7 +8,7 @@ bad=0
 out=$(mktemp) # its own file: two copies of the repository may be tested at once
 trap 'rm -f "$out"' EXIT
 "$godot" --headless --path game --import >/dev/null 2>&1
-for t in rules bots story first plays ground ride sky journey caravan traffic guide places scenes prologue windows whole; do
+for t in rules bots story first plays ground ride sky journey caravan traffic guide places scenes prologue windows whole speed; do
 	echo "== $t"
 	"$godot" --headless --path game -s "tests/$t.gd" >"$out" 2>&1 || bad=1
 	grep -v '^Godot Engine\|^$' "$out" | head -40

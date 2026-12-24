@@ -10,8 +10,10 @@ extends Node3D
 const SPEND := [[8.5, 230.0, 30.0, 42.0, 0.0], [6.5, 290.0, 46.0, 70.0, 0.0], [5.0, 330.0, 90.0, 130.0, 48.0]]
 const TREE_GAP := 7.5
 const MOVE := 4.0 # metres between two choices of what is close
-const BUDGET := 700 # microseconds in one frame for the squares that come into sight
 const AT_ONCE := 50.0 # metres that are planted at once after a jump, the rest in the next frames
+
+
+static var budget := 700 # microseconds in one frame for the squares that come into sight
 
 
 ## One endless grid of squares, `n` in every direction.
@@ -22,6 +24,8 @@ class Grid:
 	var base := Vector2i(1 << 20, 0)
 	var cells: Array[Vector2i] = [] # which square is held now
 	var slots := PackedInt32Array() # its picture, or -1
+	var goal := Vector2i(1 << 20, 0) # the base it is being moved to
+	var rows := 0 # so many rows of that are done
 
 
 var flora: Flora
@@ -79,7 +83,7 @@ func follow(eye: Vector2) -> void:
 	var start := Time.get_ticks_usec()
 	var jump := eye.distance_to(_set) > 60.0
 	for g in grids:
-		var base := Vector2i((eye / g.gap).round()) - Vector2i.ONE * (g.n / 2)
+		var base := _base(g, eye)
 		if base != g.base:
 			if jump:
 				_near_first(g, eye)
@@ -89,6 +93,18 @@ func follow(eye: Vector2) -> void:
 	if eye.distance_to(_set) > MOVE:
 		_set = eye
 		_choose(eye)
+
+
+## Is everything in its place around this point?
+func done(eye: Vector2) -> bool:
+	for g in grids:
+		if g.base != _base(g, eye):
+			return false
+	return true
+
+
+static func _base(g: Grid, eye: Vector2) -> Vector2i:
+	return Vector2i((eye / g.gap).round()) - Vector2i.ONE * (g.n / 2)
 
 
 func shine(sun: Vector3) -> void:
@@ -107,11 +123,15 @@ func _near_first(g: Grid, eye: Vector2) -> void:
 				_renew(g, i, Vector2i(x, y))
 
 
-## Renews the squares that are not the right ones yet. False if time ran out.
+## Renews the squares that are not the right ones yet. False if time ran out:
+## the next frame goes on with the next row, not from the beginning.
 func _slide(g: Grid, base: Vector2i, start: int) -> bool:
 	var moved := base - g.base
 	var full := absi(moved.x) >= g.n or absi(moved.y) >= g.n
-	for y in range(base.y, base.y + g.n):
+	if g.goal != base:
+		g.goal = base
+		g.rows = 0
+	for y in range(base.y + g.rows, base.y + g.n):
 		# Only the rows and the ends of rows that came into sight
 		var new_row := full or y < g.base.y or y >= g.base.y + g.n
 		var from := base.x if new_row or moved.x < 0 else g.base.x + g.n
@@ -120,8 +140,10 @@ func _slide(g: Grid, base: Vector2i, start: int) -> bool:
 			var i := posmod(y, g.n) * g.n + posmod(x, g.n)
 			if g.cells[i] != Vector2i(x, y):
 				_renew(g, i, Vector2i(x, y))
-		if Time.get_ticks_usec() - start > (BUDGET * 4 if full else BUDGET):
+		g.rows += 1
+		if Time.get_ticks_usec() - start > (budget * 4 if full else budget):
 			return false
+	g.goal = Vector2i(1 << 20, 0)
 	return true
 
 

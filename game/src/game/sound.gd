@@ -68,7 +68,7 @@ func _ready() -> void:
 func warm() -> void:
 	for pair: Array in [["qadam_yer", 6], ["qadam_qum", 6], ["qongiroq_orta", 2], ["yuk_gijir", 4], ["tuya_ovoz", 4]]:
 		for i: int in pair[1]:
-			_file("tovush/%s_%d" % [pair[0], i + 1], false)
+			_file("tovush/" + pair[0] + "_%d" % (i + 1), false)
 	for piece: String in ["yol", "tun", "bozor"]:
 		_file("musiqa/" + piece, false)
 
