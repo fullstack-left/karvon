@@ -140,6 +140,11 @@ func horizon(count: int) -> void:
 	_aim(_at(-3.4, 2.5), 2.9, world.ground.spot(_at(60.0, -2.5)) + Vector3.UP * 1.6, 24.0, 0.42)
 
 
+## Does a fire crackle in this scene?
+func burning() -> bool:
+	return fire != null or scenery != null and scenery.near_fire
+
+
 ## Riders bar the way: `count` of them, the chief a step ahead.
 func block(count: int, chief: String) -> void:
 	if not gang.is_empty():

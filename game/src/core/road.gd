@@ -22,6 +22,12 @@ static func other_end(k: Karvon, road: String) -> String:
 	return ends[1] if ends[0] == k.city else ends[0]
 
 
+## The other end than `town`, wherever the caravan is.
+static func other_end_of(map: Dictionary, road: String, town: String) -> String:
+	var ends: Array = map.roads[road].ends
+	return ends[1] if ends[0] == town else ends[0]
+
+
 ## Metres a day: heavy camels are slow, up to 30% when quite full.
 static func speed(k: Karvon) -> float:
 	var slow: float = k.world.slow_when_full - k.world.skills.tungi_yurish.slow * k.skills.tungi_yurish

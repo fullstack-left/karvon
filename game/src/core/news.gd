@@ -22,12 +22,16 @@ static func arrive(k: Karvon) -> void:
 
 
 ## The player learns up to `count` pieces of news from elsewhere. They are
-## always true, but may be over by the time the caravan gets there.
-static func hear(k: Karvon, count: int) -> void:
+## always true, but may be over by the time the caravan gets there. Returns
+## what was new.
+static func hear(k: Karvon, count: int) -> Array:
+	var out := []
 	var fresh := k.news.filter(func(n: Dictionary) -> bool: return not n.known)
 	while count > 0 and not fresh.is_empty():
-		fresh.pop_at(k.rng.randi() % fresh.size()).known = true
+		out.append(fresh.pop_at(k.rng.randi() % fresh.size()))
+		out[-1].known = true
 		count -= 1
+	return out
 
 
 static func text(k: Karvon, n: Dictionary) -> String:

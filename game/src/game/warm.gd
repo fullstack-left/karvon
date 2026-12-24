@@ -52,6 +52,7 @@ func _plan() -> void:
 	var world := game.world
 	for town: String in TOWNS:
 		_steps.append(world.enter.bind(town))
+	_steps.append(world.traffic.warm)
 	_steps.append(world.stage.speak.bind("sanjar", "karvonboshi"))
 	_steps.append(func() -> void:
 		world.stage.clear()

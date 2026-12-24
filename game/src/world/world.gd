@@ -16,6 +16,8 @@ var caravan: Caravan
 var stage: Stage
 var places: Places
 var guide: Guide
+var traffic: Traffic
+var birds: Birds
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
@@ -32,8 +34,10 @@ func _init(map: Dictionary) -> void:
 	stage = Stage.new(self)
 	places = Places.new(ground, map)
 	guide = Guide.new(self)
+	traffic = Traffic.new(self)
+	birds = Birds.new(self)
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, shadows]:
 		add_child(node)
 
 
@@ -100,6 +104,8 @@ func _process(delta: float) -> void:
 		rig.step(delta)
 	_follow(delta)
 	guide.step(delta if riding else 0.0001, not stage.open)
+	traffic.step(delta if riding else 0.0, not stage.open)
+	birds.step(delta if riding else 0.0, not stage.open)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 
@@ -123,6 +129,10 @@ func _shade() -> void:
 			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
 	if guide.visible:
 		shadows.add(Vector2(guide.horse.position.x, -guide.horse.position.z), guide.horse.rotation.y + PI / 2.0, Vector2(1.2, 0.45), 1.5, sun)
+	if traffic.visible:
+		for a in traffic.animals:
+			if a.position.distance_squared_to(rig.camera.position) < 1600.0:
+				shadows.add(Vector2(a.position.x, -a.position.z), a.rotation.y + PI / 2.0, Vector2(1.2, 0.5), 1.5, sun)
 	for p: Person in stage.cast.values() + stage.gang + stage.guards + stage.folk:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)

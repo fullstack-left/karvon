@@ -8,6 +8,7 @@ var k: Karvon
 var trip: Journey
 var world: World
 var _said := {} # camp lines already heard
+var _heard := 0 # the day on which somebody told news
 
 
 func _init(owner_game: Game) -> void:
@@ -47,6 +48,20 @@ func _village(id: String) -> void:
 		{"text": Loc.t("yoq_rahmat"), "kind": "TugmaKul"}])
 	if i == 0:
 		Deals.sell_to_village(k, id)
+
+
+## Somebody rides by. The first of a day who has come from afar tells what he
+## has heard there; the others only greet.
+func passer(kind: String) -> void:
+	var spec: Dictionary = game.talk.yol[kind]
+	var fresh: Array = News.hear(k, 1) if spec.has("xabar") and _heard != k.day else []
+	var lines: Array = spec.salom
+	var text: String = lines[randi() % lines.size()]
+	if not fresh.is_empty():
+		_heard = k.day
+		text = "%s %s" % [spec.xabar[randi() % spec.xabar.size()], News.text(k, fresh[0])]
+	Sound.play("tovush/qongiroq_kichik_1", 0.5)
+	game.hud.note("%s: %s" % [spec.nom, text], "xabar" if not fresh.is_empty() else "tuya")
 
 
 func toll(id: String) -> void:

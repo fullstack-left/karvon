@@ -132,6 +132,10 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
 	leader = Leader.new(self)
+	for link: Array in [[world.traffic.met, stops.passer], [world.birds.flew, Sound.play.bind("tovush/qanot", 0.7)]]:
+		for old: Dictionary in link[0].get_connections():
+			link[0].disconnect(old.callable)
+		link[0].connect(link[1])
 	trip.found.connect(func(id: String) -> void: hud.note(Loc.t("topildi", {"joy": place_name(id)}), "xarita"))
 	trip.came.connect(func(id: String) -> void: later(stops.at_place.bind(id)))
 	trip.post_near.connect(func(id: String) -> void: later(stops.toll.bind(id)))
@@ -154,6 +158,8 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 		trip.asked = extra.get("asked", false)
 		world.put(extra.get("place", k.trip.get("pos", Vector2(900, 0))), extra.get("way", 0.0))
 		trip.resume(world.rider.place)
+		if goal != "":
+			_take_road(Land.road_to(k.world.map, goal, world.rider.place))
 
 
 func save() -> void:
@@ -352,13 +358,19 @@ func ride_out(road: String) -> void:
 	var from := trip.leave(Land.point(line, 200.0))
 	world.put(from, (Land.point(line, 260.0) - from).angle())
 	hud.visible = true
-	hud.start(road)
+	_take_road(road)
 	muster()
 	leader.follow()
 	if Beasts.has_guide(k):
 		hud.note(Loc.t("yolboshchi.oldinda"), "tuya")
 		leader.says("start")
 	save()
+
+
+## The rope at the top shows this road, and others travel on it.
+func _take_road(road: String) -> void:
+	hud.start(road)
+	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
 
 
 ## The land behind a scene, when the caravan was moved over the map.
@@ -375,6 +387,7 @@ func come_to_town() -> void:
 ## Only the first camels come to the square, the others wait at the inn.
 func _stand_in_square() -> void:
 	leader.follow()
+	world.traffic.stop()
 	world.enter(k.city)
 	world.clock.time = Plan.all().places[k.city].hour # when the square is lit best
 	muster()

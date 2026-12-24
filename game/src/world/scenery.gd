@@ -18,6 +18,7 @@ var place := Vector2.ZERO
 var way := 0.0
 var people: Array[Person] = []
 var animals: Array[Camel] = []
+var near_fire := false
 var _moving := {} # animal -> [direction, speed]
 var _eyes: Array[MeshInstance3D] = []
 var _time := 0.0
@@ -47,6 +48,7 @@ func fill(spec: Dictionary) -> void:
 			var f := Fire.new()
 			f.position = _spot(t.olov)
 			add_child(f)
+			near_fire = near_fire or t.olov[0] < 12.0
 		elif t.has("kozlar"):
 			_eyes_at(t.kozlar)
 		elif t.has("yulduz"):

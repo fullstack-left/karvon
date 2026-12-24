@@ -127,6 +127,10 @@ def rest():
         same("guide " + who, said, ("start", "road", "dry", "end"))
         for t in said["start"] + said["road"] + said["dry"] + [said["end"]]:
             text("guide " + who, t)
+    for kind, said in TALK["yol"].items():
+        ok({"nom", "salom"} <= set(said) <= {"nom", "salom", "xabar"} and len(said["salom"]) >= 2, "yol %s to'liq emas" % kind)
+        for t in said["salom"] + said.get("xabar", []):
+            text("yol " + kind, t)
     for p, who in TALK["people"].items():
         ok(p in speakers, "people: %s hech qayerda gapirmaydi" % p)
         ok(set(who) == ({"name", "role", "model"} if p else {"name", "role"}) and (p == "" or who["name"] and who["role"] and os.path.exists(os.path.join(ROOT, "game", "assets", "odam", who.get("model", "") + ".glb"))), "people: %s to'liq emas" % p)
@@ -162,7 +166,7 @@ except (OSError, ValueError) as e:
 STORY, WORLD = json.loads(read("game/data/story.json")), json.loads(read("game/data/world.json"))
 FLAGS, speakers = set(flags(STORY)), set()
 
-same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp", "guide"))
+same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp", "guide", "yol"))
 if not bad:
     for check in (quests, bosses, rest, repeats, scenario):
         check()
