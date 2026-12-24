@@ -165,36 +165,14 @@ func save() -> void:
 	})
 
 
-## As many animals behind as the caravan has, with bales as it is loaded.
-## Horses go first, for those who look out; the carts close the line.
+## The line behind Oqbosh and the people in the saddle, as the rules have them.
 func muster() -> void:
-	var line: Array = []
-	for i in int(k.beasts.ot):
-		line.append([["ot_saman", "ot_jiyron", "ot_qora"][i % 3], false])
-	var others := int(k.beasts.eshak + k.beasts.arava)
-	var camels := mini(k.camels - 1, Caravan.MOST - line.size() - others)
-	var full := ceili(k.fullness() * (camels + others)) # so many carry something
-	for i in camels:
-		line.append([["oddiy", "toq", "oddiy"][i % 3], i < full])
-	for i in int(k.beasts.eshak):
-		line.append([["eshak_kulrang", "eshak_qongir"][i % 2], camels + i < full])
-	for i in int(k.beasts.arava):
-		line.append(["ot_jiyron", full > 0, true])
-	if k.state == Karvon.State.TOWN:
-		line = line.slice(0, 1)
-	world.caravan.line_up(line)
+	world.caravan.line_up(Crew.animals(k))
 	world.caravan.crew(crew())
 
 
-## Who rides with the caravan now: [who, model], the leader first.
 func crew() -> Array:
-	var list: Array = [["sanjar", model("sanjar")]]
-	for who: String in ["xolmat", "bahrom", "oytoldi", "salim"]:
-		if k.flags.get(who):
-			list.append([who, model(who)])
-	for i in mini(k.guards, 4):
-		list.append(["", ["qoriqchi", "qoriqchi_2"][i % 2]])
-	return list
+	return Crew.people(k, model)
 
 
 func model(who: String) -> String:
