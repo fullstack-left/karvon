@@ -172,6 +172,9 @@ Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DU
 - *Gaplashish:* qaroqchilar obro'si +1 da 50% ehtimol bilan, +2 da doim to'lov yarmiga tushadi.
 - *Qochish:* arzon va og'ir mol tashlanadi, karvon yarim bo'shaydi. 4 tuya bilan 50%, 12 tuya bilan 30%.
 - *Jang:* `yutish = q^1,3 / (q^1,3 + t^1,3)`, q = qo'riqchi + 0,3, t = to'da. Bahrom bilan +10%.
+- *Jangda qaror:* uch marta boshlig'i nima qilmoqchi ekanini ko'rsatadi. Tepadan ursa qalqon, yondan kelsa saf, chekinsa hamla.
+  To'g'risi +5%, adashgani −3%, kutib turgan o'zgarmaydi. Tavakkal bosish foyda bermaydi (`bandits.read`, `misread`). Vaqt 3,2, 2,7
+  va 2,3 soniya, nomdor boshliq bilan 0,4 ga kam. Bahrom birinchisini aytib beradi.
 
 | Qo'riqchi | 3 qaroqchi | 5 | 7 | 10 |
 |---|---|---|---|---|
@@ -225,3 +228,13 @@ Pul va yuk 250 tangadan kam qolsa, o'yin uch yo'lni eslatadi: **kira yuk**, **tu
 - Ekrandagi foiz va aslidagi foiz bir xil. Yashirin aldash yo'q.
 - O'yin istalgan joyda saqlanadi, qayta ochilganda xuddi shu joydan davom etadi.
 - Pul tikiladigan o'yin yo'q: u yosh toifasini 13+ ga olib chiqishi mumkin.
+
+## Yo'lovchilar
+
+Yo'lda qarshidan karvon, dehqon, arava va chol, orqadan chopar keladi (`traffic.gd`). 15 metrdan yaqin kelgan bir marta salom beradi.
+Kuniga bittasi, uzoqdan kelgani (karvon, arava, chopar), sen bilmagan bitta xabarni aytadi. Hech narsa so'ramaydi va bermaydi.
+
+## Hisob daftari
+
+Har darvozadan chiqishda boylik yoziladi (`ledger.gd`): pul, mol (olingan narxida), hayvonlar va meshlar (do'kon narxida), qarz va
+saroyga to'langani. Shuning uchun tuya olish yoki saroyga to'lash "zarar" bo'lib ko'rinmaydi. Ikki yozuv orasidagi farq bitta safar foydasi.

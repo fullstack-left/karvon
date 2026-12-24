@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3.13–3.19 (mukammallashtirish rejasi), telefon sinovi (2.11) yonma-yon**
+**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon 3.20 va 3.12**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
@@ -116,29 +116,33 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
 O'yin boshidan ko'rib chiqildi va o'xshash o'yinlar bilan solishtirildi (`TADQIQOT.md`, "Ikkinchi qarash"). Tartib: avval
 o'yinchi ketib qoladigan joylar, keyin zerikadigan joylar, keyin bezak.
 
-- [ ] **3.13 Birinchi safar yo'l-yo'riqsiz tushunarli** (Opus). Hozir bosiladigan narsa yonib turadi: Odamlar, Savdo, qog'oz, xarita,
+- [x] **3.13 Birinchi safar yo'l-yo'riqsiz tushunarli** (Opus). Hozir bosiladigan narsa yonib turadi: Odamlar, Savdo, qog'oz, xarita,
       Buxoro. Matnli dars yo'q. Yangi narsa birinchi chiqqanda bitta gap. *Tayyor:* sinov qo'li faqat yonib turgan joyni
       bosib, 1.1 ni tugatadi.
-- [ ] **3.14 Jangda qaror** (Opus). Uch marta dushman harakati ko'rinadi, o'yinchi javobini tanlaydi. To'g'ri o'qisa yutish ehtimoli
+- [x] **3.14 Jangda qaror** (Opus). Uch marta dushman harakati ko'rinadi, o'yinchi javobini tanlaydi. To'g'ri o'qisa yutish ehtimoli
       oshadi, adashsa kamayadi. *Tayyor:* hech narsa bosmagan eski foizda qoladi, botlar balansi o'zgarmaydi.
-- [ ] **3.15 Qo'l tashlash 3D da** (Opus). Chizma yuz o'rniga bozordagi savdogar, kayfiyati yuzida. *Tayyor:* uch kayfiyat rasmda ajraladi.
-- [ ] **3.16 Voqealar ko'rinadi** (Opus). 22 voqeaning har birida o'z sahnasi: buyum, hayvon, odam (`data/sahna.json`).
+- [x] **3.15 Qo'l tashlash 3D da** (Opus). Chizma yuz o'rniga bozordagi savdogar, kayfiyati yuzida. *Tayyor:* uch kayfiyat rasmda ajraladi.
+- [x] **3.16 Voqealar ko'rinadi** (Opus). 22 voqeaning har birida o'z sahnasi: buyum, hayvon, odam (`data/sahna.json`).
       *Tayyor:* bo'sh cho'l fonida voqea qolmaydi.
-- [ ] **3.17 Yo'l tirik** (Opus). Qarshidan karvon, ot-aravali dehqon, yolg'iz otliq, qushlar. Karvon bilan salomlashsa, xabar eshitiladi.
+- [x] **3.17 Yo'l tirik** (Opus). Qarshidan karvon, ot-aravali dehqon, yolg'iz otliq, qushlar. Karvon bilan salomlashsa, xabar eshitiladi.
       *Tayyor:* har kuni kamida bitta uchrashuv, telefonda FPS tushmaydi.
-- [ ] **3.18 Sahnalarning o'z o'yini** (Opus). 1.5 mash'ala bilan devor, 2.2 yulduz topish, 2.7 izdan yurish, 2.8 qo'ng'iroq ovozi,
+- [x] **3.18 Sahnalarning o'z o'yini** (Opus). 1.5 mash'ala bilan devor, 2.2 yulduz topish, 2.7 izdan yurish, 2.8 qo'ng'iroq ovozi,
       Y5 kurash. *Tayyor:* eplay olmagan ham hikoyada qotib qolmaydi.
-- [ ] **3.19 Pul ko'zga ko'rinadi** (Opus). Rustam karvonsaroyi S1, S2 va 2.9 dan keyin 3D da o'zgaradi; kundalikda har safarning
+- [x] **3.19 Pul ko'zga ko'rinadi** (Opus). Rustam karvonsaroyi S1, S2 va 2.9 dan keyin 3D da o'zgaradi; kundalikda har safarning
       foydasi yozilgan hisob daftari. *Tayyor:* uch bosqich uch xil ko'rinadi.
+- [ ] **3.20 Qolgan sahna o'yinlari** (Opus). 2.6 kecha ombori (qorovul mash'alasi) va Y1 qo'ylar (qo'y modeli kerak).
+      *Tayyor:* `tests/plays.gd` da ikkalasi ham bor.
 
-- [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
+- [x] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
       *Tayyor:* 4–6 safar, 30–40 daqiqada tugaydi.
-- [ ] **3.9 Qizilqum hududi** (Opus). 2-hududning 11 joyi, Amudaryo, kechuv.
+- [x] **3.9 Qizilqum hududi** (Opus). 2-hududning 11 joyi, Amudaryo, kechuv.
       *Tayyor:* Buxorodan Xivaga ikkala yo'l bilan uzilishsiz boriladi.
-- [ ] **3.10 2-bob, birinchi yarmi** (Opus). 2.1–2.5.
+- [x] **3.10 2-bob, birinchi yarmi** (Opus). 2.1–2.5.
       *Tayyor:* suvi tugagan yoki jangda yutqazgan o'yinchi ham 2.6 ga yetadi.
-- [ ] **3.11 2-bob, ikkinchi yarmi** (Opus). 2.6–2.9 va Y3, Y4, Y6, Y7, Y5 ning qolgani.
+- [x] **3.11 2-bob, ikkinchi yarmi** (Opus). 2.6–2.9 va Y3, Y4, Y6, Y7, Y5 ning qolgani.
       *Tayyor:* to'qimni bergan ham, bermagan ham 2.9 gacha boradi.
+      3.8–3.11 ni `tests/whole.gd` haqiqiy o'yinda (oyna, sahna, yo'l, jang bilan) ikki xil tanlov bilan boshidan 2.9 gacha yurib
+      chiqadi. Bobning necha daqiqa ketishini odam o'lchaydi (2.11, 4.1).
 - [ ] **3.12 Tillar** (Sonnet). O'zbek, rus, ingliz.
       *Tayyor:* uch tilda ham matn tugma va oynaga sig'adi.
 

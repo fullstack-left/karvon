@@ -717,6 +717,31 @@
       "end": "Yetdik. Shahar menga tor, saroyda bo'laman."
     }
   },
+  "yol": {
+    "karvon": {
+      "nom": "Karvonboshi",
+      "xabar": ["Oq yo'l! Eshitdingmi?", "Biz u yoqdan kelyapmiz.", "To'xtamay aytaman, eshitib ol:"],
+      "salom": ["Oq yo'l! Tuyalaring semiz, narxing ham shunday bo'lsin.", "Bizdan o'tding, qumdan ham o'tasan.", "Yuk og'ir, yo'l uzun, salom qisqa: oq yo'l!", "Orqada tinch. Hech bo'lmasa, biz o'tganda tinch edi."]
+    },
+    "dehqon": {
+      "nom": "Dehqon",
+      "salom": ["Eshagim sening tuyangni ko'rib, o'zini ot deb o'ylayapti.", "Oshiqma, bolam. Bozor ham, qovun ham pishganini yaxshi ko'radi.", "Bozordan qaytyapman. Hammasini sotdim, eshakdan boshqa.", "Yo'lning chetidan yur, o'rtasi charchagan."]
+    },
+    "arava": {
+      "nom": "Aravakash",
+      "xabar": ["Aravada gap ko'p yig'iladi.", "G'ildirak g'ichirlaydi, men gapiraman.", "Bozorda shuni gapirishyapti:"],
+      "salom": ["Qumga kirma desam, otim o'zi biladi. Senga ham aytib qo'yay.", "O'ngdan o't, chap g'ildirakka ishonmayman.", "Aravada uxlasang, yo'l ikki baravar qisqaradi."]
+    },
+    "otliq": {
+      "nom": "Chopar",
+      "xabar": ["Shoshyapman, bitta gap:", "Xat olib ketyapman, lekin buni hamma biladi:"],
+      "salom": ["Yo'l ber! Xat mendan tez qarib qoladi.", "Kechir, to'xtolmayman. Otim ham rozi emas."]
+    },
+    "cholpon": {
+      "nom": "Yo'lovchi chol",
+      "salom": ["Oqboshmi bu? Tuya odamni eslaydi, odam tuyani unutadi.", "Men bu yo'lni sendan oldin ham bosganman, yo'l esa meni eslamaydi.", "Suving bormi? Bo'lsa, asra. Bo'lmasa, ovozingni asra.", "Quduq yonida tunama, birinchi bo'lib chivin keladi."]
+    }
+  },
   "camp": [
     {"who": "xolmat", "text": "Olovga yaqinroq o'tir. Men qo'rqoqman, sen to'sib turasan."},
     {"who": "xolmat", "text": "Tuya bir hafta suvsiz yuradi. Men bir soat gapsiz yurolmayman."},

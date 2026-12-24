@@ -8,6 +8,7 @@ var k: Karvon
 var trip: Journey
 var world: World
 var _said := {} # camp lines already heard
+var _heard := 0 # the day on which somebody told news
 
 
 func _init(owner_game: Game) -> void:
@@ -15,6 +16,22 @@ func _init(owner_game: Game) -> void:
 	k = game.k
 	trip = game.trip
 	world = game.world
+
+
+## Everything the way can bring becomes a job in the game's queue, or a line at
+## the bottom. Static: a lambda that held this object would keep the whole
+## journey alive for ever, for it is held by the trip and holds it.
+static func listen(game: Game) -> void:
+	var trip := game.trip
+	trip.found.connect(func(id: String) -> void: game.hud.note(Loc.t("topildi", {"joy": game.place_name(id)}), "xarita"))
+	trip.came.connect(func(id: String) -> void: game.later(game.stops.at_place.bind(id)))
+	trip.post_near.connect(func(id: String) -> void: game.later(game.stops.toll.bind(id)))
+	trip.post_dodged.connect(func(_id: String, seen: bool) -> void:
+		game.hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
+	trip.ferry_near.connect(func(id: String) -> void: game.later(game.stops.ferry.bind(id)))
+	trip.closed.connect(func(_region: int) -> void: game.hud.note(Loc.t("yopiq_yer"), "xavf", false))
+	trip.at_gate.connect(func(id: String) -> void: game.later(game.arrive.bind(id)))
+	trip.day_over.connect(game._day_over)
 
 
 func at_place(id: String) -> void:
@@ -47,6 +64,20 @@ func _village(id: String) -> void:
 		{"text": Loc.t("yoq_rahmat"), "kind": "TugmaKul"}])
 	if i == 0:
 		Deals.sell_to_village(k, id)
+
+
+## Somebody rides by. The first of a day who has come from afar tells what he
+## has heard there; the others only greet.
+func passer(kind: String) -> void:
+	var spec: Dictionary = game.talk.yol[kind]
+	var fresh: Array = News.hear(k, 1) if spec.has("xabar") and _heard != k.day else []
+	var lines: Array = spec.salom
+	var text: String = lines[randi() % lines.size()]
+	if not fresh.is_empty():
+		_heard = k.day
+		text = "%s %s" % [spec.xabar[randi() % spec.xabar.size()], News.text(k, fresh[0])]
+	Sound.play("tovush/qongiroq_kichik_1", 0.5)
+	game.hud.note("%s: %s" % [spec.nom, text], "xabar" if not fresh.is_empty() else "tuya")
 
 
 func toll(id: String) -> void:

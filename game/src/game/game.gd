@@ -18,6 +18,7 @@ var hud: Hud
 var sound: Sound
 var at_fire := false
 var held := false # a scene without words is being played
+var riding_play := false # and one rides in it, see Play
 var touch: Touch
 var glass := CanvasLayer.new() # windows
 var windows: Array[Screen] = []
@@ -57,6 +58,8 @@ func _ready() -> void:
 	top.name = "Fps"
 	add_child(top)
 	world.rider.stopped_by.connect(_stopped)
+	world.traffic.met.connect(func(kind: String) -> void: stops.passer(kind))
+	world.birds.flew.connect(Sound.play.bind("tovush/qanot", 0.7))
 	_safe_area()
 	get_viewport().size_changed.connect(_safe_area)
 	add_child(Guard.new(self))
@@ -105,7 +108,10 @@ func new_game(seed_value := 0) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	_begin(Karvon.new(data, seed_value if seed_value != 0 else int(rng.randi()), true), {})
-	later(func() -> void: await say("", talk.prologue["M.3"], Loc.t("boshi")))
+	later(func() -> void:
+		at_home()
+		await say("", talk.prologue["M.3"], Loc.t("boshi"))
+		come_to_town())
 	later(tale.scenes.bind(k.city))
 	later(town)
 
@@ -132,15 +138,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
 	leader = Leader.new(self)
-	trip.found.connect(func(id: String) -> void: hud.note(Loc.t("topildi", {"joy": place_name(id)}), "xarita"))
-	trip.came.connect(func(id: String) -> void: later(stops.at_place.bind(id)))
-	trip.post_near.connect(func(id: String) -> void: later(stops.toll.bind(id)))
-	trip.post_dodged.connect(func(_id: String, seen: bool) -> void:
-		hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
-	trip.ferry_near.connect(func(id: String) -> void: later(stops.ferry.bind(id)))
-	trip.at_gate.connect(func(id: String) -> void: later(arrive.bind(id)))
-	trip.day_over.connect(_day_over)
-	trip.closed.connect(func(_region: int) -> void: hud.note(Loc.t("yopiq_yer"), "xavf", false))
+	Stops.listen(self)
 	world.rider.gate = trip.open_at
 	leader.follow()
 	world.clock.day = k.day
@@ -154,6 +152,8 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 		trip.asked = extra.get("asked", false)
 		world.put(extra.get("place", k.trip.get("pos", Vector2(900, 0))), extra.get("way", 0.0))
 		trip.resume(world.rider.place)
+		if goal != "":
+			_take_road(Land.road_to(k.world.map, goal, world.rider.place))
 
 
 func save() -> void:
@@ -236,6 +236,10 @@ func _process(_delta: float) -> void:
 	# The last word is said: back behind the caravan before it moves on
 	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w.in_the_open):
 		world.stage.clear()
+	if riding_play:
+		world.riding = true
+		Engine.time_scale = 1.0
+		return
 	if world.riding:
 		world.rider.top = trip.speed()
 		trip.move(world.rider.place)
@@ -352,7 +356,7 @@ func ride_out(road: String) -> void:
 	var from := trip.leave(Land.point(line, 200.0))
 	world.put(from, (Land.point(line, 260.0) - from).angle())
 	hud.visible = true
-	hud.start(road)
+	_take_road(road)
 	muster()
 	leader.follow()
 	if Beasts.has_guide(k):
@@ -361,10 +365,27 @@ func ride_out(road: String) -> void:
 	save()
 
 
+## The rope at the top shows this road, and others travel on it.
+func _take_road(road: String) -> void:
+	hud.start(road)
+	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
+	if "samarqand" in k.world.map.roads[road].ends:
+		world.settle_home(Story.home(k))
+
+
 ## The land behind a scene, when the caravan was moved over the map.
 func stand_on_road(place: Vector2, way: float) -> void:
 	world.put(place, way)
 	muster()
+
+
+## Before the father's caravanserai, where everything about it is said and paid.
+func at_home() -> void:
+	world.settle_home(Story.home(k))
+	world.put(world.home.at(-1.5, -4.6), -PI / 2.0)
+	world.clock.time = 60.0
+	muster()
+	world.stage.watch_home("uy_%d" % Story.home(k))
 
 
 func come_to_town() -> void:
@@ -375,6 +396,7 @@ func come_to_town() -> void:
 ## Only the first camels come to the square, the others wait at the inn.
 func _stand_in_square() -> void:
 	leader.follow()
+	world.traffic.stop()
 	world.enter(k.city)
 	world.clock.time = Plan.all().places[k.city].hour # when the square is lit best
 	muster()
@@ -385,6 +407,7 @@ func _stand_in_square() -> void:
 func _day_over(out: Dictionary) -> void:
 	later(func() -> void:
 		await settle()
+		await tale.night(out.zone)
 		for id: String in Story.open(k, out.zone):
 			await tale.quest(id)
 		if Beasts.has_guide(k) and k.state == Karvon.State.ROAD:

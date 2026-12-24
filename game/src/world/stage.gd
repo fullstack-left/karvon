@@ -25,6 +25,7 @@ var _place := Vector2.ZERO
 var _way := 0.0
 var _scene := 0 # a fight that was cut short must not go on in the next scene
 var _lamp := OmniLight3D.new()
+var _view: Array = [] # where the camera goes back to when nobody speaks
 
 
 func _init(land: World) -> void:
@@ -57,6 +58,8 @@ func speak(who: String, model: String) -> void:
 			p.play("otirish_gap" if other == who else "otirish")
 		return
 	if who == "":
+		if not _view.is_empty() and open:
+			_aim(_view[0], _view[1], _view[2], _view[3], _view[4])
 		return
 	_start()
 	if not gang.is_empty() and who != "sanjar" and not cast.has(who):
@@ -130,6 +133,18 @@ func dress(id: String) -> void:
 	_aim(_at(from[0], from[1]), from[2], world.ground.spot(_at(to[0], to[1])) + Vector3.UP * to[2], spec.get("kenglik", 46.0), spec.get("yuqori", 0.3))
 
 
+## The yard of the father's inn; people may step up and talk in front of it.
+func watch_home(id: String) -> void:
+	clear()
+	_start()
+	var spec: Dictionary = Scenery.book()[id]
+	var from: Array = spec.kamera
+	var to: Array = spec.qarash
+	var h := world.home
+	_view = [h.at(from[0], from[1]), from[2], world.ground.spot(h.at(to[0], to[1])) + Vector3.UP * to[2], spec.get("kenglik", 46.0), spec.get("yuqori", 0.3)]
+	_aim(_view[0], _view[1], _view[2], _view[3], _view[4])
+
+
 ## Dust on the horizon: `count` riders are coming.
 func horizon(count: int) -> void:
 	clear()
@@ -138,6 +153,11 @@ func horizon(count: int) -> void:
 	add_child(scenery)
 	scenery.riders(count)
 	_aim(_at(-3.4, 2.5), 2.9, world.ground.spot(_at(60.0, -2.5)) + Vector3.UP * 1.6, 24.0, 0.42)
+
+
+## Does a fire crackle in this scene?
+func burning() -> bool:
+	return fire != null or scenery != null and scenery.near_fire
 
 
 ## Riders bar the way: `count` of them, the chief a step ahead.
@@ -287,6 +307,7 @@ func clear() -> void:
 	if not open:
 		return
 	open = false
+	_view = []
 	_scene += 1
 	_clear_people(cast.values() + gang + guards)
 	for h in horses:

@@ -80,6 +80,9 @@ boradi: qumda 39 ta tuya topiladi, **qirqinchisi qani?** Javob o'yin boshidan yo
 
 ## Har sahna o'zgacha o'ynaladi
 
+**Tayyor (0.5.0):** M.1, 1.5, 2.2, 2.7, 2.8, Y3, Y5, qo'l tashlash va jang (`game/src/play`, `story.json` da "play"). 2.6 va Y1 hozircha
+tanlov bilan. Har birida "O'tkazib yuborish" bor: eplay olmagan ham qotib qolmaydi.
+
 O'xshash o'yinlar "A dan B ga olib bor" topshiriqlari uchun tanqid qilingan. Shuning uchun har sahnaning
 o'z o'yini bor va eplay olmasang ham, hikoya to'xtamaydi.
 

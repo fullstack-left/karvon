@@ -60,6 +60,12 @@ static func finish(k: Karvon, id: String, end: String) -> String:
 	return e.text
 
 
+## How much of the father's caravanserai is bought back: 0 nothing, 1 the yard,
+## 2 the stable, 3 the whole house.
+static func home(k: Karvon) -> int:
+	return 3 if k.flags.get("saroy") else (2 if k.flags.get("tuyaxona") else (1 if k.flags.get("hovli") else 0))
+
+
 ## The next step of the story in one sentence.
 static func journal(k: Karvon) -> String:
 	for id: String in k.world.story.quests:

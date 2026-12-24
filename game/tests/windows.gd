@@ -248,6 +248,7 @@ func _saved() -> void:
 	_check(game.world.clock.dusk.get_connections().size() == 1, "eski safar hali ham kun sanayapti")
 	_check(game.world.rider.place.distance_to(place) < 0.1 and absf(game.world.clock.time - time) < 0.1, "boshqa joyda ochildi")
 	_check(var_to_str(game.k.to_save()) == before, "saqlangan safar boshqacha")
+	_check(game.hud.road == "shoh_yoli" and not game.world.traffic.line.is_empty(), "saqlangan safarda yo'l chizig'i ko'rinmaydi")
 
 
 ## The menu lives by night. A journey taken up again keeps its own hour.

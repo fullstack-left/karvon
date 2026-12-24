@@ -58,6 +58,7 @@
       "journal": "Shoh yo'lidagi Raboti Malikda tuna. Otangning belgisi o'sha yerda.",
       "ends": {
         "topildi": {
+          "play": "devor",
           "text": "Devorda tuya, boshi ustida yulduz. Yonida: \"Temirqoziqqa qara.\"",
           "fx": {"flag": {"muhr": true}, "xp": 60}
         }
@@ -106,6 +107,20 @@
       "journal": "Mirzo Salimni Xivaga olib bor. Kechasi yo'lni yulduz ko'rsatadi.",
       "start": {"flag": {"salim": true}},
       "wait": {"reach": "xiva"},
+      "night": {
+        "play": "yulduz",
+        "zones": ["qizilqum", "qalalar", "daryo"],
+        "say": [
+          {"who": "salim", "text": "Qum yo'lni ko'mib qo'yibdi. Yaxshi ham kech kirdi."},
+          {"who": "salim", "text": "Boshingni ko'tar. Yetti qaroqchini topsang, qolganini ular aytadi."}
+        ],
+        "text": "Karvon Temirqoziqqa qarab burildi. Tongda yo'l oyoq ostidan chiqdi.",
+        "after": [
+          {"who": "salim", "text": "Mirzo Ulug'bek bu yulduzni o'n besh yil o'lchagan. U joyidan jilmagan."},
+          {"who": "sanjar", "text": "Otam ham shunga qarab yurgan."}
+        ],
+        "fx": {"xp": 60}
+      },
       "ends": {"ulgurdi": {"text": "Salim haqini to'ladi, lekin karvondan ketgisi kelmadi.", "fx": {"money": 150}}}
     },
     "2.3": {
@@ -175,6 +190,7 @@
       "title": "Hovli",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["1.7"], "money": 1500},
       "journal": "Saroyni bo'lib-bo'lib qaytar: hovli 1 500 tanga.",
       "ends": {
@@ -192,6 +208,8 @@
       "journal": "Kechuvdagi chol yordam so'radi: Oq tepa ovulida bola adashgan.",
       "ends": {
         "topdi": {
+          "play": "iz",
+          "else": "kech",
           "text": "Bola qorong'i tushmasdan topildi. Oyto'ldi karvonga qo'shildi.",
           "fx": {"rep": {"kochmanchi": 1}, "flag": {"oytoldi": true}, "clue": "C"}
         },
@@ -208,13 +226,14 @@
       "need": {"clues": 2},
       "journal": "Ikki iz bitta joyni ko'rsatyapti. Oq tepadan kunbotarga bor.",
       "ends": {
-        "topildi": {"text": "O'ttiz to'qqizta qo'ng'iroq. Qirqinchisi yo'q.", "fx": {"flag": {"vodiy": true}, "xp": 200}}
+        "topildi": {"play": "qongiroq", "text": "O'ttiz to'qqizta qo'ng'iroq. Qirqinchisi yo'q.", "fx": {"flag": {"vodiy": true}, "xp": 200}}
       }
     },
     "S2": {
       "title": "Tuyaxona",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["S1", "2.6"], "money": 3000},
       "journal": "Saroyning tuyaxonasini qaytar: 3 000 tanga.",
       "ends": {
@@ -228,6 +247,7 @@
       "title": "Saroy",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["2.8", "S2"], "money": 5500},
       "journal": "Oxirgi to'lov: 5 500 tanga. Shundan keyin saroy hujjati qaytadi.",
       "ends": {
@@ -258,7 +278,7 @@
       "title": "Ming ot",
       "place": "hazorasp",
       "journal": "Hazoraspda kechasi oq otning izini uch marta ko'r.",
-      "ends": {"topildi": {"text": "Oq ot qo'lingdan non yedi. Endi u seniki.", "fx": {"flag": {"oq_ot": true}}}}
+      "ends": {"topildi": {"play": "oq_ot", "again": "Uch kecha o'tdi, oq ot yaqin keltirmadi. Otboqar: \"Shoshilma, u shoshganni yoqtirmaydi.\"", "text": "Oq ot qo'lingdan non yedi. Endi u seniki.", "fx": {"flag": {"oq_ot": true}}}}
     },
     "Y4": {
       "title": "Hayvak qudug'i",
@@ -278,7 +298,7 @@
       "need": {"flag": "bahrom"},
       "journal": "Karmanada Bahrom kurash tushadi. Vaqtida tugma bos.",
       "ends": {
-        "yutdi": {"text": "Bahrom g'olib. \"Endi Xivada kurashaman\", dedi.", "fx": {"flag": {"karmana_kurash": true}}}
+        "yutdi": {"play": "kurash", "again": "Bahrom etagini qoqdi: \"Yer sirpanchiq ekan. Yana bir marta.\"", "text": "Bahrom g'olib. \"Endi Xivada kurashaman\", dedi.", "fx": {"flag": {"karmana_kurash": true}}}
       }
     },
     "Y5b": {
@@ -288,6 +308,8 @@
       "journal": "Xivada Bahromning orzusidagi kurash.",
       "ends": {
         "yutdi": {
+          "play": "kurash",
+          "again": "Xiva polvoni kuldi: \"Karmanada yiqitgani shu ekanmi?\" Bahrom belbog'ini tortdi.",
           "text": "Bahrom Xivada yutdi. Qo'riqchilar endi unga boshqacha qaraydi.",
           "fx": {"flag": {"bahrom_kuch": 0.15}}
         }

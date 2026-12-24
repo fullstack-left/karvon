@@ -23,6 +23,8 @@ func event() -> void:
 		return
 	var spec: Dictionary = k.world.event_list[k.event.id]
 	game.world.stage.dress(k.event.id)
+	if Scenery.book()[k.event.id].has("ovoz"):
+		Sound.play("tovush/" + Scenery.book()[k.event.id].ovoz, 0.8)
 	if spec.get("storm"):
 		game.world.storm.blow(12.0)
 	var options := Events.choices(k)

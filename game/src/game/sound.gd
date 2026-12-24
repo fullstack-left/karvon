@@ -104,13 +104,13 @@ func _process(delta: float) -> void:
 func _land() -> void:
 	var w := game.world
 	var out := game.k == null or game.k.state != Karvon.State.TOWN
-	var night := w.clock.night()
+	var night := w.hour.night()
 	var storm := w.heaven.storm
 	_wanted.shamol_kun_sikl = (0.75 * (1.0 - night) + 0.2) * (1.0 - storm) if out else 0.12
 	_wanted.tun_sikl = 0.8 * night * (1.0 - storm) if out else 0.0
 	_wanted.boron_sikl = storm if out else 0.0
 	_wanted.bozor_sikl = 0.0 if out else 0.55
-	_wanted.olov_sikl = 0.7 if game.at_fire else 0.0
+	_wanted.olov_sikl = 0.7 if game.at_fire or w.stage.burning() else 0.0
 	var river := INF
 	for id: String in game.data.map.rivers:
 		river = minf(river, Land.nearest(game.data.map.rivers[id], w.rider.place).far)

@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -191,6 +191,40 @@ func _credit() -> void:
 	Market.arrive(k)
 	_expect(k.money == 1000 - sum and k.credit.is_empty() and k.rep.savdogar == 1.0, "muddati o'tgan nasiya undirilmadi")
 	_expect(not Deals.pay_credit(k), "yo'q qarz to'landi")
+
+
+## The book is honest: buying animals or paying the inn is no loss, trade shows
+## as it was, and a saved book is the same book.
+func _ledger() -> void:
+	var k := Karvon.new(world, 5, true)
+	var start := Ledger.worth(k)
+	k.buy_camel()
+	Market.buy(k, "qogoz", 10)
+	_expect(Ledger.worth(k) == start, "xarid boylikni o'zgartirdi: %d, %d" % [start, Ledger.worth(k)])
+	k.money += 9000
+	start = Ledger.worth(k)
+	k.quests["1.7"] = {"done": false, "have": 0, "until": 0}
+	Story.finish(k, "1.7", "tolandi")
+	_expect(k.flags.qarz == 0 and Ledger.worth(k) == start + 2 * int(world.camel.price), "qarz uzilishi yo'qotish bo'lib yozildi: %d, %d" % [start, Ledger.worth(k)])
+	start = Ledger.worth(k)
+	for q: String in ["S1", "S2", "2.9"]:
+		k.money += 6000
+		var before := Ledger.worth(k)
+		k.quests[q] = {"done": false, "have": 0, "until": 0}
+		Story.finish(k, q, "tolandi")
+		_expect(Ledger.worth(k) == before, "%s: saroyga to'langani daftarda yo'q" % q)
+	Road.depart(k, "shoh_yoli")
+	k.state = Karvon.State.TOWN
+	k.city = "buxoro"
+	k.day += 5
+	k.money += 300
+	Road.depart(k, "shoh_yoli")
+	var trips := Ledger.trips(k)
+	_expect(trips.size() == 1 and trips[0].gain == 300 and trips[0].days == 5 and trips[0].from == "samarqand" and trips[0].to == "buxoro", "daftar noto'g'ri: %s" % [trips])
+	_expect(Karvon.from_save(world, k.to_save()).ledger == k.ledger, "daftar saqlanmadi")
+	for i in 200:
+		Ledger.note(k)
+	_expect(k.ledger.size() == Ledger.KEEP, "daftar cheksiz o'syapti")
 
 
 ## Reading the enemy: watching pays, guessing gains nothing, standing still

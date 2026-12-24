@@ -3,6 +3,8 @@ extends Node3D
 ## The open land: ground, sky, storm, the caravan and the camera behind it.
 ## It moves only while `riding`; what the ride means is up to Journey.
 
+const HOME := "rustam_saroyi" # the father's caravanserai, see settle_home
+const HOME_SEEN := 170.0
 const BESIDE := 0.36 # in a town the camera turns this much, so the sight stands beside the window
 
 var ground := Ground.load_file()
@@ -16,10 +18,15 @@ var caravan: Caravan
 var stage: Stage
 var places: Places
 var guide: Guide
+var traffic: Traffic
+var birds: Birds
+var home: Scenery # the yard before the father's inn, as far as it is bought back
+var _home_level := -1
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
 var edge_storm := 0.0 # near the end of the open land
+var timeless := false # a scene is played: one rides, but the day stands still
 var still := false # the camera stands where a scene has put it
 var town_view: Array = [] # and where it goes back to while the caravan is in a town
 
@@ -32,8 +39,10 @@ func _init(map: Dictionary) -> void:
 	stage = Stage.new(self)
 	places = Places.new(ground, map)
 	guide = Guide.new(self)
+	traffic = Traffic.new(self)
+	birds = Birds.new(self)
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, shadows]:
 		add_child(node)
 
 
@@ -43,6 +52,19 @@ func look(from: Vector3, turn: Vector2, angle: float) -> void:
 	rig.camera.position = from
 	rig.camera.rotation = Vector3(turn.x, turn.y, 0)
 	rig.camera.fov = angle
+
+
+## Who lives and works before the father's caravanserai: 0 it is locked and
+## guarded, 3 it is full of guests (data/sahna.json: "uy_0" to "uy_3").
+func settle_home(level: int) -> void:
+	if level == _home_level:
+		return
+	if home != null:
+		home.queue_free()
+	_home_level = level
+	home = Scenery.new(self, places.map.places[HOME].pos + Vector2(0, 13), -PI / 2.0)
+	add_child(home)
+	home.fill(Scenery.book()["uy_%d" % level])
 
 
 ## An event of the night is seen by night, whenever the rules have thrown it.
@@ -94,12 +116,20 @@ func enter(town: String) -> void:
 
 func _process(delta: float) -> void:
 	if riding:
-		clock.step(delta)
+		if not timeless:
+			clock.step(delta)
 		rider.step(delta)
 	if not still:
 		rig.step(delta)
 	_follow(delta)
-	guide.step(delta if riding else 0.0001, not stage.open)
+	var alone := stage.open or timeless
+	guide.step(delta if riding and not timeless else 0.0001, not alone)
+	traffic.step(delta if riding and not timeless else 0.0, not alone)
+	birds.step(delta if riding and not timeless else 0.0, not alone)
+	if home != null:
+		home.visible = rider.place.distance_to(home.place) < HOME_SEEN
+		if home.visible:
+			home.step(delta, rig.camera.position)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 
@@ -123,6 +153,10 @@ func _shade() -> void:
 			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
 	if guide.visible:
 		shadows.add(Vector2(guide.horse.position.x, -guide.horse.position.z), guide.horse.rotation.y + PI / 2.0, Vector2(1.2, 0.45), 1.5, sun)
+	if traffic.visible:
+		for a in traffic.animals:
+			if a.position.distance_squared_to(rig.camera.position) < 1600.0:
+				shadows.add(Vector2(a.position.x, -a.position.z), a.rotation.y + PI / 2.0, Vector2(1.2, 0.5), 1.5, sun)
 	for p: Person in stage.cast.values() + stage.gang + stage.guards + stage.folk:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)

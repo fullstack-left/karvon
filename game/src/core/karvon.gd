@@ -6,6 +6,7 @@ extends RefCounted
 ##   Market  – prices, orders, villages         Bandits – a meeting on the road
 ##   News    – why prices and dangers change    Events  – what else happens there
 ##   Deals   – handshakes, credit, freight      Story   – quests and the journal
+##   Ledger  – what each trip has brought
 ##   Effects – what a choice changes     Beasts  – donkeys, horses, carts, the guide
 ## Every number and text lives in game/data/*.json. No rule needs a picture, so
 ## bots can play the whole game without one.
@@ -19,7 +20,7 @@ const SAVED: Array[String] = [
 	"state", "city", "day", "money", "camels", "guards", "skins", "water", "cargo", "paid", "today",
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
-	"freight", "loads", "beasts", "guide", "history",
+	"freight", "loads", "beasts", "guide", "history", "ledger",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -32,6 +33,7 @@ var camels := 0
 var beasts := Beasts.none() # kind -> how many, see Beasts
 var guide := {} # {road, from, who}: hired for this trip
 var history := {} # town -> good -> prices of the last days, see Market.recall
+var ledger: Array = [] # what everything was worth at each gate, see Ledger
 var guards := 0
 var skins := 0 # extra water skins, one day each
 var water := 0.0 # days of water left

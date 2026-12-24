@@ -43,6 +43,18 @@ static func path(map: Dictionary, road: String, from: String, through: Array = [
 	return line
 
 
+## The road that ends in `town` and lies nearest to `pos`.
+static func road_to(map: Dictionary, town: String, pos: Vector2) -> String:
+	var best := ""
+	var least := INF
+	for id: String in map.roads:
+		var far: float = nearest(map.roads[id].line, pos).far
+		if town in map.roads[id].ends and far < least:
+			least = far
+			best = id
+	return best
+
+
 static func length(line: PackedVector2Array) -> float:
 	var sum := 0.0
 	for i in range(1, line.size()):

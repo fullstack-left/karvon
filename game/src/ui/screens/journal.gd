@@ -1,9 +1,9 @@
 class_name JournalScreen
 extends Screen
-## The journal: what to do next, how four kinds of people think of the caravan
+## The journal: what to do next, what every trip has brought, how four kinds of people think of the caravan
 ## and what its leader has learnt.
 
-const TABS := ["ishlar", "obro", "konikma"]
+const TABS := ["ishlar", "daftar", "obro", "konikma"]
 const GROUPS := {"savdogar": "tarozi", "kochmanchi": "tuya", "hokim": "tamga", "qaroqchi": "xavf"}
 
 var tab := "ishlar"
@@ -24,7 +24,7 @@ func _build() -> void:
 		b.toggle_mode = true
 		b.set_pressed_no_signal(t == tab)
 		tabs.add_child(Kit.wide(b))
-	var body: Control = {"ishlar": _tasks, "obro": _standing, "konikma": _skills}[tab].call()
+	var body: Control = {"ishlar": _tasks, "daftar": _book, "obro": _standing, "konikma": _skills}[tab].call()
 	frame(Loc.t("shahar.kundalik"), Kit.column([tabs, Kit.tall(Kit.panel("PanelOq", body))], 8), [Kit.label(Loc.t("kun", {"n": k.day}))])
 
 
@@ -51,6 +51,26 @@ func _tasks() -> Control:
 	for id: String in ids:
 		old.add_child(Kit.row([Kit.icon("tayyor_qora", 34), Kit.para("%s. %s" % [k.world.story.quests[id].title, k.world.story.quests[id].ends[k.quests[id].end].text], "IzohQora")], 10))
 	return Kit.row([Kit.scroll(now), Kit.scroll(old)], 26)
+
+
+## The book of the house: a line that climbs, and the trips one by one.
+func _book() -> Control:
+	var points: Array = k.ledger.map(func(l: Dictionary) -> Array: return [l.day, l.worth])
+	points.append([k.day, Ledger.worth(k)])
+	var left := Kit.column([Kit.label(Loc.t("daftar.boylik"), "NomQora"), Kit.tall(Worth.new(points)), Kit.para(Loc.t("daftar.izoh"), "IzohQora")], 8)
+	var list := Kit.column([], 4)
+	for t: Dictionary in Ledger.trips(k):
+		var gain := Kit.small(Kit.label(Loc.signed(t.gain), "NomQora", HORIZONTAL_ALIGNMENT_RIGHT), 26)
+		gain.add_theme_color_override("font_color", Trend.color(signf(t.gain)))
+		var arrow := Control.new()
+		arrow.custom_minimum_size = Vector2(20, 26)
+		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		arrow.draw.connect(func() -> void: Trend.draw_arrow(arrow, Rect2(Vector2.ZERO, arrow.size), signf(t.gain)))
+		list.add_child(Kit.row([Kit.wide(Kit.small(Kit.label("%s → %s" % [game.place_name(t.from), game.place_name(t.to)], "MatnQora"), 22)),
+			Kit.small(Kit.label(Loc.t("daftar.kun", {"n": t.days}), "IzohQora"), 20), arrow, gain], 10))
+	if list.get_child_count() == 0:
+		list.add_child(Kit.para(Loc.t("daftar.bosh"), "IzohQora"))
+	return Kit.row([Kit.wide(left, 1.15), Kit.wide(Kit.column([Kit.label(Loc.t("daftar.safarlar"), "NomQora"), Kit.scroll(list)], 8))], 26)
 
 
 func _standing() -> Control:

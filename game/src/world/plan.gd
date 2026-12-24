@@ -175,6 +175,11 @@ func _free(at: Vector2, size: float) -> bool:
 	return true
 
 
+## The next place on the map keeps its yard clear.
+func _others_far(at: Vector2) -> bool:
+	return map.places.keys().all(func(other: String) -> bool: return other == id or at.distance_to(map.places[other].pos) > 56.0)
+
+
 ## Gardens and houses along the roads outside the gates.
 func _suburb() -> void:
 	for g: float in gates:
@@ -184,5 +189,5 @@ func _suburb() -> void:
 				var kind: String = spec.suburb.models[_rng.randi() % spec.suburb.models.size()]
 				var at := middle + out * (GATE + 26.0 + i * 13.0 + _rng.randf_range(-3, 3)) \
 						+ out.orthogonal() * hand * (15.0 + _rng.randf_range(0, 16))
-				if not inside(at, -14.0) and _free(at, radius(kind) * 0.9):
+				if not inside(at, -14.0) and _others_far(at) and _free(at, radius(kind) * 0.9):
 					_add(kind, at, g - hand * PI / 2.0 + PI + _rng.randf_range(-0.15, 0.15))

@@ -87,3 +87,4 @@ Ro'yxat va havolalar: `kerakli_yozuvlar.md`.
 `skript/00_yuklab_ol.sh`, keyin `python3 01_tovushlar.py`, `02_muhit.py`, `03_musiqa.py`, tekshirish `olchov.py`. Noldan yig'ilganda tanlab solishtirilgan 4 fayl bir xil chiqdi.
 
 `shox` (muqaddimadagi uzoq karnay): yozuv emas, `04_shox.py` hisoblab yasaydi, litsenziya kerak emas.
+`qanot` (ko'tarilgan qushlar) va `bori` (uzoqdagi uvlash) ham shunday: `05_qanot_bori.py`.

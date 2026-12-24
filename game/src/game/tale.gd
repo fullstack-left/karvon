@@ -53,20 +53,65 @@ func quest(id: String) -> void:
 		choices.append({"text": Loc.t("keyinroq"), "kind": "TugmaKul"})
 	if choices.size() == 1 and not words.ends[ends[0]].has("label"):
 		choices = []
+	if q.get("home"):
+		game.at_home()
 	var i := await game.ask(title, words.say, choices)
 	if i >= ends.size():
+		if q.get("home"):
+			game.come_to_town()
 		return
 	if dear:
 		Story.start(k, id)
-	var before := Tally.take(k)
 	var picked: String = ends[maxi(i, 0)]
+	if q.ends[picked].has("play"):
+		picked = await _played(id, picked)
+		if picked == "":
+			k.quests.erase(id) # another time
+			return
+	var before := Tally.take(k)
 	var text := await _fight(id, picked) if q.ends[picked].has("fight") else Story.finish(k, id, picked)
 	var end: String = k.quests[id].end
 	var more: Array = words.ends[picked].say if end == picked else words.ends[picked].say + words.ends[end].say
 	told.append(id)
+	if q.get("home"):
+		game.at_home() # and there it stands, as it is now
 	await game.result(title, text, before, more)
+	if q.get("home"):
+		game.come_to_town()
 	await settle_if_met()
 	game.save()
+
+
+## The end is won or lost by the player's own hand. A lost one leads to
+## another end ("else"), or can be tried again at once ("again"): "" is later.
+func _played(id: String, picked: String) -> String:
+	var spec: Dictionary = k.world.story.quests[id].ends[picked]
+	while true:
+		var how := await Play.run(game, spec.play)
+		if how == Play.GOOD:
+			return picked
+		if spec.has("else"):
+			return spec.else
+		var i := await game.ask(k.world.story.quests[id].title, [{"who": "", "text": spec.again}],
+				[{"text": Loc.t("oyin.yana")}, {"text": Loc.t("keyinroq"), "kind": "TugmaKul"}])
+		if i != 0:
+			return ""
+	return ""
+
+
+## A night of a quest that is under way: once, in the land where it belongs.
+func night(zone: String) -> void:
+	for id: String in k.quests:
+		var spec: Dictionary = k.world.story.quests[id].get("night", {})
+		if spec.is_empty() or k.quests[id].done or not zone in spec.zones or k.flags.get(spec.play) or k.state != Karvon.State.ROAD:
+			continue
+		k.flags[spec.play] = true
+		await game.say(k.world.story.quests[id].title, spec.say)
+		await Play.run(game, spec.play)
+		var before := Tally.take(k)
+		Effects.apply(k, spec.fx)
+		await game.result(k.world.story.quests[id].title, spec.text, before, spec.after)
+		return
 
 
 ## Swords in a quest: the same fight as on the road, only the price is written
