@@ -18,6 +18,7 @@ var _camp_label: Label
 var _skip: Button # while a guide leads
 var _lit: Control
 var _notes: Array = []
+var _fixed := {} # label or button -> its key
 var _paper: PanelContainer
 var _note_icon: TextureRect
 var _note_text: Label
@@ -71,7 +72,7 @@ func _ready() -> void:
 	face.position = Vector2(38, 14)
 	face.size = Vector2(70, 70)
 	map.add_child(face)
-	_under(map, 86).text = Loc.t("xarita")
+	_fixed[_under(map, 86)] = "xarita"
 
 	var load := Kit.button("", "KatakNil", func() -> void: game.open(CaravanScreen.new(game)))
 	load.size = Vector2(146, 136)
@@ -82,15 +83,17 @@ func _ready() -> void:
 	camel.position = Vector2(38, 14)
 	camel.size = Vector2(70, 70)
 	load.add_child(camel)
-	_under(load, 86).text = Loc.t("karvon.nom")
+	_fixed[_under(load, 86)] = "karvon.nom"
 
-	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", Loc.t("qonish"), 80, func() -> void: game.stops.camp())
+	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", "", 80, func() -> void: game.stops.camp())
 	_camp_label = _camp.get_child(1)
+	_fixed[_camp_label] = "qonish"
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))
 	_fast.toggle_mode = true
 
-	_skip = Kit.small(Kit.button(Loc.t("xarita.otkaz"), "TugmaSariq", func() -> void: game.leader.skip(), "tez_qora", 72), 24) as Button
+	_skip = Kit.small(Kit.button("", "TugmaSariq", func() -> void: game.leader.skip(), "tez_qora", 72), 24) as Button
 	_skip.visible = false
+	_fixed[_skip] = "xarita.otkaz"
 	add_child(_skip)
 	_skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -107,6 +110,14 @@ func _ready() -> void:
 	_paper.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_paper.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_paper.offset_bottom = -14
+	speak()
+
+
+## The words that never change, in the chosen language.
+func speak() -> void:
+	for piece: Control in _fixed:
+		piece.set("text", Loc.t(_fixed[piece]))
+	refresh()
 
 
 ## A new way: the rope gets as many knots as the map promised days.

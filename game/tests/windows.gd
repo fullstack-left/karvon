@@ -21,7 +21,10 @@ func _initialize() -> void:
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE # the headless window is square
 	kept = FileAccess.get_file_as_bytes(Save.FILE) if Save.exists() else PackedByteArray()
 	Save.erase()
-	for seed_value in [1, 2, 3]:
+	for seed_value in [1, 2, 3]: # each journey in another language
+		Options.load_file()
+		Options.language = Loc.NAMES.keys()[seed_value - 1]
+		Options.save_file()
 		await _play(seed_value, 700)
 	await _robbed()
 	for screen: Screen in [PauseScreen.new(game), OptionsScreen.new(game), JournalScreen.new(game)]:
@@ -33,6 +36,8 @@ func _initialize() -> void:
 	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "FightScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
+	Options.language = "uz"
+	Options.save_file()
 	Save.erase()
 	if not kept.is_empty():
 		FileAccess.open(Save.FILE, FileAccess.WRITE).store_buffer(kept)
@@ -90,6 +95,21 @@ func _play(seed_value: int, steps: int) -> void:
 			last_city = game.k.city
 			trips += 1
 		_press()
+	await _finish()
+
+
+## A scene that is cut off in the middle keeps its waiting words in memory, and
+## Godot calls that an error at the exit. So it is played to its end.
+func _finish() -> void:
+	for i in 4000:
+		if not game.busy or (game.windows.size() == 1 and game.windows[0] is TownScreen):
+			return
+		if not game.windows.is_empty():
+			_press()
+		await process_frame
+		if not is_instance_valid(game):
+			await process_frame
+			game = root.get_children().filter(func(n: Node) -> bool: return n is Game)[-1]
 
 
 ## Whether robbers come and blades are drawn is left to chance above. Here they

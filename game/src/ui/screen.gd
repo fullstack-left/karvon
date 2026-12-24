@@ -51,7 +51,7 @@ func frame(title: String, content: Control, extra: Array = [], with_back := true
 		var b := Kit.button("", "TugmaNil", back, "ortga_oq", 62)
 		b.custom_minimum_size = Vector2(72, 62)
 		bar.append(Nudge.light(b, lit_back))
-	bar.append(Kit.label(title, "Sarlavha"))
+	bar.append(Kit.fit(Kit.label(title, "Sarlavha"), 1000.0 if extra.is_empty() else 480.0))
 	bar.append(Kit.space())
 	bar.append_array(extra)
 	var line := Kit.row(bar, 22)

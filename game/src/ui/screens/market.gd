@@ -23,7 +23,7 @@ func _build() -> void:
 		word.add_theme_color_override("font_color", Kit.YELLOW if _fine else Trend.color(-1.0, true))
 	mine.add_child(Kit.wide(word))
 	for i in STEPS.size():
-		var b := Kit.small(Kit.button(Loc.t("bozor.hammasi") if STEPS[i] == 0 else "%d ta" % STEPS[i], "TugmaKul", func() -> void:
+		var b := Kit.small(Kit.button(Loc.t("bozor.hammasi") if STEPS[i] == 0 else Loc.t("bozor.dona", {"n": STEPS[i]}), "TugmaKul", func() -> void:
 			step = i
 			refresh(), "", 50), 21) as Button
 		b.custom_minimum_size.x = 72
@@ -106,7 +106,7 @@ func _cell(good: String, side: String, count: String, price: int, trend: Control
 	var picture := Kit.picture(good, 76)
 	picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	picture.modulate.a = 0.25 if empty else 1.0
-	var lines: Array = [picture, Kit.small(Kit.label(k.world.goods[good].name, "Izoh" if empty else "IzohQora", HORIZONTAL_ALIGNMENT_CENTER), 19)]
+	var lines: Array = [picture, Kit.fit(Kit.small(Kit.label(k.world.goods[good].name, "Izoh" if empty else "IzohQora", HORIZONTAL_ALIGNMENT_CENTER), 19), 98.0)]
 	if price > 0:
 		lines.append(Kit.row([Kit.icon("tanga_qora", 24), Kit.small(Kit.label(Loc.number(price), "NomQora"), 27)], 4, BoxContainer.ALIGNMENT_CENTER))
 	if trend:

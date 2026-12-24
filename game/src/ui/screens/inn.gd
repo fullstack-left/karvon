@@ -38,7 +38,7 @@ func _card(kind: String, picture: String, title: String, count: int, most: int, 
 	for a: Array in actions:
 		var first := buttons.get_child_count() == 0
 		var b := Kit.button(Loc.t("saroy.olaman" if first else "saroy.sotaman", {"n": a[0]}), "TugmaSariq" if first else "TugmaKul", _do.bind(a[2]), "", 60)
-		Kit.small(b, 19)
+		Kit.fit(Kit.small(b, 19), 86.0 if actions.size() > 1 else 240.0)
 		b.add_theme_constant_override("h_separation", 0)
 		b.disabled = not a[1]
 		buttons.add_child(Kit.wide(b))
@@ -48,13 +48,13 @@ func _card(kind: String, picture: String, title: String, count: int, most: int, 
 	pocket.add_theme_stylebox_override("panel", Kit.pocket())
 	pocket.add_child(Kit.picture(picture, 70))
 	pocket.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var words := Kit.column([Kit.row([Kit.wide(Kit.small(Kit.label(title, "Nom"), 26)), Kit.label("%d/%d" % [count, most] if most > 0 else str(count), "Nom")], 4), info], 0)
+	var words := Kit.column([Kit.row([Kit.wide(Kit.fit(Kit.small(Kit.label(title, "Nom"), 26), 90.0)), Kit.small(Kit.label("%d/%d" % [count, most] if most > 0 else str(count), "Nom"), 25)], 4), info], 0)
 	return Kit.tall(Kit.wide(Kit.panel(kind, Kit.column([Kit.tall(Kit.row([pocket, Kit.wide(words)], 12)), buttons], 6))))
 
 
 ## Somebody's goods for another town.
 func _freight() -> Control:
-	var list := Kit.column([Kit.label(Loc.t("kira.nom"), "NomQora")], 8)
+	var list := Kit.column([Kit.fit(Kit.label(Loc.t("kira.nom"), "NomQora"), 280.0)], 8)
 	if not k.freight.is_empty():
 		list.add_child(Kit.para(Loc.t("kira.bor", {"shahar": game.place_name(k.freight.to), "kun": k.freight.until, "n": Loc.number(k.freight.pay)}), "MatnQora"))
 		return list
@@ -75,8 +75,8 @@ func _debt_or_work() -> Control:
 	if not k.credit.is_empty():
 		var pay := Kit.small(Kit.button(Loc.t("nasiya.tolayman", {"n": Loc.number(k.credit.sum)}), "", _do.bind(Deals.pay_credit.bind(k)), "", 64), 26)
 		pay.disabled = k.money < k.credit.sum
-		return Kit.column([Kit.label(Loc.t("nasiya.nom"), "NomQora"), Kit.para(Loc.t("nasiya.muddat", {"kun": k.credit.until}), "IzohQora"), pay], 8)
-	return Kit.column([Kit.label(Loc.t("ish.nom"), "NomQora"),
+		return Kit.column([Kit.fit(Kit.label(Loc.t("nasiya.nom"), "NomQora"), 280.0), Kit.para(Loc.t("nasiya.muddat", {"kun": k.credit.until}), "IzohQora"), pay], 8)
+	return Kit.column([Kit.fit(Kit.label(Loc.t("ish.nom"), "NomQora"), 280.0),
 		Kit.para(Loc.t("ish.izoh", {"kun": int(k.world.work.days), "n": int(k.world.work.pay)}), "IzohQora"),
 		Kit.small(Kit.button(Loc.t("ish.qilaman"), "TugmaKul", _work, "", 64), 26)], 8)
 

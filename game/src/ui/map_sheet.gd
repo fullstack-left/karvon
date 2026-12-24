@@ -14,6 +14,7 @@ const INK := Color("#3A2418")
 const NAMES := {"sand": Color(0.36, 0.20, 0.08, 0.62), "green": Color(0.13, 0.22, 0.06, 0.75),
 		"rock": Color(0.20, 0.12, 0.08, 0.85), "water": Color(0.05, 0.22, 0.33, 0.95)}
 
+static var _speaks := "" # the language of `book`
 static var book: Dictionary = {}
 
 var game: Game
@@ -42,8 +43,10 @@ func _init(g: Game) -> void:
 	k = g.k
 	map = k.world.map
 	clip_contents = true
-	if book.is_empty():
-		book = JSON.parse_string(FileAccess.get_file_as_string("res://data/xarita.json"))
+	if book.is_empty() or _speaks != Loc.language:
+		book = Loc.read("res://data/xarita.json")
+		Loc.put(book, book)
+		_speaks = Loc.language
 	for id: String in book.places:
 		var name: String = book.places[id].picture
 		_pictures[name] = load("res://assets/ui/xarita/%s.png" % name)

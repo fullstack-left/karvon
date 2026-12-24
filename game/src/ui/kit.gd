@@ -32,6 +32,18 @@ static func label(text: String, kind := "", align := HORIZONTAL_ALIGNMENT_LEFT) 
 	return l
 
 
+## Makes the letters smaller until the longest line is no wider than this: other
+## languages need more room than Uzbek. For a Label or a Button without a picture.
+static func fit(piece: Control, wide: float) -> Control:
+	var kind := piece.theme_type_variation
+	var font := theme().get_font("font", kind)
+	var size := piece.get_theme_font_size("font_size") if piece.has_theme_font_size_override("font_size") else theme().get_font_size("font_size", kind)
+	while size > 14 and font.get_multiline_string_size(piece.get("text"), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > wide:
+		size -= 1
+	piece.add_theme_font_size_override("font_size", size)
+	return piece
+
+
 ## Text that breaks into lines.
 static func para(text: String, kind := "", width := 0.0) -> Label:
 	var l := label(text, kind)

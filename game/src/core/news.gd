@@ -37,12 +37,12 @@ static func hear(k: Karvon, count: int) -> Array:
 static func text(k: Karvon, n: Dictionary) -> String:
 	var line: String = k.world.news_list[n.id].text
 	if n.has("city"):
-		return line.replace("{shahar}", k.world.map.places[n.city].name)
+		return Loc.fill(line, {"shahar": k.world.map.places[n.city].name})
 	if n.has("road"):
-		return line.replace("{yol}", k.world.map.roads[n.road].name)
+		return Loc.fill(line, {"yol": k.world.map.roads[n.road].name})
 	for z: Dictionary in k.world.map.zones:
 		if z.id == n.zone:
-			return line.replace("{yol}", z.name)
+			return Loc.fill(line, {"yol": z.name})
 	return line
 
 

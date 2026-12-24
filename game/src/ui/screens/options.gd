@@ -15,10 +15,11 @@ func _build() -> void:
 		_switch(Loc.t("sozlama.qol"), Loc.t("sozlama.chap"), Loc.t("sozlama.ong"), Options.right_stick, func(on: bool) -> void: Options.right_stick = on),
 		_switch(Loc.t("sozlama.fps"), Loc.t("yoq"), Loc.t("ha"), Options.fps, func(on: bool) -> void: Options.fps = on),
 		_quality(),
+		_language(),
 		_about(),
-		Kit.button(Loc.t("mualliflar.nom"), "TugmaKul", func() -> void: game.open(CreditsScreen.new(game)), "", 60),
 	], 10, BoxContainer.ALIGNMENT_CENTER)
-	frame(Loc.t("sozlama.nom"), Kit.panel("PanelOq", Kit.margins(list, 60, 0, 60, 0)))
+	var credits := Kit.button(Loc.t("mualliflar.nom"), "TugmaNil", func() -> void: game.open(CreditsScreen.new(game)), "", 62)
+	frame(Loc.t("sozlama.nom"), Kit.panel("PanelOq", Kit.margins(list, 60, 0, 60, 0)), [credits])
 
 
 ## For whoever looks after the game: one line, and how the last run broke off.
@@ -49,6 +50,18 @@ func _quality() -> Control:
 		b.set_pressed_no_signal(Options.quality == level)
 		row.add_child(Kit.wide(b))
 	return Kit.row([Kit.wide(Kit.label(Loc.t("sifat.nom"), "NomQora")), Kit.wide(row, 1.6)], 30)
+
+
+## The names stand in their own language, so everybody finds his.
+func _language() -> Control:
+	var row := Kit.row([], 6)
+	for name: String in Loc.NAMES:
+		var b := Kit.button("", "TugmaKul", func() -> void: Options.choose_language(game, name), "", 62)
+		b.text = Loc.NAMES[name].replace("'", "ʻ")
+		b.toggle_mode = true
+		b.set_pressed_no_signal(Loc.language == name)
+		row.add_child(Kit.wide(b))
+	return Kit.row([Kit.wide(Kit.label(Loc.t("sozlama.til"), "NomQora")), Kit.wide(row, 1.6)], 30)
 
 
 func _slider(text: String, value: float, least: float, most: float, set_to: Callable) -> Control:

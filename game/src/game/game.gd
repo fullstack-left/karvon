@@ -10,7 +10,7 @@ const MENU_PLACE := Vector2(-560, 820)
 static var _go_on := false # after the quality was changed: straight back into the journey
 
 var data: Dictionary = Karvon.load_world()
-var talk: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/talk.json"))
+var talk: Dictionary = Loc.read("res://data/talk.json")
 var k: Karvon
 var world: World
 var trip: Journey
@@ -34,10 +34,14 @@ var fast := false
 var safe := Vector2.ZERO # camera cut-outs left and right, in design pixels
 
 
+func _init() -> void:
+	Options.load_file()
+	Options.speak(self)
+
+
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	get_tree().quit_on_go_back = false
-	Options.load_file()
 	Quality.choose(Options.quality)
 	Quality.apply(get_viewport())
 	world = World.new(data.map)

@@ -1,0 +1,166 @@
+extends SceneTree
+## Three languages: slots and forms, every talk and event on the screen, the
+## words of the ride, and changing the language in the middle of a journey.
+##   godot --headless --path game -s tests/til.gd
+
+const SIZE := Vector2i(1280, 720)
+
+var bad := 0
+var game: Game
+var looked := 0
+
+
+func _initialize() -> void:
+	root.size = SIZE
+	root.content_scale_size = SIZE
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+	_slots()
+	Options.load_file()
+	var before := Options.language
+	game = load("res://scenes/main.tscn").instantiate()
+	root.add_child(game)
+	await process_frame
+	game.new_game(3)
+	game._drop_windows()
+	game._forget_jobs()
+	game.k.water = 3
+	game.k.money = 12800
+	game.k.camels = 12
+	game.k.guards = 11
+	game.k.cargo.meva = 25
+	game.k.cargo.chinni = 8
+	game.hud.start("shoh_yoli")
+	game.hud.visible = true
+	for name: String in ["ru", "en", "uz"]:
+		Options.choose_language(game, name)
+		await process_frame
+		_ride(name)
+		await _talks(name)
+		await _screens()
+	var fresh := Karvon.load_world()
+	_check(str(game.data) == str(fresh), "o'zbekchaga qaytganda ma'lumot asliday emas")
+	_check(game.k.world == game.data, "safar boshqa ma'lumotdan o'qiyapti")
+	Options.language = before
+	Options.save_file()
+	print("%d ta matn ekranda ko'rildi" % looked)
+	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
+	game.free()
+	await create_timer(1.0).timeout
+	quit(mini(bad, 1))
+
+
+func _check(ok: bool, what: String) -> void:
+	if not ok:
+		bad += 1
+		if bad < 40:
+			print("XATO: ", what)
+
+
+func _same(got: String, want: String) -> void:
+	_check(got == want, "\"%s\" emas, \"%s\"" % [want, got])
+
+
+func _slots() -> void:
+	Loc.use("ru")
+	for pair: Array in [[1, "1 день"], [3, "3 дня"], [5, "5 дней"], [11, "11 дней"], [21, "21 день"], [112, "112 дней"], ["1 002", "1 002 дня"]]:
+		_same(Loc.fill("{n} {n|день|дня|дней}", {"n": pair[0]}), pair[1])
+	_same(Loc.fill("{shahar:da} пир. Иди {shahar:ga}. {shahar:da}!", {"shahar": "Бухара"}), "В Бухаре пир. Иди в Бухару. В Бухаре!")
+	_same(Loc.fill("{shahar:da}", {"shahar": "Кармана"}), "Кармана")
+	_same(Loc.fill("{n} {mol:ning} {yoq}", {"n": 4, "mol": "соль"}), "4 соли {yoq}")
+	_same(Loc.number(14800), "14 800")
+	Loc.use("en")
+	_same(Loc.fill("{n} {n|day|days}, {k} {k|day|days}", {"n": 1, "k": "-2"}), "1 day, -2 days")
+	_same(Loc.number(-1234567), "−1,234,567")
+	_same(Loc.letters("don't"), "don’t")
+	Loc.use("uz")
+	_same(Loc.t("bozor.shaharda", {"shahar": "Buxoro"}), "Buxoroda")
+	_same(Loc.letters("yo'l, ma'no"), "yoʻl, maʼno")
+
+
+## The flags of the rope and the tasks of the plays stand alone, no box makes room for them.
+func _ride(name: String) -> void:
+	for l: Label in game.hud.find_children("*", "Label", true, false):
+		var host := l.get_parent_control()
+		if not host is Container and host != game.hud:
+			_check(l.get_minimum_size().x <= host.size.x - 6.0, "%s: \"%s\" belgisiga sig'maydi: %d / %d" % [name, l.text, l.get_minimum_size().x, host.size.x])
+			looked += 1
+	var keys: Dictionary = Loc.read("res://data/ui.json").uz
+	for key: String in keys:
+		if key.begins_with("oyin."):
+			var strip := Kit.label(Loc.t(key), "NomQora")
+			game.hud.add_child(strip)
+			_check(strip.get_minimum_size().x <= SIZE.x - 90.0, "%s: ekranga sig'maydi: %s" % [name, strip.text])
+			strip.free()
+
+
+func _talks(name: String) -> void:
+	for id: String in game.talk.quests:
+		var quest: Dictionary = game.talk.quests[id]
+		var options: Array = quest.ends.values().filter(func(e: Dictionary) -> bool: return e.has("label")).map(func(e: Dictionary) -> Dictionary:
+			return {"text": e.label, "hint": e.get("hint", ""), "open": true})
+		var says: Array = quest.say.duplicate()
+		for e: Dictionary in quest.ends.values():
+			says.append_array(e.get("say", []))
+		says.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.text.length() < b.text.length())
+		await _show("%s, %s" % [name, id], game.data.story.quests[id].title, says.slice(-1), options)
+	for id: String in game.data.event_list:
+		var e: Dictionary = game.data.event_list[id]
+		await _show("%s, %s" % [name, id], e.name, [{"who": "", "text": e.text}], e.get("choices", []).map(func(c: Dictionary) -> Dictionary:
+			return {"text": c.text, "hint": Loc.t("ehtimol", {"p": 70}), "open": true}))
+
+
+func _show(where: String, title: String, said: Array, options: Array) -> void:
+	var window := TalkScreen.new(game, title, said, options)
+	game.glass.add_child(window)
+	window._shown = 1e6
+	window.refresh()
+	await process_frame
+	look(where, window)
+	_check(window._text.get_line_count() <= 3, "%s: %d qator: %s" % [where, window._text.get_line_count(), window._text.text])
+	window.free()
+
+
+func _screens() -> void:
+	var list: Array = [MenuScreen.new(game), OptionsScreen.new(game), CreditsScreen.new(game), JournalScreen.new(game), PauseScreen.new(game),
+		MarketScreen.new(game), InnScreen.new(game), CaravanScreen.new(game), TownScreen.new(game)]
+	for good: String in game.k.world.goods:
+		list.append(DealScreen.new(game, good, "ol"))
+		list.append(GoodScreen.new(game, good))
+	for window: Screen in list:
+		game.open(window)
+		await process_frame
+		if window is MenuScreen:
+			window._time = 9.0
+			window._process(0.0)
+		look("%s, %s" % [Loc.language, window.get_script().get_global_name()], window)
+		game._drop_windows()
+	var map := MapScreen.new(game)
+	game.open(map)
+	for town: String in ["buxoro", "shahrisabz", "xiva", "rustam_saroyi", "nurota"]:
+		map.choose(town)
+		await process_frame
+		await process_frame
+		look("%s, xarita, %s" % [Loc.language, town], map)
+	game._drop_windows()
+
+
+## Nothing leaves the screen, and no word is wider than what it is written on.
+func look(where: String, top: Control) -> void:
+	for node: Node in top.find_children("*", "Control", true, false):
+		var c := node as Control
+		if not (c is Label or c is Button) or not c.is_visible_in_tree() or c.size.x <= 1.0:
+			continue
+		looked += 1
+		var inside := false
+		var up := c.get_parent()
+		while up is Control:
+			inside = inside or up is ScrollContainer
+			up = up.get_parent()
+		var r := c.get_global_rect()
+		_check(inside or (r.position.x >= -1.0 and r.end.x <= SIZE.x + 1.0 and r.position.y >= -1.0 and r.end.y <= SIZE.y + 1.0),
+				"%s: ekrandan chiqib ketdi \"%s\" %s" % [where, c.text, r])
+		var host := c.get_parent()
+		while host is Container and host != top and not host is PanelContainer:
+			host = host.get_parent()
+		if host is Button:
+			_check(r.end.x <= host.get_global_rect().end.x + 1.0, "%s: tugmadan chiqib ketdi \"%s\"" % [where, c.text])

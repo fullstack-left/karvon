@@ -37,6 +37,18 @@ func _build() -> void:
 	version.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	version.position += Vector2(-30 - game.safe.y, 24)
 
+	var tongues := Kit.row([], 8)
+	for name: String in Loc.NAMES:
+		var b := Kit.small(Kit.button("", "TugmaKul", func() -> void: Options.choose_language(game, name), "", 64), 22) as Button
+		b.text = {"uz": "Oʻz", "ru": "Рус", "en": "Eng"}[name]
+		b.toggle_mode = true
+		b.set_pressed_no_signal(Loc.language == name)
+		tongues.add_child(b)
+	add_child(tongues)
+	tongues.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	tongues.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	tongues.position += Vector2(-30 - game.safe.y, 60)
+
 	var rope := Control.new()
 	rope.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rope.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon 3.12 (tillar)**
+**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon tabiat (suv yuzasi, qirg'oq)**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -144,7 +144,7 @@ o'yinchi ketib qoladigan joylar, keyin zerikadigan joylar, keyin bezak.
       *Tayyor:* to'qimni bergan ham, bermagan ham 2.9 gacha boradi.
       3.8–3.11 ni `tests/whole.gd` haqiqiy o'yinda (oyna, sahna, yo'l, jang bilan) ikki xil tanlov bilan boshidan 2.9 gacha yurib
       chiqadi. Bobning necha daqiqa ketishini odam o'lchaydi (2.11, 4.1).
-- [ ] **3.12 Tillar** (Sonnet). O'zbek, rus, ingliz.
+- [x] **3.12 Tillar** (Sonnet). O'zbek, rus, ingliz. Bosh menyu va sozlamada tanlanadi, birinchi ochilishda qurilma tili olinadi.
       *Tayyor:* uch tilda ham matn tugma va oynaga sig'adi.
 
 **O'tish sharti:** sen boshidan oxirigacha xatosiz o'ynab chiqasan.

@@ -33,6 +33,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `map.json`, `joylar.json` yoki bino o'zgarsa, `scripts/dunyo.sh /yo'l/godot` (joylar `assets/joylar` ga tayyor yig'iladi).
 - O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;
   `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `leader.gd` yo'lboshchi va yo'lni o'tkazish; `guard.gd` FPS va xotira qorovuli; `save.gd`, `options.gd`.
+- Tillar: manba o'zbekcha, tarjima `data/til/ru.json` va `en.json` (`ui` kalit bilan, `gap` o'zbekcha matn bilan, `shakl` ismlarning kelishigi), o'quvchisi `ui/loc.gd`.
+  Matn qo'shilsa yoki o'zgarsa: `python3 scripts/til.py --kam ru`, `--kam en`, keyin `tests/til.gd`. Matnni kodga yozma.
 - Oynalar `game/src/ui/screens/`, karvon oynasi `caravan_panel.gd`, xarita `map_sheet.gd` (`data/xarita.json`, rasmi `scripts/xarita.py`), narx strelkasi va chizig'i `trend.gd`, bo'laklari `kit.gd`, rasmlar `assets/ui/rasm` (`scripts/rasm.py`), matni `data/ui.json`, suhbatlar `data/talk.json`.
 - Sahna o'yinlari `game/src/play/` (asosi `play.gd`: devor, yulduz, iz, qo'ng'iroq, kurash, oq ot, ombor, qo'ylar), `story.json` da "play" bilan ulanadi. Jang
   `game/src/game/fight.gd`, birinchi safarda yonadigan joy `nudge.gd`, har safar foydasi `core/ledger.gd`.
