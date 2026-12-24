@@ -23,15 +23,20 @@ float high(vec2 p) {
 }
 
 // 1 in the light, 0 behind a dune: a walk towards the sun over the heights.
+// It is only walked while the sun is low enough to matter: every step is a
+// look into the map for every point of the land and of every plant.
 float sunlit(vec2 p, float y) {
+	float low = smoothstep(0.0, 0.06, sun.y) * smoothstep(0.75, 0.45, sun.y);
 	float open = 1.0;
-	float climb = max(sun.y, 0.02) / max(length(sun.xz), 0.001);
-	vec2 way = normalize(sun.xz + vec2(1e-5));
-	for (float far = 7.0; far < 120.0; far *= 1.55) {
-		float over = high(p + way * far) - (y + 0.25 + far * climb);
-		open = min(open, 1.0 - smoothstep(-0.02, 0.06, over / far + 0.02));
+	if (low > 0.0) {
+		float climb = max(sun.y, 0.02) / max(length(sun.xz), 0.001);
+		vec2 way = normalize(sun.xz + vec2(1e-5));
+		for (float far = 7.0; far < 120.0 && open > 0.0; far *= 1.55) {
+			float over = high(p + way * far) - (y + 0.25 + far * climb);
+			open = min(open, 1.0 - smoothstep(-0.02, 0.06, over / far + 0.02));
+		}
 	}
-	return mix(1.0, open, smoothstep(0.0, 0.06, sun.y) * smoothstep(0.75, 0.45, sun.y));
+	return mix(1.0, open, low);
 }
 
 // Shade of the clouds of dome.gdshader, drifting with the wind.

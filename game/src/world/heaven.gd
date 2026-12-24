@@ -57,6 +57,7 @@ func _init(time: Clock) -> void:
 	ball.rings = 24
 	ball.flip_faces = true
 	_dome_paint.shader = preload("res://src/world/dome.gdshader")
+	_dome_paint.render_priority = 2 # after everything that hides it, see Terrain
 	ball.material = _dome_paint
 	dome.mesh = ball
 	_star_paint.shader = preload("res://src/world/stars.gdshader")

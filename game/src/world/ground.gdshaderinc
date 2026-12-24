@@ -47,6 +47,8 @@ void fragment() {
 	vec4 k = texture(kinds, map_uv(p));
 	float far = -VERTEX.z;
 	vec2 uv = p / PATCH;
+	vec2 dx = dFdx(p); // for the pictures that are only read here and there
+	vec2 dy = dFdy(p);
 	vec2 rough = broad - 0.5;
 #if LEVEL > 0
 	float fine = texture(grain, p / 5.3).r - 0.5;
@@ -59,7 +61,10 @@ void fragment() {
 	float over = (s.b - 0.5) * 16.0 + fine * 0.8;
 	float crest = smoothstep(0.42, 0.62, k.a) * smoothstep(6.0, 3.0, abs(over));
 	vec2 aside = WIND * (over > 0.0 ? 1.0 : -1.0) * 5.5 * crest;
-	vec2 slope = (texture(shape, map_uv(p + aside)).rg - 0.5) * 1.6;
+	vec2 slope = (s.rg - 0.5) * 1.6;
+	if (crest > 0.0) {
+		slope = (textureGrad(shape, map_uv(p + aside), vec2(dx.x, -dx.y) / map_size, vec2(dy.x, -dy.y) / map_size).rg - 0.5) * 1.6;
+	}
 	float steep = length(slope);
 
 	// What lies here
@@ -109,23 +114,31 @@ void fragment() {
 	wa -= wc;
 	wb = max(wb - wc, 0.0);
 	vec4 ca = texture(skin, vec3(uv, float(a)));
-	vec4 cb = texture(skin, vec3(uv, float(b)));
 #if LEVEL > 0
 	// The same picture four times bigger and turned: breaks the pattern far away
 	mat2 turn = mat2(vec2(0.225, 0.105), vec2(-0.105, 0.225));
 	float mid = 0.55 * smoothstep(7.0, 40.0, far);
-	vec4 ca2 = texture(skin, vec3(turn * uv, float(a)));
-	vec4 cb2 = texture(skin, vec3(turn * uv + 0.37, float(b)));
-	ca = mix(ca, ca2, mid);
-	cb = mix(cb, cb2, mid);
+	ca = mix(ca, texture(skin, vec3(turn * uv, float(a))), mid);
 #endif
 	float t = wb / max(wa + wb, 1e-4);
-	float ha = ca.a + (1.0 - t) * 1.6;
-	float hb = cb.a + t * 1.6;
-	float top = max(ha, hb) - 0.45;
-	ha = max(ha - top, 0.0);
-	hb = max(hb - top, 0.0);
-	t = hb / (ha + hb);
+	vec4 cb = ca;
+	// Most of the land is one material: the second is only read where even its
+	// highest grain (1.0) could reach above the first one
+	bool two = 3.2 * t > ca.a + 0.15;
+	if (two) {
+		cb = textureGrad(skin, vec3(uv, float(b)), dx / PATCH, dy / PATCH);
+#if LEVEL > 0
+		cb = mix(cb, textureGrad(skin, vec3(turn * uv + 0.37, float(b)), turn * dx / PATCH, turn * dy / PATCH), mid);
+#endif
+		float ha = ca.a + (1.0 - t) * 1.6;
+		float hb = cb.a + t * 1.6;
+		float top = max(ha, hb) - 0.45;
+		ha = max(ha - top, 0.0);
+		hb = max(hb - top, 0.0);
+		t = hb / (ha + hb);
+	} else {
+		t = 0.0;
+	}
 	vec3 color = mix(ca.rgb, cb.rgb, t);
 	float lift = mix(ca.a, cb.a, t);
 
@@ -143,9 +156,10 @@ void fragment() {
 
 	vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
 #if LEVEL > 0
-	vec4 ra = texture(relief, vec3(uv, float(a)));
-	vec4 rb = texture(relief, vec3(uv, float(b)));
-	vec4 r = mix(ra, rb, t);
+	vec4 r = texture(relief, vec3(uv, float(a)));
+	if (two) {
+		r = mix(r, textureGrad(relief, vec3(uv, float(b)), dx / PATCH, dy / PATCH), t);
+	}
 	float keep = 1.35 * (1.0 - 0.75 * smoothstep(25.0, 90.0, far));
 	n = normalize(n + vec3((r.a - 0.5) * 2.0, 0.0, (r.g - 0.5) * 2.0) * keep);
 	float wet = r.b * smoothstep(0.30, 0.05, k.b);

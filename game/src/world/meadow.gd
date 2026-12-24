@@ -41,25 +41,28 @@ func follow(eye: Vector2, ahead: Vector2) -> void:
 	multimesh.mesh.surface_get_material(0).set_shader_parameter("middle", middle)
 
 
-## Crossed pictures, one metre high and wide.
+## Crossed pictures, one metre high and wide. The corners are shared: with some
+## thousand tufts every corner less is a lot of work less.
 static func _tuft(cards: int, bends: int, paint: Material) -> ArrayMesh:
 	var points := PackedVector3Array()
 	var uvs := PackedVector2Array()
+	var order := PackedInt32Array()
 	for i in cards:
 		var side := Vector3(cos(i * PI / cards), 0, sin(i * PI / cards)) * 0.5
 		var lean := side.cross(Vector3.UP) * 0.24
-		for j in bends:
-			var a := float(j) / bends
-			var b := float(j + 1) / bends
-			var low := Vector3.UP * a + lean * a * a
-			var top := Vector3.UP * b + lean * b * b
-			points.append_array(PackedVector3Array([-side + low, side + low, side + top, -side + low, side + top, -side + top]))
-			uvs.append_array(PackedVector2Array([Vector2(0, 1 - a), Vector2(1, 1 - a), Vector2(1, 1 - b),
-					Vector2(0, 1 - a), Vector2(1, 1 - b), Vector2(0, 1 - b)]))
+		for j in bends + 1:
+			var high := float(j) / bends
+			var middle := Vector3.UP * high + lean * high * high
+			var n := points.size()
+			points.append_array(PackedVector3Array([-side + middle, side + middle]))
+			uvs.append_array(PackedVector2Array([Vector2(0, 1 - high), Vector2(1, 1 - high)]))
+			if j < bends:
+				order.append_array([n, n + 1, n + 3, n, n + 3, n + 2])
 	var parts := []
 	parts.resize(Mesh.ARRAY_MAX)
 	parts[Mesh.ARRAY_VERTEX] = points
 	parts[Mesh.ARRAY_TEX_UV] = uvs
+	parts[Mesh.ARRAY_INDEX] = order
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts)
 	mesh.surface_set_material(0, paint)
