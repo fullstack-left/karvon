@@ -172,6 +172,11 @@ func _saved() -> void:
 				break
 			_press()
 	Market.buy(game.k, "qogoz", 10)
+	for screen: Screen in [MarketScreen.new(game), InnScreen.new(game), DealScreen.new(game, "qogoz", "ol"), DealScreen.new(game, "tuz", "ol")]:
+		game.open(screen)
+		await process_frame
+		_see()
+		screen.back()
 	game.ride_out("shoh_yoli")
 	for i in 60:
 		await process_frame

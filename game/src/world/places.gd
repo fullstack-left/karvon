@@ -47,6 +47,9 @@ func solid(pos: Vector2) -> bool:
 
 func _read(id: String, at_once: bool) -> void:
 	var path := FILE % id
+	if DisplayServer.get_name() == "headless": # its renderer breaks when a mesh is made in another thread
+		_stand(id, load(path))
+		return
 	if not _coming.has(id):
 		if ResourceLoader.load_threaded_request(path) != OK:
 			return
