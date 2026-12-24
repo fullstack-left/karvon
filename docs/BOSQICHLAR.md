@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3B.4 (Kunchiqar), RIVOJ.md bo'yicha**
+**Joriy vazifa: 3B.7 (0.7.0 ni telefonda sinash va tuzatish)**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -159,9 +159,13 @@ Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
       yutadi, faqat uradigan kech bosqichda qiynaladi, qarab turgan yutqazadi). Telefondagi FPS hali o'lchanmagan.
 - [x] **3B.3 Topshiriqlar taxtasi** (Opus). Ov, kuzatuv, qidiruv, xazina, xat, katta buyurtma: `core/board.gd`, `data/taxta.json`,
       `src/game/errands.gd`, `world/spots.gd`, `ui/pointer.gd` (masofa va strelka), `tests/taxta.gd` oltitasini ham oxirigacha bajaradi.
-- [ ] **3B.4 Kunchiqar** (Opus). Toshkent, Xo'jand, Qo'qon, uch yo'l, po'lat va atlas, 3-bob.
-- [ ] **3B.5 Shaharlar jonliroq** (Opus). Kirish uchishi, har shaharning o'z belgisi.
-- [ ] **3B.6 Ikkinchi karvon** (Opus).
+- [x] **3B.4 Kunchiqar** (Opus). Toshkent, Qo'qon va 11 joy, uch yo'l, ikki kechuv, po'lat va atlas, 3-bob (10 topshiriq). *Tayyor:*
+      `tests/story.gd` 30 o'yinning 30 tasida 3-bobni tugatadi, `tests/guide.gd` uch yo'lni ikki tomonga yuradi.
+- [x] **3B.5 Shaharlar jonliroq** (Opus). Kirishda uchish (`screens/arrival.gd`, belgi joyi `joylar.json` dagi `belgi`), Oqsaroy peshtoqi va ikki
+      maqbara (`yodgor.py`), Qo'qon saroying bilan birga uch bosqichda tiklanadi (`World.grow`).
+- [x] **3B.6 Ikkinchi karvon** (Opus). `core/second.gd`, Mulk oynasining Saroy bo'limida; talansa, taxtaga "qaytar" topshirig'i chiqadi.
+- [ ] **3B.7 Telefon sinovi va tuzatish** (Opus). O'yinchi 0.7.0 ni o'ynaydi: FPS (jang, Toshkent, dovon), jang qiyinligi, zerikkan joylari.
+- [ ] **3B.8 Hunar chizig'i va hayvonlar** (Opus). RIVOJ.md dagi H1–H4, cho'lda jayron va tulki, ot razvedkasi, ovozlarni tinglab chiqish.
 
 ## 4-bosqich. Odamlarda sinash
 
@@ -176,8 +180,8 @@ Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
 
 - [ ] **5.1** Google Play sahifasi: ikonka, 6 skrinshot, 30 soniyalik video.
 - [ ] **5.2** To'lov usuli (sen hal qilasan).
-- [ ] **5.3** 3-bob va Qal'alar o'lkasi [2].
-- [ ] **5.4** 4- va 5-bob, uch xil oxir [3].
+- [ ] **5.3** 4-bob va Qal'alar o'lkasi [2].
+- [ ] **5.4** 5- va 6-bob, uch xil oxir [3].
 - [ ] **5.5** Steam: Windows versiya, 100 $ to'lov.
 - [ ] **5.6** `DIZAYN.md` dagi "Keyinga" ro'yxatidan bittadan.
 

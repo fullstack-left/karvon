@@ -68,6 +68,7 @@ func _same_days() -> void:
 		for town: String in world.map.roads[road].ends:
 			for load: int in [0, 40]:
 				var k := Karvon.new(world, 5)
+				k.flags.region = 4
 				k.city = town
 				k.money = 100000
 				k.skins = 5
@@ -179,9 +180,10 @@ func _gates_and_lands() -> void:
 
 func _ferry() -> void:
 	var ground := Ground.load_file()
-	for road: String in ["daryo_yoli", "qizilqum"]:
+	for road: String in ["daryo_yoli", "qizilqum", "ilonotti", "qamchiq_yoli"]:
 		var k := Karvon.new(world, 2)
-		k.city = "buxoro"
+		k.flags.region = 3
+		k.city = {"ilonotti": "samarqand", "qamchiq_yoli": "toshkent"}.get(road, "buxoro")
 		k.money = 5000
 		k.skins = 5
 		k.water = 8
@@ -189,13 +191,13 @@ func _ferry() -> void:
 		_check(log.ferry >= 1, "%s: kema chiqmadi" % road)
 	for id: String in Journey.FERRIES:
 		var trip := Journey.new(Karvon.new(world, 2), Clock.new())
-		var line: PackedVector2Array = world.map.rivers.amudaryo
+		var line: PackedVector2Array = world.map.rivers[Journey.FERRIES[id]]
 		var middle := Land.point(line, Land.nearest(line, world.map.places[id].pos).along)
 		var side: Vector2 = middle.direction_to(world.map.places[id].pos)
 		for s: float in [1.0, -1.0]:
 			trip.pos = middle + side * s * 40.0
 			var there := trip.other_bank(id, ground)
-			_check((there.x < Land._river_x(line, there.y)) != (trip.pos.x < Land._river_x(line, trip.pos.y)) and there.distance_to(middle) < 70.0, "%s: kema noto'g'ri qirg'oqqa eltdi, %s" % [id, there - middle])
+			_check((there - middle).dot(side) * s < 0.0 and there.distance_to(middle) < 70.0, "%s: kema noto'g'ri qirg'oqqa eltdi, %s" % [id, there - middle])
 			_check(trip.other_bank(id, ground) != trip.pos and ground.height(there) > Ground.WATER, "%s: kema suvga tushirdi" % id)
 
 

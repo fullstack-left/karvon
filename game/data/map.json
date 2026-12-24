@@ -1,7 +1,7 @@
 {
   "speed": 600,
   "reach": 150,
-  "edge": [-2400, -1200, 2100, 2200],
+  "edge": [-2400, -1200, 4500, 2200],
   "places": {
     "samarqand": {"name": "Samarqand", "type": ["sh"], "at": [1800, -50], "region": 1},
     "rustam_saroyi": {"name": "Rustam karvonsaroyi", "type": ["r"], "at": [1666, -76], "region": 1},
@@ -33,10 +33,23 @@
     "qirq_tuya": {"name": "Qirq tuya vodiysi", "type": ["s"], "at": [-1200, 1240], "region": 2},
     "bori_qarorgohi": {"name": "Qora Bo'ri qarorgohi", "type": ["y"], "at": [-600, 1100], "region": 2, "star": true},
     "sarob_vodiysi": {"name": "Sarob vodiysi", "type": ["s"], "at": [-1350, 700], "region": 2, "star": true},
-    "ayozqala": {"name": "Ayozqal'a", "type": ["k", "x"], "at": [-1500, 1900], "region": 3, "star": true},
-    "tuproqqala": {"name": "Tuproqqal'a", "type": ["x"], "at": [-1800, 1780], "region": 3, "star": true},
-    "jonbosqala": {"name": "Jonbosqal'a", "type": ["y"], "at": [-1100, 1750], "region": 3, "star": true},
-    "kohna_kanal": {"name": "Ko'hna kanal", "type": ["s"], "at": [-1350, 1600], "region": 3, "star": true}
+    "choponota": {"name": "Cho'ponota kechuvi", "type": ["k"], "at": [1975, 185], "region": 3},
+    "temur_darvozasi": {"name": "Temur darvozasi", "type": ["y", "q"], "at": [2350, 400], "region": 3},
+    "mirzachol_sardoba": {"name": "Mirzacho'l sardobasi", "type": ["q"], "at": [2800, 790], "region": 3},
+    "chinoz": {"name": "Chinoz kechuvi", "type": ["r", "q"], "at": [3070, 1050], "region": 3},
+    "toshkent": {"name": "Toshkent", "type": ["sh"], "at": [3400, 1400], "region": 3},
+    "konsoy": {"name": "Konsoy", "type": ["y"], "at": [3900, 1640], "region": 3, "star": true},
+    "ohangaron": {"name": "Ohangaron", "type": ["o", "q"], "at": [3720, 1140], "region": 3},
+    "qamchiq": {"name": "Qamchiq dovoni", "type": ["k", "q"], "at": [3980, 900], "region": 3},
+    "oqjar": {"name": "Oqjar kechuvi", "type": ["r", "q"], "at": [4110, 640], "region": 3},
+    "qoqon": {"name": "Qo'qon", "type": ["sh"], "at": [4150, 330], "region": 3},
+    "xojand": {"name": "Xo'jand qal'asi", "type": ["r", "o", "q"], "at": [3520, 400], "region": 3},
+    "oratepa": {"name": "O'ratepa", "type": ["r", "q"], "at": [2920, 150], "region": 3},
+    "zomin": {"name": "Zomin archazori", "type": ["s", "q"], "at": [2720, -60], "region": 3, "star": true},
+    "ayozqala": {"name": "Ayozqal'a", "type": ["k", "x"], "at": [-1500, 1900], "region": 4, "star": true},
+    "tuproqqala": {"name": "Tuproqqal'a", "type": ["x"], "at": [-1800, 1780], "region": 4, "star": true},
+    "jonbosqala": {"name": "Jonbosqal'a", "type": ["y"], "at": [-1100, 1750], "region": 4, "star": true},
+    "kohna_kanal": {"name": "Ko'hna kanal", "type": ["s"], "at": [-1350, 1600], "region": 4, "star": true}
   },
   "roads": {
     "shoh_yoli": {
@@ -53,10 +66,20 @@
       "post": "amul",
       "fee": 60
     },
-    "qizilqum": {"name": "Qizilqum yo'li", "via": ["buxoro", "eski_sardoba", "kechuv", "xiva"]}
+    "qizilqum": {"name": "Qizilqum yo'li", "via": ["buxoro", "eski_sardoba", "kechuv", "xiva"]},
+    "ilonotti": {
+      "name": "Ilono'tti yo'li",
+      "via": ["samarqand", [1726, 78], [1850, 190], [2010, 272], "temur_darvozasi", "mirzachol_sardoba", "chinoz", "toshkent"]
+    },
+    "fargona_yoli": {
+      "name": "Farg'ona yo'li",
+      "via": ["samarqand", [1726, 78], [1850, 190], [2010, 272], "temur_darvozasi", "oratepa", "xojand", "qoqon"],
+      "post": "xojand"
+    },
+    "qamchiq_yoli": {"name": "Qamchiq yo'li", "via": ["toshkent", "ohangaron", "qamchiq", "oqjar", "qoqon"]}
   },
   "rivers": {
-    "zarafshon": [[2100, 200], [1400, 760], [800, 1090], [450, 950], [150, 560], [-150, 250]],
+    "zarafshon": [[4450, -640], [3700, -600], [3050, -480], [2620, -260], [2330, 40], [2100, 200], [1400, 760], [800, 1090], [450, 950], [150, 560], [-150, 250]],
     "amudaryo": [
       [-500, -1000],
       [-680, -830],
@@ -66,9 +89,32 @@
       [-1790, 1190],
       [-1900, 1600],
       [-1950, 2100]
+    ],
+    "sirdaryo": [
+      [4450, 560],
+      [4110, 610],
+      [3820, 650],
+      [3660, 610],
+      [3520, 560],
+      [3390, 610],
+      [3270, 740],
+      [3100, 1060],
+      [2960, 1420],
+      [2720, 1800],
+      [2600, 2150]
     ]
   },
+  "fords": [[2010, 272, 26]],
   "wells": {
+    "temur_darvozasi": 9,
+    "mirzachol_sardoba": 5,
+    "chinoz": 9,
+    "ohangaron": 9,
+    "qamchiq": 9,
+    "oqjar": 9,
+    "xojand": 9,
+    "oratepa": 9,
+    "zomin": 9,
     "qarnob_qudugi": 9,
     "raboti_malik": 9,
     "taxtaqoracha": 9,
@@ -128,7 +174,75 @@
       "storm": 0.05
     },
     {
-      "id": "qalalar", "region": 3,
+      "id": "ilonotti", "region": 3,
+      "name": "Ilono'tti yo'li",
+      "rule": "road",
+      "road": "ilonotti",
+      "reach": 120,
+      "danger": 48,
+      "days": 4,
+      "wheels": 0.9,
+      "gang": [4, 8],
+      "dry": true,
+      "storm": 0.06
+    },
+    {
+      "id": "fargona", "region": 3,
+      "name": "Farg'ona yo'li",
+      "rule": "road",
+      "road": "fargona_yoli",
+      "reach": 120,
+      "danger": 16,
+      "days": 5,
+      "gang": [3, 6]
+    },
+    {
+      "id": "qamchiq", "region": 3,
+      "name": "Qamchiq yo'li",
+      "rule": "road",
+      "road": "qamchiq_yoli",
+      "reach": 130,
+      "danger": 40,
+      "days": 3,
+      "wheels": 0.7,
+      "gang": [4, 9]
+    },
+    {
+      "id": "chotqol", "region": 3,
+      "name": "Chotqol etagi",
+      "rule": "box",
+      "wheels": 0.5,
+      "x": [3250, 9999],
+      "y": [780, 9999],
+      "danger": 42,
+      "days": 3,
+      "gang": [5, 9]
+    },
+    {
+      "id": "vodiy", "region": 3,
+      "name": "Farg'ona vodiysi",
+      "rule": "box",
+      "x": [3250, 9999],
+      "y": [-9999, 780],
+      "danger": 24,
+      "days": 3,
+      "gang": [3, 7]
+    },
+    {
+      "id": "mirzachol", "region": 3,
+      "name": "Mirzacho'l",
+      "rule": "box",
+      "wheels": 0.8,
+      "x": [2150, 3250],
+      "y": [-9999, 9999],
+      "danger": 50,
+      "days": 3,
+      "gang": [4, 8],
+      "dry": true,
+      "storm": 0.09
+    },
+    {
+      "id": "qalalar", "region": 4,
       "name": "Qal'alar o'lkasi",
       "rule": "box",
       "wheels": 0.5,

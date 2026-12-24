@@ -33,7 +33,7 @@ func _build() -> void:
 		mine.add_child(Nudge.light(b, more and i == 1))
 	var middle := Kit.row([], 6)
 	_columns.clear()
-	for good: String in k.world.goods:
+	for good: String in k.open_goods():
 		var pair := _arrows(good)
 		if want != "" and not more and good == Nudge.good(k) and want != "yol":
 			Nudge.light(pair.get_child(1 if want == "ol" else 0))
@@ -53,7 +53,7 @@ func _shelf_words() -> Array:
 
 func _shelf(kind: String, head: Control, cell: Callable) -> Control:
 	var row := Kit.row([], 6)
-	for good: String in k.world.goods:
+	for good: String in k.open_goods():
 		row.add_child(Kit.wide(cell.call(good)))
 	return Kit.tall(Kit.panel(kind, Kit.column([head, Kit.tall(row)], 4)))
 
@@ -63,7 +63,7 @@ func _arrows(good: String) -> HBoxContainer:
 	var pair := Kit.row([], 4, BoxContainer.ALIGNMENT_CENTER)
 	for up: bool in [false, true]:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(52, 62)
+		b.custom_minimum_size = Vector2(40, 62)
 		b.focus_mode = Control.FOCUS_NONE
 		var can := _can(good, up) == ""
 		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
@@ -110,16 +110,17 @@ func _theirs(good: String) -> Button:
 
 
 func _cell(good: String, side: String, count: String, price: int, trend: Control, empty: bool) -> Button:
+	var wide := 100.0 if k.open_goods().size() <= 10 else 90.0 # twelve goods from the East on
 	var picture := Kit.picture(good, 76)
 	picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	picture.modulate.a = 0.25 if empty else 1.0
-	var lines: Array = [picture, Kit.fit(Kit.small(Kit.label(k.world.goods[good].name, "Izoh" if empty else "IzohQora", HORIZONTAL_ALIGNMENT_CENTER), 19), 98.0)]
+	var lines: Array = [picture, Kit.fit(Kit.small(Kit.label(k.world.goods[good].name, "Izoh" if empty else "IzohQora", HORIZONTAL_ALIGNMENT_CENTER), 19), wide - 2.0)]
 	if price > 0:
 		lines.append(Kit.row([Kit.icon("tanga_qora", 24), Kit.small(Kit.label(Loc.number(price), "NomQora"), 27)], 4, BoxContainer.ALIGNMENT_CENTER))
 	if trend:
 		lines.append(trend)
 	var b := Kit.cell(Kit.column(lines, -4, BoxContainer.ALIGNMENT_CENTER), (func() -> void: game.open(DealScreen.new(game, good, side))) if side != "" else Callable(), empty)
-	b.custom_minimum_size = Vector2(100, 160)
+	b.custom_minimum_size = Vector2(wide, 160)
 	if count != "":
 		Kit.mark(b, count)
 	return b

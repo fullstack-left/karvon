@@ -16,7 +16,7 @@ static func want(k: Karvon) -> String:
 		return ""
 	var goal: Dictionary = k.world.story.quests[QUEST].wait.sold
 	if k.city == goal.city:
-		return "sot" if k.cargo[goal.good] > 0 else ""
+		return "sot" if k.cargo[goal.good] > 0 else "yol" # robbed on the way: back for more paper
 	if lacks(k) == 0:
 		return "yol"
 	if Market.in_stock(k, goal.good) and k.has_room(goal.good) and Market.affordable(k, goal.good) > 0:
@@ -34,8 +34,10 @@ static func good(k: Karvon) -> String:
 	return k.world.story.quests[QUEST].wait.sold.good
 
 
+## Where to ride: to the buyer, or back to where the paper is sold when there is none left.
 static func town(k: Karvon) -> String:
-	return k.world.story.quests[QUEST].wait.sold.city
+	var quest: Dictionary = k.world.story.quests[QUEST]
+	return quest.place if k.city == quest.wait.sold.city else quest.wait.sold.city
 
 
 ## Lights up `node`. Returns it, so that a window can go on building.

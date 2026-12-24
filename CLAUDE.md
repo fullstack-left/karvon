@@ -40,6 +40,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
 - Oynalar `game/src/ui/screens/`, karvon oynasi `caravan_panel.gd`, xarita `map_sheet.gd` (`data/xarita.json`, rasmi `scripts/xarita.py`), narx strelkasi va chizig'i `trend.gd`, bo'laklari `kit.gd`, rasmlar `assets/ui/rasm` (`scripts/rasm.py`), matni `data/ui.json`, suhbatlar `data/talk.json`.
 - Sahna o'yinlari `game/src/play/` (asosi `play.gd`: devor, yulduz, iz, qo'ng'iroq, kurash, oq ot, ombor, qo'ylar), `story.json` da "play" bilan ulanadi. Jang
   `game/src/game/fight.gd` boshlaydi, `game/src/battle/` olib boradi (`battle` jang, `captain` o'yinchi, `minds` boshqalar, `fighter` bitta odam, `battle_screen` barmoq va belgilar; sonlar `data/jang.json`), birinchi safarda yonadigan joy `nudge.gd`, har safar foydasi `core/ledger.gd`.
+- Kunchiqar (3-hudud): shaharga kirish uchishi `ui/screens/arrival.gd` (`joylar.json` da `belgi`), Qo'qon bosqichlari `sahna.json` da `qoqon_1..3` (`World.grow`),
+  ikkinchi karvon `core/second.gd` (`mulk.json` da `second`), obidalar manbasi `manba/bino/skript/yodgor.py`. Yangi mol `world.json` da `region` bilan ochiladi.
 - Voqea sahnalari `data/sahna.json` (kim, nima, qayerda, kamera), quruvchisi `scenery.gd`. Yo'lovchilar `traffic.gd`, qushlar `birds.gd`,
   otaning saroyi `World.settle_home` ("uy_0".."uy_3"). Buyumlar manbasi `manba/bino/skript/buyum.py`, yangi harakatlar `manba/odam/skript/kliplar2.py`.
 - Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga

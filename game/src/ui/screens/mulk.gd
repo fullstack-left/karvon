@@ -8,6 +8,9 @@ const WIDE := 640.0
 
 static var tab := 0 # the last one looked at
 
+var _to := 0 # where the second caravan would go
+var _stake := 0
+
 var _built := false # the inn has just grown: look at it for a moment
 
 
@@ -135,6 +138,47 @@ func _saroy() -> Control:
 		list.add_child(_step(Loc.t("mulk.qurish" if level == 0 else "mulk.kengaytirish"), next, int(k.world.mulk.inn_title), Estate.may_build_inn(k), _do.bind(Estate.build_inn.bind(k), "tovush/eshik_ochish")))
 	elif level == 0:
 		list.add_child(Kit.para(Loc.t("mulk.ota_saroyi"), "MatnQora"))
+	if level > 0 and k.title >= int(k.world.mulk.second.title) - 1:
+		list.add_child(HSeparator.new())
+		list.add_child(_second())
+	return list
+
+
+# --- the second caravan -----------------------------------------------------
+
+func _second() -> Control:
+	var spec: Dictionary = k.world.mulk.second
+	var s := k.second
+	var list := Kit.column([Kit.label(Loc.t("mulk.ikkinchi"), "NomQora")], 8)
+	if Second.on(k):
+		var slots := {"kim": spec.leaders[s.who].name, "a": game.place_name(s.a), "b": game.place_name(s.b), "n": Loc.number(s.stake), "kun": maxi(0, int(s.until) - k.day), "marta": int(s.rounds)}
+		list.add_child(Kit.small(Kit.para(Loc.t("mulk.ikkinchi_yolda", slots), "MatnQora"), 22))
+		if Second.here(k):
+			var take := Kit.button(Loc.t("mulk.ikkinchi_foyda", {"n": Loc.number(s.purse)}), "TugmaYashil", _do.bind(Second.take.bind(k), "tovush/tanga_2"), "", 70)
+			take.disabled = int(s.purse) < 1
+			list.add_child(Kit.row([Kit.wide(Kit.fit(take, 300.0), 1.5), Kit.wide(Kit.fit(Kit.button(Loc.t("mulk.ikkinchi_qaytar"), "TugmaKul", _do.bind(Second.stop.bind(k)), "", 70), 200.0))], 10))
+		return list
+	var there := Second.ends(k)
+	if k.title < int(spec.title) or there.is_empty():
+		list.add_child(Kit.small(Kit.para(Loc.t("mulk.ikkinchi_shart", {"nom": k.world.mulk.titles[int(spec.title)].name}), "MatnQora"), 22))
+		return list
+	var to: String = there[_to % there.size()]
+	var stake: int = int(spec.stakes[_stake])
+	list.add_child(Kit.small(Kit.para(Loc.t("mulk.ikkinchi_izoh"), "MatnQora"), 22))
+	list.add_child(Kit.row([
+		Kit.wide(Kit.fit(Kit.button(Loc.t("mulk.ikkinchi_shahar", {"shahar": game.place_name(to), "kun": Second.days(k, k.city, to)}), "TugmaKul", func() -> void:
+			_to += 1
+			refresh(), "", 66), 270.0)),
+		Kit.wide(Kit.fit(Kit.button(Loc.t("mulk.ikkinchi_pul", {"n": Loc.number(stake)}), "TugmaKul", func() -> void:
+			_stake = (_stake + 1) % spec.stakes.size()
+			refresh(), "", 66), 270.0))], 10))
+	for who: String in spec.leaders:
+		var leader: Dictionary = spec.leaders[who]
+		var go := Kit.small(Kit.button(Loc.t("mulk.ikkinchi_yubor"), "TugmaSariq", _do.bind(Second.start.bind(k, who, to, stake), "tovush/qongiroq_kichik_1"), "", 66), 22) as Button
+		go.disabled = not Second.may_start(k, to, stake)
+		go.custom_minimum_size.x = 150
+		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		list.add_child(Kit.row([Kit.wide(Kit.column([Kit.fit(Kit.label(leader.name, "NomQora"), 330.0), Kit.small(Kit.para(Loc.t("mulk.ikkinchi_haq", {"matn": leader.text, "a": roundi(leader.gain * 100.0), "b": roundi(leader.risk * 100.0)}), "IzohQora"), 20)], 0)), go], 10))
 	return list
 
 

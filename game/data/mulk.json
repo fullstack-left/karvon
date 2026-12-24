@@ -16,7 +16,20 @@
     "shahrisabz": {"id": "kulolxona", "name": "Kulolxona", "text": "Oqsaroyga koshin quygan ustalar xumdonni o'chirmaydi.",
       "gives": "sopol", "day": [2, 4, 7], "coin": 30, "price": [1800, 4600, 11000]},
     "xiva": {"id": "konxona", "name": "Ko'nxona", "text": "Teri tuz bilan oshlanadi. Tuz tugasa, ish ham to'xtaydi.",
-      "gives": "moyna", "day": [1.6, 3.2, 5.5], "coin": 30, "raw": "tuz", "price": [2400, 6000, 14000]}
+      "gives": "moyna", "day": [1.6, 3.2, 5.5], "coin": 30, "raw": "tuz", "price": [2400, 6000, 14000]},
+    "toshkent": {"id": "temirxona", "name": "Temirxona", "text": "Konsoy rudasi, archa ko'miri va Usta Botirning bolg'asi.",
+      "gives": "polat", "day": [1.6, 3.2, 5.5], "coin": 40, "price": [3000, 7500, 17000]},
+    "qoqon": {"id": "atlasxona", "name": "Atlasxona", "text": "Ip yetti marta bo'yaladi. Ipak tugasa, dastgoh jim qoladi.",
+      "gives": "atlas", "day": [1.2, 2.4, 4.2], "coin": 60, "raw": "ipak", "price": [3800, 9500, 21000]}
+  },
+  "second": {
+    "title": 3,
+    "stakes": [5000, 15000, 40000],
+    "lost": 0.35,
+    "leaders": {
+      "norqul": {"name": "Norqul sarbon", "text": "Ehtiyotkor. Foydasi kam, karvoni butun qaytadi.", "gain": 0.06, "risk": 0.03},
+      "davron": {"name": "Davron chavandoz", "text": "Tavakkalchi. Foydasi ikki baravar, ba'zan talanadi.", "gain": 0.12, "risk": 0.14}
+    }
   },
   "shop_days": 20,
   "raw_most": 60,

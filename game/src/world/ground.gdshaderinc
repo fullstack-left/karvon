@@ -149,6 +149,17 @@ void fragment() {
 	color *= 1.0 + rough.x * 0.30 + rough.y * 0.22;
 	color = mix(color, color * vec3(1.10, 0.98, 0.84), clamp(rough.y * 1.6, 0.0, 1.0));
 
+	// Mountains: bare rock in slanting beds where it is steep, snow on the highest
+	float hill = smoothstep(11.0, 26.0, place.y + rough.x * 9.0) * smoothstep(0.60, 0.80, k.g);
+	if (hill > 0.0) {
+		float cliff = smoothstep(0.30, 0.62, steep + fine * 0.35 + rough.y * 0.25);
+		float beds = 0.5 + 0.5 * sin(place.y * 2.1 + p.x * 0.09 + rough.x * 8.0 + fine * 2.6);
+		vec3 rock = mix(vec3(0.155, 0.120, 0.095), vec3(0.42, 0.325, 0.235), beds * 0.7 + 0.5 * fine + 0.15);
+		color = mix(color * vec3(0.80, 0.78, 0.74), rock, hill * mix(0.35, 0.95, cliff));
+		float snow = smoothstep(47.0, 56.0, place.y + rough.x * 16.0 + fine * 5.0) * (1.0 - 0.7 * smoothstep(0.75, 1.15, steep));
+		color = mix(color, vec3(0.80, 0.84, 0.90), snow);
+	}
+
 	// Two wheel tracks and the camels' path between them
 	float tracks = road * smoothstep(0.55, 0.15, abs(road_far - 0.95 + fine * 0.5));
 	float path = road * smoothstep(0.55, 0.1, road_far + fine * 0.4);

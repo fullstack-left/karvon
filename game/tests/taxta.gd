@@ -24,7 +24,7 @@ func _initialize() -> void:
 		for job: Dictionary in Board.offers(k):
 			if not found.has(job.kind):
 				found[job.kind] = g + 1
-	_check(found.size() == game.data.taxta.kinds.size(), "hamma tur chiqmadi: %s" % [found.keys()])
+	_check(found.size() == game.data.taxta.kinds.size() - 1, "hamma tur chiqmadi: %s" % [found.keys()])
 	for kind: String in found:
 		await _one(kind, found[kind])
 	Save.erase()

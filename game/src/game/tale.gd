@@ -120,10 +120,14 @@ func night(zone: String) -> void:
 ## in the quest. Returns what the player reads.
 func _fight(id: String, picked: String) -> String:
 	var end: Dictionary = k.world.story.quests[id].ends[picked]
-	var enemy: Array = game.talk.quests[id].say.filter(func(l: Dictionary) -> bool: return l.who != "" and l.who != "sanjar")
-	var model: String = game.model(enemy[0].who) if not enemy.is_empty() else "qaroqchi"
-	game.world.stage.block(int(end.fight), model)
-	var out := await Fight.battle(game, int(end.fight), model if model != "qaroqchi" else "")
+	var foes: Array = game.talk.quests[id].say.filter(func(l: Dictionary) -> bool: return l.who == "qora_bori" or k.world.story.bosses.has(l.who))
+	var chief: String = game.model(foes[0].who) if not foes.is_empty() else ""
+	var camp := Vector2.INF
+	if end.get("camp", false): # we go to them
+		camp = game.world.rider.place + Vector2.from_angle(game.world.rider.heading) * 22.0
+	else:
+		game.world.stage.block(int(end.fight), chief if chief != "" else "qaroqchi")
+	var out := await Fight.battle(game, int(end.fight), chief, camp)
 	if not out.fought:
 		return Story.finish(k, id, picked)
 	Bandits.hurt_men(k, out.fallen)

@@ -7,7 +7,7 @@ to'ldirish arzon.
 ## O'lchamlar
 
 - 1 birlik = 1 metr. **x** kunchiqarga, **y** shimolga. Markaz: Buxoro (0, 0).
-- Chegara: x −2400…2100, y −1200…2200. Chegarada va hali ochilmagan hudud oldida bo'ron turadi, ortga qaytaradi.
+- Chegara: x −2400…4500, y −1200…2200. Chegarada va hali ochilmagan hudud oldida bo'ron turadi, ortga qaytaradi.
 - Yo'nalishlar haqiqiy xaritaga mos: Samarqand kunchiqarda, Xiva shimoli-g'arbda. Masofalar qisqartirilgan.
 
 ## Vaqt va tezlik
@@ -41,6 +41,9 @@ to'ldirish arzon.
 | `nasaf_yoli` | Shahrisabz → Nasaf → Buxoro | 2 093 m | 4 |
 | `daryo_yoli` | Buxoro → Amul → (−1500, −600) → Tuyamo'yin → Hazorasp → Xiva | 4 158 m | 7 |
 | `qizilqum` | Buxoro → Eski sardoba → Kechuv → Xiva | 2 403 m | 4 |
+| `ilonotti` | Samarqand → (1726, 78) → (1850, 190) → (2010, 272) → Temur darvozasi → Mirzacho'l sardobasi → Chinoz → Toshkent | 2 309 m | 4 |
+| `fargona_yoli` | Samarqand → (1726, 78) → (1850, 190) → (2010, 272) → Temur darvozasi → O'ratepa → Xo'jand qal'asi → Qo'qon | 2 764 m | 5 |
+| `qamchiq_yoli` | Toshkent → Ohangaron → Qamchiq dovoni → Oqjar → Qo'qon | 1 369 m | 3 |
 
 **Daryolar:**
 - Zarafshon: (2100, 200) (1400, 760) (800, 1090) (450, 950) (150, 560) (−150, 250). Kechuvi yo'q,
@@ -48,6 +51,11 @@ to'ldirish arzon.
 - Amudaryo: (−500, −1000) (−680, −830) (−1450, −520) (−2020, 190) (−2060, 790) (−1790, 1190)
   (−1900, 1600) (−1950, 2100). Faqat Amul va Xiva kechuvidan o'tiladi. Kema 60 tanga, Xiva kechuvida
   Oqbosh bilan kelgandan pul olinmaydi.
+- Sirdaryo: Farg'onadan Xo'jand yonidan o'tib, shimolga buriladi. Kemasi Chinoz va Oqjarda, pulsiz.
+- Zarafshonning Samarqanddan yuqorisida bitta sayoz kechuv bor (`map.json` dagi `fords`): suv tuya tizzasidan, kema kerak emas.
+
+**Tog'lar** `scripts/yer.py` dagi `TOG` ro'yxatidan: Nurota etagi va Molguzar (orasi Temur darvozasi), Turkiston, Qurama (Qamchiq), Chotqol,
+Zarafshon tizmasi. Yo'l tizmani kesgan joyda dovon o'zi hosil bo'ladi.
 
 **Xarita rasmi:** `scripts/xarita.py` haqiqiy uzunlik va kenglikdagi tizmalarni o'yin koordinatasiga egib chizadi
 (`game/assets/ui/xarita/yer.webp`). Joylarning kichik rasmlari o'yin binolaridan olinadi (`tools/xarita_belgi.gd`),
@@ -67,11 +75,17 @@ Joy qaysi hududga kirishini yuqoridan pastga qarab, birinchi mos kelgan qator ha
 
 | Hudud | Qayerda | Xavf | Kun (N) | To'da, kishi | Suv ketadi |
 |---|---|---|---|---|---|
-| Shahar atrofi | Samarqand, Buxoro, Xivadan 250 m ichida | 0 | – | – | yo'q |
+| Shahar atrofi | istalgan shahardan 250 m ichida | 0 | – | – | yo'q |
 | Shoh yo'li | yo'ldan 120 m ichida | 10 | 5 | 2–4 | yo'q |
 | Daryo yo'li | yo'ldan 120 m ichida | 12 | 7 | 2–4 | yo'q |
 | Dovon yo'li | yo'ldan 150 m ichida | 50 | 2 | 2–4 | yo'q |
 | Nasaf dashti | yo'ldan 130 m ichida | 62 | 3 | 2–5 | ha |
+| Ilono'tti yo'li [2] | yo'ldan 120 m ichida | 48 | 4 | 4–8 | ha |
+| Farg'ona yo'li [2] | yo'ldan 120 m ichida | 16 | 5 | 3–6 | yo'q |
+| Qamchiq yo'li [2] | yo'ldan 130 m ichida | 40 | 3 | 4–9 | yo'q |
+| Chotqol etagi [2] | x > 3250 va y > 780 | 42 | 3 | 5–9 | yo'q |
+| Farg'ona vodiysi [2] | x > 3250 va y ≤ 780 | 24 | 3 | 3–7 | yo'q |
+| Mirzacho'l [2] | x 2150…3250 | 50 | 3 | 4–8 | ha |
 | Qal'alar o'lkasi [2] | x ≤ −1000 va y > 1500 | 45 | 2 | 4–8 | ha |
 | Xorazm qirg'og'i | Amudaryoning g'arbi | 25 | 3 | 2–4 | yo'q |
 | Qizilqum | x ≤ 0, Amudaryoning sharqi | 62 | 4 | 3–7 | ha |
@@ -112,7 +126,7 @@ Turlari: **sh** shahar, **r** rabot (karvonsaroy), **q** quduq yoki suv, **k** k
 |---|---|---|---|---|
 | `samarqand` | Samarqand | sh | 1800, −50 | Bozor, Registon, Nosirning do'koni |
 | `rustam_saroyi` | Rustam karvonsaroyi | r | 1666, −76 | Uy. Onasi, bepul tunash. S1, S2 da tirilib boradi |
-| `rasadxona` | Ulug'bek rasadxonasi | k | 1880, 120 | Uzoqdan ko'rinadi, 4-bobda ochiladi |
+| `rasadxona` | Ulug'bek rasadxonasi | k | 1880, 120 | Uzoqdan ko'rinadi, 5-bobda ochiladi |
 | `dabusiya` | Dabusiya qal'asi | r | 1400, 650 | Tamg'a posti, yo'l savdosi |
 | `karmana` | Karmana | r | 800, 1000 | Yo'l savdosi, Y5 kurashi |
 | `raboti_malik` | Raboti Malik | r q | 450, 850 | Otaning muhri (1.5), sardoba |
@@ -146,17 +160,35 @@ Turlari: **sh** shahar, **r** rabot (karvonsaroy), **q** quduq yoki suv, **k** k
 | `bori_qarorgohi` | Qora Bo'ri qarorgohi | y ★ | −600, 1100 | Dubhe (Qora Bo'ri), 2.4 dan keyin xaritada |
 | `sarob_vodiysi` | Sarob vodiysi | s ★ | −1350, 700 | Voha sarobi, haqiqiysi bitta |
 
-### 3-hudud: Qal'alar o'lkasi (3-bob) [2]
+### 3-hudud: Kunchiqar (3-bob) [2]
 
 | ID | Joy | Tur | x, y | Nima bor |
 |---|---|---|---|---|
-| `ayozqala` | Ayozqal'a | k x ★ | −1500, 1900 | 3.2 jumbog'i |
-| `tuproqqala` | Tuproqqal'a | x ★ | −1800, 1780 | 3.3, sandiq |
+| `choponota` | Cho'ponota kechuvi | k | 1975, 185 | Sayoz kechuv, maqbara |
+| `temur_darvozasi` | Temur darvozasi | y q | 2350, 400 | Tor dara, Ulug'bek yozuvi, 3.2 jangi |
+| `mirzachol_sardoba` | Mirzacho'l sardobasi | q | 2800, 790 | Cho'l o'rtasidagi suv |
+| `chinoz` | Chinoz kechuvi | r q | 3070, 1050 | Sirdaryo kemasi, tunash |
+| `toshkent` | Toshkent | sh | 3400, 1400 | Bozor: po'lat, mo'yna, bug'doy arzon. Usta Botir, Temirxona |
+| `konsoy` | Konsoy | y ★ | 3900, 1640 | Eski kumush koni, 3.3b hujumi |
+| `ohangaron` | Ohangaron | o q | 3720, 1140 | Temirchilar qishlog'i, yo'l savdosi |
+| `qamchiq` | Qamchiq dovoni | k q | 3980, 900 | Eng baland dovon, 3.7 |
+| `oqjar` | Oqjar kechuvi | r q | 4110, 640 | Sirdaryoning yuqori kemasi |
+| `qoqon` | Qo'qon | sh | 4150, 330 | Bozor: ipak, quruq meva arzon. Vayrona, sen bilan tiklanadi, Atlasxona |
+| `xojand` | Xo'jand qal'asi | r o q | 3520, 400 | Tamg'a posti, qal'a, yo'l savdosi |
+| `oratepa` | O'ratepa | r q | 2920, 150 | Tunash, suv |
+| `zomin` | Zomin archazori | s q ★ | 2720, −60 | Archazor, buloq |
+
+### 4-hudud: Qal'alar o'lkasi (4-bob) [2]
+
+| ID | Joy | Tur | x, y | Nima bor |
+|---|---|---|---|---|
+| `ayozqala` | Ayozqal'a | k x ★ | −1500, 1900 | 4.2 jumbog'i |
+| `tuproqqala` | Tuproqqal'a | x ★ | −1800, 1780 | 4.3, sandiq |
 | `jonbosqala` | Jonbosqal'a | y ★ | −1100, 1750 | Merak |
 | `kohna_kanal` | Ko'hna kanal | s ★ | −1350, 1600 | Aliot, yer osti yo'li |
 
 **Yulduz toshlari:** 12 ta. 1-versiyada 6, 2-versiyada 4, 3-versiyada 2 (Fekda, Megrez). Har biri kundalikda
-osmonning bir bo'lagini yoritadi va 3.2, 3.3 jumboqlariga ishora beradi. Hammasi topilsa, Oqboshga
+osmonning bir bo'lagini yoritadi va 4.2, 4.3 jumboqlariga ishora beradi. Hammasi topilsa, Oqboshga
 yulduzli yopinchiq.
 
 ### Uch iz bitta joyga olib boradi

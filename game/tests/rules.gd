@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board", "_second"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -617,7 +617,7 @@ func _board() -> void:
 					_expect(job.done, "buyurtma tugamadi")
 					Board.settle(k)
 			_expect(k.jobs.size() == held - 1 and k.money >= money + int(job.pay), "haq to'lanmadi: " + job.kind)
-	_expect(seen.size() == world.taxta.kinds.size(), "taxtada chiqmagan tur bor: %s" % [seen.keys()])
+	_expect(seen.size() == world.taxta.kinds.size() - 1, "taxtada chiqmagan tur bor: %s" % [seen.keys()])
 	var k := Karvon.new(world, 3)
 	k.title = 2
 	Board.arrive(k)
@@ -641,3 +641,32 @@ func _board() -> void:
 		k.event = {}
 		k.state = Karvon.State.ROAD
 	_expect(fights == 1 and k.jobs.is_empty() and k.jobs_over.size() == 1, "mehmon: %d hujum, %d topshiriq" % [fights, k.jobs.size()])
+
+
+## The second caravan: earns in the long run, is robbed now and then, and the
+## money that went in can always be had back.
+func _second() -> void:
+	var sums := {}
+	for who: String in world.mulk.second.leaders:
+		sums[who] = 0.0
+		for g in 30:
+			var k := Karvon.new(world, g + 1)
+			k.title = 3
+			k.money = 50000
+			_expect(Second.ends(k).is_empty() and not Second.start(k, who, "buxoro", 15000), "saroysiz karvon yo'lga chiqdi")
+			k.inns = {"samarqand": {"level": 1, "purse": 0, "store": {}, "paid": {}}, "buxoro": {"level": 1, "purse": 0, "store": {}, "paid": {}}}
+			var worth := Ledger.worth(k)
+			_expect(Second.start(k, who, "buxoro", 15000) and k.money == 35000 and Ledger.worth(k) == worth, "sarmoya yo'qoldi")
+			_expect(not Second.start(k, who, "buxoro", 5000), "ikkita ikkinchi karvon")
+			for i in 100:
+				k.pass_day()
+				for job: Dictionary in k.jobs:
+					_expect(job.kind == "qaytar" and Board.open_land(k, job.spots[0]), "talangan karvonning joyi noto'g'ri")
+			_expect(k.jobs.size() + k.jobs_over.size() == int(k.second.robbed), "talangan karvon xabari yo'q")
+			_expect(int(k.second.rounds) >= 8, "karvon qatnamayapti")
+			k.city = "xiva"
+			_expect(Second.stop(k) == 0, "uzoqdan qaytarildi")
+			k.city = "buxoro"
+			sums[who] += Second.stop(k) - 15000
+			_expect(k.second.is_empty(), "qaytarilgan karvon hali yo'lda")
+	_expect(sums.norqul > 0.0, "ehtiyotkor boshliq foyda keltirmadi: %d" % (sums.norqul / 30.0))

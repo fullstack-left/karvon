@@ -77,17 +77,23 @@
     "meva": {"name": "Quruq meva", "price": 75, "weight": 1, "depth": 0.0075, "heat": 0.5, "order": [10, 18]},
     "sopol": {"name": "Sopol", "price": 115, "weight": 2, "depth": 0.0095, "heat": 0.7, "order": [7, 14]},
     "ziravor": {"name": "Ziravor", "price": 280, "weight": 1, "depth": 0.0165, "heat": 1.3, "order": [4, 8]},
-    "chinni": {"name": "Chinni", "price": 320, "weight": 2, "depth": 0.0175, "heat": 1.3, "order": [4, 8]}
+    "chinni": {"name": "Chinni", "price": 320, "weight": 2, "depth": 0.0175, "heat": 1.3, "order": [4, 8]},
+    "polat": {"name": "Po'lat", "price": 200, "weight": 2, "depth": 0.013, "heat": 0.8, "order": [6, 12], "region": 3},
+    "atlas": {"name": "Atlas", "price": 360, "weight": 1, "depth": 0.019, "heat": 1.5, "order": [4, 8], "region": 3}
   },
   "cities": {
     "samarqand": {"tuz": 1.5, "qogoz": 0.6, "gilam": 1.3, "moyna": 1.4, "ipak": 0.75,
-      "don": 1.1, "meva": 0.75, "sopol": 1.05, "ziravor": 1.2, "chinni": 0.75},
+      "don": 1.1, "meva": 0.75, "sopol": 1.05, "ziravor": 1.2, "chinni": 0.75, "polat": 1.2, "atlas": 1.2},
     "buxoro": {"tuz": 1.05, "qogoz": 1.2, "gilam": 0.7, "moyna": 1.1, "ipak": 1.1,
-      "don": 1.25, "meva": 1.15, "sopol": 1.2, "ziravor": 0.85, "chinni": 1.0},
+      "don": 1.25, "meva": 1.15, "sopol": 1.2, "ziravor": 0.85, "chinni": 1.0, "polat": 1.3, "atlas": 1.1},
     "xiva": {"tuz": 0.55, "qogoz": 1.5, "gilam": 1.25, "moyna": 0.7, "ipak": 1.4,
-      "don": 1.4, "meva": 1.35, "sopol": 1.3, "ziravor": 1.2, "chinni": 1.25},
+      "don": 1.4, "meva": 1.35, "sopol": 1.3, "ziravor": 1.2, "chinni": 1.25, "polat": 1.35, "atlas": 1.4},
     "shahrisabz": {"tuz": 1.25, "qogoz": 1.1, "gilam": 1.2, "moyna": 1.25, "ipak": 0.95,
-      "don": 0.6, "meva": 0.7, "sopol": 0.7, "ziravor": 1.25, "chinni": 1.05}
+      "don": 0.6, "meva": 0.7, "sopol": 0.7, "ziravor": 1.25, "chinni": 1.05, "polat": 1.15, "atlas": 1.25},
+    "toshkent": {"tuz": 1.45, "qogoz": 1.35, "gilam": 1.3, "moyna": 0.65, "ipak": 1.25,
+      "don": 0.7, "meva": 1.0, "sopol": 1.2, "ziravor": 1.4, "chinni": 1.35, "polat": 0.65, "atlas": 1.3},
+    "qoqon": {"tuz": 1.3, "qogoz": 1.25, "gilam": 1.2, "moyna": 1.2, "ipak": 0.65,
+      "don": 1.05, "meva": 0.6, "sopol": 1.1, "ziravor": 1.3, "chinni": 0.9, "polat": 1.1, "atlas": 0.7}
   },
   "asks": {"every_days": 6, "lasts": [6, 10], "price": 1.5, "units": [0.07, 0.12]},
   "villages": {
@@ -96,7 +102,9 @@
     "nasaf": ["qogoz", "ziravor", "don"],
     "karmana": ["tuz", "gilam", "ipak"],
     "amul": ["tuz", "gilam", "ipak"],
-    "hazorasp": ["qogoz", "gilam", "moyna"]
+    "hazorasp": ["qogoz", "gilam", "moyna"],
+    "xojand": ["tuz", "qogoz", "chinni"],
+    "ohangaron": ["tuz", "don", "sopol"]
   },
   "freight": {"chance": 0.75, "rate": 1.0, "hurry": 1.5, "hurry_chance": 0.35, "most": 0.6, "broken": 0.5},
   "broke": 250

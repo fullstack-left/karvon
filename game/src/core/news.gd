@@ -88,4 +88,8 @@ static func _post(k: Karvon) -> void:
 static func _is_open(k: Karvon, key: String, where: String) -> bool:
 	if key == "city":
 		return where in k.open_cities()
-	return k.flags.region > 1 or where in ["shoh_yoli", "qum_yoli", "qarnob"]
+	if k.flags.region < 2:
+		return where in ["shoh_yoli", "qum_yoli", "qarnob"]
+	if key == "road":
+		return k.world.map.roads[where].ends.all(func(town: String) -> bool: return town in k.open_cities())
+	return k.world.map.zones.any(func(z: Dictionary) -> bool: return z.id == where and int(z.region) <= int(k.flags.region))

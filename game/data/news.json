@@ -1,7 +1,7 @@
 {
   "toy": {
     "text": "{shahar}da katta to'y: gilam va ipak talash.",
-    "cities": ["samarqand", "buxoro", "xiva"],
+    "cities": ["samarqand", "buxoro", "xiva", "toshkent"],
     "goods": {"gilam": 1.35, "ipak": 1.3},
     "days": [8, 12]
   },
@@ -67,19 +67,49 @@
   },
   "sayil": {
     "text": "{shahar}da katta sayil: hamma narsa tez sotilyapti.",
-    "cities": ["samarqand", "buxoro", "xiva"],
+    "cities": ["samarqand", "buxoro", "xiva", "toshkent"],
     "goods": {"tuz": 1.15, "qogoz": 1.15, "gilam": 1.15, "moyna": 1.15, "ipak": 1.15},
     "days": [5, 8]
   },
+  "dasht_elchisi": {
+    "text": "{shahar}ga dasht xonidan elchi keldi. Atlas va chinni qidirishyapti.",
+    "cities": ["toshkent"],
+    "goods": {"atlas": 1.4, "chinni": 1.3},
+    "days": [7, 11]
+  },
+  "temir_kop": {
+    "text": "Konlardan temir ko'p keldi. {shahar}da po'lat arzon.",
+    "cities": ["toshkent"],
+    "goods": {"polat": 0.65},
+    "days": [7, 11]
+  },
+  "hosil": {
+    "text": "{shahar}da hosil bayrami. Quruq meva suvtekin.",
+    "cities": ["qoqon"],
+    "goods": {"meva": 0.65},
+    "days": [7, 11]
+  },
+  "qurilish": {
+    "text": "{shahar}da yangi rasta quryaptilar. Po'lat va sopol talash.",
+    "cities": ["qoqon"],
+    "goods": {"polat": 1.4, "sopol": 1.3},
+    "days": [8, 12]
+  },
+  "kochki": {
+    "text": "Dovonda ko'chki tushdi. {yol} bir kunga uzaydi.",
+    "roads": ["qamchiq_yoli"],
+    "longer": 600,
+    "days": [7, 11]
+  },
   "yangi_toda": {
     "text": "{yol}da yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti.",
-    "zones": ["qarnob", "qizilqum"],
+    "zones": ["qarnob", "qizilqum", "ilonotti"],
     "danger": 14,
     "days": [8, 12]
   },
   "otliqlar": {
     "text": "Hokim {yol}ga otliq chiqardi. Qaroqchilar jimib qoldi.",
-    "zones": ["qarnob", "qizilqum"],
+    "zones": ["qarnob", "qizilqum", "ilonotti"],
     "danger": -22,
     "days": [8, 12]
   },

@@ -340,19 +340,64 @@ yo'l izlarni ochadi.
 
 ---
 
-# 3-bob. Qirqinchi tuya [2]
+# 3-bob. Shosh yo'li [2]
+
+To'qimdagi yulduzlarni o'qib bo'lmaydi: bunday osmon yo'q. Javob kunchiqarda, qo'ng'iroqni quygan temirchi va naqshni tikkan atlaschida.
+Matnlar `game/data/talk.json` da, tarjimasi bilan; bu yerda faqat mazmuni.
+
+### 3.1 Qo'ng'iroq muhri
+
+Oqboshning qo'ng'irog'ida yozuv topiladi. Kunchiqar ochiladi (3-mintaqa).
+
+### 3.2 Temur darvozasi
+
+Tor darada qamal. Yorib o'tish (11 kishi, jang sahnasi) yoki 600 tanga.
+
+### 3.3 Usta Botir
+
+Temirchi gapirmaydi: o'g'lini to'da olib ketgan.
+
+### 3.3b Konsoydagi uya
+
+Konsoydagi kon: uyaga hujum, 12 kishi. Yutqazsa ham bola qochib chiqadi, hikoya to'xtamaydi.
+
+### 3.4 Qirq birinchi qo'ng'iroq
+
+Burilish: qo'ng'iroq qirq bitta bo'lgan, oxirgisi tilsiz. Karvonda josus yurgan. Buyurtmachi Shohmurod.
+
+### 3.5 Vayrona shahar
+
+Mo'g'ul yiqqan shahar. Rustam shu yerda saroy qurmoqchi bo'lgan.
+
+### 3.5b Birinchi tutun
+
+O'yinchi Qo'qonda saroy quradi (Mulk). Shahar jonlanadi.
+
+### 3.6 Atlaschi
+
+Robiya opa naqshni tanidi: teskari tikilgan. 6 ta ipak.
+
+### 3.7 Dovon
+
+Ko'chki. Echki izi (iz o'yini, adashsa bir tuya) yoki uch kun kutish.
+
+### 3.8 Ko'zgu
+
+Ko'zguda osmon joyiga tushadi: uch tepalik, Ayozqal'a. Nosir va Shohmurod xaritani teskari o'qiyapti.
+
+# 4-bob. Qirqinchi tuya [2]
 
 **Hudud:** Qal'alar o'lkasi. **Hajmi:** 40–50 daqiqa. **Maqsad:** kitobni va otani topish.
 
-### 3.1 To'qimdagi xarita
+### 4.1 To'qimdagi xarita
 - Teridagi rasm: Yetti qaroqchi, uchta tepalik va bitta belgi. Salim: "Bu osmon yarim tunda, yozda,
   baland joydan ko'rinadi." Baland joy: **Ayozqal'a**.
 
-### 3.1b Nosirning ombori (faqat 1.6 da rozi bo'lganlarga)
+### 4.1b Nosirning ombori (faqat 1.6 da rozi bo'lganlarga)
 - **Vazifa:** kechasi Samarqandda omborga kirib, to'qimni olib chiqish. Qorovul aylanadi, yashirinib
   o'tiladi (3 daqiqa). Tutilsang, 500 tanga va qayta urinish.
 
-### 3.2 Ayozqal'a kechasi
+### 4.2 Ayozqal'a kechasi
 - **Vazifa:** yarim tungacha minoraga chiq. Teri xaritani osmonga tut va bur: undagi Yetti qaroqchi
   osmondagisi bilan ustma-ust tushsin. Shunda belgi ufqdagi uch tepalikdan birining ustida turadi.
 - **Xato bo'lsa:** osmon aylanadi. Erta yoki kech qaralsa, belgi boshqa tepalikni ko'rsatadi va yo'l bo'sh
@@ -360,7 +405,7 @@ yo'l izlarni ochadi.
 - **Natija:** Tuproqqal'aning yashirin eshigi xaritaga tushadi (kunbotar tomonda, taxminan 250°).
 - **Gaplar:** Salim: "Temirqoziqni o'ng yelkang orqasida tut. Qolganini tuya biladi."
 
-### 3.3 Tuproqqal'a
+### 4.3 Tuproqqal'a
 - **Uch xona:**
   1. **Yo'lak:** mash'ala 60 soniya yonadi, yangisini topib boriladi.
   2. **Yetti tosh zali:** yettita toshni Yetti qaroqchi shakliga keltirish.
@@ -368,30 +413,30 @@ yo'l izlarni ochadi.
      Tirik bo'lsam, kechuvda kutaman."*
 - **Chiqishda:** Merakning 9 kishisi kutib turibdi. To'lash, jang yoki bo'ronni kutib qochish.
 
-### 3.4 Kemachi
+### 4.4 Kemachi
 - **Joy:** kechuv. Sanjar xatni ko'rsatadi. Kemachi eshkakni qo'yadi.
 - **Gaplar:**
   - Rustam: "Qirqta va'da qilgan edim. Bittasini ulgurdim."
   - Sanjar: "Bittasi yetdi."
 - **Natija:** ota saroyga qaytadi (yashirincha). Karvonboshi ko'nikmalari ochiladi.
 
-### 3.5 Qora Bo'rining xati
+### 4.5 Qora Bo'rining xati
 - Qora Bo'rida Nosirning o'z qo'li bilan yozgan xati bor. **Narxi:** 1 500 tanga (qaroqchilar obro'si +1
   bo'lsa, 750) yoki Buxoro zindonidagi ukasini chiqarish (hokimlar obro'si −1, qaroqchilar +2).
 
-### 3.6 Buxoro daftari
+### 4.6 Buxoro daftari
 - Zumrad Nosirning qora bozordagi hisob daftarini topadi. Uni kim oshdi savdosida olish kerak: narx
   300 dan boshlanadi, raqib 3 marta oshiradi va 900 da to'xtaydi. Yutqazsang, keyin 1 200 ga olsa bo'ladi.
 - **Bob oxiri:** kitob va kamida bitta dalil (xat yoki daftar) qo'lda. Samarqanddan xabar: shahar
-  darvozalari yopilgan. Ikkinchi dalilni 4.3 gacha olsa bo'ladi.
+  darvozalari yopilgan. Ikkinchi dalilni 5.3 gacha olsa bo'ladi.
 
 ---
 
-# 4-bob. Yulduzlar kitobi [3]
+# 5-bob. Yulduzlar kitobi [3]
 
 **Joy:** Samarqand, 1449-yil kuzi. Hokimiyat almashmoqda, yo'llarda navkarlar. **Hajmi:** 35–45 daqiqa.
 
-### 4.1 Yopiq darvoza
+### 5.1 Yopiq darvoza
 - Kitobni Shohmurodning tekshiruvidan o'tkaz. Topib qolish ehtimoli:
 
 | Qayerda yashirding | Ehtimol | Bahosi |
@@ -402,22 +447,22 @@ yo'l izlarni ochadi.
 
 - **Topilsa:** kitob emas, 1 000 tanga ketadi: Zumrad navkarni chalg'itadi. Kitob hech qachon yo'qolmaydi.
 
-### 4.2 Rasadxona
+### 5.2 Rasadxona
 - Ali Qushchi nusxani asli bilan solishtiradi. O'yinchi 3 ta yulduzni topib, tekshiruvga yordam beradi.
 - **Gaplar:** Ali Qushchi: "Podsholar almashadi. Yulduzlar joyida turibdi. Biz ikkinchisini yozdik."
 - **Yangi vazifa:** ikkala nusxani ham shahardan olib chiqish.
 
-### 4.3 Qozi oldida
-- **Dalillar:** soxta muhr (1.7), Nosirning xati (3.5), hisob daftari (3.6). Muhrni sezgan o'yinchiga xat
+### 5.3 Qozi oldida
+- **Dalillar:** soxta muhr (1.7), Nosirning xati (4.5), hisob daftari (4.6). Muhrni sezgan o'yinchiga xat
   yoki daftarning bittasi yetadi, sezmaganiga ikkalasi kerak. Otaning yo'l daftari (S2) sheriklikni
   isbotlaydi, lekin aybni emas.
 - **Tanlov:**
   - **Sud** (kamida 2 dalil): Nosir yutqazadi, saroy uchun to'langan 10 000 tanga qaytadi, savdogarlar
     obro'si +2.
-  - **Kechirish:** Nosir 10 tuya beradi va Shohmurodning rejasini aytadi (5.2 osonlashadi).
+  - **Kechirish:** Nosir 10 tuya beradi va Shohmurodning rejasini aytadi (6.2 osonlashadi).
   - **Omborini qaroqchilarga ko'rsatish:** +3 000 tanga, savdogarlar obro'si −2, Saodat opa jim qoladi.
 
-### 4.4 Oxirgi tun
+### 5.4 Oxirgi tun
 - Rasadxona oldida olomon yig'ilmoqda. **5 daqiqa** ichida 7 narsadan 4 tasini yukla:
   yulduzlar jadvali (majburiy), osmon globusi, quyosh soati, 200 jild kitob, hisob asboblari,
   shogirdlarning yozuvlari, Ulug'bekning qo'lyozma xati.
@@ -425,25 +470,25 @@ yo'l izlarni ochadi.
 
 ---
 
-# 5-bob. Oxirgi karvon [3]
+# 6-bob. Oxirgi karvon [3]
 
 **Hudud:** Samarqanddan Xivagacha. **Hajmi:** 40–50 daqiqa.
 
-### 5.1 Qirq tuya
+### 6.1 Qirq tuya
 - Yana qirq tuyalik karvon tuzish kerak. O'zingniki yetmasa, obro'ing yordam beradi:
   savdogarlar +2 da 8 tuya, ko'chmanchilar +2 da 8 tuya, qaroqchilar +2 da 6 qo'riqchi.
 - 40 ga yetmasa ham chiqsa bo'ladi, lekin quvg'in qiyinroq.
 
-### 5.2 Qumdagi quvg'in
+### 6.2 Qumdagi quvg'in
 - 4 kunlik yo'l, 4 sahna: Quruq quduqda Fekdaning pistirmasi, qum bo'roni, suvsiz kun, tungi yulduz yo'li.
   Shohmurod har kuni yarim kunlik yo'lga yaqinlashadi. Karvon qancha yengil bo'lsa, shuncha tez.
 
-### 5.3 Kechuv
+### 6.3 Kechuv
 - Daryoda bitta kema. Rustam eshkakda. Karvon uch marta qatnaydi, har safar 60 soniya himoya kerak.
   Obro'ing yetgan ittifoqchilar shu yerda keladi.
 - Shohmurod kechuvda to'xtaydi: "Kitobni ber. 50 000 tanga. Hammang uyga qaytasan."
 
-### 5.4 Tanlov
+### 6.4 Tanlov
 
 | Tanlov | Nima bo'ladi | Oxirgi kadr |
 |---|---|---|
@@ -485,6 +530,16 @@ yo'l izlarni ochadi.
 | 2.8 | Qirq tuya vodiysi | A, B, C izlaridan 2 tasi | `qirq_tuya` | asosiy |
 | S2 | Tuyaxona | S1, 2.6, 3 000 tanga | `samarqand` | asosiy |
 | 2.9 | Saroy | 2.8, S2, 5 500 tanga | `samarqand` | asosiy |
+| 3.1 | Qo'ng'iroq muhri | 2.9 | `samarqand` | asosiy |
+| 3.2 | Temur darvozasi | 3.1 | `temur_darvozasi` | asosiy |
+| 3.3 | Usta Botir | 3.1 | `toshkent` | asosiy |
+| 3.3b | Konsoydagi uya | 3.3 | `konsoy` | asosiy |
+| 3.4 | Qirq birinchi qo'ng'iroq | 3.3b | `toshkent` | asosiy |
+| 3.5 | Vayrona shahar | 3.4 | `qoqon` | asosiy |
+| 3.5b | Birinchi tutun | 3.5 | `qoqon` | asosiy |
+| 3.6 | Atlaschi | 3.5b | `qoqon` | asosiy |
+| 3.7 | Dovon | 3.6 | `qamchiq` | asosiy |
+| 3.8 | Ko'zgu | 3.7 | `samarqand` | asosiy |
 | Y1 | Uch qo'y | – | `qarnob_ovuli` | yon |
 | Y2 | Minoradagi chol | – | `vobkent` | yon |
 | Y3 | Ming ot | – | `hazorasp` | yon |
@@ -502,25 +557,25 @@ yo'l izlarni ochadi.
 
 | ID | Kerak | Qayerda boshlanadi | Asosiymi |
 |---|---|---|---|
-| 3.1 | 2.9 | `rustam_saroyi` | ha |
-| 3.1b | 3.1, to'qim Nosirda | `samarqand` | ha |
-| 3.2 | 3.1 (yoki 3.1b) | `ayozqala` | ha |
-| 3.3 | 3.2 | `tuproqqala` | ha |
-| 3.4 | 3.3 | `kechuv` | ha |
-| 3.5 | 3.4 | `bori_qarorgohi` | dalil |
-| 3.6 | 3.4 | `buxoro` | dalil |
-| 4.1 | 3.4, kamida bitta dalil | `samarqand` | ha |
-| 4.2 | 4.1 | `rasadxona` | ha |
-| 4.3 | 4.2 | `samarqand` | ha |
-| 4.4 | 4.3 | `rasadxona` | ha |
-| 5.1 | 4.4 | `samarqand` | ha |
-| 5.2 | 5.1 | Qizilqum | ha |
-| 5.3 | 5.2 | `kechuv` | ha |
-| 5.4 | 5.3 | `kechuv` | ha |
+| 4.1 | 2.9 | `rustam_saroyi` | ha |
+| 4.1b | 4.1, to'qim Nosirda | `samarqand` | ha |
+| 4.2 | 4.1 (yoki 4.1b) | `ayozqala` | ha |
+| 4.3 | 4.2 | `tuproqqala` | ha |
+| 4.4 | 4.3 | `kechuv` | ha |
+| 4.5 | 4.4 | `bori_qarorgohi` | dalil |
+| 4.6 | 4.4 | `buxoro` | dalil |
+| 5.1 | 4.4, kamida bitta dalil | `samarqand` | ha |
+| 5.2 | 5.1 | `rasadxona` | ha |
+| 5.3 | 5.2 | `samarqand` | ha |
+| 5.4 | 5.3 | `rasadxona` | ha |
+| 6.1 | 5.4 | `samarqand` | ha |
+| 6.2 | 6.1 | Qizilqum | ha |
+| 6.3 | 6.2 | `kechuv` | ha |
+| 6.4 | 6.3 | `kechuv` | ha |
 
 - **Hech qayerda qotib qolinmaydi.** Yutqazish ham, muddat o'tishi ham hikoyani to'xtatmaydi.
 - **Pul yetmasa,** farqi mol bilan olinadi. Mol ham bo'lmasa: kira yuk, tuya sotish yoki karvonsaroyda ish.
-- **Sudga dalil yetmasa,** 4.3 da qolgan ikki yo'l ochiq turadi.
+- **Sudga dalil yetmasa,** 5.3 da qolgan ikki yo'l ochiq turadi.
 
 ## Tanlovlar nimani o'zgartiradi
 

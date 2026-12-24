@@ -27,8 +27,11 @@ func _initialize() -> void:
 	game.k.money = 12800
 	game.k.camels = 12
 	game.k.guards = 11
+	game.k.flags.region = 3 # all twelve goods stand in the bazaar
 	game.k.cargo.meva = 25
 	game.k.cargo.chinni = 8
+	game.k.paid.meva = 25 * 60
+	game.k.paid.chinni = 8 * 310
 	game.hud.start("shoh_yoli")
 	game.hud.visible = true
 	for name: String in ["ru", "en", "uz"]:
@@ -123,7 +126,7 @@ func _show(where: String, title: String, said: Array, options: Array) -> void:
 func _screens() -> void:
 	var list: Array = [MenuScreen.new(game), OptionsScreen.new(game), CreditsScreen.new(game), JournalScreen.new(game), PauseScreen.new(game),
 		MarketScreen.new(game), InnScreen.new(game), CaravanScreen.new(game), TownScreen.new(game)]
-	for good: String in game.k.world.goods:
+	for good: String in game.k.open_goods():
 		list.append(DealScreen.new(game, good, "ol"))
 		list.append(GoodScreen.new(game, good))
 	game.k.title = 2
@@ -158,6 +161,7 @@ func _screens() -> void:
 			window._process(0.0)
 		look("%s, %s" % [Loc.language, window.get_script().get_global_name()], window)
 		game._drop_windows()
+	await _second()
 	var map := MapScreen.new(game)
 	game.open(map)
 	for town: String in ["buxoro", "shahrisabz", "xiva", "rustam_saroyi", "nurota"]:
@@ -166,6 +170,31 @@ func _screens() -> void:
 		await process_frame
 		look("%s, xarita, %s" % [Loc.language, town], map)
 	game._drop_windows()
+
+
+## The caravan that goes by itself: before it is sent, on its way, and robbed.
+func _second() -> void:
+	var k := game.k
+	var before := [k.title, k.inns, k.money]
+	k.title = 3
+	k.money = 64200
+	k.inns = {"samarqand": {"level": 3, "purse": 90, "store": {}, "paid": {}}, "toshkent": {"level": 1, "purse": 0, "store": {}, "paid": {}}}
+	for i in 3:
+		if i == 1:
+			_check(Second.start(k, "davron", "toshkent", 40000), "ikkinchi karvon yo'lga chiqmadi")
+			k.second.purse = 12400
+			k.second.rounds = 11
+		elif i == 2:
+			k.second.robbed = 1
+		MulkScreen.tab = 1
+		game.open(MulkScreen.new(game))
+		await process_frame
+		look("%s, ikkinchi karvon %d" % [Loc.language, i], game.windows[-1])
+		game._drop_windows()
+	k.second = {}
+	k.title = before[0]
+	k.inns = before[1]
+	k.money = before[2]
 
 
 ## Nothing leaves the screen, and no word is wider than what it is written on.

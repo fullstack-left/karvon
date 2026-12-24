@@ -34,7 +34,7 @@ func look(pos: Vector2) -> void:
 
 func _reach(job: Dictionary, number: int, pos: Vector2) -> void:
 	match job.kind:
-		"ov": await _den(job, pos)
+		"ov", "qaytar": await _den(job, pos)
 		"qidiruv": await _lost(job, number)
 		"xazina": await _treasure(job)
 	game.world.spots.know(k)

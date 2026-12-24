@@ -105,7 +105,11 @@ func _finish() -> void:
 	for i in 4000:
 		if not game.busy or (game.windows.size() == 1 and game.windows[0] is TownScreen):
 			return
-		if not game.windows.is_empty():
+		if not game.windows.is_empty() and game.windows[-1] is BattleScreen:
+			game.windows[-1].battle.decide(false)
+			game.windows[-1].battle.tick(3.0)
+			game.windows[-1].battle.tick(0.1)
+		elif not game.windows.is_empty():
 			_press()
 		await process_frame
 		if not is_instance_valid(game):
@@ -177,6 +181,9 @@ func _press() -> void:
 		elif not top.battle.ended:
 			Hand.lead(top.battle, rng.randi() % 3, 0.05)
 			top.battle.tick(0.05)
+		return
+	if top is ArrivalScreen: # a touch anywhere ends it
+		top.back()
 		return
 	if top is TalkScreen and top.at < top.lines.size() - 1:
 		top._next()

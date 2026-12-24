@@ -162,7 +162,7 @@ func _plan(road: String, new_guards: int, new_camels: int, new_carts := 0) -> Di
 	var toll: float = Deals.toll_rate(k, road) if w.map.roads[road].has("post") else 0.0
 	var known := to in Deals.known_orders(k)
 	var offers := []
-	for good: String in w.goods:
+	for good: String in k.open_goods():
 		if not Market.in_stock(k, good):
 			continue
 		var g: Dictionary = w.goods[good]

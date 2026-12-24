@@ -6,7 +6,8 @@ extends Control
 
 signal tapped(place: String) # "" beside everything
 
-const LAND := Rect2(-3400, -2000, 7000, 4900) # metres of the picture, as in scripts/xarita.py
+const LAND := Rect2(-3400, -2000, 8400, 4900) # metres of the picture, as in scripts/xarita.py
+const EDGE := Vector2(210, 130) # pixels kept free for the towns at the edge and their names
 const TOWN := 118.0 # pixels of a town's picture at the usual zoom
 const SMALL := 58.0
 const STILL := 14.0 # a finger that moved less has tapped
@@ -71,7 +72,7 @@ func show_all() -> void:
 		if _open(r):
 			for p: Vector2 in map.roads[r].line:
 				box = box.expand(p)
-	_fit(box.grow(260), false)
+	_fit(box.grow(60), false)
 
 
 func _open(r: String) -> bool:
@@ -83,12 +84,12 @@ func show_way(line: PackedVector2Array) -> void:
 	var box := Rect2(line[0], Vector2.ZERO)
 	for p in line:
 		box = box.expand(p)
-	_fit(box.grow(300), true)
+	_fit(box.grow(60), true)
 
 
 func _fit(box: Rect2, softly: bool) -> void:
 	var screen := size if size.x > 1.0 else get_viewport_rect().size
-	var room := Vector2(screen.x - right, screen.y)
+	var room := Vector2(screen.x - right, screen.y) - EDGE
 	var goal := clampf(minf(room.x / box.size.x, room.y / box.size.y), _least(), 1.1)
 	var there := box.get_center()
 	if _tween:
@@ -310,17 +311,24 @@ func _name(n: Dictionary) -> void:
 
 ## Lands of later chapters lie under flying sand.
 func _storm() -> void:
-	if int(k.flags.region) >= 2:
-		return
-	var from := at(Vector2(-190, 0)).x
-	var till := at(Vector2(-900, 0)).x
-	if from <= 0.0:
+	if int(k.flags.region) < 2:
+		_sand(-190.0, -900.0)
+	if int(k.flags.region) < 3:
+		_sand(2110.0, 2700.0)
+
+
+## Thin at `from`, thick beyond `till`, to the edge of the picture.
+func _sand(from_x: float, till_x: float) -> void:
+	var from := at(Vector2(from_x, 0)).x
+	var till := at(Vector2(till_x, 0)).x
+	var edge := size.x if till > from else 0.0
+	if from <= 0.0 if till < from else from >= size.x:
 		return
 	var thin := Color(0.62, 0.46, 0.30, 0.0)
 	var thick := Color(0.55, 0.40, 0.26, 0.80)
 	draw_polygon(PackedVector2Array([Vector2(from, 0), Vector2(from, size.y), Vector2(till, size.y), Vector2(till, 0)]), PackedColorArray([thin, thin, thick, thick]))
-	if till > 0.0:
-		draw_rect(Rect2(0, 0, till, size.y), thick)
+	if (edge - till) * (till - from) > 0.0:
+		draw_rect(Rect2(minf(till, edge), 0, absf(edge - till), size.y), thick)
 
 
 ## Where the errands lead: a den, three guesses, the two marks of a torn map.
@@ -337,8 +345,8 @@ func _errands() -> void:
 		var spot := at(s[2])
 		var big := 25.0 + 2.0 * sin(_time * 4.0)
 		_over.draw_circle(spot, big + 4.0, Kit.LIGHT)
-		_over.draw_circle(spot, big, Kit.RED if s[0].kind == "ov" else Kit.BLUE)
-		_over.draw_texture_rect(Kit.icon_texture("xavf_oq" if s[0].kind == "ov" else "tuya_oq"), Rect2(spot - Vector2(17, 17), Vector2(34, 34)), false)
+		_over.draw_circle(spot, big, Kit.BLUE if s[0].kind == "qidiruv" else Kit.RED)
+		_over.draw_texture_rect(Kit.icon_texture("tuya_oq" if s[0].kind == "qidiruv" else "xavf_oq"), Rect2(spot - Vector2(17, 17), Vector2(34, 34)), false)
 
 
 func _draw_over() -> void:

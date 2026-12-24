@@ -107,7 +107,7 @@ func _show() -> void:
 		sheet.queue_redraw()
 
 
-## Roads from here that lead to this place, by it, or on the way to it.
+## Roads from here that lead to this place, by it, or on the way to it; the two nearest.
 func _ways(id: String) -> Array[String]:
 	var next := id
 	var by: Array[String] = []
@@ -116,10 +116,14 @@ func _ways(id: String) -> Array[String]:
 		if stretch.is_empty():
 			return by
 		next = stretch[0]
+	var far := {}
 	for r in sheet.open_roads:
-		if Road.other_end(k, r) == next or Land.nearest(k.world.map.roads[r].line, k.world.map.places[id].pos).far <= k.world.map.reach:
+		far[r] = 0.0 if Road.other_end(k, r) == next else float(Land.nearest(k.world.map.roads[r].line, k.world.map.places[id].pos).far)
+		if far[r] <= k.world.map.reach:
 			by.append(r)
-	return by
+	if by.size() > 2: # all roads out of Samarqand pass the inn at its gate
+		by.sort_custom(func(a: String, b: String) -> bool: return far[a] < far[b])
+	return by.slice(0, 2)
 
 
 # --- the card ----------------------------------------------------------------
@@ -213,7 +217,7 @@ func _dear(town: String, days: int) -> Control:
 	var goods: Array = k.world.goods.keys().filter(func(g: String) -> bool: return Market.sellable(k, g) > 0)
 	var loaded := not goods.is_empty()
 	if not loaded:
-		goods = k.world.goods.keys().filter(func(g: String) -> bool: return Market.in_stock(k, g))
+		goods = k.open_goods().filter(func(g: String) -> bool: return Market.in_stock(k, g))
 	var list := []
 	for g: String in goods:
 		var there: float = Market.estimate(k, town, g, k.day + days) * (1.0 - k.world.market.seller_cut)

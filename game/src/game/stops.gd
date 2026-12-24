@@ -87,6 +87,20 @@ func passer(kind: String) -> void:
 	game.hud.note("%s: %s" % [spec.nom, text], "xabar" if not fresh.is_empty() else "tuya")
 
 
+## The gate opens: the town from above, longer when it is new.
+func look_round(id: String) -> void:
+	var seen := int(k.flags.get("kirgan_" + id, 0))
+	k.flags["kirgan_" + id] = seen + 1
+	var screen := ArrivalScreen.new(game, id, seen > 1)
+	game.held = true
+	game.open(screen)
+	await screen.over
+	game.close(screen)
+	game.held = false
+	game.hud.visible = false
+	world.unlook()
+
+
 func toll(id: String) -> void:
 	var sum := Deals.toll(k)
 	var caught: int = roundi((k.world.tamga.caught - k.world.skills.iztoparlik.dodge * k.skills.iztoparlik) * 100.0)
@@ -117,7 +131,8 @@ func ferry(id: String) -> void:
 	for road: String in k.world.map.roads:
 		if k.world.map.roads[road].get("post") == id:
 			fee = int(k.world.map.roads[road].get("fee", 0))
-	var i := await game.ask(game.place_name(id), [{"who": "kemachi" if fee == 0 else "", "text": Loc.t("kema.tekin" if fee == 0 else "kema.haq", {"n": fee})}], [
+	var word := "kema.sir" if Journey.FERRIES[id] == "sirdaryo" else ("kema.tekin" if fee == 0 else "kema.haq")
+	var i := await game.ask(game.place_name(id), [{"who": "kemachi" if word == "kema.tekin" else "", "text": Loc.t(word, {"n": fee})}], [
 		{"text": Loc.t("kema.otaman"), "kind": ""}, {"text": Loc.t("kema.yoq"), "kind": "TugmaKul"}])
 	if i != 0:
 		return

@@ -9,8 +9,10 @@ const OUT := 256
 const PICTURES := {
 	"samarqand": [["madrasa_ulugbek", 0, 0, 180], ["terak", -27, 13, 0], ["terak", 29, 9, 40], ["tut", 24, 19, 0]],
 	"buxoro": [["minora_kalon", 9, -6, 0], ["gumbaz_toq", -7, 3, 0], ["terak", 17, 7, 0]],
-	"xiva": [["xiva_darvoza", 0, 0, 0], ["xiva_burji", -17, 0, 0], ["xiva_burji", 17, 0, 0], ["minora_vobkent", 11, -16, 0]],
-	"shahrisabz": [["gumbaz_toq", 5, 2, 0], ["masjid_ayvon", -14, 0, 0], ["terak", 17, 7, 0], ["tut", -3, 14, 0], ["terak", 21, 3, 50]],
+	"xiva": [["xiva_darvoza", 0, 0, 0], ["xiva_burji", -17, 0, 0], ["xiva_burji", 17, 0, 0], ["maqbara_moviy", 10, -18, 0]],
+	"shahrisabz": [["oqsaroy", 0, 0, 0], ["terak", 17, 14, 0], ["tut", -12, 15, 0], ["terak", 21, 11, 50]],
+	"toshkent": [["maqbara_qirra", 0, 0, 0], ["terak", -11, 5, 0], ["terak", -14, 1, 40], ["terak", 11, 6, 0], ["terak", 15, 3, 60]],
+	"qoqon": [["qala_darvoza", 0, 0, 0], ["xaroba_1", -19, 3, 30], ["uy_1", 17, 4, 0], ["tut", 10, 12, 0], ["chodir", -9, 12, 20]],
 	"rabot": [["rabot_karmana", 0, 0, 0]],
 	"dabusiya": [["rabot_dabusiya", 0, 0, 0]],
 	"hazorasp": [["rabot_hazorasp", 0, 0, 0]],

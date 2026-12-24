@@ -89,12 +89,12 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 
 | | 1-versiya | 2-versiya | 3-versiya |
 |---|---|---|---|
-| **Hikoya** | Muqaddima, 1–2-bob | 3-bob | 4–5-bob, uch xil oxir |
-| **Dunyo** | Zarafshon, Shahrisabz, Qizilqum, Xorazm: 30 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
-| **Savdo** | 10 mol, eshak, ot, arava, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva buziladi, chinni sinadi, ombor | Kontrabanda, qora bozor, pora |
+| **Hikoya** | Muqaddima, 1–3-bob | 4-bob | 5–6-bob, uch xil oxir |
+| **Dunyo** | Zarafshon, Shahrisabz, Qizilqum, Xorazm, Shosh va Farg'ona: 43 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
+| **Savdo** | 12 mol, eshak, ot, arava, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva buziladi, chinni sinadi, ombor | Kontrabanda, qora bozor, pora |
 | **Qaroqchi** | To'lash, gaplashish, qochish, jang; 3 boshliq | Yana 2 boshliq | Saf tortib taktik jang; yana 2 |
-| **Karvonboshi** | Hamrohlar, obro', 4 ko'nikma | Ota ustoz: har ko'nikmaga maxsus usul | Yollanma ikkinchi karvon |
+| **Karvonboshi** | Hamrohlar, obro', 4 ko'nikma | Ota ustoz: har ko'nikmaga maxsus usul | (ikkinchi karvon 0.7.0 da bor) |
 
 ## Keyinga
 
-Shahar ichida yurish, yangi shaharlar (Toshkent, Qashqar, Hirot).
+Shahar ichida yurish, yangi shaharlar (Qashqar, Hirot).

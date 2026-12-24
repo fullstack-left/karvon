@@ -53,6 +53,9 @@ func _first(seed_value: int) -> void:
 			continue
 		var top: Screen = game.windows[-1]
 		await process_frame
+		if top is ArrivalScreen:
+			top.back()
+			continue
 		if top is TalkScreen:
 			if top.at < top.lines.size() - 1 or top.choices.is_empty():
 				top._next()

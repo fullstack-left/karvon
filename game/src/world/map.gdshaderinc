@@ -33,7 +33,7 @@ float sunlit(vec2 p, float y) {
 		vec2 way = normalize(sun.xz + vec2(1e-5));
 		for (float far = 7.0; far < 120.0 && open > 0.0; far *= 1.55) {
 			float over = high(p + way * far) - (y + 0.25 + far * climb);
-			open = min(open, 1.0 - smoothstep(-0.02, 0.06, over / far + 0.02));
+			open = min(open, 1.0 - smoothstep(-0.02, 0.10, over / far + 0.02));
 		}
 	}
 	return mix(1.0, open, low);

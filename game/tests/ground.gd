@@ -73,8 +73,8 @@ func _roads_are_smooth() -> void:
 					break
 		_check(steep < 0.25, "%s: yo'l juda tik, %.2f" % [id, steep])
 		_check(seen > (count - wet) * 0.93, "%s: yo'l izi uzilgan, %d%%" % [id, seen * 100 / count])
-		# Only the two ferry roads may touch water, one river wide
-		var limit := 90.0 if id in ["daryo_yoli", "qizilqum"] else 0.0
+		# Only the ferry roads may touch water, one river wide, and a ford is as wide as its stream
+		var limit: float = {"daryo_yoli": 90.0, "qizilqum": 90.0, "ilonotti": 90.0, "qamchiq_yoli": 90.0, "fargona_yoli": 30.0}.get(id, 0.0)
 		_check(wet * STEP <= limit, "%s: yo'l %d metr suvda" % [id, int(wet * STEP)])
 
 
@@ -83,6 +83,13 @@ func _rivers_are_deep() -> void:
 		var line: PackedVector2Array = map.rivers[id]
 		for i in int(Land.length(line) / 20.0):
 			var pos := Land.point(line, i * 20.0)
+			var ford := INF
+			for f: Array in map.fords:
+				ford = minf(ford, pos.distance_to(Vector2(f[0], f[1])) - f[2])
+			if ford < 0.0:
+				_check(ground.height(pos) < Ground.WATER and ground.height(pos) > Ground.WATER - Rider.DEEP, "kechuvdan o'tib bo'lmaydi: %.2f" % ground.height(pos))
+			if ford < 20.0:
+				continue
 			_check(ground.height(pos) < Ground.WATER - 0.5, "%s: %s da o'zan quruq" % [id, pos])
 
 

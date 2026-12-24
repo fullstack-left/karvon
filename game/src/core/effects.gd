@@ -135,6 +135,11 @@ static func fits(k: Karvon, need: Dictionary) -> bool:
 					good = good and k.flags.get("kirdi_" + zone, 0) >= int(v[zone])
 			"started":
 				good = v.all(func(id: String) -> bool: return k.quests.has(id))
+			"inn":
+				good = Estate.inn_level(k, v) > 0
+			"cargo":
+				for item: String in v:
+					good = good and k.cargo[item] >= int(v[item])
 			"done":
 				good = v.all(func(id: String) -> bool: return Story.is_done(k, id))
 			_:
@@ -154,7 +159,7 @@ static func _load(k: Karvon, good: String, count: int) -> void:
 
 
 static func _good(k: Karvon, good: String) -> String:
-	return k.world.goods.keys()[k.rng.randi() % k.world.goods.size()] if good == "tasodifiy" else good
+	return k.open_goods()[k.rng.randi() % k.open_goods().size()] if good == "tasodifiy" else good
 
 
 static func _number(k: Karvon, v: Variant) -> int:

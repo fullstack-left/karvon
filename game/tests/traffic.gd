@@ -61,8 +61,8 @@ func _ride(game: Game, road: String, from: String) -> void:
 	game.world.traffic.met.connect(hear)
 	var day := k.day
 	for i in 60000:
-		if k.state == Karvon.State.TOWN:
-			break
+		if k.state == Karvon.State.TOWN and not game.windows.is_empty() and game.windows[-1] is TownScreen:
+			break # after the first look at the town
 		if game.busy or not game.windows.is_empty():
 			await process_frame
 			if not game.windows.is_empty() and game.windows[-1] is TalkScreen:

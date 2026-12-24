@@ -119,6 +119,8 @@
     "mol.sopol": "Moviy sirli sopol. Og'ir, uzoq yurtda qadri baland.",
     "mol.ziravor": "Hind ziravori. Yengil va qimmat, hidini qaroqchi ham taniydi.",
     "mol.chinni": "Oq-ko'k chinni. Eng qimmat mol, ko'p olsang narxi tez oshadi.",
+    "mol.polat": "Chotqol temiridan toblangan po'lat. Og'ir, har ustaga va askarga kerak.",
+    "mol.atlas": "Farg'ona vodiysining atlasi. Yengil, naqshi uzoqdan ko'rinadi.",
 
     "qol.nom": "Qo'l tashlash",
     "qol.sot": "{n} ta {mol} sotyapsan",
@@ -319,6 +321,25 @@
     "qaroqchi.unamadi": "\"Gap boshqa, yo'l haqi boshqa.\"",
 
 
+    "mulk.ikkinchi": "Ikkinchi karvon",
+    "mulk.ikkinchi_izoh": "O'z saroylaring orasida o'zi qatnaydi. Shahar va sarmoyani tanla, keyin boshliqni.",
+    "mulk.ikkinchi_shart": "{nom} bo'lgach, yo'l bilan bog'langan ikki saroying orasida ikkinchi karvon qatnaydi.",
+    "mulk.ikkinchi_shahar": "{shahar}, {kun} kun",
+    "mulk.ikkinchi_pul": "Sarmoya {n}",
+    "mulk.ikkinchi_yubor": "Yuborish",
+    "mulk.ikkinchi_haq": "{matn} Har borib kelganda {a}% foyda, talanish {b}%.",
+    "mulk.ikkinchi_yolda": "{kim}, {a} va {b} orasida. Sarmoya {n} tanga, {marta} marta borib keldi, yana {kun} kunda qaytadi.",
+    "mulk.ikkinchi_foyda": "Foydani olish: {n}",
+    "mulk.ikkinchi_qaytar": "Qaytarish",
+    "mulk.ikkinchi_xabar": "Ikkinchi karvon {a} va {b} orasida. Yig'ilgan foyda {n} tanga.",
+
+    "kirish.samarqand": "Yer yuzining sayqali",
+    "kirish.buxoro": "Minorasi uch kunlik yo'ldan ko'rinadi",
+    "kirish.xiva": "Qum chetidagi qal'a shahar",
+    "kirish.shahrisabz": "Oqsaroy soyasidagi bog'lar",
+    "kirish.toshkent": "Dasht darvozasi, teraklar shahri",
+    "kirish.qoqon": "Yo'l qaytsa, shahar ham qaytadi",
+
     "taxta.nom": "Topshiriqlar, {shahar}",
     "taxta.tugma": "Topshiriqlar taxtasi ({n})",
     "taxta.bosh": "Taxta bo'sh. Bir haftalarda yangi qog'oz ilinadi.",
@@ -415,6 +436,7 @@
 
     "kema.tekin": "Oqbosh bilanmisan? Undan pul olmayman. Mining.",
     "kema.haq": "Kema tayyor. Karvon bilan o'tish {n} tanga.",
+    "kema.sir": "Kemani suvda suzgan ikki ot tortadi. Tuyalar bunga ishonmay qarab turibdi.",
     "kema.otaman": "Narigi qirg'oqqa",
     "kema.yoq": "Hozir emas",
 

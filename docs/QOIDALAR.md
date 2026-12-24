@@ -31,18 +31,20 @@ Sotilganda narxining 60% i qaytadi. Jangda yutqazilsa, avval eshak, arava yoki o
 
 <!-- narxlar -->
 
-| Mol | Og'irligi | Samarqand | Buxoro | Xiva | Shahrisabz | Qaroqchiga qiziqligi |
-|---|---|---|---|---|---|---|
-| Tuz | 2 | 30 | 21 | **11** | 25 | × 0,5 |
-| Qog'oz | 1 | **36** | 72 | 90 | 66 | × 0,7 |
-| Gilam | 2 | 195 | **105** | 188 | 180 | × 1 |
-| Mo'yna | 1 | 252 | 198 | **126** | 225 | × 1 |
-| Ipak | 1 | **180** | 264 | 336 | 228 | × 1,4 |
-| Bug'doy | 2 | 18 | 20 | 22 | **10** | × 0,3 |
-| Quruq meva | 1 | 56 | 86 | 101 | **52** | × 0,5 |
-| Sopol | 2 | 121 | 138 | 150 | **80** | × 0,7 |
-| Ziravor | 1 | 336 | **238** | 336 | 350 | × 1,3 |
-| Chinni | 2 | **240** | 320 | 400 | 336 | × 1,3 |
+| Mol | Og'irligi | Samarqand | Buxoro | Xiva | Shahrisabz | Toshkent | Qo'qon | Qaroqchiga qiziqligi |
+|---|---|---|---|---|---|---|---|---|
+| Tuz | 2 | 30 | 21 | **11** | 25 | 29 | 26 | × 0,5 |
+| Qog'oz | 1 | **36** | 72 | 90 | 66 | 81 | 75 | × 0,7 |
+| Gilam | 2 | 195 | **105** | 188 | 180 | 195 | 180 | × 1 |
+| Mo'yna | 1 | 252 | 198 | 126 | 225 | **117** | 216 | × 1 |
+| Ipak | 1 | 180 | 264 | 336 | 228 | 300 | **156** | × 1,4 |
+| Bug'doy | 2 | 18 | 20 | 22 | **10** | 11 | 17 | × 0,3 |
+| Quruq meva | 1 | 56 | 86 | 101 | 52 | 75 | **45** | × 0,5 |
+| Sopol | 2 | 121 | 138 | 150 | **80** | 138 | 127 | × 0,7 |
+| Ziravor | 1 | 336 | **238** | 336 | 350 | 392 | 364 | × 1,3 |
+| Chinni | 2 | **240** | 320 | 400 | 336 | 432 | 288 | × 1,3 |
+| Po'lat | 2 | 240 | 260 | 270 | 230 | **130** | 220 | × 0,8 |
+| Atlas | 1 | 432 | 396 | 504 | 450 | 468 | **252** | × 1,5 |
 
 <!-- /narxlar -->
 
@@ -82,7 +84,7 @@ yo'l har safar boshqacha.
 
 | Xabar | Yana qayerda | Ta'siri | Kun |
 |---|---|---|---|
-| Samarqandda katta to'y: gilam va ipak talash. | Buxoro, Xiva | gilam × 1,35, ipak × 1,3 | 8–12 |
+| Samarqandda katta to'y: gilam va ipak talash. | Buxoro, Xiva, Toshkent | gilam × 1,35, ipak × 1,3 | 8–12 |
 | Samarqandga elchilar keldi. Sovg'aga ipak va mo'yna qidirishyapti. | Buxoro | ipak × 1,4, mo'yna × 1,25 | 7–11 |
 | Siyobdagi qog'oz ustaxonasi yondi. Samarqandda qog'oz yo'q hisobi. | – | qog'oz × 1,7 | 9–14 |
 | Buxoroda yangi madrasa ochildi, talabalarga qog'oz kerak. | Xiva | qog'oz × 1,5 | 9–14 |
@@ -93,13 +95,17 @@ yo'l har safar boshqacha.
 | Xitoydan katta ipak karvoni keldi. Samarqandda ipak arzon. | – | ipak × 0,65 | 7–11 |
 | Gilamdo'zlar tayyor ishini chiqardi. Buxoroda gilam arzon. | – | gilam × 0,65 | 7–11 |
 | Samarqand bozorida yong'in bo'ldi, do'konlar gilam va qog'ozsiz qoldi. | Buxoro, Xiva | gilam × 1,5, qog'oz × 1,3 | 8–12 |
-| Samarqandda katta sayil: hamma narsa tez sotilyapti. | Buxoro, Xiva | tuz × 1,15, qog'oz × 1,15, gilam × 1,15, mo'yna × 1,15, ipak × 1,15 | 5–8 |
-| Qizilqumda yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti. | Qarnob cho'li | xavf +14 | 8–12 |
-| Hokim Qizilqumga otliq chiqardi. Qaroqchilar jimib qoldi. | Qarnob cho'li | xavf −22 | 8–12 |
+| Samarqandda katta sayil: hamma narsa tez sotilyapti. | Buxoro, Xiva, Toshkent | tuz × 1,15, qog'oz × 1,15, gilam × 1,15, mo'yna × 1,15, ipak × 1,15 | 5–8 |
+| Toshkentga dasht xonidan elchi keldi. Atlas va chinni qidirishyapti. | – | atlas × 1,4, chinni × 1,3 | 7–11 |
+| Konlardan temir ko'p keldi. Toshkentda po'lat arzon. | – | po'lat × 0,65 | 7–11 |
+| Shahrisabz bog'larida hosil mo'l. Quruq meva va bug'doy arzonladi. | Samarqand | quruq meva × 0,7, bug'doy × 0,7 | 8–12 |
+| Qo'qonda yangi rasta quryaptilar. Po'lat va sopol talash. | – | po'lat × 1,4, sopol × 1,3 | 8–12 |
+| Dovonda ko'chki tushdi. Qamchiq yo'li bir kunga uzaydi. | – | yo'l +1 kun | 7–11 |
+| Ilono'tti yo'lida yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti. | Qizilqum, Qarnob cho'li | xavf +14 | 8–12 |
+| Hokim Ilono'tti yo'liga otliq chiqardi. Qaroqchilar jimib qoldi. | Qizilqum, Qarnob cho'li | xavf −22 | 8–12 |
 | Shoh yo'lida tamg'achi almashdi: soliq ikki baravar. | Daryo yo'li | tamg'a × 2 | 8–12 |
 | Amudaryo toshdi. Kemalar sekin, Daryo yo'li ikki kunga cho'zildi. | – | yo'l +2 kun | 8–12 |
 | Oqsaroyda ta'mir boshlandi, ustalar ko'paydi. Shahrisabzda qog'oz va ziravor qimmatladi. | – | qog'oz × 1,45, ziravor × 1,3 | 8–12 |
-| Shahrisabz bog'larida hosil mo'l. Quruq meva va bug'doy arzonladi. | Samarqand | quruq meva × 0,7, bug'doy × 0,7 | 8–12 |
 | Buxoroda non qimmat: bug'doy yetib kelmayapti. | Xiva | bug'doy × 1,8, quruq meva × 1,25 | 8–12 |
 | Hind karvoni keldi. Buxoroda ziravor arzon, chinni ham ko'p. | – | ziravor × 0,65, chinni × 0,85 | 7–11 |
 | Buxoroda xumdonlar yorildi, sopol talash. | Xiva, Samarqand | sopol × 1,6, chinni × 1,15 | 8–12 |
@@ -252,3 +258,12 @@ Karvonboshi martabasidan boshlab har shaharda 2–3 qog'oz, 8–12 kun turadi; b
 
 Muddati o'tgan yoki voz kechilgan topshiriq o'sha guruh obro'sidan 0,5 oladi, bajarilgani 0,5 qo'shadi. Haq martaba bilan o'sadi:
 420, 950, 1 900, 3 400 tanga atrofida.
+
+## Ikkinchi karvon
+
+Ulug' savdogar martabasidan, ikki shaharda o'z saroying bo'lsa (`second.gd`, sonlar `data/mulk.json`). Sarmoya: 5 000, 15 000 yoki 40 000.
+Karvon ikki saroy orasida o'zi qatnaydi, borib kelishi yo'l uzunligiga qarab.
+
+- *Norqul sarbon:* har borib kelganda sarmoyaning 6% i, talanish 3%. *Davron chavandoz:* 12% va 14%. Foyda har safar 0,6–1,4 barobar o'zgaradi.
+- Foyda ikki uchidan birida olinadi yoki karvon butunlay qaytariladi. Boylik hisobiga (martaba) sarmoya ham kiradi.
+- Talansa, sarmoyaning 35% i ketadi va taxtaga "qaytar" topshirig'i chiqadi: uyani topib bossang, mol qaytadi.

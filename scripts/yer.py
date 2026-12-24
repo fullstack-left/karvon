@@ -20,14 +20,24 @@ FAYL = os.path.join(ILDIZ, "yer.bin")
 QADAM = 4  # metr
 CHEKKA = 400  # xarita chegarasidan tashqarida ham ko'rinadigan yer
 SHAMOL = (0.80, -0.60)  # tepaliklar shu tomonga suriladi
-BALAND = {"qizilqum": 12.0, "qalalar": 7.0, "qarnob": 6.0, "zarafshon": 1.3, "xorazm": 1.0}
-KOKAT = {"qizilqum": 0.0, "qalalar": 0.0, "qarnob": 0.12, "zarafshon": 0.6, "xorazm": 0.6}
-DARYO = {"zarafshon": 11.0, "amudaryo": 24.0}  # yarim eni
-VERSIYA = 1  # relyef formulasi o'zgarsa, oshir
+BALAND = {"qizilqum": 12.0, "qalalar": 7.0, "qarnob": 6.0, "zarafshon": 1.3, "xorazm": 1.0, "mirzachol": 2.6, "chotqol": 5.0, "vodiy": 1.2}
+KOKAT = {"qizilqum": 0.0, "qalalar": 0.0, "qarnob": 0.12, "zarafshon": 0.6, "xorazm": 0.6, "mirzachol": 0.16, "chotqol": 0.42, "vodiy": 0.66}
+DARYO = {"zarafshon": 11.0, "amudaryo": 24.0, "sirdaryo": 21.0}  # yarim eni
+# Tog' tizmalari: balandligi (metr), yarim eni, nuqtalari. Yo'l kesib o'tgan joyda o'zi dovon bo'lib qoladi
+TOG = [
+    (46, 95, [(1950, 1080), (2130, 800), (2290, 520), (2345, 432)]),  # Nurota etagi, darvozagacha
+    (46, 95, [(2356, 368), (2420, 250), (2520, 130), (2640, -20)]),  # Molguzar, darvozadan keyin
+    (60, 150, [(2640, -20), (2900, -90), (3300, -120), (3800, -90), (4300, -160), (4700, -260)]),  # Turkiston tizmasi
+    (52, 130, [(3560, 900), (3800, 960), (3990, 905), (4180, 960), (4420, 900), (4700, 980)]),  # Qurama, Qamchiq shu yerda
+    (70, 170, [(3720, 2050), (3950, 1830), (4180, 1660), (4420, 1560), (4750, 1500)]),  # Chotqol
+    (62, 150, [(2760, -760), (3100, -840), (3700, -880), (4300, -900), (4750, -940)]),  # Zarafshon tizmasi
+    (30, 90, [(3900, 1640), (4040, 1720), (4150, 1660)]),  # Konsoy
+]
+VERSIYA = 2  # relyef formulasi o'zgarsa, oshir
 
 
 def iz(xarita):
-    kerak = {k: xarita[k] for k in ("edge", "places", "roads", "rivers", "zones")}
+    kerak = {k: xarita[k] for k in ("edge", "places", "roads", "rivers", "zones", "fords")}
     matn = json.dumps([VERSIYA, kerak], sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(matn.encode()).digest()[:8]
 
@@ -95,8 +105,8 @@ def hisobla(m):
     amu = np.array(m["rivers"]["amudaryo"], float)
     garb = X < np.interp(Y, amu[:, 1], amu[:, 0])
     ZX, ZY = X + 70 * shovqin(300, 50), Y + 70 * shovqin(300, 51)  # chegara chizg'ichdek to'g'ri bo'lmasin
-    hudud = np.select([(ZX <= -1000) & (ZY > 1500), garb, ZX <= 0, ZY > 300],
-                      ["qalalar", "xorazm", "qizilqum", "zarafshon"], "qarnob")
+    hudud = np.select([(ZX > 3250) & (ZY > 780), ZX > 3250, ZX > 2150, (ZX <= -1000) & (ZY > 1500), garb, ZX <= 0, ZY > 300],
+                      ["chotqol", "vodiy", "mirzachol", "qalalar", "xorazm", "qizilqum", "zarafshon"], "qarnob")
     baland, kokat = np.zeros(X.shape), np.zeros(X.shape)
     for h in BALAND:
         ulush = gaussian_filter((hudud == h).astype(float), 60 / QADAM)
@@ -118,9 +128,27 @@ def hisobla(m):
     kenglik = 5.0 + 4.0 * shovqin(620, 30) + 0.5 * shovqin(90, 31)
     h = np.maximum(kenglik, 1.0) * (0.12 + 0.88 * silliq(10, 260, qirgoq)) + 0.35
     h += qum * baland * (0.06 + 0.94 * tekis) * silliq(8, 90, qirgoq)
+    # Tog'lar: tizma chizig'idan pastga qarab yumshaydi, yelkasi jo'yak-jo'yak
+    togi = np.zeros(X.shape)
+    for baland_, yarim, nuqta in TOG:
+        d = uzoqlik(nuqta) * (1 + 0.35 * shovqin(210, 70) + 0.18 * shovqin(64, 71))
+        shakl = np.exp(-(np.maximum(d, 0) / yarim) ** 2 * 1.4)
+        jyak = 1 - np.abs(shovqin(150, 72)) * 0.55 - np.abs(shovqin(52, 73)) * 0.22
+        togi = np.maximum(togi, baland_ * shakl * np.clip(jyak, 0.25, 1))
+    dara = silliq(9, 62, yol)  # yo'l tog' orasidan tekis o'tadi
+    for p in m["places"].values():
+        r = 170 if "sh" in p["type"] else 64
+        dara = np.minimum(dara, silliq(r, r + 80, np.hypot(X - p["at"][0], Y - p["at"][1])))
+    togi *= dara * silliq(6, 120, qirgoq)
+    dovon = np.exp(-(yol / 200.0) ** 2) * gaussian_filter(np.maximum(togi, 0), 30) * 0.35  # dovon tepaga chiqib tushadi
+    h += togi + dovon * silliq(20, 160, qirgoq)
     h = h * silliq(-2, 14, qirgoq) - 3.0 * (1 - silliq(-9, 5, qirgoq))  # o'zan
+    for x, y, r in m.get("fords", []):  # sayoz kechuv: tizzagacha suv, tubi shag'al
+        yaqin = 1 - silliq(r, r + 18, np.hypot(X - x, Y - y))
+        h = h * (1 - yaqin) + np.maximum(h, -1.22) * yaqin
 
     ton = gaussian_filter(h, 10) - h  # chuqurlik musbat, cho'qqi manfiy
+    kokat = kokat * (1 - 0.75 * silliq(14, 40, togi))  # tepasi tosh
     kokat = np.maximum(kokat, 0.95 * (1 - silliq(15, 130, qirgoq)))
     kokat = np.clip(kokat + 0.30 * shovqin(70, 40) * np.clip(kokat * 8, 0, 1), kokat * 0.6, 1)
     # Shahar, rabot va ovulda yer bosilgan: buta o'smaydi, qum to'lqini yo'q
