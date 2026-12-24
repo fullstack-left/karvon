@@ -128,6 +128,8 @@ func dress(id: String) -> void:
 		world.caravan.rest(true)
 	if spec.has("soat"):
 		world.show_hour(spec.soat)
+	else:
+		_daylight()
 	var from: Array = spec.kamera
 	var to: Array = spec.qarash
 	_aim(_at(from[0], from[1]), from[2], world.ground.spot(_at(to[0], to[1])) + Vector3.UP * to[2], spec.get("kenglik", 46.0), spec.get("yuqori", 0.3))
@@ -151,8 +153,16 @@ func horizon(count: int) -> void:
 	_start()
 	scenery = Scenery.new(world, _place, _way)
 	add_child(scenery)
+	_daylight()
 	scenery.riders(count)
 	_aim(_at(-3.4, 2.5), 2.9, world.ground.spot(_at(60.0, -2.5)) + Vector3.UP * 1.6, 24.0, 0.42)
+
+
+## The rules are asked when the sun goes down, so nearly everything on the road
+## would be seen in the last red light. It is shown an hour earlier.
+func _daylight() -> void:
+	if world.clock.sun().y < 0.3:
+		world.show_hour(66.0)
 
 
 ## Does a fire crackle in this scene?
@@ -166,6 +176,7 @@ func block(count: int, chief: String) -> void:
 		return
 	clear()
 	_start()
+	_daylight()
 	for i in mini(count, ARC.size()):
 		var spot := _at(0.0, 0.0) + Vector2.from_angle(_way + ARC[i]) * (8.0 if i == 0 else 9.4 + 0.5 * (i % 2))
 		var model := chief if i == 0 else ["qaroqchi", "qaroqchi_2"][i % 2] as String
@@ -323,7 +334,7 @@ func clear() -> void:
 		scenery.queue_free()
 		scenery = null
 		world.caravan.rest(false)
-		world.show_hour(-1.0)
+	world.show_hour(-1.0)
 	_lamp.visible = false
 	for r in world.caravan.riders:
 		r.away = false
