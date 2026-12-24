@@ -30,6 +30,7 @@ var stars := MeshInstance3D.new()
 var moon := MeshInstance3D.new()
 var figure := MeshInstance3D.new() # the star camel of the emblem, only in the menu
 var named := {} # the seven and the one that stays: name -> direction
+var _drawn: Array = [] # what the sky was last painted for
 var _dome_paint := ShaderMaterial.new()
 var _star_paint := ShaderMaterial.new()
 var _moon_paint := ShaderMaterial.new()
@@ -58,6 +59,7 @@ func _init(time: Clock) -> void:
 	ball.rings = 24
 	ball.flip_faces = true
 	_dome_paint.shader = preload("res://src/world/dome.gdshader")
+	_dome_paint.render_priority = 2 # after everything that hides it, see Terrain
 	ball.material = _dome_paint
 	dome.mesh = ball
 	_star_paint.shader = preload("res://src/world/stars.gdshader")
@@ -120,6 +122,11 @@ func _spend() -> void:
 
 ## Call after the camera has moved.
 func update(eye: Vector3) -> void:
+	# In a town and in most scenes time stands still and so does the camera
+	var now_is := [clock.day, clock.time, storm, eye, light.shadow_enabled]
+	if now_is == _drawn:
+		return
+	_drawn = now_is
 	var sun := clock.sun()
 	var now := colors(sun.y)
 	var dust: Color = now[1].lerp(STORM_DUST * clampf(now[1].get_luminance() * 1.5, 0.10, 1.0), storm)

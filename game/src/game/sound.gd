@@ -22,6 +22,8 @@ var _quiet := 0.0
 var _gone := 0.0
 var _foot := 0
 var _last := Vector2.INF
+var _heard := Vector2.INF # where the ear was when it last looked for the river
+var _river := INF # metres to it
 var _files := {}
 
 
@@ -59,6 +61,16 @@ func _init(owner_game: Game) -> void:
 func _ready() -> void:
 	game.world.add_child(_bells)
 	set_levels()
+
+
+## The small sounds of the road and the music, read before the first step: a
+## file that is read in the middle of the ride stops the picture for a moment.
+func warm() -> void:
+	for pair: Array in [["qadam_yer", 6], ["qadam_qum", 6], ["qongiroq_orta", 2], ["yuk_gijir", 4], ["tuya_ovoz", 4]]:
+		for i: int in pair[1]:
+			_file("tovush/%s_%d" % [pair[0], i + 1], false)
+	for piece: String in ["yol", "tun", "bozor"]:
+		_file("musiqa/" + piece, false)
 
 
 func _exit_tree() -> void:
@@ -111,10 +123,12 @@ func _land() -> void:
 	_wanted.boron_sikl = storm if out else 0.0
 	_wanted.bozor_sikl = 0.0 if out else 0.55
 	_wanted.olov_sikl = 0.7 if game.at_fire or w.stage.burning() else 0.0
-	var river := INF
-	for id: String in game.data.map.rivers:
-		river = minf(river, Land.nearest(game.data.map.rivers[id], w.rider.place).far)
-	_wanted.daryo_sikl = 0.8 * (1.0 - smoothstep(25.0, 150.0, river)) if out else 0.0
+	if w.rider.place.distance_squared_to(_heard) > 9.0:
+		_heard = w.rider.place
+		_river = INF
+		for id: String in game.data.map.rivers:
+			_river = minf(_river, Land.nearest(game.data.map.rivers[id], _heard).far)
+	_wanted.daryo_sikl = 0.8 * (1.0 - smoothstep(25.0, 150.0, _river)) if out else 0.0
 
 
 ## The rhythm of the road: soft feet, and every other step the bell of Oqbosh.

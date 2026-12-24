@@ -15,6 +15,7 @@ var map: Dictionary
 var built := {} # id -> Node3D
 var solids := {} # id -> [[middle, half size, way], ...]
 var _coming := {} # id -> true: being read
+var _looked := Vector2.INF # from where it looked last
 
 
 func _init(land: Ground, world_map: Dictionary) -> void:
@@ -23,6 +24,9 @@ func _init(land: Ground, world_map: Dictionary) -> void:
 
 
 func follow(pos: Vector2, at_once := false) -> void:
+	if not at_once and _coming.is_empty() and pos.distance_squared_to(_looked) < 9.0:
+		return
+	_looked = pos
 	for id: String in map.places:
 		var far := pos.distance_to(map.places[id].pos)
 		if far < BUILD and not built.has(id):

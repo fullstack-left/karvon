@@ -22,30 +22,35 @@ var meadow: Meadow # grass around the eye
 var stones: Stones
 var _paints: Array[ShaderMaterial] = [] # all that read the baked maps
 var _heights: ImageTexture
+var _sun := Vector3.ZERO
 
 
 func _init(here: Ground) -> void:
 	ground = here
 	var level: int = Quality.level
-	var paint := dress(load("res://src/world/ground_%d.gdshader" % level))
+	# People, animals and walls first (0), then what they hide: the land, whose
+	# colour is the dearest of all, the river and the sky under it, and last the
+	# cut-out leaves. The picture is the same, but less is painted over.
+	var paint := dress(load("res://src/world/ground_%d.gdshader" % level), 1)
 	paint.set_shader_parameter("skin", load("res://assets/tabiat/yer_rang.webp"))
 	if level > 0:
 		paint.set_shader_parameter("relief", load("res://assets/tabiat/yer_relyef.png"))
 	land.mesh = _rings(RINGS[level], paint)
 	land.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(land)
-	scatter = Scatter.new(here, dress(preload("res://src/world/card.gdshader")), dress(preload("res://src/world/plant.gdshader")))
+	scatter = Scatter.new(here, dress(preload("res://src/world/card.gdshader"), 3), dress(preload("res://src/world/plant.gdshader"), 3))
 	add_child(scatter)
 	var grey := dress(preload("res://src/world/stone.gdshader"))
 	grey.set_shader_parameter("skin", load("res://assets/tabiat/yer_rang.webp"))
 	stones = Stones.new(scatter.flora, grey)
 	add_child(stones)
-	meadow = Meadow.new(dress(preload("res://src/world/grass.gdshader")))
+	meadow = Meadow.new(dress(preload("res://src/world/grass.gdshader"), 3))
 	add_child(meadow)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * sight() * 2.0
 	var blue := ShaderMaterial.new()
 	blue.shader = preload("res://src/world/water.gdshader")
+	blue.render_priority = 2
 	blue.set_shader_parameter("grain", grain())
 	plane.material = blue
 	water.mesh = plane
@@ -57,10 +62,11 @@ static func sight() -> float:
 	return SIGHT * Quality.of("sight")
 
 
-## A material that knows the baked maps (map.gdshaderinc).
-func dress(shader: Shader) -> ShaderMaterial:
+## A material that knows the baked maps (map.gdshaderinc). `turn`: when it is drawn.
+func dress(shader: Shader, turn := 0) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = shader
+	paint.render_priority = turn
 	if _heights == null:
 		_heights = ground.height_picture()
 	paint.set_shader_parameter("heights", _heights)
@@ -76,6 +82,9 @@ func dress(shader: Shader) -> ShaderMaterial:
 
 ## Where the light comes from: dunes and clouds shade the land by it.
 func shine(sun: Vector3) -> void:
+	if sun == _sun:
+		return
+	_sun = sun
 	scatter.shine(sun)
 	for paint in _paints:
 		paint.set_shader_parameter("sun", sun)

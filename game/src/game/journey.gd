@@ -23,6 +23,8 @@ const VIEW := 60.0 # from this close a watch place shows the land around
 const VIEW_FAR := 500.0
 const ROUND := 420.0 # so far from the post the patrol still rides
 const LAST_STRETCH := 262.0 # just outside the safe ring of a town
+const LOOK := 0.5 # metres between two looks round
+const EDGE := 70.0 # so far ahead the storm at the end of the open land is seen
 const FERRIES := {"amul": "amudaryo", "kechuv": "amudaryo"}
 
 var k: Karvon
@@ -36,6 +38,8 @@ var led := 0 # trips a guide has led since the game was opened
 var wheels := 1.0 # how the land under them slows the carts
 var near := {} # places the caravan is at now
 var track := PackedVector2Array() # since dawn, one point every 20 metres
+var at_edge := false # a land of a later chapter lies ahead
+var _looked := Vector2.INF # where it looked round last
 var _left := "" # the town it has just left
 var _from := "" # and where the whole trip began
 var _way := PackedVector2Array() # the whole trip, for the roads one knows
@@ -70,6 +74,7 @@ func leave(goal: Vector2) -> Vector2:
 	pace = 1.0
 	wheels = 1.0
 	pos = home + home.direction_to(goal) * LEAVE
+	_looked = Vector2.INF
 	track = PackedVector2Array([pos])
 	_way = PackedVector2Array([pos])
 	return pos
@@ -78,6 +83,7 @@ func leave(goal: Vector2) -> Vector2:
 ## Picks up a saved ride.
 func resume(at: Vector2) -> void:
 	pos = at
+	_looked = Vector2.INF
 	_from = k.trip.get("from", "")
 	k.trip.erase("line") # saved while the map moved it: from here one rides
 	track = PackedVector2Array([at])
@@ -85,6 +91,16 @@ func resume(at: Vector2) -> void:
 	for id: String in map.places:
 		if at.distance_to(map.places[id].pos) <= map.reach:
 			near[id] = true
+
+
+## Call in every frame of the ride. The places, the rivers and the lands are many;
+## at a walk it is enough to look for them at every sixth picture.
+func ride(to: Vector2, way: float) -> void:
+	if to.distance_squared_to(_looked) < LOOK * LOOK:
+		return
+	_looked = to
+	move(to)
+	at_edge = Land.region(map, to + Vector2.from_angle(way) * EDGE) > int(k.flags.region)
 
 
 ## Call when the caravan has moved.

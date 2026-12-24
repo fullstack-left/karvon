@@ -220,9 +220,8 @@ func _process(_delta: float) -> void:
 		return
 	if world.riding:
 		world.rider.top = trip.speed()
-		trip.move(world.rider.place)
-		var region := Land.region(k.world.map, world.rider.place + Vector2.from_angle(world.rider.heading) * 70.0)
-		world.edge_storm = move_toward(world.edge_storm, 0.75 if region > int(k.flags.region) else 0.0, _delta * 0.5)
+		trip.ride(world.rider.place, world.rider.heading)
+		world.edge_storm = move_toward(world.edge_storm, 0.75 if trip.at_edge else 0.0, _delta * 0.5)
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
 

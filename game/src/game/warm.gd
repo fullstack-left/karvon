@@ -5,12 +5,19 @@ extends CanvasLayer
 ## the middle of a scene, which is what used to freeze the picture.
 
 const TOWNS := ["samarqand", "buxoro"]
+## Scenes with something that is drawn nowhere else: the falling star, the eyes
+## of the wolves; and plays: the carved wall, the tracks in the sand. A shader
+## met for the first time stops a phone for a good part of a second.
+const RARE := ["V11", "V29"]
+const PLAYS := ["devor", "iz"]
 
 var game: Game
 var _steps: Array[Callable] = []
 var _all := 0
 var _bar := ProgressBar.new()
 var _rest := 0 # frames to let the last step be drawn
+var _drawn := 0 # so many of the last steps are pictures
+var _play: Play
 
 
 func _init(owner_game: Game) -> void:
@@ -50,9 +57,11 @@ func _plan() -> void:
 	for face: String in faces:
 		_steps.append(Person.warm.bind(face))
 	var world := game.world
+	var read := _steps.size()
 	for town: String in TOWNS:
 		_steps.append(world.enter.bind(town))
 	_steps.append(world.traffic.warm)
+	_steps.append(game.sound.warm)
 	_steps.append(world.stage.speak.bind("sanjar", "karvonboshi"))
 	_steps.append(func() -> void:
 		world.stage.clear()
@@ -64,10 +73,38 @@ func _plan() -> void:
 		world.stage.camp([["sanjar", "karvonboshi"], ["xolmat", "xolmat"]])
 		world.storm.strength = 0.5
 		world.storm.visible = true)
+	for id: String in RARE:
+		_steps.append(world.stage.dress.bind(id))
 	_steps.append(func() -> void:
 		world.storm.strength = 0.0
+		world.stage.horizon(3) # dust under hoofs
+		world.birds.pose(world.ground.spot(world.stage._at(30.0, -2.0))))
+	for id: String in PLAYS:
+		_steps.append(_begin_play.bind(id))
+	_steps.append(func() -> void:
+		_end_play()
+		world.birds.pose(Vector3.INF)
 		world.stage.clear()
 		world.caravan.size_up(0, 0))
+	_drawn = _steps.size() - read
+
+
+func _begin_play(id: String) -> void:
+	_end_play()
+	_play = Play.make(game, id)
+	add_child(_play)
+	move_child(_play, 0) # under the cloth
+	_play.begin()
+	_play.set_process(false)
+	game.riding_play = false
+
+
+func _end_play() -> void:
+	if _play != null:
+		_play.leave()
+		_play.queue_free()
+		_play = null
+		game.world.show_hour(-1.0)
 
 
 func _process(_delta: float) -> void:
@@ -80,4 +117,4 @@ func _process(_delta: float) -> void:
 		game.begin()
 		return
 	_steps.pop_front().call()
-	_rest = 2 if _steps.size() < TOWNS.size() + 4 else 0
+	_rest = 2 if _steps.size() < _drawn else 0
