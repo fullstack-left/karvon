@@ -23,6 +23,7 @@ func _initialize() -> void:
 	Save.erase()
 	for seed_value in [1, 2, 3]:
 		await _play(seed_value, 700)
+	await _robbed()
 	for screen: Screen in [PauseScreen.new(game), OptionsScreen.new(game), JournalScreen.new(game)]:
 		game.open(screen)
 		await process_frame
@@ -38,7 +39,7 @@ func _initialize() -> void:
 	print("%d tugma bosildi, %d safar, oynalar: %d xil" % [pressed, trips, seen.size()])
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
 	game.free()
-	await create_timer(0.4).timeout # the sound server lets go of the last sounds
+	await create_timer(1.0).timeout # the sound server lets go of the last sounds
 	quit(mini(bad, 1))
 
 
@@ -89,6 +90,32 @@ func _play(seed_value: int, steps: int) -> void:
 			last_city = game.k.city
 			trips += 1
 		_press()
+
+
+## Whether robbers come and blades are drawn is left to chance above. Here they
+## come until it has happened once.
+func _robbed() -> void:
+	for i in 20:
+		if seen.has("FightScreen"):
+			return
+		await _start()
+		game.new_game(50 + i)
+		game._drop_windows()
+		game._forget_jobs()
+		game.k.guards = 3
+		game.ride_out("shoh_yoli")
+		game.k.trip.pos = game.world.rider.place
+		game.k.trip.zone = "shoh"
+		Bandits.meet(game.k, 4)
+		game.later(game.settle)
+		for j in 4000: # to the end, a fight cut short leaves its waiting words behind
+			await process_frame
+			if game.windows.is_empty():
+				if not game.busy:
+					break
+				continue
+			_see()
+			_press()
 
 
 ## Half a minute on the road in one go, straight towards the goal.

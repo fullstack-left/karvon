@@ -224,6 +224,7 @@ func _measure(place: String) -> void:
 	if folder != "":
 		DirAccess.make_dir_recursive_absolute(folder)
 		root.get_texture().get_image().save_png("%s/%s_%d.png" % [folder, place, Quality.level])
+	seed(1) # the next place is set up the same way every time
 
 
 ## Milliseconds all threads of this process have worked (Linux only).

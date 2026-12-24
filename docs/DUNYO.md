@@ -190,7 +190,12 @@ bir martalik, 1-versiyada jami 30 ta.
 - Yengil darajada soya xaritasi o'chiq: u butun sahnani uch marta chizdiradi. Tuya va odam tagiga yumaloq soya
   qo'yiladi. "Yaxshi" va "yuqori" darajada haqiqiy soya bor (`quality.gd`).
 - Ko'rish masofasi 350 m. Shahar va minoralar uzoqdan sodda soya bo'lib ko'rinadi.
-- Bir kadrda: yengil darajada 120 ming uchburchak, yaxshi darajada 260 ming; 150 ta chizish chaqirig'i (shaharda 210).
+- Bir kadrda: yengil darajada 120 ming uchburchak; yaxshi darajada rasmda 180 ming, soya xaritasida yana 170 ming (eng og'iri
+  jang). 3D chizish chaqirig'i 150 tagacha, oynalar yana 40 ta (shaharda 90).
+- Skriptlar: serverda bir kadrda 0,3–0,7 ms (`game/tools/tezlik.gd`), chegara `game/tests/speed.gd` da. Telefon bir necha
+  baravar sekin, shuning uchun har kadrda o'zgarmagan narsa qayta hisoblanmaydi.
+- Butun ekranni yopgan oyna (bozor, saroy, kundalik, xarita) ortida 3D chizilmaydi (`ui/cover.gd`).
+- Kamera ortidagi odam va hayvon siyrak qimirlaydi (`Quality` dagi "unseen").
 - Yaqin ko'rinadigan tuya 12 tagacha, qolgani yengil nusxa.
 - Boshlang'ich sinov telefoni: 4 GB xotira. Shart: 30 FPS.
 

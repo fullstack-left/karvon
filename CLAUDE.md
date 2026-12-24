@@ -40,6 +40,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   otaning saroyi `World.settle_home` ("uy_0".."uy_3"). Buyumlar manbasi `manba/bino/skript/buyum.py`, yangi harakatlar `manba/odam/skript/kliplar2.py`.
 - Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga
   birlashtirib chizadi. Sahnalar `stage.gd` (suhbat, gulxan, jang, bozor maydoni), odam `person.gd` (`assets/odam`).
+- Tezlik: `.claude/skills/karvon-tezlik`, o'lchov `game/tools/tezlik.gd`, sinov `tests/speed.gd`. Butun ekranli oyna foni `ui/cover.gd`.
 - Sifat `quality.gd`: 0 yengil, 1 yaxshi (soya), 2 yuqori (desktop, Forward+). Chizishga oid har bir son shu jadvaldan.
 - Karvon `caravan.gd`, yo'lboshchi `guide.gd`, hamma hayvon va arava `camel.gd` (`assets/tuya`, `assets/hayvon`). Compatibility'da MSAA bilan glow yoki rang tuzatishni birga yoqma: xotira oqadi (godot#126228). Yangi 3D fayldan keyin `scripts/import.py`.
 - Bosh sahna `game/scenes/main.tscn`, ekrandagi FPS `game/src/ui/fps.gd`. Commit nomida `[apk]` bo'lsa, GitHub
