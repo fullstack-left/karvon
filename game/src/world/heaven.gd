@@ -30,6 +30,7 @@ var stars := MeshInstance3D.new()
 var moon := MeshInstance3D.new()
 var figure := MeshInstance3D.new() # the star camel of the emblem, only in the menu
 var named := {} # the seven and the one that stays: name -> direction
+var mirror: ShaderMaterial # the water that gives this sky back
 var _drawn: Array = [] # what the sky was last painted for
 var _dome_paint := ShaderMaterial.new()
 var _star_paint := ShaderMaterial.new()
@@ -168,6 +169,12 @@ func update(eye: Vector3) -> void:
 		from = Vector3(0.25, 0.9, 0.35).lerp(face, high).normalized()
 		light.light_color = Color(0.58, 0.70, 1.0)
 		light.light_energy = (0.16 + 0.42 * high) * smoothstep(0.05, 0.25, -sun.y) * (1.0 - 0.6 * storm)
+	if mirror:
+		mirror.set_shader_parameter("above", now[0].lerp(dust, storm))
+		mirror.set_shader_parameter("edge", dust)
+		mirror.set_shader_parameter("glow", light.light_color)
+		mirror.set_shader_parameter("spark", light.light_energy)
+		mirror.set_shader_parameter("lamp", from)
 	light.light_energy *= balance[0]
 	light.look_at_from_position(Vector3.ZERO, -from, Vector3.UP if absf(from.y) < 0.99 else Vector3.RIGHT)
 

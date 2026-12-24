@@ -48,11 +48,7 @@ func _init(here: Ground) -> void:
 	add_child(meadow)
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * sight() * 2.0
-	var blue := ShaderMaterial.new()
-	blue.shader = preload("res://src/world/water.gdshader")
-	blue.render_priority = 2
-	blue.set_shader_parameter("grain", grain())
-	plane.material = blue
+	plane.material = dress(preload("res://src/world/water.gdshader"), 2)
 	water.mesh = plane
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)

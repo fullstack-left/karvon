@@ -1,10 +1,10 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon tabiat (suv yuzasi, qirg'oq)**
+**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon tabiat (yovvoyi hayvonlar)**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
-- Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
+- Tabiat: yer, o'simlik, tosh, qush va suv tayyor (suv osmonni, quyosh yo'lini va qirg'oqdagi ko'pikni ko'rsatadi, `water.gdshader`). Qolgani: yovvoyi hayvonlar (jayron, tulki).
 - Ot razvedkasi (10 m/s, karvon kutadi) yozilmagan. Ot karvonda va qaroqchilarda bor.
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
 

@@ -42,6 +42,7 @@ func _init(map: Dictionary) -> void:
 	guide = Guide.new(self)
 	traffic = Traffic.new(self)
 	birds = Birds.new(self)
+	heaven.mirror = (terrain.water.mesh as PlaneMesh).material
 	rider.solid = places.solid
 	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, shadows]:
 		add_child(node)
