@@ -8,6 +8,7 @@ const MODEL := "res://assets/bino/%s.glb"
 const BLOCK := 44.0 # what stands in the same square is welded together
 const ALONE := 100.0 # a model whose fine mesh is seen from farther is welded with nothing
 
+var circles := PackedFloat32Array() # x, y, radius of every building, so that nothing grows in it
 var parts := {} # model -> {material name: [mesh, surface]}
 var ground := Ground.load_file()
 var map: Dictionary = Karvon.load_world().map
@@ -17,6 +18,7 @@ func _initialize() -> void:
 	var sum := 0
 	for id: String in map.places:
 		sum += _build(id)
+	FileAccess.open(Flora.BUILT, FileAccess.WRITE).store_buffer(circles.to_byte_array())
 	print("joylar: %d ta joy, %d ming uchburchak (yaqin nusxa)" % [map.places.size(), sum / 1000])
 	quit()
 
@@ -29,6 +31,7 @@ func _build(id: String) -> int:
 	var blocks := {}
 	for p: Dictionary in plan.pieces:
 		_fence(solids, p)
+		circles.append_array([p.at.x, p.at.y, Plan.radius(p.model) + 1.0])
 		var key: Variant = Vector2i(((p.at - plan.middle) / BLOCK).floor())
 		if Plan.all().models[p.model][1] >= ALONE:
 			key = str(p)

@@ -15,6 +15,7 @@ enum { WHITE, BLACK, DRY, JUZGUN, TAMARISK, THORN, HARMALA, REED, POPLAR, MULBER
 const NONE := -1
 const CLEAR := 0.04 # of the road mark: nothing grows on roads and trodden ground
 const FIELD := Vector2i(11, 8) # trees along the edges of fields, in squares of the tree grid
+const BUILT := "res://data/binolar.bin" # made by tools/joylar.gd
 const LOT := 64.0 # buildings are looked up by squares of this size
 
 var ground: Ground
@@ -38,10 +39,13 @@ func _init(land: Ground) -> void:
 	noise.clear_mipmaps()
 	noise.convert(Image.FORMAT_L8)
 	_noise = noise.get_data()
+	var circles := FileAccess.get_file_as_bytes(BUILT).to_float32_array()
+	for i in range(0, circles.size(), 3):
+		_build(Vector2(circles[i], circles[i + 1]), circles[i + 2])
 
 
 ## Keeps plants out of the buildings.
-func build(at: Vector2, radius: float) -> void:
+func _build(at: Vector2, radius: float) -> void:
 	var low := Vector2i(((at - Vector2.ONE * radius) / LOT).floor())
 	var top := Vector2i(((at + Vector2.ONE * radius) / LOT).floor())
 	for y in range(low.y, top.y + 1):
@@ -119,6 +123,20 @@ func tree(x: int, y: int, gap: float) -> int:
 		return NONE
 	pos += Vector2((h & 255) / 255.0 - 0.5, (h >> 8 & 255) / 255.0 - 0.5) * gap * loose
 	return kind if _stands(h, 0.45) else NONE
+
+
+## A stone in square (x, y): thick on gravel and slopes, rare on sand, none on fields.
+func stone(x: int, y: int, gap: float) -> bool:
+	var h := _hash(x, y, 5)
+	pos = Vector2(x + (h & 255) / 256.0, y + (h >> 8 & 255) / 256.0) * gap
+	var i := _cell(pos)
+	if ground.marks[i] / 255.0 > 0.12 or ground.marks[i + 2] > 60:
+		return false
+	var soil := _kinds[i + 1] / 255.0 if not _kinds.is_empty() else 0.5
+	var steep := ground.slope(pos).length()
+	var much := 0.03 + 0.5 * smoothstep(0.55, 0.8, soil) + 0.5 * smoothstep(0.10, 0.30, steep) * smoothstep(0.03, 0.1, ground.marks[i + 1] / 255.0)
+	much *= lerpf(0.25, 1.6, smoothstep(0.42, 0.62, _slow(pos, 1.1))) * (1.0 - 0.8 * smoothstep(0.35, 0.6, ground.marks[i + 1] / 255.0))
+	return (h >> 16 & 255) / 255.0 < much and _stands(h, 0.8)
 
 
 ## Not in a wall and not on a cliff; fills in what is the same for all.

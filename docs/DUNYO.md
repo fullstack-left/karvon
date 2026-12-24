@@ -175,15 +175,16 @@ bir martalik, 1-versiyada jami 30 ta.
 
 ## Telefon uchun texnik chegara
 
-- Yer 128 metrli bo'laklarga bo'linadi (7×7 ta), uzog'i chang ichida yo'qoladi. Yurganda hech narsa
-  yaratilmaydi: ortda qolgan bo'lak oldinga ko'chadi (`terrain.gd`).
+- Yer bitta to'r: yaqinda mayda, uzoqda yirik halqalar, uzog'i chang ichida yo'qoladi. Yurganda hech narsa
+  yaratilmaydi: to'r karvon bilan suriladi, ortda qolgan o'simlik oldinga ko'chadi (`terrain.gd`, `scatter.gd`).
 - Relyef telefonda hisoblanmaydi. `scripts/yer.py` uni `map.json` dan oldindan `game/data/yer.bin` ga yozadi:
   har 4 metrda balandlik, yo'l, ko'kat, daryo bo'yi. Xarita o'zgarsa, skript qayta ishga tushiriladi.
-- Oyoq ostidagi balandlik: `Ground.height(joy)`. Buta va o'tlar rasmini `scripts/osimlik.py` chizadi.
+- Oyoq ostidagi balandlik: `Ground.height(joy)`. Qayerda nima o'sishini `flora.gd` hal qiladi: Qizilqumda saksovul va juzg'un,
+  Qarnobda yantoq va isiriq, Zarafshonda to'qay, terak va tut qatorlari. Rasm va shakllar manbasi `manba/tabiat`.
 - Yengil darajada soya xaritasi o'chiq: u butun sahnani uch marta chizdiradi. Tuya va odam tagiga yumaloq soya
   qo'yiladi. "Yaxshi" va "yuqori" darajada haqiqiy soya bor (`quality.gd`).
 - Ko'rish masofasi 350 m. Shahar va minoralar uzoqdan sodda soya bo'lib ko'rinadi.
-- Bir kadrda: 120 ming uchburchak, 150 ta chizish chaqirig'i, 15 ta material atrofida.
+- Bir kadrda: yengil darajada 120 ming uchburchak, yaxshi darajada 260 ming; 150 ta chizish chaqirig'i (shaharda 210).
 - Yaqin ko'rinadigan tuya 12 tagacha, qolgani yengil nusxa.
 - Boshlang'ich sinov telefoni: 4 GB xotira. Shart: 30 FPS.
 

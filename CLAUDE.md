@@ -28,7 +28,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
 - 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Binolar
   `assets/bino` (manbasi `manba/bino`), qaysi joyda nima turishi `data/joylar.json`. Rasmga olish: `xvfb-run godot --rendering-driver opengl3`.
-- Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `scatter.gd` buta va tosh,
+- Dunyo `game/src/world/`: `ground.gd` balandlik va yer belgilari, `terrain.gd` bo'laklar, `flora.gd` qayerda nima o'sadi, `scatter.gd` buta va daraxt, `meadow.gd` o't, `stones.gd` tosh,
   `rider.gd` yurish, `camera_rig.gd` kamera, `clock.gd` vaqt, `heaven.gd` osmon, `storm.gd` bo'ron; barmoqlar `game/src/ui/touch.gd`.
   `map.json`, `joylar.json` yoki bino o'zgarsa, `scripts/dunyo.sh /yo'l/godot` (joylar `assets/joylar` ga tayyor yig'iladi).
 - O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;

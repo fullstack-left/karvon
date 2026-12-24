@@ -19,6 +19,7 @@ var land := MeshInstance3D.new()
 var water := MeshInstance3D.new()
 var scatter: Scatter # bushes and trees
 var meadow: Meadow # grass around the eye
+var stones: Stones
 var _paints: Array[ShaderMaterial] = [] # all that read the baked maps
 var _heights: ImageTexture
 
@@ -35,6 +36,10 @@ func _init(here: Ground) -> void:
 	add_child(land)
 	scatter = Scatter.new(here, dress(preload("res://src/world/card.gdshader")), dress(preload("res://src/world/plant.gdshader")))
 	add_child(scatter)
+	var grey := dress(preload("res://src/world/stone.gdshader"))
+	grey.set_shader_parameter("skin", load("res://assets/tabiat/yer_rang.webp"))
+	stones = Stones.new(scatter.flora, grey)
+	add_child(stones)
 	meadow = Meadow.new(dress(preload("res://src/world/grass.gdshader")))
 	add_child(meadow)
 	var plane := PlaneMesh.new()
@@ -46,14 +51,6 @@ func _init(here: Ground) -> void:
 	water.mesh = plane
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
-
-
-## Call once: no plant grows through a building.
-func build(map: Dictionary) -> void:
-	for id: String in Plan.all().places:
-		if map.places.has(id):
-			for p: Dictionary in Plan.new(map, id).pieces:
-				scatter.flora.build(p.at, Plan.radius(p.model) + 1.0)
 
 
 static func sight() -> float:
@@ -92,6 +89,7 @@ func follow(pos: Vector2) -> void:
 	land.position = Vector3(snap.x, 0.0, snap.y)
 	land.mesh.surface_get_material(0).set_shader_parameter("eye", eye)
 	scatter.follow(pos)
+	stones.follow(pos)
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if camera != null:
 		var ahead := -camera.global_basis.z

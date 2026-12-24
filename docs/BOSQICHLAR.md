@@ -3,7 +3,7 @@
 **Joriy vazifa: 0.4.0 ni telefonda sinash (2.11), keyin 2.12 va 3.7**
 
 **Yarim qolgan ishlar (24-dekabr):**
-- Tabiat: `muhit` tarmog'i. 1–2-bosqich main'da, 3-bosqich (o'simliklar) tugallanmagan. Keyin tosh, suv, bulut.
+- Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
 - Ot razvedkasi (10 m/s, karvon kutadi) yozilmagan. Ot karvonda va qaroqchilarda bor.
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
 - 3.7 muqaddima: matni tayyor (`talk.json`, M.1–M.2), sahnasi yozilmagan.

@@ -124,7 +124,6 @@ func _the_land_never_ends() -> void:
 	var terrain := Terrain.new(ground)
 	root.add_child(terrain)
 	var line := Land.path(map, "qum_yoli", "samarqand")
-	terrain.build(map)
 	terrain.follow(Land.point(line, 0.0))
 	var nodes := Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
 	var slowest := 0
@@ -145,7 +144,6 @@ func _the_land_never_ends() -> void:
 ## The same place always has the same plants, none on a road, in a wall or in water.
 func _plants_stay_out() -> void:
 	var terrain := Terrain.new(ground)
-	terrain.build(map)
 	var flora := terrain.scatter.flora
 	var seen := {}
 	for y in range(-300, 300, 3):
