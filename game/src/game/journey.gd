@@ -25,7 +25,7 @@ const ROUND := 420.0 # so far from the post the patrol still rides
 const LAST_STRETCH := 262.0 # just outside the safe ring of a town
 const LOOK := 0.5 # metres between two looks round
 const EDGE := 70.0 # so far ahead the storm at the end of the open land is seen
-const FERRIES := {"amul": "amudaryo", "kechuv": "amudaryo"}
+const FERRIES := {"amul": "amudaryo", "kechuv": "amudaryo", "chinoz": "sirdaryo", "oqjar": "sirdaryo"}
 
 var k: Karvon
 var map: Dictionary

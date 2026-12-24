@@ -23,6 +23,7 @@ var traffic: Traffic
 var birds: Birds
 var inns: Inns # built by the player
 var spots: Spots # what the errands lead to
+var grown: Array[Scenery] = [] # what has been built in a town that rises with the player
 var gaze := Vector2.INF # a scene far from the leader: the land is made ready there
 var home: Scenery # the yard before the father's inn, as far as it is bought back
 var _home_level := -1
@@ -134,6 +135,20 @@ func put(place: Vector2, way: float) -> void:
 	_follow(0.0)
 
 
+## Qo'qon is a ruin until the player builds there: every level of his inn brings
+## houses and people of its own (data/sahna.json: "qoqon_1" ...).
+func grow(town: String, level: int) -> void:
+	for g in grown:
+		g.queue_free()
+	grown.clear()
+	for i in range(1, level + 1):
+		if Scenery.book().has("%s_%d" % [town, i]):
+			var g := Scenery.new(self, places.map.places[town].pos, 0.0)
+			add_child(g)
+			g.fill(Scenery.book()["%s_%d" % [town, i]])
+			grown.append(g)
+
+
 ## Into the square of a town: the caravan rests there, the bazaar is busy.
 func enter(town: String) -> void:
 	var plan := Plan.new(places.map, town, false)
@@ -168,6 +183,8 @@ func _process(delta: float) -> void:
 			home.step(delta, rig.camera.position)
 	inns.step(delta, rig.camera.position)
 	spots.step(delta, rig.camera.position)
+	for g in grown:
+		g.step(delta, rig.camera.position)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 

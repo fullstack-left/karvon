@@ -93,7 +93,7 @@ func _all() -> void:
 	await process_frame
 	_quiet()
 	var k := game.k
-	k.flags.region = 3
+	k.flags.region = 4
 	k.flags.xolmat = true
 	k.flags.bahrom = true
 	k.guards = 2

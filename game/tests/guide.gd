@@ -103,7 +103,7 @@ func _begin(game: Game, road: String, from: String) -> void:
 	game.jobs.clear()
 	game.busy = false
 	var k := game.k
-	k.flags.region = 3
+	k.flags.region = 4
 	k.flags.xolmat = true
 	k.city = from
 	k.skins = 5

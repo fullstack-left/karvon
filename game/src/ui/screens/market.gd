@@ -33,7 +33,7 @@ func _build() -> void:
 		mine.add_child(Nudge.light(b, more and i == 1))
 	var middle := Kit.row([], 6)
 	_columns.clear()
-	for good: String in k.world.goods:
+	for good: String in k.open_goods():
 		var pair := _arrows(good)
 		if want != "" and not more and good == Nudge.good(k) and want != "yol":
 			Nudge.light(pair.get_child(1 if want == "ol" else 0))
@@ -53,7 +53,7 @@ func _shelf_words() -> Array:
 
 func _shelf(kind: String, head: Control, cell: Callable) -> Control:
 	var row := Kit.row([], 6)
-	for good: String in k.world.goods:
+	for good: String in k.open_goods():
 		row.add_child(Kit.wide(cell.call(good)))
 	return Kit.tall(Kit.panel(kind, Kit.column([head, Kit.tall(row)], 4)))
 
@@ -63,7 +63,7 @@ func _arrows(good: String) -> HBoxContainer:
 	var pair := Kit.row([], 4, BoxContainer.ALIGNMENT_CENTER)
 	for up: bool in [false, true]:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(52, 62)
+		b.custom_minimum_size = Vector2(40, 62)
 		b.focus_mode = Control.FOCUS_NONE
 		var can := _can(good, up) == ""
 		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:

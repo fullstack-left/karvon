@@ -243,7 +243,7 @@ static func pass_day(k: Karvon) -> void:
 
 
 static func _post_order(k: Karvon, c: String) -> void:
-	var goods: Array = k.world.goods.keys().filter(
+	var goods: Array = k.open_goods().filter(
 			func(good: String) -> bool: return k.world.cities[c][good] >= 1.0)
 	var good: String = goods[k.rng.randi() % goods.size()]
 	var size: Array = k.world.goods[good].order

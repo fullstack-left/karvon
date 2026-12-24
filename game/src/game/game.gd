@@ -300,6 +300,7 @@ func arrive(id: String) -> void:
 	var led: String = k.guide.get("who", "")
 	Road.enter(k, id)
 	_stand_in_square()
+	await stops.look_round(id)
 	if led != "" and trip.led % 3 == 0: # not after every trip
 		await say("", [{"who": led, "text": talk.guide[led].end}])
 	trip.led += int(led != "")
@@ -385,6 +386,7 @@ func _stand_in_square() -> void:
 	leader.follow()
 	world.traffic.stop()
 	world.enter(k.city)
+	world.grow(k.city, Estate.inn_level(k, k.city))
 	world.clock.time = Plan.all().places[k.city].hour # when the square is lit best
 	muster()
 

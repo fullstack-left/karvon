@@ -23,10 +23,10 @@ func _init(owner_game: Game, title: String, head: Array, actions: Array, tab: Ar
 	band.custom_minimum_size.y = 84
 	add_child(band)
 	var goods := GridContainer.new()
-	goods.columns = 5
+	goods.columns = ceili(k.open_goods().size() / 2.0)
 	goods.add_theme_constant_override("h_separation", 8)
 	goods.add_theme_constant_override("v_separation", 8)
-	for good: String in k.world.goods:
+	for good: String in k.open_goods():
 		goods.add_child(_pocket(good, on_good))
 	add_child(Kit.panel("PanelBinafsha", Kit.column([_animals(), _measures(), goods], 10)))
 	var row := Kit.row([], 8)

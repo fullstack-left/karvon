@@ -68,6 +68,7 @@ func _same_days() -> void:
 		for town: String in world.map.roads[road].ends:
 			for load: int in [0, 40]:
 				var k := Karvon.new(world, 5)
+				k.flags.region = 4
 				k.city = town
 				k.money = 100000
 				k.skins = 5

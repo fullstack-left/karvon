@@ -21,7 +21,7 @@ const SAVED: Array[String] = [
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
 	"freight", "loads", "beasts", "guide", "history", "ledger", "title", "shops", "inns", "arms",
-	"board", "jobs", "jobs_over",
+	"board", "jobs", "jobs_over", "second",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -36,6 +36,7 @@ var guide := {} # {road, from, who}: hired for this trip
 var board := {} # town -> what hangs at its gate, see Board
 var jobs: Array = [] # errands taken
 var jobs_over: Array = [] # [job, done?], until the player has read it
+var second := {} # a caravan that goes by itself, see Second
 var history := {} # town -> good -> prices of the last days, see Market.recall
 var ledger: Array = [] # what everything was worth at each gate, see Ledger
 var title := 0 # standing among merchants, see Estate
@@ -119,6 +120,11 @@ func _init(world_data: Dictionary, seed_value := 0, with_story := false) -> void
 func open_cities() -> Array:
 	return world.cities.keys().filter(
 			func(c: String) -> bool: return world.map.places[c].region <= flags.region)
+
+
+## Goods the merchants of the opened lands know: steel and atlas come with the east.
+func open_goods() -> Array:
+	return world.goods.keys().filter(func(good: String) -> bool: return int(world.goods[good].get("region", 1)) <= int(flags.region))
 
 
 # --- totals -----------------------------------------------------------------
@@ -269,6 +275,7 @@ func pass_day() -> void:
 	Market.pass_day(self)
 	Story.pass_day(self)
 	Board.pass_day(self)
+	Second.pass_day(self)
 
 
 # --- saving -----------------------------------------------------------------

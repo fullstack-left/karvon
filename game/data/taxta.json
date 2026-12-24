@@ -14,6 +14,12 @@
       "todo": "{n} kishilik uyani bos",
       "done": "Uya bosildi. Mukofotni istagan shahar hokimi beradi."
     },
+    "qaytar": {
+      "name": "Talangan karvon", "picture": "yuk", "pay": 1.0, "days": 15, "rep": {},
+      "text": "Ikkinchi karvoning talandi.",
+      "todo": "Ikkinchi karvoning {shahar} yo'lida talandi. Uyani bosib, molini qaytar",
+      "done": "Mol qaytdi, puli senga berildi."
+    },
     "kuzatuv": {
       "name": "Mehmonni eltish", "picture": "karvonboshi", "pay": 1.0, "days": 14, "rep": {"savdogar": 1},
       "guests": [

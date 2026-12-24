@@ -28,6 +28,6 @@ void fragment() {
 }
 
 void light() {
-	float lit = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	float lit = clamp(dot(NORMAL, LIGHT) * 0.78 + 0.22, 0.0, 1.0); // the bright ground lights the dark side as well
 	DIFFUSE_LIGHT += lit * (LIGHT_IS_DIRECTIONAL ? light_in : 1.0) * ATTENUATION * LIGHT_COLOR / PI;
 }

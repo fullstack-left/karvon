@@ -34,7 +34,7 @@ static func arrive(k: Karvon) -> void:
 	if k.title < int(book(k).from_title) or k.day <= int(k.board.get(k.city, {}).get("until", 0)):
 		return
 	var list := []
-	var kinds: Array = book(k).kinds.keys()
+	var kinds: Array = book(k).kinds.keys().filter(func(kind: String) -> bool: return kind != "qaytar")
 	var n := k.rng.randi_range(int(book(k).count[0]), int(book(k).count[1]))
 	while list.size() < n and not kinds.is_empty():
 		var kind: String = kinds.pop_at(k.rng.randi() % kinds.size())
@@ -81,7 +81,7 @@ static func _make(k: Karvon, kind: String) -> Dictionary:
 			job.days = ceili((k.world.map.roads[road].length - Road.SLACK) / k.world.map.speed) + 1
 			job.pay = roundi(job.pay * (0.5 + 0.12 * job.days) / 10.0) * 10
 		"buyurtma":
-			var goods: Array = k.world.goods.keys().filter(func(g: String) -> bool: return k.world.cities[k.city][g] >= 1.0)
+			var goods: Array = k.open_goods().filter(func(g: String) -> bool: return k.world.cities[k.city][g] >= 1.0)
 			job.good = goods[k.rng.randi() % goods.size()]
 			job.to = k.city
 			job.price = roundi(Market.usual(k.world, k.city, job.good) * (1.0 + s.over))
@@ -141,7 +141,7 @@ static func _landmarks(k: Karvon) -> Array:
 # --- taking and giving up ---------------------------------------------------
 
 static func may_take(k: Karvon, job: Dictionary) -> bool:
-	return k.jobs.size() < int(book(k).most) and k.money >= int(job.get("cost", 0)) and job in offers(k)
+	return k.jobs.filter(func(j: Dictionary) -> bool: return j.kind != "qaytar").size() < int(book(k).most) and k.money >= int(job.get("cost", 0)) and job in offers(k)
 
 
 static func take(k: Karvon, job: Dictionary) -> bool:
@@ -160,6 +160,22 @@ static func give_up(k: Karvon, job: Dictionary) -> void:
 	if not job.done and job.kind != "xazina":
 		for group: String in spec(k, job).rep:
 			k.add_rep(group, -0.5)
+
+
+## The second caravan was robbed between these towns: whoever finds the den
+## gets back what was taken. It comes by itself and takes no place on the list.
+static func robbed(k: Karvon, a: String, b: String, lost: int) -> void:
+	var road := ""
+	for r: String in k.world.map.roads:
+		if a in k.world.map.roads[r].ends and b in k.world.map.roads[r].ends:
+			road = r
+	var spots := _hidden(k, road, 1)
+	if spots.is_empty():
+		return
+	k.flags.taxta = int(k.flags.get("taxta", 0)) + 1
+	var level := clampi(k.title, 1, book(k).gang.size() - 1)
+	k.jobs.append({"id": k.flags.taxta, "kind": "qaytar", "from": a, "to": b, "road": road, "days": 15, "until": k.day + 15, "done": false,
+			"pay": lost, "size": int(book(k).gang[level]), "spots": spots})
 
 
 # --- in the open land -------------------------------------------------------

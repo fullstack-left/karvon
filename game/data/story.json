@@ -257,6 +257,179 @@
         }
       }
     },
+    "3.1": {
+      "title": "Qo'ng'iroq muhri",
+      "main": true,
+      "place": "samarqand",
+      "home": true,
+      "need": {"done": ["2.9"]},
+      "journal": "Samarqandda Xolmat kutyapti: Oqboshning qo'ng'irog'ida yozuv bor ekan.",
+      "ends": {
+        "yol": {
+          "text": "Kunchiqar yo'li ochildi: Toshkent, Xo'jand va Qo'qon.",
+          "fx": {"flag": {"region": 3}, "place": "temur_darvozasi"}
+        }
+      }
+    },
+    "3.2": {
+      "title": "Temur darvozasi",
+      "main": true,
+      "place": "temur_darvozasi",
+      "need": {"done": ["3.1"]},
+      "journal": "Ilono'tti yo'lidan Toshkentga bor. Temur darvozasida ehtiyot bo'l, qo'riqchi ol.",
+      "ends": {
+        "jang": {
+          "fight": 11,
+          "yes": "yengdi",
+          "no": "yutqazdi",
+          "text": ""
+        },
+        "tolash": {
+          "need": {"money": 600},
+          "text": "Toshlarni o'zlari surib berishdi. Bittasi uzr ham so'radi.",
+          "fx": {"money": -600}
+        },
+        "yengdi": {
+          "hidden": true,
+          "text": "Darvoza ochiq. Toshdagi yozuvni endi bemalol o'qisa bo'ladi.",
+          "fx": {"xp": 250, "rep": {"hokim": 1}, "calm": 6}
+        },
+        "yutqazdi": {
+          "hidden": true,
+          "text": "Yukning bir qismi darada qoldi. Yo'l esa ochildi.",
+          "fx": {"lose": 0.35, "calm": 6}
+        }
+      }
+    },
+    "3.3": {
+      "title": "Usta Botir",
+      "main": true,
+      "place": "toshkent",
+      "need": {"done": ["3.1"]},
+      "journal": "Toshkentda qo'ng'iroq quyadigan temirchi Usta Botirni top.",
+      "ends": {
+        "soz": {
+          "text": "Konsoy xaritaga tushdi: Toshkentdan kunchiqarda, bir kunlik yo'l.",
+          "fx": {"place": "konsoy"}
+        }
+      }
+    },
+    "3.3b": {
+      "title": "Konsoydagi uya",
+      "main": true,
+      "place": "konsoy",
+      "need": {"done": ["3.3"]},
+      "journal": "Usta Botirning o'g'lini Konsoydagi to'dadan olib chiq.",
+      "ends": {
+        "jang": {
+          "fight": 12,
+          "camp": true,
+          "yes": "yengdi",
+          "no": "yutqazdi",
+          "text": ""
+        },
+        "yengdi": {
+          "hidden": true,
+          "text": "Bola ozod. Kon og'zida 500 tanga va bir bog' po'lat qolgan ekan.",
+          "fx": {"money": 500, "goods": {"polat": 5}, "xp": 300, "calm": 5}
+        },
+        "yutqazdi": {
+          "hidden": true,
+          "text": "To'polonda bola arqonini kesib qochdi. Yukning bir qismi esa ularda qoldi.",
+          "fx": {"lose": 0.3, "calm": 5}
+        }
+      }
+    },
+    "3.4": {
+      "title": "Qirq birinchi qo'ng'iroq",
+      "main": true,
+      "place": "toshkent",
+      "need": {"done": ["3.3b"]},
+      "journal": "Bolani Toshkentga, Usta Botirning oldiga qaytar.",
+      "ends": {
+        "kim": {
+          "text": "Karvonda josus bo'lgan. Uni bojxona boshlig'i yuborgan.",
+          "fx": {"clue": "D", "xp": 150, "flag": {"temirchi": true}}
+        }
+      }
+    },
+    "3.5": {
+      "title": "Vayrona shahar",
+      "main": true,
+      "place": "qoqon",
+      "need": {"done": ["3.4"]},
+      "journal": "Qo'qonga bor. Otangning oxirgi rejasi o'sha shaharda qolgan.",
+      "ends": {
+        "soz": {
+          "text": "Qo'qon chetidan saroy uchun joy ajratildi.",
+          "fx": {"rep": {"savdogar": 0.5}}
+        }
+      }
+    },
+    "3.5b": {
+      "title": "Birinchi tutun",
+      "main": true,
+      "place": "qoqon",
+      "need": {"done": ["3.5"], "inn": "qoqon"},
+      "journal": "Qo'qonda karvonsaroy qur: shahar oynasida Mulk, keyin Saroy.",
+      "ends": {
+        "tutun": {
+          "text": "Birinchi kecha o'n bir mehmon tunadi. Bozorda endi it kam, odam ko'p.",
+          "fx": {"rep": {"savdogar": 1}, "xp": 300}
+        }
+      }
+    },
+    "3.6": {
+      "title": "Atlaschi",
+      "main": true,
+      "place": "qoqon",
+      "need": {"done": ["3.5b"], "cargo": {"ipak": 6}},
+      "journal": "Qo'qondagi Robiya opaga 6 ta ipak olib bor.",
+      "ends": {
+        "ipak": {
+          "text": "Yulduz xaritasi teskari tikilgan. Uni ko'zguda o'qish kerak.",
+          "fx": {"clear_cargo": {"ipak": 6}, "goods": {"atlas": 2}, "clue": "E", "xp": 200}
+        }
+      }
+    },
+    "3.7": {
+      "title": "Dovon",
+      "main": true,
+      "place": "qamchiq",
+      "need": {"done": ["3.6"]},
+      "journal": "Uyga qayt. Qo'qondan Qamchiq dovoni orqali yur, Toshkentga chiqasan.",
+      "ends": {
+        "iz": {
+          "play": "iz",
+          "else": "kech",
+          "text": "Tong otganda dovonning narigi yog'ida edik.",
+          "fx": {"xp": 300, "flag": {"dovon_izi": true}}
+        },
+        "kut": {
+          "text": "Uchinchi kuni yo'l ochildi. O'tin ham tugagan edi.",
+          "fx": {"days": 3}
+        },
+        "kech": {
+          "hidden": true,
+          "text": "Adashib, bir kecha qorda qoldik. Bitta tuya turmadi.",
+          "fx": {"delay": 500, "camels": -1}
+        }
+      }
+    },
+    "3.8": {
+      "title": "Ko'zgu",
+      "main": true,
+      "place": "samarqand",
+      "home": true,
+      "need": {"done": ["3.7"]},
+      "journal": "Samarqandga, uyga qayt. Ko'zgu onangning sandig'ida.",
+      "ends": {
+        "oqildi": {
+          "text": "Xarita o'qildi: uch tepalik, eng balandida Ayozqal'a. U yoqqa yo'l keyingi bobda ochiladi.",
+          "fx": {"xp": 500, "flag": {"kozgu": true}}
+        }
+      }
+    },
     "Y1": {
       "title": "Uch qo'y",
       "place": "qarnob_ovuli",

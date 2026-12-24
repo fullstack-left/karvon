@@ -12,6 +12,7 @@ var world := Karvon.load_world()
 var failed := false
 var gaps: Array[int] = []
 var ends := {}
+var three: Array[int] = [] # trips of the third chapter
 
 
 func _init() -> void:
@@ -33,14 +34,19 @@ func _init() -> void:
 							if not Story.is_done(k, "2.9"):
 								_expect(false, "hikoya tugamadi: %s %s, kundalik: %s, pul %d, kun %d" % [style, plan, Story.journal(k), k.money, k.day])
 								continue
+							if style == "aqlli" and shokir == "kafolat" or runs % 9 == 0:
+								_east(k, runs)
 							one.append(k.log.chapter1)
-							two.append(k.log.trips - k.log.chapter1)
-							days.append(k.day)
+							two.append(k.log.home_trips - k.log.chapter1)
+							days.append(k.log.home_day)
 							gifts += float(k.log.gifts) / (k.log.gifts + k.xp) / 144.0
 							if style == "yangi":
-								slow.append(k.log.trips)
+								slow.append(k.log.home_trips)
 	for list: Array[int] in [one, two, days, gaps, slow]:
 		list.sort()
+	three.sort()
+	print("3-bob: %d o'yin, %s safar" % [three.size(), _spread(three)])
+	_expect(three.size() >= 20 and _middle(three) >= 6 and _middle(three) <= 22, "3-bob 6–22 safar bo'lishi kerak")
 	print("%d o'yin: 1-bob %s safar, 2-bob %s safar, jami %s kun, hikoyasiz ketma-ket safar %s, sovg'a ulushi %d%%, yangi o'yinchi %s safar" % [
 			runs, _spread(one), _spread(two), _spread(days), _spread(gaps), gifts * 100, _spread(slow)])
 	_expect(_middle(one) >= 4 and _middle(one) <= 6, "1-bob 4–6 safar bo'lishi kerak")
@@ -70,7 +76,7 @@ func _opens(id: String, end: String) -> bool:
 	if q.get("need", {}).keys() != ["flag_is"]:
 		return false
 	var k := Karvon.new(world, 1, true)
-	k.flags.region = 3
+	k.flags.region = 4
 	k.flags.merge(q.need.flag_is, true)
 	if not id in Story.open(k, q.place):
 		return false
@@ -127,10 +133,65 @@ func _play(style: String, plan: Dictionary, explorer: bool, seed_value: int) -> 
 			k.log.chapter1 = k.log.trips
 	if Story.is_done(k, "1.7") and not k.log.has("chapter1"):
 		k.log.chapter1 = k.log.trips
+	k.log.home_day = k.day
+	k.log.home_trips = k.log.trips
+	_remember(k)
+	return k
+
+
+func _remember(k: Karvon) -> void:
 	for id: String in k.quests:
 		if k.quests[id].done:
 			ends[id + " " + k.quests[id].end] = true
-	return k
+
+
+## The road to Shosh: a rich caravan goes east, builds in Qo'qon and comes home.
+func _east(k: Karvon, number: int) -> void:
+	var bot := Bot.new(k, "aqlli", number)
+	var plan := {"3.2": ["jang", "tolash"][number % 2], "3.7": ["iz", "kut", "kech"][number % 3]}
+	var from: int = k.log.trips
+	var till := k.day + 260
+	while k.day < till and not Story.is_done(k, "3.8"):
+		_scenes(k, k.city, plan, false)
+		bot.sell_all()
+		if Story.is_done(k, "3.5b") and not Story.is_done(k, "3.6"):
+			Market.buy(k, "ipak", 6)
+		elif Story.is_done(k, "3.5") and k.title >= int(world.mulk.inn_title) and Estate.inn_level(k, "qoqon") == 0: # saves for the one thing that is asked for
+			if k.city == "qoqon":
+				Estate.build_inn(k)
+		else:
+			bot.invest()
+		_scenes(k, k.city, plan, false)
+		if Story.is_done(k, "3.8"):
+			break
+		var goal := ""
+		if not Story.is_done(k, "3.3"):
+			goal = "toshkent"
+		elif not Story.is_done(k, "3.3b"):
+			goal = "qoqon" if k.city == "toshkent" else "toshkent"
+		elif not Story.is_done(k, "3.4"):
+			goal = "toshkent"
+		elif not Story.is_done(k, "3.6"):
+			goal = "qoqon" if k.city != "qoqon" else "" # until there is money for the inn
+		elif not Story.is_done(k, "3.7"):
+			goal = "toshkent" if k.city == "qoqon" else "qoqon"
+		else:
+			goal = "samarqand"
+		var options := Road.options(k)
+		if goal != "":
+			var next: String = Land.route(world.map, k.city, goal, k.open_cities())[0]
+			options = options.filter(func(r: String) -> bool: return Road.other_end(k, r) == next)
+		var through: Array = ["konsoy"] if options == ["qamchiq_yoli"] and Story.is_done(k, "3.3") and not Story.is_done(k, "3.3b") else []
+		if not bot.set_off(options, through):
+			k.work()
+			continue
+		bot.travel(func(out: Dictionary) -> void:
+			for place: String in out.places:
+				_scenes(k, place, plan, false))
+	_expect(Story.is_done(k, "3.8"), "3-bob tugamadi: %s, kundalik: %s, pul %d, martaba %d, kun %d" % [plan, Story.journal(k), k.money, k.title, k.day])
+	if Story.is_done(k, "3.8"):
+		three.append(k.log.trips - from)
+	_remember(k)
 
 
 ## Plays every scene that can begin here.
@@ -151,7 +212,8 @@ func _scenes(k: Karvon, place: String, plan: Dictionary, explorer: bool) -> void
 		var end: String = plan.get(id, open[0])
 		if id == "1.2" and explorer:
 			end = "aylanish"
-		Story.finish(k, id, end if end in open else open[0])
+		var hidden: bool = q.ends.has(end) and q.ends[end].get("hidden", false) # a trail that was lost
+		Story.finish(k, id, end if end in open or hidden else open[0])
 		if id == "1.7":
 			k.log.chapter1 = k.log.trips
 

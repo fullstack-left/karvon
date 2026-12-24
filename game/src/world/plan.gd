@@ -138,7 +138,9 @@ static func roads(world_map: Dictionary, place: String) -> Array:
 				for j: int in [i - 1, i + 1]:
 					if j >= 0 and j < via.size():
 						var next: Vector2 = world_map.places[via[j]].pos if via[j] is String else Vector2(via[j][0], via[j][1])
-						list.append((next - world_map.places[place].pos).angle())
+						var out: float = (next - world_map.places[place].pos).angle()
+						if not list.any(func(a: float) -> bool: return absf(angle_difference(a, out)) < 0.2): # two roads through one gate
+							list.append(out)
 	return list
 
 

@@ -26,7 +26,7 @@ func _init() -> void:
 	_expect(deaf.days > smart.days, "yangiliklarni eshitgan foyda ko'rishi kerak")
 	_expect(mute.days >= smart.days, "qo'l tashlash foyda berishi kerak")
 	_expect(smart.attacks >= 12 and smart.attacks <= 35, "hujum juda ko'p ham, juda kam ham bo'lmasin")
-	for good: String in world.goods:
+	for good: String in Karvon.new(world, 1).open_goods():
 		_expect(smart.loads.get(good, 0) >= 10, "keraksiz mol: " + good)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)

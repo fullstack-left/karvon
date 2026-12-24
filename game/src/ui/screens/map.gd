@@ -213,7 +213,7 @@ func _dear(town: String, days: int) -> Control:
 	var goods: Array = k.world.goods.keys().filter(func(g: String) -> bool: return Market.sellable(k, g) > 0)
 	var loaded := not goods.is_empty()
 	if not loaded:
-		goods = k.world.goods.keys().filter(func(g: String) -> bool: return Market.in_stock(k, g))
+		goods = k.open_goods().filter(func(g: String) -> bool: return Market.in_stock(k, g))
 	var list := []
 	for g: String in goods:
 		var there: float = Market.estimate(k, town, g, k.day + days) * (1.0 - k.world.market.seller_cut)

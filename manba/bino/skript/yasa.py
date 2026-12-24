@@ -7,7 +7,7 @@ import traceback
 import asos
 
 R = {}
-for m in ("shahar", "yol", "ulug", "mayda", "buyum"):
+for m in ("shahar", "yol", "ulug", "yodgor", "mayda", "buyum"):
     try:
         R.update(importlib.import_module(m).ROYXAT)
     except ModuleNotFoundError as x:

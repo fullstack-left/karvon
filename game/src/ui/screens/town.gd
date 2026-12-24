@@ -90,6 +90,8 @@ func _heard() -> Array:
 		list.append(["tuya", Loc.t("kira.bor", {"shahar": game.place_name(k.freight.to), "kun": k.freight.until, "n": Loc.number(k.freight.pay)})])
 	if not k.credit.is_empty():
 		list.append(["tanga", Loc.t("nasiya.bor", {"n": Loc.number(k.credit.sum), "kun": k.credit.until})])
+	if Second.on(k):
+		list.append(["tuya", Loc.t("mulk.ikkinchi_xabar", {"a": game.place_name(k.second.a), "b": game.place_name(k.second.b), "n": Loc.number(k.second.purse)})])
 	if list.is_empty():
 		list.append(["xabar", Loc.t("shahar.jim")])
 	return list

@@ -21,8 +21,8 @@ from scipy.interpolate import RBFInterpolator
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates, zoom
 
 ILDIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game")
-CHAP, PAST, ONG, TEPA = -3400, -2000, 3600, 2900  # rasm qoplaydigan yer, metr (map_sheet.gd dagi LAND bilan bir xil)
-ENI = 3360
+CHAP, PAST, ONG, TEPA = -3400, -2000, 5000, 2900  # rasm qoplaydigan yer, metr (map_sheet.gd dagi LAND bilan bir xil)
+ENI = 4032
 BOYI = round(ENI * (TEPA - PAST) / (ONG - CHAP) / 4) * 4
 M = (ONG - CHAP) / ENI  # bir nuqta necha metr
 
@@ -32,6 +32,8 @@ SHAHAR = {
     "nasaf": (65.79, 38.86), "amul": (63.58, 39.07), "karmana": (65.36, 40.13), "gijduvon": (64.68, 40.10),
     "vobkent": (64.52, 40.03), "hazorasp": (61.07, 41.32), "tuyamoyin": (61.40, 41.15), "urgut": (67.24, 39.40),
     "raboti_malik": (65.15, 40.12), "nurota": (65.69, 40.56), "tuproqqala": (60.82, 41.93), "ayozqala": (61.03, 42.01),
+    "temur_darvozasi": (67.72, 40.05), "mirzachol_sardoba": (68.35, 40.50), "chinoz": (68.76, 40.94), "toshkent": (69.24, 41.30),
+    "oratepa": (68.99, 39.92), "xojand": (69.62, 40.26), "ohangaron": (69.64, 40.91), "qamchiq": (70.25, 40.98), "oqjar": (70.65, 40.72), "qoqon": (70.94, 40.48),
 }
 # Tizmalar: balandlik (0..1), kengligi (gradus), nuqtalar
 TIZMA = [
@@ -39,7 +41,11 @@ TIZMA = [
     (0.36, 0.09, [(65.20, 40.57), (65.73, 40.40), (66.33, 40.27), (67.00, 40.10), (67.33, 39.93)]),  # Oqtov, Qoratov
     (0.24, 0.08, [(64.95, 40.02), (65.45, 39.97), (65.75, 39.86), (65.92, 39.80)]),  # Ziyovuddin, Zirabuloq
     (0.62, 0.10, [(66.48, 39.47), (66.93, 39.34), (67.50, 39.30), (68.30, 39.30), (69.60, 39.32)]),  # Zarafshon tizmasi
-    (0.80, 0.11, [(67.67, 39.57), (68.30, 39.70), (69.60, 39.83)]),  # Turkiston tizmasi
+    (0.80, 0.11, [(67.67, 39.57), (68.30, 39.70), (69.60, 39.75), (70.60, 39.85), (72.20, 39.80)]),  # Turkiston tizmasi
+    (0.44, 0.08, [(67.50, 40.18), (67.70, 40.08)]), (0.46, 0.08, [(67.78, 40.00), (68.05, 39.82), (68.40, 39.72)]),  # Molguzar, orasida darvoza
+    (0.60, 0.09, [(69.35, 40.62), (69.85, 40.78), (70.35, 41.00), (70.90, 41.22), (71.60, 41.42)]),  # Qurama
+    (0.86, 0.12, [(69.80, 41.35), (70.20, 41.60), (70.80, 41.80), (71.60, 42.00), (72.60, 42.10)]),  # Chotqol
+    (0.80, 0.12, [(70.00, 42.00), (70.70, 42.30), (71.80, 42.50)]),  # Piskom, Talas
     (1.00, 0.14, [(69.60, 39.03), (68.50, 38.97), (67.67, 38.72), (67.13, 38.37), (66.75, 38.00), (66.47, 37.70)]),  # Hisor
     (0.66, 0.10, [(67.45, 38.85), (67.00, 38.72), (66.45, 38.32), (65.95, 37.90)]),  # Yakkabog', Boysun
     (0.16, 0.07, [(64.20, 41.63), (64.73, 41.69)]), (0.13, 0.05, [(64.80, 41.38), (65.15, 41.30)]),  # Tomditov
@@ -47,10 +53,10 @@ TIZMA = [
     (0.17, 0.07, [(62.93, 42.60), (63.60, 42.70)]), (0.12, 0.06, [(64.90, 42.10), (65.40, 42.08)]),  # Bukantov
     (0.17, 0.05, [(60.80, 42.17), (61.08, 42.10), (61.40, 42.03)]),  # Sulton Uvays
 ]
-SIRDARYO = [(71.0, 40.9), (70.2, 40.4), (69.6, 40.25), (69.1, 40.35), (68.75, 40.6), (68.55, 40.9), (68.35, 41.25), (68.25, 41.7), (68.3, 42.1), (68.1, 42.6), (67.8, 43.1), (67.2, 43.6)]
+SIR_BOSHI = [(72.6, 41.0), (71.8, 40.95), (71.3, 40.85)]
+SIR_OXIRI = [(68.3, 42.1), (68.1, 42.6), (67.8, 43.1), (67.2, 43.6)]
 AMU_BOSHI = [(67.2, 37.2), (66.4, 37.35), (65.6, 37.6), (65.1, 37.9), (64.4, 38.5)]
 AMU_OXIRI = [(60.0, 42.2), (59.5, 42.55), (59.1, 43.0), (58.9, 43.6)]
-ZAR_BOSHI = [(69.6, 39.42), (68.6, 39.40), (67.9, 39.47), (67.45, 39.52)]
 
 
 def silliq(a, b, x):
@@ -206,8 +212,8 @@ def main():
     dar = {k: [list(map(float, p)) for p in v] for k, v in xarita["rivers"].items()}
     chet = lambda p: (metrga(np.array(p)) * 1000).tolist()
     amu = chet(AMU_BOSHI) + dar["amudaryo"] + chet(AMU_OXIRI)
-    zar = chet(ZAR_BOSHI) + dar["zarafshon"]
-    sir = chet(SIRDARYO)
+    zar = [[5300, -690]] + dar["zarafshon"]
+    sir = [p for p in chet(SIR_BOSHI) if p[0] > 4650] + dar["sirdaryo"] + chet(SIR_OXIRI)
     amu = [p for i, p in enumerate(amu) if not (i < 5 and p[1] > -1050)]
 
     def masofa(nuqta, ilon):
@@ -238,7 +244,8 @@ def main():
     voha = lambda k, r: silliq(r, r * 0.35, np.hypot(X - xarita["places"][k]["at"][0], Y - xarita["places"][k]["at"][1]) + 0.25 * r * toqay)
     kokat = np.maximum(tashqi, 0.22 * ko * ichki)  # haqiqiy voha daryo bo'yida, qolgani och dasht
     for shahar, kuch, uzun in [("buxoro", 1, 430), ("vobkent", 1, 330), ("samarqand", 1, 360), ("karmana", 0.9, 330), ("dabusiya", 0.9, 330),
-                               ("xiva", 1, 560), ("hazorasp", 0.9, 330), ("shahrisabz", 0.8, 330), ("nasaf", 0.6, 210), ("nurota", 0.5, 120), ("amul", 0.9, 260)]:
+                               ("xiva", 1, 560), ("hazorasp", 0.9, 330), ("shahrisabz", 0.8, 330), ("nasaf", 0.6, 210), ("nurota", 0.5, 120), ("amul", 0.9, 260),
+                               ("toshkent", 1, 380), ("chinoz", 0.7, 220), ("ohangaron", 0.8, 200), ("qoqon", 1, 520), ("xojand", 1, 260), ("oratepa", 0.7, 180)]:
         kokat = np.maximum(kokat, kuch * voha(shahar, uzun))
     kokat = np.clip(kokat + 0.10 * toqay * (kokat > 0.3), 0, 1)
     kokat *= 1 - silliq(0.10, 0.3, h) * 0.9

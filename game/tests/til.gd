@@ -123,7 +123,7 @@ func _show(where: String, title: String, said: Array, options: Array) -> void:
 func _screens() -> void:
 	var list: Array = [MenuScreen.new(game), OptionsScreen.new(game), CreditsScreen.new(game), JournalScreen.new(game), PauseScreen.new(game),
 		MarketScreen.new(game), InnScreen.new(game), CaravanScreen.new(game), TownScreen.new(game)]
-	for good: String in game.k.world.goods:
+	for good: String in game.k.open_goods():
 		list.append(DealScreen.new(game, good, "ol"))
 		list.append(GoodScreen.new(game, good))
 	game.k.title = 2
