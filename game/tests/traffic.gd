@@ -53,7 +53,7 @@ func _ride(game: Game, road: String, from: String) -> void:
 	game.ride_out(road)
 	var line := Land.path(k.world.map, road, from)
 	var greeted: Array = []
-	var told := {} # day -> pieces of news heard on it
+	var told := {} # day -> pieces of news heard from those who ride by
 	var hear := func(kind: String) -> void:
 		greeted.append(kind)
 		met[kind] = met.get(kind, 0) + 1
@@ -68,17 +68,21 @@ func _ride(game: Game, road: String, from: String) -> void:
 			if not game.windows.is_empty() and game.windows[-1] is TalkScreen:
 				var t: TalkScreen = game.windows[-1]
 				t._choose(0) if t.at >= t.lines.size() - 1 else t._next()
+			elif not game.windows.is_empty():
+				game.windows[-1].back()
 			continue
 		var near := Land.nearest(line, game.world.rider.place)
 		game.world.rider.steer = (Land.point(line, near.along + 25.0) - game.world.rider.place).normalized()
 		game.world.riding = true
+		var before := greeted.size()
 		var known := k.news.filter(func(n: Dictionary) -> bool: return n.known).size()
 		game.world._process(0.2)
 		var now: Dictionary = game.world.traffic.now
 		if not now.is_empty():
 			_check(now.at.distance_to(game.world.rider.place) < Traffic.AHEAD + 70.0, "yo'lovchi juda uzoqda qoldi")
 		game._process(0.0)
-		told[k.day] = told.get(k.day, 0) + maxi(0, k.news.filter(func(n: Dictionary) -> bool: return n.known).size() - known)
+		if greeted.size() > before:
+			told[k.day] = told.get(k.day, 0) + maxi(0, k.news.filter(func(n: Dictionary) -> bool: return n.known).size() - known)
 	game.world.traffic.met.disconnect(hear)
 	_check(k.state == Karvon.State.TOWN, road + ": yetib bormadi")
 	_check(greeted.size() >= (k.day - day) / 2, "%s: %d kunda faqat %d kishi uchradi" % [road, k.day - day, greeted.size()])

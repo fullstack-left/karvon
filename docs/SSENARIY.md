@@ -80,7 +80,7 @@ boradi: qumda 39 ta tuya topiladi, **qirqinchisi qani?** Javob o'yin boshidan yo
 
 ## Har sahna o'zgacha o'ynaladi
 
-**Tayyor (0.5.0):** M.1, 1.5, 2.2, 2.7, 2.8, Y3, Y5, qo'l tashlash va jang (`game/src/play`, `story.json` da "play"). 2.6 va Y1 hozircha
+**Tayyor (0.5.0):** M.1, 1.5, 2.2, 2.6, 2.7, 2.8, Y3, Y5, qo'l tashlash va jang (`game/src/play`, `story.json` da "play"). Y1 hozircha
 tanlov bilan. Har birida "O'tkazib yuborish" bor: eplay olmagan ham qotib qolmaydi.
 
 O'xshash o'yinlar "A dan B ga olib bor" topshiriqlari uchun tanqid qilingan. Shuning uchun har sahnaning
@@ -93,7 +93,7 @@ o'z o'yini bor va eplay olmasang ham, hikoya to'xtamaydi.
 | **1.7** soxta muhr | Kundalikda ikki muhrni solishtirib, yulduzni bosadi | – | O'yin eslatmaydi, 4.3 qiyinlashadi |
 | **2.2** yulduz yo'li | Kamerani osmonga ko'tarib, uch yulduzni bosadi | 30 soniya | Topguncha karvon aylanib yuradi |
 | **2.4** Qora Bo'ri | Gap yoki jang | – | Yo'lni baribir aytadi |
-| **2.6** kecha ombori | Qorovul mash'alasi aylanadi. Soyada yurib, muhrli qutini topadi | 3 daqiqa | 400 tanga jarima |
+| **2.6** kecha ombori | Qorovul mash'ala bilan yuradi. Ters qaraganda to'dadan to'daga yuguradi | 30–60 soniya | 400 tanga jarima, tashlab ketsa eski ehtimol |
 | **2.7** adashgan bola | Qumdagi izdan yuradi: har 40 metrda bittasi, adashsa iz yo'qoladi | 2 daqiqa | Bolani Oyto'ldi topadi, obro' berilmaydi |
 | **2.8** vodiy | Qo'ng'iroq qaysi tomondan eshitilsa, o'sha yoqqa yuradi | 3–4 daqiqa | Vaqt cheklanmagan |
 | **Y1** qo'ylar | Qo'yning orqasidan borsa, oldinga yuradi. Uchtasini qo'raga haydaydi | 3 daqiqa | Qayta urinadi |

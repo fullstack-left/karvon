@@ -165,22 +165,14 @@ func save() -> void:
 	})
 
 
-## The animals and people behind the leader, as the rules have them.
+## The line behind Oqbosh and the people in the saddle, as the rules have them.
 func muster() -> void:
-	var line := Beasts.line(k, Caravan.MOST)
-	world.caravan.line_up(line.slice(0, 1) if k.state == Karvon.State.TOWN else line)
+	world.caravan.line_up(Crew.animals(k))
 	world.caravan.crew(crew())
 
 
-## Who rides with the caravan now: [who, model], the leader first.
 func crew() -> Array:
-	var list: Array = [["sanjar", model("sanjar")]]
-	for who: String in ["xolmat", "bahrom", "oytoldi", "salim"]:
-		if k.flags.get(who):
-			list.append([who, model(who)])
-	for i in mini(k.guards, 4):
-		list.append(["", ["qoriqchi", "qoriqchi_2"][i % 2]])
-	return list
+	return Crew.people(k, model)
 
 
 func model(who: String) -> String:

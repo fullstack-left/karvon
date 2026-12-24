@@ -128,9 +128,14 @@ func _events() -> void:
 		await process_frame
 		_check(stage.scenery == null and game.world.hour == game.world.clock and not game.world.caravan.lead.resting and not game.world.still, "sahnadan nimadir qoldi: " + id)
 		_check(game.world.caravan.riders.all(func(p: Person) -> bool: return not p.away), "karvondagi odam yo'qoldi: " + id)
-	stage.horizon(9)
-	await process_frame
-	stage.clear()
+	game.world.clock.time = 80.0 # the hour at which the rules are asked
+	for scene: Callable in [stage.horizon.bind(9), stage.block.bind(4, "qaroqchi"), stage.dress.bind("V24")]:
+		scene.call()
+		await process_frame
+		_check(game.world.hour.sun().y > 0.3, "sahna qorong'ida: %s" % scene.get_method())
+		stage.clear()
+		_check(game.world.hour == game.world.clock, "sahnadan keyin soat qaytmadi: %s" % scene.get_method())
+	game.world.clock.time = hour
 	game.held = false
 	game.busy = false
 	_check(is_equal_approx(game.world.clock.time, hour), "sahna o'yin vaqtini o'zgartirdi")

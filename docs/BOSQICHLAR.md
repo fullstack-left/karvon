@@ -130,8 +130,8 @@ o'yinchi ketib qoladigan joylar, keyin zerikadigan joylar, keyin bezak.
       Y5 kurash. *Tayyor:* eplay olmagan ham hikoyada qotib qolmaydi.
 - [x] **3.19 Pul ko'zga ko'rinadi** (Opus). Rustam karvonsaroyi S1, S2 va 2.9 dan keyin 3D da o'zgaradi; kundalikda har safarning
       foydasi yozilgan hisob daftari. *Tayyor:* uch bosqich uch xil ko'rinadi.
-- [ ] **3.20 Qolgan sahna o'yinlari** (Opus). 2.6 kecha ombori (qorovul mash'alasi) va Y1 qo'ylar (qo'y modeli kerak).
-      *Tayyor:* `tests/plays.gd` da ikkalasi ham bor.
+- [ ] **3.20 Qolgan sahna o'yini** (Opus). Y1 qo'ylar (qo'y modeli kerak). 2.6 kecha ombori tayyor.
+      *Tayyor:* `tests/plays.gd` da bor.
 
 - [x] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
       *Tayyor:* 4–6 safar, 30–40 daqiqada tugaydi.

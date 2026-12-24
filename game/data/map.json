@@ -4,7 +4,7 @@
   "edge": [-2400, -1200, 2100, 2200],
   "places": {
     "samarqand": {"name": "Samarqand", "type": ["sh"], "at": [1800, -50], "region": 1},
-    "rustam_saroyi": {"name": "Rustam karvonsaroyi", "type": ["r"], "at": [1655, -88], "region": 1},
+    "rustam_saroyi": {"name": "Rustam karvonsaroyi", "type": ["r"], "at": [1666, -76], "region": 1},
     "rasadxona": {"name": "Ulug'bek rasadxonasi", "type": ["k"], "at": [1880, 120], "region": 1},
     "dabusiya": {"name": "Dabusiya qal'asi", "type": ["r"], "at": [1400, 650], "region": 1},
     "karmana": {"name": "Karmana", "type": ["r"], "at": [800, 1000], "region": 1},

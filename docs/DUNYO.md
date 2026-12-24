@@ -111,7 +111,7 @@ Turlari: **sh** shahar, **r** rabot (karvonsaroy), **q** quduq yoki suv, **k** k
 | ID | Joy | Tur | x, y | Nima bor |
 |---|---|---|---|---|
 | `samarqand` | Samarqand | sh | 1800, −50 | Bozor, Registon, Nosirning do'koni |
-| `rustam_saroyi` | Rustam karvonsaroyi | r | 1655, −88 | Uy. Onasi, bepul tunash. S1, S2 da tirilib boradi |
+| `rustam_saroyi` | Rustam karvonsaroyi | r | 1666, −76 | Uy. Onasi, bepul tunash. S1, S2 da tirilib boradi |
 | `rasadxona` | Ulug'bek rasadxonasi | k | 1880, 120 | Uzoqdan ko'rinadi, 4-bobda ochiladi |
 | `dabusiya` | Dabusiya qal'asi | r | 1400, 650 | Tamg'a posti, yo'l savdosi |
 | `karmana` | Karmana | r | 800, 1000 | Yo'l savdosi, Y5 kurashi |

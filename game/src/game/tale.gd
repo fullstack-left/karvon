@@ -89,7 +89,9 @@ func _played(id: String, picked: String) -> String:
 	while true:
 		var how := await Play.run(game, spec.play)
 		if how == Play.GOOD:
-			return picked
+			return spec.get("win", picked)
+		if how != Play.BAD:
+			return picked # left to luck: the end throws its own dice
 		if spec.has("else"):
 			return spec.else
 		var i := await game.ask(k.world.story.quests[id].title, [{"who": "", "text": spec.again}],
