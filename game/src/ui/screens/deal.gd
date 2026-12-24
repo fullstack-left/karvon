@@ -1,6 +1,7 @@
 class_name DealScreen
 extends Screen
-## One good, one deal: buy or sell, how many, for how much and what is left.
+## One good, one deal. Left, what its price has done lately and what other
+## towns pay; right: buy or sell, how many, for how much and what is left.
 ## The slider changes only numbers, so a finger can stay on it.
 
 var good := ""
@@ -53,11 +54,31 @@ func _build() -> void:
 	_facts = Kit.column([], 4)
 	_facts.custom_minimum_size.y = 128
 	_go = Kit.button("", "", _trade, "tanga_oq", 88)
-	popup(k.world.goods[good].name, good, Loc.t("mol.senda", {"n": k.cargo[good]}), Kit.column([
+	var deal := Kit.column([
 		Kit.row(tabs, 6), _why(),
 		Kit.row([_less, _count, _more, Kit.wide(_slider), all], 10),
-		_facts, Kit.row(_others(most) + [Kit.wide(_go)], 8)], 10))
+		_facts, Kit.row(_others(most) + [Kit.wide(_go)], 8)], 10)
+	popup(k.world.goods[good].name, good, Loc.t("mol.senda", {"n": k.cargo[good]}), Kit.row([_prices(), VSeparator.new(), Kit.wide(deal)], 16), 1190)
 	_show()
+
+
+## The line of the last days and the same good elsewhere.
+func _prices() -> Control:
+	var now := Market.price(k, k.city, good)
+	var days: Array = k.history[k.city][good].duplicate()
+	days.append(roundi(now))
+	var chart := Trend.new(days, Market.usual(k.world, k.city, good))
+	chart.custom_minimum_size = Vector2(430, 196)
+	var list := Kit.column([
+		Kit.row([Kit.wide(Kit.label(game.place_name(k.city), "NomQora")), Trend.tag(Market.trend(k, k.city, good), 24)], 8), chart,
+		Kit.small(Kit.label(Loc.t("bozor.boshqa"), "IzohQora"), 20)], 6)
+	for c: String in k.open_cities():
+		if c != k.city:
+			var there := Market.estimate(k, c, good, k.day + 3)
+			var tag := Trend.tag(there / now - 1.0, 22)
+			tag.custom_minimum_size.x = 92
+			list.add_child(Kit.row([Kit.wide(Kit.label(game.place_name(c), "MatnQora")), Kit.icon("tanga_qora", 28), Kit.label(Loc.number(roundi(there)), "NomQora"), tag], 8))
+	return list
 
 
 func _step(picture: String, by: int) -> Button:
@@ -81,13 +102,9 @@ func _show() -> void:
 	Kit.clear(_facts)
 	var left: int = k.money + (q.total if selling else -q.total)
 	var load: int = k.load_weight() + count * int(k.world.goods[good].weight) * (-1 if selling else 1)
-	var end: Array = [Loc.t("bozor.foydang"), Loc.signed(q.profit), "Foyda" if q.profit >= 0 else "Zarar"]
-	if not selling:
-		var best := _best_town()
-		end = [Loc.t("bozor.taxmin", {"shahar": game.place_name(best[0])}), Loc.number(best[1]), "RaqamQora"]
 	var row := Kit.row([], 14)
 	for f: Array in [[Loc.t("bozor.olasan" if selling else "bozor.tolaysan"), Loc.number(q.total), "RaqamQora"],
-			[Loc.t("bozor.qoladi"), Loc.number(left), "RaqamQora"], [Loc.t("bozor.yuk"), "%d/%d" % [load, k.capacity()], "RaqamQora"], end]:
+			[Loc.t("bozor.qoladi"), Loc.number(left), "RaqamQora"], [Loc.t("bozor.yuk"), "%d/%d" % [load, k.capacity()], "RaqamQora"]] + ([[Loc.t("bozor.foydang"), Loc.signed(q.profit), "Foyda" if q.profit >= 0 else "Zarar"]] if selling else []):
 		row.add_child(Kit.wide(Kit.column([Kit.small(Kit.label(f[0], "IzohQora"), 21), Kit.small(Kit.label(f[1], f[2]), 34)], -4)))
 	_facts.add_child(row)
 	_facts.add_child(Kit.label(_slope(q.total, most), "IzohQora"))
@@ -125,6 +142,8 @@ func _why() -> Control:
 				picture = "buyurtma"
 			_:
 				text = Loc.t("bozor." + r.what)
+	elif absf(Market.trend(k, k.city, good)) > 0.03:
+		text = Loc.t("bozor.biroz_past" if Market.trend(k, k.city, good) < 0.0 else "bozor.biroz_baland")
 	var box := Kit.row([Kit.icon(picture + "_qora", 42), Kit.para(text, "IzohQora")], 12)
 	box.custom_minimum_size.y = 64
 	if k.haggle.is_empty() and _most() > 0:
@@ -132,17 +151,6 @@ func _why() -> Control:
 	elif k.haggle.get("good") == good and k.haggle.get("side") == side and k.haggle.won > 0:
 		box.add_child(Kit.label("%d%%" % k.haggle.won, "Foyda"))
 	return box
-
-
-## Where this good usually sells best, one unit, with the news one knows.
-func _best_town() -> Array:
-	var best := ["", 0]
-	for c: String in k.open_cities():
-		if c != k.city:
-			var p := roundi(Market.estimate(k, c, good, k.day + 3) * (1.0 - k.world.market.seller_cut))
-			if p > best[1]:
-				best = [c, p]
-	return best
 
 
 ## Beside the big button: take back today's purchase, or buy on trust.

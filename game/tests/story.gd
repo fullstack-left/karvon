@@ -48,13 +48,34 @@ func _init() -> void:
 	_expect(_middle(gaps) <= 3, "hikoya uch safardan ortiq jim turmasligi kerak")
 	_expect(slow[slow.size() * 9 / 10] <= 30, "yangi o'yinchi uchun juda uzoq")
 	_expect(gifts <= 0.3, "sovg'alar savdodan muhim bo'lib ketdi")
+	for way: String in _unseen(): # the cave of a beaten chief is luck twice over
+		_expect(_opens(way.get_slice(" ", 0), way.get_slice(" ", 1)), "hech kim bormagan yo'l: " + way)
+	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
+	quit(1 if failed else 0)
+
+
+func _unseen() -> Array[String]:
+	var list: Array[String] = []
 	for id: String in world.story.quests:
 		for e: String in world.story.quests[id].ends:
 			var spec: Dictionary = world.story.quests[id].ends[e]
-			if not spec.has("p") and not spec.has("fight"):
-				_expect(ends.has(id + " " + e), "hech kim bormagan yo'l: %s %s" % [id, e])
-	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
-	quit(1 if failed else 0)
+			if not spec.has("p") and not spec.has("fight") and not ends.has(id + " " + e):
+				list.append(id + " " + e)
+	return list
+
+
+## A quest that waits only for what became of somebody opens when it has happened.
+func _opens(id: String, end: String) -> bool:
+	var q: Dictionary = world.story.quests[id]
+	if q.get("need", {}).keys() != ["flag_is"]:
+		return false
+	var k := Karvon.new(world, 1, true)
+	k.flags.region = 3
+	k.flags.merge(q.need.flag_is, true)
+	if not id in Story.open(k, q.place):
+		return false
+	Story.start(k, id)
+	return end in Story.endings(k, id)
 
 
 func _play(style: String, plan: Dictionary, explorer: bool, seed_value: int) -> Karvon:

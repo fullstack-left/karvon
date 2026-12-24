@@ -1,72 +1,190 @@
 class_name MapScreen
 extends Screen
-## The map, sewn in felt: one stitch of a road is one day. In a town it is
-## where the next road is chosen; on the way it only shows where one is.
+## The map. In a town one taps the place to go to, and a card tells what the
+## way costs and what is dear there. On the way it shows where one is, and a
+## hired guide can take the caravan to the end of the road in a few seconds.
 
-var road := ""
-var sheet: Sheet
+const CARD := 448.0
+
+var to := "" # the place tapped
+var road := "" # the way to it, or the first stretch of the way
+var sheet: MapSheet
+var _over := Control.new() # everything but the land
 var _moving := false
 
 
 func _init(owner_game: Game) -> void:
 	super(owner_game)
-	var roads := Road.options(k)
-	if k.state == Karvon.State.TOWN and not roads.is_empty():
-		road = roads[0]
-		for r in roads: # the road the story or an order asks for comes first
-			var to := Road.other_end(k, r)
-			if k.orders.get(to, {}).get("promised", false) or k.freight.get("to", "") == to:
-				road = r
+	sheet = MapSheet.new(game)
+	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sheet.tapped.connect(choose)
+	add_child(sheet)
+	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_over)
+	if k.state == Karvon.State.TOWN:
+		sheet.open_roads = Road.options(k)
+	else:
+		sheet.right = CARD + 18.0 + game.safe.y
+
+
+func _ready() -> void:
+	refresh()
+	sheet.show_all()
+
+
+## The land stays, only what lies on it is made anew.
+func refresh() -> void:
+	Kit.clear(_over)
+	_build()
 
 
 func _build() -> void:
-	var old := sheet
-	sheet = Sheet.new(game)
-	sheet.road = road
-	if old:
-		sheet.zoom = old.zoom
-		sheet.middle = old.middle
-	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var felt := TextureRect.new()
-	felt.texture = load("res://assets/ui/naqsh/shox_royan.res")
-	felt.stretch_mode = TextureRect.STRETCH_TILE
-	felt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	felt.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(felt)
-	add_child(sheet)
-	sheet.right = 500.0 + game.safe.y
-	var b := Kit.button("", "TugmaNil", back, "ortga_oq", 62)
-	b.custom_minimum_size = Vector2(72, 62)
-	b.position = Vector2(18 + game.safe.x, 14)
-	b.disabled = _moving
-	add_child(b)
-	var side := Kit.column([], 8)
-	if k.state == Karvon.State.TOWN:
-		var list := Kit.column([], 6)
-		for r: String in Road.options(k):
-			list.add_child(_card(r))
-		side.add_child(Kit.scroll(list))
-		var buttons := Kit.row([], 8)
-		if road != "" and trip_known(road):
-			var send := Kit.button(Loc.t("xarita.yuborish"), "TugmaYashil", _send, "", 92)
-			send.add_theme_font_size_override("font_size", 24)
-			buttons.add_child(send)
-		if road != "":
-			side.add_child(_guide())
-		var go := Kit.button(Loc.t("xarita.chiqish"), "TugmaSariq", func() -> void: game.ride_out(road), "tuya_qora", 92)
-		go.disabled = road == ""
-		buttons.add_child(Kit.wide(go))
-		side.add_child(buttons)
-	elif not _moving:
-		side.add_child(Kit.space())
-		side.add_child(Kit.panel("PanelOq", _here()))
+	if not _moving:
+		var b := Kit.button("", "TugmaNil", back, "ortga_oq", 66)
+		b.custom_minimum_size = Vector2(76, 66)
+		b.position = Vector2(18 + game.safe.x, 14)
+		_over.add_child(b)
+	var inside: Control
+	if _moving:
+		_strip(Loc.t("xarita.yolda", {"kun": k.day, "n": roundi(k.water)}))
+		return
+	elif to != "":
+		inside = _place_card()
+	elif k.state == Karvon.State.TOWN:
+		_strip(Loc.t("xarita.bos"))
+		return
 	else:
-		side.add_child(Kit.space())
-		side.add_child(Kit.panel("PanelOq", Kit.column([Kit.label(Loc.t("kun", {"n": k.day}), "SarlavhaQora"), Kit.para(Loc.t("xarita.yolda", {"n": roundi(k.water)}), "MatnQora")], 4)))
-	var hold := Kit.margins(side, 0, 14, 18 + game.safe.y, 14)
-	add_child(hold)
+		inside = _here()
+	var paper := Kit.panel("PanelOq", inside)
+	paper.custom_minimum_size.x = CARD
+	var hold := Kit.margins(Kit.column([paper], 0, BoxContainer.ALIGNMENT_END), 0, 12, 14 + game.safe.y, 12)
+	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hold.get_child(0).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_over.add_child(hold)
 	hold.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-	hold.offset_left = -492 - game.safe.y
+	hold.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+
+
+## One line at the top of the map.
+func _strip(text: String) -> void:
+	var line := Kit.panel("Xabar", Kit.row([Kit.icon("tuya_qora", 40), Kit.label(text, "NomQora")], 12))
+	Kit.mute(line)
+	_over.add_child(line)
+	line.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	line.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	line.position.y = 12
+
+
+# --- choosing ----------------------------------------------------------------
+
+## A place was tapped: "" puts the card away.
+func choose(id: String) -> void:
+	if _moving:
+		return
+	to = id
+	road = ""
+	if id != "" and k.state == Karvon.State.TOWN and id != k.city:
+		var ways := _ways(id)
+		if not ways.is_empty():
+			road = ways[0]
+	Sound.play("interfeys/ui_charm", 0.7)
+	_show()
+
+
+func _show() -> void:
+	sheet.to = to
+	sheet.road = road
+	sheet.right = CARD + 18.0 + game.safe.y if to != "" or k.state != Karvon.State.TOWN else 0.0
+	refresh()
+	if road != "":
+		sheet.show_way(k.world.map.roads[road].line)
+	elif to != "" and to != k.city:
+		sheet.show_way(PackedVector2Array([sheet.here(), k.world.map.places[to].pos]))
+	else:
+		sheet.queue_redraw()
+
+
+## Roads from here that lead to this place, by it, or on the way to it.
+func _ways(id: String) -> Array[String]:
+	var next := id
+	var by: Array[String] = []
+	if "sh" in k.world.map.places[id].type:
+		var stretch := Land.route(k.world.map, k.city, id, k.open_cities())
+		if stretch.is_empty():
+			return by
+		next = stretch[0]
+	for r in sheet.open_roads:
+		if Road.other_end(k, r) == next or Land.nearest(k.world.map.roads[r].line, k.world.map.places[id].pos).far <= k.world.map.reach:
+			by.append(r)
+	return by
+
+
+# --- the card ----------------------------------------------------------------
+
+func _place_card() -> Control:
+	var spec: Dictionary = MapSheet.book.places[to]
+	var picture := TextureRect.new()
+	picture.texture = load("res://assets/ui/xarita/%s.png" % spec.picture)
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.custom_minimum_size = Vector2(84, 84)
+	var pocket := PanelContainer.new()
+	pocket.add_theme_stylebox_override("panel", Kit.pocket())
+	pocket.add_child(picture)
+	var close_it := closer()
+	close_it.pressed.disconnect(back)
+	close_it.pressed.connect(choose.bind(""))
+	var name := Kit.para(game.place_name(to), "SarlavhaQora")
+	Kit.small(name, 34 if game.place_name(to).length() < 14 else 26)
+	var body: Array = [Kit.row([pocket, Kit.wide(name), close_it], 14)]
+	if road == "" or not game.trip.knows(road): # who has been there knows it, and the card has one button more
+		body.append(Kit.para(spec.text, "IzohQora"))
+	if to == k.city and k.state == Karvon.State.TOWN:
+		body.append(Kit.label(Loc.t("xarita.shu_yer"), "NomQora"))
+	elif road != "":
+		body.append_array(_way())
+	elif k.state == Karvon.State.TOWN:
+		var closed: bool = int(k.world.map.places[to].region) > int(k.flags.region)
+		body.append(HSeparator.new())
+		body.append(Kit.para(Loc.t("xarita.yopiq" if closed else "xarita.yolsiz"), "MatnQora"))
+	elif Beasts.has_guide(k):
+		body.append(_skip_button())
+	return Kit.column(body, 8)
+
+
+## Everything about the chosen road, and the ways to take it.
+func _way() -> Array:
+	var p := Road.preview(k, road)
+	var out: Array = []
+	var ways := _ways(to)
+	if ways.size() > 1:
+		var tabs := Kit.row([], 6)
+		for r in ways:
+			var t := Kit.small(Kit.button(k.world.map.roads[r].name, "TugmaKul", func() -> void:
+				road = r
+				_show(), "", 60), 24) as Button
+			t.toggle_mode = true
+			t.set_pressed_no_signal(r == road)
+			tabs.add_child(Kit.wide(t))
+		out.append(tabs)
+	else:
+		out.append(Kit.label(k.world.map.roads[road].name, "NomQora"))
+	var facts := Kit.row([], 10)
+	for f: Array in [["kun", p.days, "xarita.kun"], ["tanga", Loc.number(p.cost + p.toll), "xarita.tanga"], ["xavf", "%d%%" % p.risk, "xarita.xavf"]]:
+		var n := Kit.label(str(f[1]), "NomQora")
+		if f[0] == "xavf" and p.risk >= 25:
+			n.add_theme_color_override("font_color", Kit.RED)
+		facts.add_child(Kit.wide(Kit.row([Kit.icon(f[0] + "_qora", 40), Kit.column([n, Kit.label(Loc.t(f[2]), "IzohQora")], -10)], 6)))
+	out.append(facts)
+	out.append(Kit.small(Kit.para(_advice(p), "IzohQora"), 20))
+	out.append(_dear(p.to, p.days))
+	var go := Kit.button(Loc.t("xarita.chiqish"), "TugmaSariq", func() -> void: game.ride_out(road), "tuya_qora", 84)
+	out.append(go)
+	out.append(_guide())
+	if game.trip.knows(road):
+		out.append(Kit.small(Kit.button(Loc.t("xarita.otkaz"), "TugmaYashil", _send, "", 64), 26))
+	return out
 
 
 ## A man who leads: the caravan follows him by itself and one only watches.
@@ -74,44 +192,44 @@ func _guide() -> Button:
 	var price := Beasts.guide_price(k, road)
 	var b := Kit.button(Loc.t("xarita.yolboshchi_tekin") if price == 0 else Loc.t("xarita.yolboshchi", {"n": price}), "TugmaNil", func() -> void:
 		if Beasts.hire_guide(k, road):
-			game.ride_out(road), "", 76)
+			game.ride_out(road), "", 72)
 	b.icon = load("res://assets/ui/rasm/yolboshchi.png")
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	b.add_theme_constant_override("icon_max_width", 60)
+	b.add_theme_constant_override("icon_max_width", 56)
 	b.disabled = k.money < price
-	return Kit.small(b, 26)
+	return Kit.small(b, 25)
 
 
-func trip_known(r: String) -> bool:
-	return game.trip.knows(r)
+func _skip_button() -> Button:
+	return Kit.small(Kit.button(Loc.t("xarita.otkaz"), "TugmaSariq", func() -> void:
+		close()
+		game.leader.skip(), "tez_qora", 76), 27)
 
 
-func _card(r: String) -> Control:
-	var p := Road.preview(k, r)
-	var chosen := r == road
-	var dark := "Qora" if chosen else ""
-	var ink := "_qora" if chosen else "_oq"
-	var facts := Kit.row([], 18)
-	for f: Array in [["kun", p.days, "xarita.kun"], ["tanga", Loc.number(p.cost + p.toll), "xarita.tanga"], ["xavf", "%d%%" % p.risk, "xarita.xavf"]]:
-		var n := Kit.label(str(f[1]), "Nom" + dark)
-		if f[0] == "xavf" and p.risk >= 25:
-			n.add_theme_color_override("font_color", Kit.RED if chosen else Kit.YELLOW)
-		facts.add_child(Kit.wide(Kit.row([Kit.icon(f[0] + ink, 44), Kit.column([n, Kit.label(Loc.t(f[2]), "Izoh" + dark)], -10)], 8)))
-	var body: Array = [Kit.label(k.world.map.roads[r].name, "Nom" + dark), facts]
-	if chosen:
-		body.append(Kit.para(_advice(r, p), "IzohQora"))
-	var card := Kit.panel("PanelOq" if chosen else "PanelNil", Kit.column(body, 4))
-	card.gui_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and road != r:
-			road = r
-			refresh())
-	card.mouse_filter = Control.MOUSE_FILTER_PASS
-	return card
+## What one carries that brings more there; with empty bags, what to take.
+func _dear(town: String, days: int) -> Control:
+	var goods: Array = k.world.goods.keys().filter(func(g: String) -> bool: return Market.sellable(k, g) > 0)
+	var loaded := not goods.is_empty()
+	if not loaded:
+		goods = k.world.goods.keys().filter(func(g: String) -> bool: return Market.in_stock(k, g))
+	var list := []
+	for g: String in goods:
+		var there: float = Market.estimate(k, town, g, k.day + days) * (1.0 - k.world.market.seller_cut)
+		var from: float = Market.sell_price(k, g) if loaded else Market.buy_price(k, g)
+		list.append([g, there, there / from - 1.0])
+	list.sort_custom(func(a: Array, b: Array) -> bool: return a[2] > b[2])
+	var row := Kit.row([], 4)
+	for l: Array in list.slice(0, 3):
+		row.add_child(Kit.wide(Kit.row([Kit.picture(l[0], 46), Kit.column([Kit.small(Kit.label(Loc.number(roundi(l[1])), "NomQora"), 22), Trend.tag(l[2], 17)], -8)], 4, BoxContainer.ALIGNMENT_CENTER)))
+	return Kit.column([Kit.small(Kit.label(Loc.t("xarita.yuking" if loaded else "xarita.olib_bor", {"shahar": game.place_name(town)}), "IzohQora"), 19), row], 2)
 
 
 ## What one would say to a friend who takes this road.
-func _advice(r: String, p: Dictionary) -> String:
-	var said: Array[String] = [Loc.t("xarita.yetasan", {"shahar": game.place_name(p.to), "kun": k.day + p.days})]
+func _advice(p: Dictionary) -> String:
+	var said: Array[String] = []
+	if "sh" in k.world.map.places[to].type and p.to != to:
+		said.append(Loc.t("xarita.orqali", {"shahar": game.place_name(to), "orqali": game.place_name(p.to)}))
+	said.append(Loc.t("xarita.yetasan", {"shahar": game.place_name(p.to), "kun": k.day + p.days}))
 	var o: Dictionary = k.orders.get(p.to, {})
 	if not o.is_empty() and p.to in Deals.known_orders(k):
 		said.append(Loc.t("xarita.ulgurasan" if k.day + p.days <= o.until else "xarita.kechikasan", {"n": o.units, "mol": k.world.goods[o.good].name.to_lower()}))
@@ -121,7 +239,7 @@ func _advice(r: String, p: Dictionary) -> String:
 		said.append(Loc.t("xarita.tamga", {"n": Loc.number(p.toll)}))
 	if p.risk >= 15:
 		k.guards += 5
-		var with_more: int = Road.preview(k, r).risk
+		var with_more: int = Road.preview(k, road).risk
 		k.guards -= 5
 		said.append(Loc.t("xarita.qoriqchi", {"n": k.guards, "ko'p": k.guards + 5, "p": with_more}))
 	return " ".join(said)
@@ -129,219 +247,72 @@ func _advice(r: String, p: Dictionary) -> String:
 
 func _here() -> Control:
 	var zone := Land.zone(k.world.map, game.world.rider.place)
-	return Kit.column([
+	var list: Array = [
 		Kit.label(zone.name, "SarlavhaQora"),
 		Kit.para(Loc.t("xarita.hozir", {"kun": k.day, "suv": roundi(k.water), "qum": Loc.t("xarita.suv_ketadi" if zone.get("dry", false) else "xarita.suv_bor")}), "MatnQora"),
-		HSeparator.new(), Kit.para(Story.journal(k), "IzohQora"),
-		Kit.button(Loc.t("davom"), "TugmaSariq", back, "tuya_qora", 84)], 8)
+		HSeparator.new(), Kit.para(Story.journal(k), "IzohQora")]
+	if Beasts.has_guide(k):
+		list.append(_skip_button())
+	list.append(Kit.button(Loc.t("davom"), "TugmaNil" if Beasts.has_guide(k) else "TugmaSariq", back, "tuya_oq" if Beasts.has_guide(k) else "tuya_qora", 76))
+	return Kit.column(list, 8)
 
 
-## The caravan goes by itself along a road the player has ridden before.
+# --- the caravan goes by itself ----------------------------------------------
+
+## From a town, along a road the player has ridden before.
 func _send() -> void:
-	_moving = true
 	game.goal = Road.other_end(k, road)
+	Road.depart(k, road)
+	run(0.0)
+
+
+## Day after day over the map, till the gate. `along`: metres already behind.
+func run(along: float) -> void:
+	_moving = true
+	to = ""
+	road = k.trip.road
+	sheet.to = ""
+	sheet.road = road
+	sheet.right = 0.0
+	sheet.walker = Land.point(k.trip.line, along)
+	refresh()
+	sheet.show_way(k.trip.line)
 	game.later(func() -> void:
 		var before := Tally.take(k)
-		Road.depart(k, road)
-		refresh()
 		while k.state == Karvon.State.ROAD:
-			var from: float = k.trip.gone
 			var line: PackedVector2Array = k.trip.line
 			var length: float = k.trip.length
 			var out := Road.next_day(k)
-			var to: float = k.trip.gone if k.trip.has("gone") else length
-			await sheet.walk(line, from, to)
+			var till: float = k.trip.gone if k.trip.has("gone") else length
+			if till > along:
+				await sheet.walk(line, along, minf(till, length))
+				along = till
 			refresh()
-			for place: String in out.get("places", []):
-				await game.tale.scenes(place)
-			if out.has("attack") or out.has("event"):
+			if k.state == Karvon.State.TOWN:
+				break
+			var way := (Land.point(line, minf(along + 20.0, length)) - Land.point(line, minf(along, length - 20.0))).angle()
+			game.world.rider.put(sheet.walker, way) # a game saved now goes on from here
+			var stops: Array = out.get("places", []).filter(game.stops.waits)
+			var met: bool = out.has("attack") or out.has("event")
+			if met or not stops.is_empty() or not Story.open(k, out.zone).is_empty():
+				game.stand_on_road(sheet.walker, way)
+			for place: String in stops:
+				await game.stops.call_at(place)
+			if met:
 				await game.settle()
-			elif out.has("zone") and k.state == Karvon.State.ROAD:
+			else:
 				await game.tale.scenes(out.zone)
 		_moving = false
-		game._stand_in_square()
+		game.come_to_town()
 		await game.tale.report(before)
 		game.save()
 		game.back_to_town())
 
 
 func back() -> void:
-	if not _moving:
+	if _moving:
+		return
+	if to != "" and k.state == Karvon.State.TOWN:
+		choose("")
+	else:
 		close()
-
-
-## The felt itself: draws the land, moves under one finger, grows under two.
-class Sheet extends Control:
-	var game: Game
-	var map: Dictionary
-	var road := ""
-	var zoom := 0.0 # pixels per metre
-	var middle := Vector2.ZERO
-	var right := 500.0 # width covered by the cards
-	var walker := Vector2.INF
-	var _fingers := {}
-
-	func _init(g: Game) -> void:
-		game = g
-		map = g.k.world.map
-		clip_contents = true
-
-	func _ready() -> void:
-		if zoom == 0.0:
-			var box := Rect2(map.places.buxoro.pos, Vector2.ZERO)
-			for id: String in map.places:
-				if int(map.places[id].region) <= int(game.k.flags.region):
-					box = box.expand(map.places[id].pos)
-			box = box.grow(190)
-			var room := Vector2(get_viewport_rect().size.x - right, get_viewport_rect().size.y - 40)
-			zoom = minf(room.x / box.size.x, room.y / box.size.y)
-			middle = box.get_center()
-
-	func at(pos: Vector2) -> Vector2:
-		var p := (pos - middle) * zoom
-		return Vector2((size.x - right) / 2.0 + p.x, size.y / 2.0 - p.y)
-
-	func _gui_input(event: InputEvent) -> void:
-		if event is InputEventScreenTouch:
-			if event.pressed:
-				_fingers[event.index] = event.position
-			else:
-				_fingers.erase(event.index)
-		elif event is InputEventScreenDrag:
-			if _fingers.size() >= 2 and _fingers.has(event.index):
-				var other: Vector2 = _fingers[_fingers.keys().filter(func(f: int) -> bool: return f != event.index)[0]]
-				_grow(clampf(other.distance_to(event.position) / maxf(1.0, other.distance_to(_fingers[event.index])), 0.8, 1.25))
-			else:
-				_pan(event.relative)
-			_fingers[event.index] = event.position
-		elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and _fingers.is_empty():
-			_pan(event.relative)
-		elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-			_grow(1.1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 0.9)
-
-	func _pan(by: Vector2) -> void:
-		middle += Vector2(-by.x, by.y) / zoom
-		middle = middle.clamp(Vector2(map.edge[0], map.edge[1]), Vector2(map.edge[2], map.edge[3]))
-		queue_redraw()
-
-	func _grow(factor: float) -> void:
-		zoom = clampf(zoom * factor, 0.13, 0.8)
-		queue_redraw()
-
-	func walk(line: PackedVector2Array, from: float, to: float) -> void:
-		var tween := create_tween()
-		tween.tween_method(func(gone: float) -> void:
-			walker = Land.point(line, gone)
-			queue_redraw(), from, maxf(from + 1.0, to), 0.75)
-		await tween.finished
-
-	func _draw() -> void:
-		var region := int(game.k.flags.region)
-		for id: String in map.rivers:
-			_valley(map.rivers[id])
-		for id: String in map.rivers:
-			var line := _screen(_round(map.rivers[id]))
-			var wide := 15.0 if id == "zarafshon" else 24.0
-			draw_polyline(line, Kit.LIGHT, wide + 8, true)
-			draw_polyline(line, Kit.BLUE, wide, true)
-			_dashes(line, Color(Kit.LIGHT, 0.5), 3.0, 16.0, 14.0)
-		for r: String in map.roads:
-			if map.roads[r].ends.all(func(t: String) -> bool: return int(map.places[t].region) <= region):
-				_road(map.roads[r].line, r == road)
-		_beyond(region)
-		for id: String in map.places:
-			if game.k.places.has(id) or ("sh" in map.places[id].type and int(map.places[id].region) <= region):
-				_place(id, map.places[id])
-		var here := walker
-		if here == Vector2.INF:
-			here = map.places[game.k.city].pos if game.k.state == Karvon.State.TOWN else game.world.rider.place
-		var flag := Kit.icon_texture("osma_sariq")
-		var spot := at(here)
-		draw_texture_rect(flag, Rect2(spot - Vector2(34, 74), Vector2(68, 66)), false)
-		draw_texture_rect(Kit.icon_texture("tuya_qora"), Rect2(spot - Vector2(23, 68), Vector2(46, 46)), false)
-
-	## Green land along the water, with a white seam.
-	func _valley(line: PackedVector2Array) -> void:
-		for shape: PackedVector2Array in Geometry2D.offset_polyline(_round(line), 170.0, Geometry2D.JOIN_ROUND, Geometry2D.END_ROUND):
-			var p := _screen(shape)
-			draw_colored_polygon(p, Kit.GREEN)
-			p.append(p[0])
-			draw_polyline(p, Kit.LIGHT, 5.0, true)
-			_dashes(p, Kit.GREEN.darkened(0.3), 5.0, 2.0, 6.0)
-
-	## White felt strip with a dark seam after every day.
-	func _road(line: PackedVector2Array, chosen: bool) -> void:
-		var p := _screen(line)
-		draw_polyline(p, Kit.DARK, 17.0 if chosen else 12.0, true)
-		draw_polyline(p, Kit.YELLOW if chosen else Kit.LIGHT, 11.0 if chosen else 6.0, true)
-		var length := Land.length(line)
-		var gone: float = map.speed
-		while gone < length - 60.0:
-			var a := at(Land.point(line, gone))
-			var way := (at(Land.point(line, gone + 5.0)) - a).normalized().orthogonal() * (8.0 if chosen else 5.0)
-			draw_line(a - way, a + way, Kit.DARK, 5.0)
-			gone += map.speed
-
-	## Lands of later chapters lie under the storm.
-	func _beyond(region: int) -> void:
-		if region >= 2:
-			return
-		var x := at(Vector2(-260, 0)).x
-		if x <= 0.0:
-			return
-		draw_rect(Rect2(0, 0, x, size.y), Color(Kit.DARK, 0.82))
-		_dashes(PackedVector2Array([Vector2(x, 0), Vector2(x, size.y)]), Kit.LIGHT, 5.0, 12.0, 9.0)
-
-	func _place(id: String, place: Dictionary) -> void:
-		var spot := at(place.pos)
-		var town: bool = "sh" in place.type
-		var font: Font = Kit.theme().get_font("font", "Nom") if town else Kit.theme().default_font
-		var big := 34 if town else 20
-		if town:
-			var d := 32.0
-			var diamond := PackedVector2Array([spot + Vector2(0, -d), spot + Vector2(d, 0), spot + Vector2(0, d), spot + Vector2(-d, 0)])
-			draw_colored_polygon(diamond, Kit.LIGHT)
-			diamond.append(diamond[0])
-			draw_polyline(diamond, Kit.DARK, 4.0, true)
-			draw_texture_rect(Kit.icon_texture("shox_qora"), Rect2(spot - Vector2(20, 20), Vector2(40, 40)), false, Kit.RED)
-		else:
-			draw_circle(spot, 17, Kit.DARK)
-			draw_circle(spot, 14, Kit.LIGHT)
-			var what := "shox"
-			for t: Array in [["y", "xavf"], ["q", "suv"], ["r", "qonish"], ["o", "qonish"], ["k", "kun"]]:
-				if t[0] in place.type:
-					what = t[1]
-					break
-			draw_texture_rect(Kit.icon_texture(what + "_qora"), Rect2(spot - Vector2(12, 12), Vector2(24, 24)), false)
-		var name := Loc.letters(place.name)
-		var text_at := spot + Vector2(38 if town else 23, 11 if town else 7)
-		var length := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
-		if text_at.x + length > size.x - right:
-			text_at = spot + Vector2(-length / 2.0, 62 if town else 38)
-			text_at.x = minf(text_at.x, size.x - right - length - 6.0)
-		draw_string_outline(font, text_at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, big, 9, Kit.DARK)
-		draw_string(font, text_at, name, HORIZONTAL_ALIGNMENT_LEFT, -1, big, Kit.LIGHT)
-
-	## Cuts the corners of a river, only for the eye.
-	func _round(line: PackedVector2Array) -> PackedVector2Array:
-		for times in 3:
-			var out := PackedVector2Array([line[0]])
-			for i in range(1, line.size()):
-				out.append(line[i - 1].lerp(line[i], 0.25))
-				out.append(line[i - 1].lerp(line[i], 0.75))
-			out.append(line[-1])
-			line = out
-		return line
-
-	func _screen(line: PackedVector2Array) -> PackedVector2Array:
-		var out := PackedVector2Array()
-		for p in line:
-			out.append(at(p))
-		return out
-
-	func _dashes(line: PackedVector2Array, color: Color, wide: float, dash: float, gap: float) -> void:
-		var length := Land.length(line)
-		var gone := 0.0
-		while gone < length:
-			draw_line(Land.point(line, gone), Land.point(line, minf(gone + dash, length)), color, wide)
-			gone += dash + gap

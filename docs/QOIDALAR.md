@@ -49,6 +49,8 @@ Sotilganda narxining 60% i qaytadi. Jangda yutqazilsa, avval eshak, arava yoki o
 - **Bozor to'lishi.** Har sotilgan mol narxni tushiradi, har olingani ko'taradi. Kuniga 12% tiklanadi.
   Narx odatiyning 20% idan past, 180% idan baland bo'lmaydi.
 - **Sotuvchi haqi:** sotganda 6% kam olasan.
+- **Narx tarixi:** bozor oxirgi 21 kunni eslaydi (`Karvon.history`). O'yin boshlanganda oldingi kunlar ham bor,
+  birinchi kun narxi odatdagidan 16% gacha farq qilishi mumkin.
 - **Har o'zgarishning sababi bor** va ekranda ko'rinadi: "to'y", "ko'p sotding", "buyurtma".
 - Jo'nashdan oldin jami narx va **foyda** ko'rsatiladi (olgan narxingga nisbatan).
 

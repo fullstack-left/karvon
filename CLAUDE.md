@@ -32,8 +32,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `rider.gd` yurish, `camera_rig.gd` kamera, `clock.gd` vaqt, `heaven.gd` osmon, `storm.gd` bo'ron; barmoqlar `game/src/ui/touch.gd`.
   `map.json`, `joylar.json` yoki bino o'zgarsa, `scripts/dunyo.sh /yo'l/godot` (joylar `assets/joylar` ga tayyor yig'iladi).
 - O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;
-  `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `guard.gd` FPS va xotira qorovuli; `save.gd`, `options.gd`.
-- Oynalar `game/src/ui/screens/`, karvon oynasi `caravan_panel.gd`, bo'laklari `kit.gd`, rasmlar `assets/ui/rasm` (`scripts/rasm.py`), matni `data/ui.json`, suhbatlar `data/talk.json`.
+  `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `leader.gd` yo'lboshchi va yo'lni o'tkazish; `guard.gd` FPS va xotira qorovuli; `save.gd`, `options.gd`.
+- Oynalar `game/src/ui/screens/`, karvon oynasi `caravan_panel.gd`, xarita `map_sheet.gd` (`data/xarita.json`, rasmi `scripts/xarita.py`), narx strelkasi va chizig'i `trend.gd`, bo'laklari `kit.gd`, rasmlar `assets/ui/rasm` (`scripts/rasm.py`), matni `data/ui.json`, suhbatlar `data/talk.json`.
 - Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga
   birlashtirib chizadi. Sahnalar `stage.gd` (suhbat, gulxan, jang, bozor maydoni), odam `person.gd` (`assets/odam`).
 - Sifat `quality.gd`: 0 yengil, 1 yaxshi (soya), 2 yuqori (desktop, Forward+). Chizishga oid har bir son shu jadvaldan.

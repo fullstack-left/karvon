@@ -73,6 +73,18 @@ static func depart(k: Karvon, road: String, through: Array = [], around := false
 	return true
 
 
+## A caravan that is already under way goes on by the rules alone, as after
+## depart(). `along` is where it is, `gone` where it would be by whole days.
+static func join(k: Karvon, road: String, from: String, along: float, gone: float) -> void:
+	var line := Land.path(k.world.map, road, from)
+	var ends: Array = k.world.map.roads[road].ends
+	k.trip.merge({
+		"road": road, "to": ends[1] if ends[0] == from else ends[0], "line": line, "length": Land.length(line),
+		"stops": Land.stops(k.world.map, line).filter(func(s: Dictionary) -> bool: return s.along > along),
+		"gone": maxf(gone, 0.0), "around": false,
+	}, true)
+
+
 ## One day on the way. Returns what happened: {zone, places, attack, event,
 ## arrived}. An attack or an event waits for the player before the next day.
 static func next_day(k: Karvon) -> Dictionary:

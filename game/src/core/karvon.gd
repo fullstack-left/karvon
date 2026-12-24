@@ -19,7 +19,7 @@ const SAVED: Array[String] = [
 	"state", "city", "day", "money", "camels", "guards", "skins", "water", "cargo", "paid", "today",
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
-	"freight", "loads", "beasts", "guide",
+	"freight", "loads", "beasts", "guide", "history",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -31,6 +31,7 @@ var money := 0
 var camels := 0
 var beasts := Beasts.none() # kind -> how many, see Beasts
 var guide := {} # {road, from, who}: hired for this trip
+var history := {} # town -> good -> prices of the last days, see Market.recall
 var guards := 0
 var skins := 0 # extra water skins, one day each
 var water := 0.0 # days of water left
@@ -93,6 +94,7 @@ func _init(world_data: Dictionary, seed_value := 0, with_story := false) -> void
 		shift[c] = {}
 		for good: String in world.goods:
 			shift[c][good] = 0.0
+	Market.recall(self, with_story)
 	water = water_room()
 	log = {"trips": 0, "attacks": 0, "gifts": 0, "events": 0}
 	flags.region = 1 if with_story else 2

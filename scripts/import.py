@@ -7,7 +7,7 @@ import os
 import re
 
 ILDIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game", "assets")
-PAPKALAR = ("hayvon", "tuya", "odam", "bino", "tabiat", "ui/rasm")  # oxirgisidan boshqasi 3D uchun
+PAPKALAR = ("hayvon", "tuya", "odam", "bino", "tabiat", "ui/rasm", "ui/xarita")  # oxirgi ikkitasidan boshqasi 3D uchun
 RASM = {"compress/mode": "2", "mipmaps/generate": "true", "detect_3d/compress_to": "0"}
 BELGI = {"compress/mode": "0", "mipmaps/generate": "true", "detect_3d/compress_to": "0"}  # oynadagi mol rasmlari
 MODEL = {"gltf/embedded_image_handling": "0", "meshes/generate_lods": "false", "meshes/create_shadow_meshes": "false",
@@ -47,7 +47,7 @@ for papka in PAPKALAR:
         nomi = os.path.basename(fayl)[:-len(".import")]
         if nomi in QATLAMLI:
             continue
-        sozlama = XARITA if nomi in XARITALAR else BELGI if papka == "ui/rasm" else (MODEL if nomi.endswith(".glb") else RASM)
+        sozlama = XARITA if nomi in XARITALAR else BELGI if papka.startswith("ui/") and nomi.endswith(".png") else (MODEL if nomi.endswith(".glb") else RASM)
         matn = eski = open(fayl, encoding="utf-8").read()
         for kalit, qiymat in sozlama.items():
             matn = re.sub(rf"^{re.escape(kalit)}=.*$", f"{kalit}={qiymat}", matn, flags=re.M)

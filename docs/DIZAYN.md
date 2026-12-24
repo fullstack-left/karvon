@@ -78,6 +78,11 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 - **Karvon bitta oyna** (24-dekabr): shaharda ham, yo'lda ham hayvonlar, odamlar, yuk, tezlik va mollar bir joyda
   ko'rinadi, ostida ishlar qatori va katta "Yo'lga chiqish". Bozor: tepada karvon, pastda shahar, bir xil mol
   bir ustunda. Mol rasmlari chizilgan (realistik), tugma belgilari namat uslubida qoladi.
+- **Narx birjadagidek o'qiladi** (24-dekabr): yashil ▲ odatdagidan qimmat, qizil ▼ arzon, yonida foiz. Karvon qatorida
+  foiz olgan narxingga nisbatan foyda yoki zarar. Yashil strelka karvonga oladi, qizili bozorga sotadi.
+- **Xarita haqiqiy O'rta Osiyo**: tizma, daryo va cho'llar o'z joyida, shaharlar o'yin masofasiga moslab siljitilgan. Borish
+  uchun shaharning o'zi bosiladi.
+- Yo'lboshchi yollangan safarni tomosha qilish shart emas: "O'tkazib yuborish" bor. Vaqt va xavf kamaymaydi.
 - Tuyadan boshqa eshak, ot va ot arava olinadi. Yo'lboshchi yollansa, karvon o'zi yuradi, o'yinchi ikkinchi.
 
 ## Versiyalar

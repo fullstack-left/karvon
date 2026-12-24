@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -417,6 +417,34 @@ func _guide() -> void:
 	_expect(not Beasts.has_guide(k), "yo'lboshchi shaharda ham qoldi")
 	k.flags.oytoldi = true
 	_expect(Beasts.guide_price(k, "qum_yoli") == 0, "Oyto'ldi haq so'radi")
+
+
+## The bazaar remembers its last days, and they look like its prices.
+func _history() -> void:
+	var k := Karvon.new(world, 9, true)
+	for c: String in world.cities:
+		for good: String in world.goods:
+			var days: Array = k.history[c][good]
+			_expect(days.size() == Market.MEMORY, "%s, %s: narx tarixi %d kun" % [c, good, days.size()])
+			_expect(absf(Market.trend(k, c, good)) < 0.17, "%s, %s: birinchi kunning o'zida narx juda siljigan" % [c, good])
+			for p: int in days:
+				_expect(p > Market.usual(world, c, good) * 0.4 and p < Market.usual(world, c, good) * 1.7, "%s, %s: tarixda %d" % [c, good, p])
+	var today := roundi(Market.price(k, "buxoro", "ipak"))
+	k.pass_day()
+	_expect(k.history.buxoro.ipak[-1] == today and k.history.buxoro.ipak.size() == Market.MEMORY, "o'tgan kun narxi yozilmadi")
+	_expect(Karvon.from_save(world, k.to_save()).history == k.history, "narx tarixi saqlanmadi")
+
+
+## The map knows through which towns one gets to a far one.
+func _routes() -> void:
+	var all: Array = world.cities.keys()
+	_expect(Land.route(world.map, "samarqand", "xiva", all) == ["buxoro", "xiva"], "Samarqanddan Xivaga yo'l topilmadi")
+	_expect(Land.route(world.map, "samarqand", "shahrisabz", all) == ["shahrisabz"], "qo'shni shaharga yo'l uzun")
+	_expect(Land.route(world.map, "samarqand", "xiva", ["samarqand", "buxoro", "shahrisabz"]).is_empty(), "yopiq shaharga yo'l topildi")
+	var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/xarita.json"))
+	for id: String in world.map.places:
+		_expect(book.places.has(id) and FileAccess.file_exists("res://assets/ui/xarita/%s.png" % book.places.get(id, {}).get("picture", "")), "xaritada rasmi yo'q: " + id)
+		_short(id, book.places.get(id, {}).get("text", ""))
 
 
 func _on_road(seed_value: int) -> Karvon:

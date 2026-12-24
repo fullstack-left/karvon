@@ -67,6 +67,13 @@ func _play(seed_value: int, steps: int) -> void:
 	var last_city := game.k.city
 	for i in steps:
 		await process_frame
+		if not is_instance_valid(game): # another quality was chosen: the world was made anew
+			await process_frame
+			game = root.get_children().filter(func(n: Node) -> bool: return n is Game)[-1]
+		while not game.windows.is_empty() and game.windows[-1] is MapScreen and game.windows[-1]._moving:
+			Engine.time_scale = 60.0
+			await process_frame
+		Engine.time_scale = 1.0
 		if game.k == null:
 			game.new_game(seed_value + i)
 		if game.windows.is_empty():
@@ -93,7 +100,10 @@ func _ride() -> void:
 		game.stops.camp()
 		return
 	if rng.randf() < 0.02:
-		game.open(CaravanScreen.new(game))
+		game.open([CaravanScreen, MapScreen][rng.randi() % 2].new(game))
+		return
+	if Beasts.has_guide(k) and rng.randf() < 0.05:
+		game.leader.skip()
 		return
 	var goal: Vector2 = k.world.map.places[game.goal].pos
 	var line: PackedVector2Array = k.world.map.roads[game.hud.road].line
@@ -116,12 +126,18 @@ func _press() -> void:
 	if top is TalkScreen and top.at < top.lines.size() - 1:
 		top._next()
 		return
+	if top is MapScreen and not top._moving and top.to == "" and game.k.state == Karvon.State.TOWN and rng.randf() < 0.9:
+		var known: Array = game.k.world.map.places.keys().filter(top.sheet.shown)
+		if rng.randf() < 0.6: # mostly to a town one can go to
+			known = Road.options(game.k).map(func(r: String) -> String: return Road.other_end(game.k, r))
+		top.choose(known[rng.randi() % known.size()])
+		return
 	var buttons := top.find_children("*", "Button", true, false).filter(func(b: Button) -> bool:
 		return b.is_visible_in_tree() and not b.disabled)
 	if buttons.size() > 1 and top is TownScreen and rng.randf() < 0.3: # do not stay in town for ever
 		buttons = [buttons[-1]]
-	if buttons.size() > 1 and top is MapScreen and rng.randf() < 0.7:
-		buttons = [buttons[-1]]
+	if buttons.size() > 2 and top is MapScreen and top.road != "" and rng.randf() < 0.7:
+		buttons = buttons.slice(-2) # the ways to go
 	if buttons.is_empty():
 		if top is TalkScreen:
 			top._next()
@@ -161,6 +177,25 @@ func _see() -> void:
 					"%s: ekrandan chiqib ketdi \"%s\" %s" % [_name(top), c.text, r])
 
 
+## The arrows of the bazaar: up and down again costs nothing on the same day.
+func _arrows() -> void:
+	var k := game.k
+	var market := MarketScreen.new(game)
+	game.open(market)
+	var money := k.money
+	var had: int = k.cargo.tuz
+	MarketScreen.step = 1
+	market._move("tuz", true)
+	_check(k.cargo.tuz == had + 5 and k.money < money, "yashil strelka 5 ta olmadi")
+	MarketScreen.step = 3
+	market._move("tuz", false)
+	_check(k.cargo.tuz == had and k.money == money, "qizil strelka bugun olinganini qaytarmadi")
+	market._move("tuz", false)
+	_check(k.money == money and market._said != "" and not market._fine, "yo'q molni sotib bo'lmasligi aytilmadi")
+	MarketScreen.step = 0
+	market.back()
+
+
 ## Closed in the middle of the desert and opened again.
 func _saved() -> void:
 	await _start()
@@ -177,6 +212,22 @@ func _saved() -> void:
 		await process_frame
 		_see()
 		screen.back()
+	_arrows()
+	game.k.guards = 1 # the longest card: two roads, a toll, an order, danger, a road one knows
+	game.k.flags.yurgan_shoh_yoli = true
+	game.k.flags.yurgan_qum_yoli = true
+	var map := MapScreen.new(game)
+	game.open(map)
+	for town: String in ["buxoro", "shahrisabz", "xiva", "samarqand", "rustam_saroyi", "qarnob_qudugi"]:
+		map.choose(town)
+		for r in map._ways(town) if town != "samarqand" else ["shoh_yoli"]:
+			map.road = r
+			map.refresh()
+			await process_frame
+			await process_frame
+			_see()
+	map.close()
+	game.k.guards = 0
 	game.ride_out("shoh_yoli")
 	for i in 60:
 		await process_frame

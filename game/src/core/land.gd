@@ -59,6 +59,26 @@ static func point(line: PackedVector2Array, gone: float) -> Vector2:
 	return line[-1]
 
 
+## Towns on the shortest way from one to another, the last one included; the
+## way may only lead through `towns`. Empty if there is none.
+static func route(map: Dictionary, from: String, to: String, towns: Array) -> Array[String]:
+	var ways := [[from]]
+	var seen := {from: true}
+	while not ways.is_empty():
+		var way: Array = ways.pop_front()
+		if way[-1] == to:
+			var out: Array[String] = []
+			out.assign(way.slice(1))
+			return out
+		for road: String in map.roads:
+			var ends: Array = map.roads[road].ends
+			for i in 2:
+				if ends[i] == way[-1] and ends[1 - i] in towns and not seen.has(ends[1 - i]):
+					seen[ends[1 - i]] = true
+					ways.append(way + [ends[1 - i]])
+	return []
+
+
 ## How far `pos` is from the way, and how many metres along it that is.
 static func nearest(line: PackedVector2Array, pos: Vector2) -> Dictionary:
 	var best := {"far": INF, "along": 0.0}

@@ -5,6 +5,9 @@ extends RefCounted
 ## and the last two always have a reason the player can read: reasons().
 
 
+const MEMORY := 21 # days of prices a bazaar remembers
+
+
 # --- prices -----------------------------------------------------------------
 
 ## What everybody expects in that town, without news and without a glut.
@@ -60,6 +63,11 @@ static func reasons(k: Karvon, city: String, good: String) -> Array:
 
 
 # --- trading ----------------------------------------------------------------
+
+## How far the price is from the usual one: 0.12 is 12% dearer.
+static func trend(k: Karvon, city: String, good: String) -> float:
+	return price(k, city, good) / usual(k.world, city, good) - 1.0
+
 
 ## What `count` units would cost ("ol") or bring ("sot") here, and the profit
 ## on what they cost. The market screen shows this before the player agrees.
@@ -185,7 +193,38 @@ static func arrive(k: Karvon) -> void:
 	Deals.post_loads(k)
 
 
+## The days before the story: a bazaar was alive before anybody came to it.
+## With `lasting` its last mood is also the mood of the first day.
+static func recall(k: Karvon, lasting: bool) -> void:
+	var m: Dictionary = k.world.market
+	var past := RandomNumberGenerator.new() # its own dice, the game's stay as they were
+	past.seed = k.rng.seed + 1449
+	for c: String in k.shift:
+		k.history[c] = {}
+		for good: String in k.shift[c]:
+			var mood := past.randfn(0.0, 0.10)
+			var days := []
+			for i in MEMORY:
+				mood = mood * (1.0 - m.settle_per_day) + past.randfn(0.0, m.noise * 1.5)
+				if past.randf() < 0.06: # some caravan came, or did not
+					mood += past.randf_range(-0.22, 0.22)
+				days.append(roundi(usual(k.world, c, good) * glut(k.world, mood)))
+			k.history[c][good] = days
+			if lasting:
+				k.shift[c][good] = clampf(mood, -0.16, 0.16)
+
+
+static func _remember(k: Karvon) -> void:
+	for c: String in k.history:
+		for good: String in k.history[c]:
+			var days: Array = k.history[c][good]
+			days.append(roundi(price(k, c, good)))
+			if days.size() > MEMORY:
+				days.pop_front()
+
+
 static func pass_day(k: Karvon) -> void:
+	_remember(k)
 	var m: Dictionary = k.world.market
 	for c: String in k.shift:
 		for good: String in k.shift[c]:

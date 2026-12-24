@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.4.1 ni telefonda sinash (2.11), keyin 2.12 va 3.8**
+**Joriy vazifa: 0.4.2 ni telefonda sinash (2.11), keyin 2.12 va 3.8**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
@@ -100,6 +100,14 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       telefonda ochilib, tanlanadi.
 - [x] **3.1b Yangi oynalar** (Opus). Karvon oynasi (shahar va yo'l), ikki qatorli bozor, savdo oynasi (surgich),
       karvonsaroyda olti karta, realistik mol rasmlari. *Tayyor:* `tests/windows.gd` hammasini bosib chiqadi.
+- [x] **3.1c Birja ko'rinishi** (Opus). Karvon va bozor orasida yashil (olish) va qizil (sotish) strelkalar, 1, 5, 10 yoki
+      hammasi; har narx yonida ▲ yoki ▼ foiz; savdo oynasida 21 kunlik narx chizig'i va boshqa shaharlar narxi.
+      *Tayyor:* bitta mol 1 bosishda olinadi, bugun olingani shu narxda qaytadi (`tests/windows.gd`).
+- [x] **3.2b Haqiqiy xarita** (Opus). Tog', cho'l, voha va daryolar haqiqiy joyida chizilgan rasm (`scripts/xarita.py`), shahar
+      bosilsa yo'l kartasi ochiladi. *Tayyor:* 34 joyning rasmi va izohi bor, uzoq shaharga yo'l qaysi shahar orqali
+      o'tishi aytiladi.
+- [x] **3.2c Yo'lni o'tkazib yuborish** (Opus). Yo'lboshchi bilan yo'lda tugma: qolgan yo'l xaritada bir necha soniyada
+      o'tadi, voqea va qaroqchida to'xtaydi. *Tayyor:* kun va xarajat o'zi yurgandagidek (`tests/guide.gd`).
 - [x] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa: yulduz, otliqlar, bo'ron, "Qo'yib yubor" (`prologue.gd`).
       *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi (`tests/prologue.gd`: hech narsa
       bosmagan ham yetadi). Odamda sinash 4.1 da.

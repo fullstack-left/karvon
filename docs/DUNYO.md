@@ -23,6 +23,8 @@ to'ldirish arzon.
 - **Yo'lboshchi bilan:** xaritada yo'lboshchi yollansa, u oldinda yo'l bo'ylab ketadi, Oqbosh ortidan o'zi
   yuradi. O'yinchi karvonda **ikkinchi** va faqat tomosha qiladi. Tayoqcha bosilsa, jilov o'yinchida;
   qo'yib yuborilsa, yana ergashadi. Kun, voqea va qaroqchi odatdagidek (`guide.gd`, `beasts.gd`).
+- **O'tkazib yuborish:** yo'lboshchi bilan yo'lda istalgan payt. Qolgan yo'l `Road.join` va `next_day` bilan hisoblanadi:
+  bugungi yurilgan qism ikki marta sanalmaydi. Qaroqchi, voqea, topshiriq va mol so'ragan qishloqda to'xtaydi.
 - **Arava va qum:** arava bor bo'lsa, qumda karvon sekinlashadi: har hududning `wheels` soni.
 - **Yo'lsiz yurish:** yo'ldan chiqib, xohlagan tomonga ketsa ham har kuni xuddi shu qoidalar ishlaydi
   (`day_at`): yem, suv, xavf va voqea o'sha yerning hududiga qarab.
@@ -46,6 +48,10 @@ to'ldirish arzon.
 - Amudaryo: (−500, −1000) (−680, −830) (−1450, −520) (−2020, 190) (−2060, 790) (−1790, 1190)
   (−1900, 1600) (−1950, 2100). Faqat Amul va Xiva kechuvidan o'tiladi. Kema 60 tanga, Xiva kechuvida
   Oqbosh bilan kelgandan pul olinmaydi.
+
+**Xarita rasmi:** `scripts/xarita.py` haqiqiy uzunlik va kenglikdagi tizmalarni o'yin koordinatasiga egib chizadi
+(`game/assets/ui/xarita/yer.webp`). Joylarning kichik rasmlari o'yin binolaridan olinadi (`tools/xarita_belgi.gd`),
+izohi va yer nomlari `game/data/xarita.json` da. Yangi joy qo'shilsa, shu uchtasi ham yangilanadi.
 
 ## Kashf qilish
 

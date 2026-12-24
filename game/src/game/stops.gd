@@ -21,6 +21,15 @@ func at_place(id: String) -> void:
 	var name := game.place_name(id)
 	if k.world.map.wells.has(id):
 		game.hud.note(Loc.t("suv_toldi", {"joy": name}), "suv")
+	await call_at(id)
+
+
+## Is there somebody at this place who wants something of the caravan?
+func waits(id: String) -> bool:
+	return k.asks.has(id) and k.day <= k.asks[id].until and k.cargo[k.asks[id].good] > 0 or not Story.open(k, id).is_empty()
+
+
+func call_at(id: String) -> void:
 	if k.asks.has(id) and k.day <= k.asks[id].until:
 		await _village(id)
 	await game.tale.scenes(id)

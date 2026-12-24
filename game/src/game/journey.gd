@@ -79,6 +79,7 @@ func leave(goal: Vector2) -> Vector2:
 func resume(at: Vector2) -> void:
 	pos = at
 	_from = k.trip.get("from", "")
+	k.trip.erase("line") # saved while the map moved it: from here one rides
 	track = PackedVector2Array([at])
 	_way = PackedVector2Array([at])
 	for id: String in map.places:
@@ -146,6 +147,17 @@ func lose_time() -> void:
 		return
 	k.trip.hold = 0.0
 	clock.step(minf(metres / map.speed, 1.0) * Clock.DAY)
+
+
+## The guide goes on without the player: the rest of the way is counted by the
+## rules alone. Today is counted from where the caravan stood at dawn, so
+## nothing is won or lost by it. False if the road is out of sight.
+func hand_over(road: String, from: String) -> bool:
+	var near := Land.nearest(Land.path(map, road, from), pos)
+	if near.far > 260.0 or k.state != Karvon.State.ROAD:
+		return false
+	Road.join(k, road, from, near.along, near.along + Road.speed(k) * (float(asked) - clock.time / Clock.DAY))
+	return true
 
 
 ## The other bank, for the ferryman.

@@ -15,6 +15,7 @@ var _rope: Control
 var _fast: TextureButton
 var _camp: TextureButton
 var _camp_label: Label
+var _skip: Button # while a guide leads
 var _notes: Array = []
 var _paper: PanelContainer
 var _note_icon: TextureRect
@@ -87,6 +88,14 @@ func _ready() -> void:
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))
 	_fast.toggle_mode = true
 
+	_skip = Kit.small(Kit.button(Loc.t("xarita.otkaz"), "TugmaSariq", func() -> void: game.leader.skip(), "tez_qora", 72), 24) as Button
+	_skip.visible = false
+	add_child(_skip)
+	_skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_skip.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_skip.position += Vector2(-24 - game.safe.y, -238)
+
 	_note_icon = Kit.icon("xabar_qora", 46)
 	_note_text = Kit.para("", "IzohQora", 430)
 	_paper = Kit.panel("Xabar", Kit.row([_note_icon, _note_text], 14))
@@ -123,6 +132,7 @@ func refresh() -> void:
 	_water.text = Loc.t("suv_kun", {"n": roundi(k.water)})
 	_day.text = Loc.t("kun", {"n": k.day})
 	_fast.set_pressed_no_signal(game.fast)
+	_skip.visible = Beasts.has_guide(k) and k.state == Karvon.State.ROAD
 	_rope.queue_redraw()
 
 

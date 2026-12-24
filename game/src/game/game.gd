@@ -26,6 +26,7 @@ var busy := false
 var _shift := 0 # a scene that was left half way must not hold up the next journey
 var tale: Tale
 var stops: Stops
+var leader: Leader
 var intro: Prologue # while it plays there is no journey yet
 var goal := "" # the town chosen on the map
 var fast := false
@@ -130,6 +131,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	trip = Journey.new(k, world.clock)
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
+	leader = Leader.new(self)
 	trip.found.connect(func(id: String) -> void: hud.note(Loc.t("topildi", {"joy": place_name(id)}), "xarita"))
 	trip.came.connect(func(id: String) -> void: later(stops.at_place.bind(id)))
 	trip.post_near.connect(func(id: String) -> void: later(stops.toll.bind(id)))
@@ -140,7 +142,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	trip.day_over.connect(_day_over)
 	trip.closed.connect(func(_region: int) -> void: hud.note(Loc.t("yopiq_yer"), "xavf", false))
 	world.rider.gate = trip.open_at
-	_follow_guide()
+	leader.follow()
 	world.clock.day = k.day
 	muster()
 	hud.visible = true
@@ -350,32 +352,27 @@ func ride_out(road: String) -> void:
 	hud.visible = true
 	hud.start(road)
 	muster()
-	_follow_guide()
+	leader.follow()
 	if Beasts.has_guide(k):
 		hud.note(Loc.t("yolboshchi.oldinda"), "tuya")
-		_guide_says("start")
+		leader.says("start")
 	save()
 
 
-## The hired guide rides ahead as long as the trip lasts.
-func _follow_guide() -> void:
-	touch.pilot = Callable()
-	if not Beasts.has_guide(k) or k.state == Karvon.State.TOWN:
-		world.guide.stop()
-		return
-	world.guide.start(Land.path(k.world.map, k.guide.road, k.guide.from), k.guide.who, model(k.guide.who))
-	touch.pilot = world.guide.steer
+## The land behind a scene, when the caravan was moved over the map.
+func stand_on_road(place: Vector2, way: float) -> void:
+	world.put(place, way)
+	muster()
 
 
-## A word of the guide while riding, in the strip below.
-func _guide_says(when: String) -> void:
-	var lines: Array = talk.guide[k.guide.who][when]
-	hud.note("%s: %s" % [talk.people[k.guide.who].name, lines[randi() % lines.size()]])
+func come_to_town() -> void:
+	world.clock.day = k.day
+	_stand_in_square()
 
 
 ## Only the first camels come to the square, the others wait at the inn.
 func _stand_in_square() -> void:
-	_follow_guide()
+	leader.follow()
 	world.enter(k.city)
 	world.clock.time = Plan.all().places[k.city].hour # when the square is lit best
 	muster()
@@ -389,7 +386,7 @@ func _day_over(out: Dictionary) -> void:
 		for id: String in Story.open(k, out.zone):
 			await tale.quest(id)
 		if Beasts.has_guide(k) and k.state == Karvon.State.ROAD:
-			_guide_says("dry" if Land.zone(k.world.map, world.rider.place).get("dry", false) else "road")
+			leader.says("dry" if Land.zone(k.world.map, world.rider.place).get("dry", false) else "road")
 		save())
 
 
@@ -401,7 +398,8 @@ func settle() -> void:
 			await road.event()
 		else:
 			await road.bandits()
-	trip.lose_time()
+	if not k.trip.has("line"): # else the rules count the lost hours themselves
+		trip.lose_time()
 
 
 func _stopped(what: String) -> void:

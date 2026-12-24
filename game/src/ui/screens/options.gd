@@ -15,9 +15,20 @@ func _build() -> void:
 		_switch(Loc.t("sozlama.qol"), Loc.t("sozlama.chap"), Loc.t("sozlama.ong"), Options.right_stick, func(on: bool) -> void: Options.right_stick = on),
 		_switch(Loc.t("sozlama.fps"), Loc.t("yoq"), Loc.t("ha"), Options.fps, func(on: bool) -> void: Options.fps = on),
 		_quality(),
+		_about(),
 		Kit.button(Loc.t("mualliflar.nom"), "TugmaKul", func() -> void: game.open(CreditsScreen.new(game)), "", 60),
 	], 10, BoxContainer.ALIGNMENT_CENTER)
 	frame(Loc.t("sozlama.nom"), Kit.panel("PanelOq", Kit.margins(list, 60, 0, 60, 0)))
+
+
+## For whoever looks after the game: one line, and how the last run broke off.
+func _about() -> Control:
+	var text := "Karvon %s, %s" % [ProjectSettings.get_setting("application/config/version"), RenderingServer.get_video_adapter_name()]
+	if Guard.crash != "":
+		text += ". " + Loc.t("sozlama.uzildi", {"qayerda": Guard.crash})
+	var l := Kit.small(Kit.para(text, "IzohQora"), 17) as Label
+	l.modulate.a = 0.7
+	return l
 
 
 ## Automatic, light, good, high. The browser and phones cannot draw the high one.

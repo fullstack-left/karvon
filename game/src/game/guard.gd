@@ -2,8 +2,8 @@ class_name Guard
 extends Node
 ## Watches the device while the game runs. If the picture is too heavy it takes
 ## off the dearest things one by one, without asking and without a restart. It
-## also keeps a line about the last seconds: after a crash the next start shows
-## where it happened (test builds only).
+## also keeps a line about the last seconds: after a crash the settings show
+## where it happened.
 
 const FILE := "user://oxirgi.txt"
 const POOR := 25.0 # frames per second
@@ -12,6 +12,7 @@ const GROWTH := 900 # megabytes over the quiet beginning
 
 static var memory := 0 # megabytes the game holds, 0 if the system does not tell
 static var crash := "" # how the last run ended, "" if it ended well
+static var _started := false # a change of quality makes the world anew, that is no new run
 
 var game: Game
 var _frames := 0
@@ -26,8 +27,9 @@ func _init(owner_game: Game) -> void:
 
 
 func _ready() -> void:
-	if FileAccess.file_exists(FILE):
+	if FileAccess.file_exists(FILE) and not _started:
 		crash = FileAccess.get_file_as_string(FILE).strip_edges()
+	_started = true
 	ease_to(Options.eased)
 
 
@@ -85,15 +87,12 @@ func where() -> String:
 
 
 func _note(fps: float) -> void:
-	if not Options.fps:
-		return
 	var line := "%s, %d-soniya, %d FPS, xotira %d MB, video %d MB, daraja %d.%d" % [where(), _seconds, roundi(fps), memory,
 			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, Quality.level, Options.eased]
 	if _seconds % 3 == 0:
 		var file := FileAccess.open(FILE, FileAccess.WRITE)
 		if file:
 			file.store_string(line)
-		print("KARVON ", line)
 
 
 func _notification(what: int) -> void:
