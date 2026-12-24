@@ -53,6 +53,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   APK yig'adi: Releases, "sinov" (`.github/workflows/build.yml`). Har pushda emas, katta qism bitganda.
 - Namuna: github.com/Hoffenuz/avtodrom-v300 (kamera `camera_rig.gd`, kichik xarita `minimap.gd`, ob-havo
   `weather.gd`, tillar `loc.gd`, shader tayyorlash `shader_warmup.gd`, yig'ish skripti `build.py`).
+- Ilova ikonkasi `game/assets/brend` (`karvon.ico`, `ikonka-256.png`, `android-*`), manbasi `manba/ikonka`.
 
 ## Ish tartibi
 

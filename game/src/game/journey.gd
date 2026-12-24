@@ -15,6 +15,7 @@ signal day_over(out: Dictionary) # what Road.day_at said
 signal post_near(place: String) # the toll post, on the road
 signal post_dodged(place: String, seen: bool) # led round it through the sand
 signal ferry_near(place: String)
+signal sinks # the carts are in the sand now
 signal closed(region: int) # a land of a later chapter
 
 const GATE := 60.0 # metres from the middle of a town
@@ -46,6 +47,7 @@ var _way := PackedVector2Array() # the whole trip, for the roads one knows
 var _far_from := {} # towns it has been well away from: only those can be come to
 var _round := false # the patrol was already rolled on this trip
 var _ferry := ""
+var _sunk := false # it was said on this trip why the carts are slow
 var _closed := 0
 
 
@@ -71,6 +73,7 @@ func leave(goal: Vector2) -> Vector2:
 	near = {_left: true}
 	_far_from = {}
 	_round = false
+	_sunk = false
 	pace = 1.0
 	wheels = 1.0
 	pos = home + home.direction_to(goal) * LEAVE
@@ -109,7 +112,11 @@ func move(to: Vector2) -> void:
 	if track.is_empty() or track[-1].distance_to(pos) > 20.0:
 		track.append(pos)
 		_way.append(pos)
+		var before := wheels
 		wheels = Beasts.pace(k, Land.zone(map, pos))
+		if wheels < before and wheels < 0.85 and not _sunk:
+			_sunk = true
+			sinks.emit()
 	for id: String in map.places:
 		_look(id, map.places[id], pos.distance_to(map.places[id].pos))
 		if k.state != Karvon.State.ROAD:

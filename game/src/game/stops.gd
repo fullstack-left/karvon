@@ -32,6 +32,10 @@ static func listen(game: Game) -> void:
 	trip.closed.connect(func(_region: int) -> void: game.hud.note(Loc.t("yopiq_yer"), "xavf", false))
 	trip.at_gate.connect(func(id: String) -> void: game.later(game.arrive.bind(id)))
 	trip.day_over.connect(game._day_over)
+	trip.day_over.connect(func(out: Dictionary) -> void:
+		for why: String in out.slow: # else the player only sees that the camels crawl
+			game.hud.note(Loc.t("yol." + why), "suv" if why == "chanqoq" else "xavf", false))
+	trip.sinks.connect(func() -> void: game.hud.note(Loc.t("yol.arava"), "xavf", false))
 
 
 func stopped(what: String) -> void:

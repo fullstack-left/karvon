@@ -17,6 +17,11 @@ var knob := Vector2.ZERO # -1..1
 var locked := false
 var fingers := {} # camera fingers: index -> position
 var _near_lock := false
+var asleep := false: # nobody rides now: the ring is not shown
+	set(value):
+		if asleep != value:
+			asleep = value
+			queue_redraw()
 var pilot := Callable() # steers while nobody touches the stick, see Guide
 
 
@@ -86,7 +91,18 @@ func _up(finger: int) -> void:
 func _notification(what: int) -> void:
 	# A call or the home button swallows the "finger up"
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		var on := locked
 		release()
+		if on: # a locked stick needs no finger
+			lock()
+
+
+## As if the thumb had pushed the stick up past the ring and let go.
+func lock() -> void:
+	stick = -1
+	knob = Vector2.UP
+	locked = true
+	queue_redraw()
 
 
 func release() -> void:
@@ -121,7 +137,7 @@ func order(want: Vector2) -> void:
 
 
 func _draw() -> void:
-	if stick < 0 and not locked:
+	if asleep or stick < 0 and not locked:
 		return
 	var ring := Kit.icon_texture("joystik_asos")
 	var hand := Kit.icon_texture("joystik_dasta")

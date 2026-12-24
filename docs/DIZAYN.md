@@ -31,7 +31,8 @@ birinchi versiya taxminan 1,5–2 soat (4-bosqichda o'lchanadi).
    oqibati bor (22 ta voqea, to'rt guruhda obro').
 2. **Yuk ham savol.** Og'iri sekinlashtiradi, yengil va qimmati qaroqchini chaqiradi.
 3. **Yo'l tekin emas.** Yem, suv, maosh, soliq. Yo'l cho'zilsa, foyda yo'lda yeyiladi.
-4. **Tezlatsa bo'ladi.** 4× tezlik va avto-yo'l bor, lekin qaroqchi, voqea va bozorda boshqaruv senda.
+4. **Tezlatsa bo'ladi.** 4× tezlik va avto-yo'l bor, lekin qaroqchi, voqea va bozorda boshqaruv senda. 4× va qotirilgan
+   dasta o'yinchi o'chirmaguncha qoladi: yangi kun, post yoki suhbat ularni o'chirmaydi (`tests/tez.gd`).
 
 O'xshash o'yinlardan olingan yana uch qoida ([TADQIQOT.md](TADQIQOT.md)):
 

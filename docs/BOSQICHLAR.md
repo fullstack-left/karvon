@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3B.7 (0.7.0 ni telefonda sinash va tuzatish)**
+**Joriy vazifa: 3B.7 (0.7.1 ni telefonda sinash va tuzatish)**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -165,6 +165,7 @@ Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
       maqbara (`yodgor.py`), Qo'qon saroying bilan birga uch bosqichda tiklanadi (`World.grow`).
 - [x] **3B.6 Ikkinchi karvon** (Opus). `core/second.gd`, Mulk oynasining Saroy bo'limida; talansa, taxtaga "qaytar" topshirig'i chiqadi.
 - [ ] **3B.7 Telefon sinovi va tuzatish** (Opus). O'yinchi 0.7.0 ni o'ynaydi: FPS (jang, Toshkent, dovon), jang qiyinligi, zerikkan joylari.
+      *0.7.1:* 4× va qotirilgan dasta yangi kunda ham qoladi (`tests/tez.gd`), sekinlashsa sababi aytiladi, ilova ikonkasi (`manba/ikonka`).
 - [ ] **3B.8 Hunar chizig'i va hayvonlar** (Opus). RIVOJ.md dagi H1–H4, cho'lda jayron va tulki, ot razvedkasi, ovozlarni tinglab chiqish.
 
 ## 4-bosqich. Odamlarda sinash

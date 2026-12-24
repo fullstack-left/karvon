@@ -31,7 +31,7 @@ var errands: Errands
 var leader: Leader
 var intro: Prologue # while it plays there is no journey yet
 var goal := "" # the town chosen on the map
-var fast := false
+var fast := false # 4×, until the player presses it again
 var safe := Vector2.ZERO # camera cut-outs left and right, in design pixels
 
 
@@ -110,9 +110,7 @@ func begin_story() -> void:
 
 
 func new_game(seed_value := 0) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	_begin(Karvon.new(data, seed_value if seed_value != 0 else int(rng.randi()), true), {})
+	_begin(Karvon.new(data, seed_value if seed_value != 0 else randi(), true), {})
 	later(func() -> void:
 		at_home()
 		await say("", talk.prologue["M.3"], Loc.t("boshi"))
@@ -139,6 +137,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	k = journey
 	goal = extra.get("goal", "")
 	fast = false
+	touch.release()
 	trip = Journey.new(k, world.clock)
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
@@ -194,10 +193,9 @@ func later(job: Callable) -> void:
 		_work()
 
 
+## 4× and a locked stick stay as the player left them, the clock waits by itself.
 func _work() -> void:
 	busy = true
-	set_fast(false)
-	touch.release()
 	var mine := _shift
 	while not jobs.is_empty():
 		await jobs.pop_front().call()
@@ -223,6 +221,7 @@ func _process(_delta: float) -> void:
 		world.stage.clear()
 	if riding_play:
 		world.riding = true
+		touch.asleep = false
 		Engine.time_scale = 1.0
 		return
 	if world.riding:
@@ -230,6 +229,7 @@ func _process(_delta: float) -> void:
 		trip.ride(world.rider.place, world.rider.heading)
 		errands.look(world.rider.place)
 		world.edge_storm = move_toward(world.edge_storm, 0.75 if trip.at_edge else 0.0, _delta * 0.5)
+	touch.asleep = not world.riding
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
 
@@ -384,6 +384,7 @@ func come_to_town() -> void:
 ## Only the first camels come to the square, the others wait at the inn.
 func _stand_in_square() -> void:
 	leader.follow()
+	touch.release()
 	world.traffic.stop()
 	world.enter(k.city)
 	world.grow(k.city, Estate.inn_level(k, k.city))

@@ -119,7 +119,8 @@ static func next_day(k: Karvon) -> Dictionary:
 ## behind the walls of a rabot or in a village: nobody attacks there.
 static func day_at(k: Karvon, pos: Vector2, passed: Array, safe := false) -> Dictionary:
 	var zone := _step_into(k, pos)
-	var out := {"zone": zone.id, "places": passed, "pace": _spend(k, zone)}
+	var why := []
+	var out := {"zone": zone.id, "places": passed, "pace": _spend(k, zone, why), "slow": why}
 	k.pass_day()
 	for place: String in passed:
 		find(k, place)
@@ -229,16 +230,18 @@ static func _something_happens(k: Karvon, zone: Dictionary, out: Dictionary) -> 
 
 ## Feed, wages and water of one day. Returns how much of a day's way the
 ## caravan still manages: less when hungry or thirsty.
-static func _spend(k: Karvon, zone: Dictionary) -> float:
+static func _spend(k: Karvon, zone: Dictionary, why := []) -> float:
 	var pace := 1.0
 	while k.wages() > 0 and k.money < k.feed() + k.wages():
 		k.guards -= 1 # unpaid men walk off
 	if k.money < k.feed():
 		pace *= 0.7
+		why.append("och")
 	k.money = maxi(0, k.money - k.feed() - k.wages())
 	if zone.get("dry", false):
 		if k.water < 1.0:
 			pace *= k.world.water.thirst_speed
+			why.append("chanqoq")
 			k.guards = maxi(0, k.guards - 1)
 		k.water = maxf(0.0, k.water - Beasts.thirst(k))
 	return pace

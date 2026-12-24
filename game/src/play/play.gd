@@ -39,6 +39,8 @@ static func run(game: Game, what: String) -> String:
 	var town := not world.town_view.is_empty()
 	var p := make(game, what)
 	game.held = true
+	var locked := game.touch.locked
+	game.touch.release() # here one rides by hand
 	world.timeless = true
 	game.open(p)
 	p.begin()
@@ -54,6 +56,8 @@ static func run(game: Game, what: String) -> String:
 	else:
 		world.stage.clear()
 		game.stand_on_road(place, way)
+		if locked: # and the ride goes on as it was
+			game.touch.lock()
 	game.held = false
 	return how
 
