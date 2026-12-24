@@ -66,7 +66,7 @@ func _book() -> Control:
 		arrow.custom_minimum_size = Vector2(20, 26)
 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		arrow.draw.connect(func() -> void: Trend.draw_arrow(arrow, Rect2(Vector2.ZERO, arrow.size), signf(t.gain)))
-		list.add_child(Kit.row([Kit.wide(Kit.small(Kit.label("%s, %s" % [game.place_name(t.from), game.place_name(t.to)], "MatnQora"), 22)),
+		list.add_child(Kit.row([Kit.wide(Kit.small(Kit.label("%s → %s" % [game.place_name(t.from), game.place_name(t.to)], "MatnQora"), 22)),
 			Kit.small(Kit.label(Loc.t("daftar.kun", {"n": t.days}), "IzohQora"), 20), arrow, gain], 10))
 	if list.get_child_count() == 0:
 		list.add_child(Kit.para(Loc.t("daftar.bosh"), "IzohQora"))
