@@ -29,7 +29,7 @@ func _initialize() -> void:
 		_see()
 		screen.back()
 	await _saved()
-	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "FightScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
 	Save.erase()
@@ -123,6 +123,10 @@ func _ride() -> void:
 
 func _press() -> void:
 	var top: Screen = game.windows[-1]
+	if top is FightScreen:
+		if top._open and rng.randf() < 0.8:
+			top._answer(FightScreen.ANSWERS[rng.randi() % 3])
+		return
 	if top is TalkScreen and top.at < top.lines.size() - 1:
 		top._next()
 		return
@@ -213,6 +217,7 @@ func _saved() -> void:
 		_see()
 		screen.back()
 	_arrows()
+	await _hour()
 	game.k.guards = 1 # the longest card: two roads, a toll, an order, danger, a road one knows
 	game.k.flags.yurgan_shoh_yoli = true
 	game.k.flags.yurgan_qum_yoli = true
@@ -243,3 +248,18 @@ func _saved() -> void:
 	_check(game.world.clock.dusk.get_connections().size() == 1, "eski safar hali ham kun sanayapti")
 	_check(game.world.rider.place.distance_to(place) < 0.1 and absf(game.world.clock.time - time) < 0.1, "boshqa joyda ochildi")
 	_check(var_to_str(game.k.to_save()) == before, "saqlangan safar boshqacha")
+
+
+## The menu lives by night. A journey taken up again keeps its own hour.
+func _hour() -> void:
+	game.save()
+	var money := game.k.money
+	game.leave_game()
+	for i in 5:
+		await process_frame
+	game.load_game()
+	for i in 4:
+		await process_frame
+	var hour: float = Plan.all().places[game.k.city].hour
+	_check(absf(game.world.clock.time - hour) < 0.5, "saqlangan safar tunda ochildi: %.1f, kerak %.1f" % [game.world.clock.time, hour])
+	_check(game.k.money == money, "saqlangan pul boshqa")

@@ -42,7 +42,7 @@ func back() -> void:
 
 ## The frame most windows share: a red band with a title, and the content.
 ## `see_through`: the world behind is part of the picture.
-func frame(title: String, content: Control, extra: Array = [], with_back := true, see_through := false) -> void:
+func frame(title: String, content: Control, extra: Array = [], with_back := true, see_through := false, lit_back := false) -> void:
 	var ground := ColorRect.new()
 	ground.visible = not see_through
 	ground.color = Color("#2C1A36")
@@ -53,7 +53,7 @@ func frame(title: String, content: Control, extra: Array = [], with_back := true
 	if with_back:
 		var b := Kit.button("", "TugmaNil", back, "ortga_oq", 62)
 		b.custom_minimum_size = Vector2(72, 62)
-		bar.append(b)
+		bar.append(Nudge.light(b, lit_back))
 	bar.append(Kit.label(title, "Sarlavha"))
 	bar.append(Kit.space())
 	bar.append_array(extra)

@@ -108,28 +108,73 @@ func block(count: int, chief: String) -> void:
 	_aim(_at(-2.2, 2.9), 2.5, world.ground.spot(_at(8.6, 0.0)) + Vector3.UP * 1.7, 44.0, 0.3)
 
 
-## Blades. Waits until it is over; `won` says who is still standing.
-func clash(ours: int, won: bool) -> void:
+## Blades, in three parts. First they run together and stand face to face.
+func charge(ours: int) -> void:
 	_start()
 	_clear_people(cast.values())
 	cast.clear()
 	_dismount()
 	for i in clampi(ours, 1, 4):
-		var spot := _at(3.0 - 0.3 * (i % 2), (i - (ours - 1) / 2.0) * 1.5)
-		guards.append(_person(["qoriqchi", "qoriqchi_2"][i % 2], spot, _way))
+		guards.append(_person(["qoriqchi", "qoriqchi_2"][i % 2], _at(3.0 - 0.3 * (i % 2), [-0.95, 1.25, -2.3, 2.6][i]), _way))
 	_aim(_at(4.4, 6.6), 1.5, world.ground.spot(_at(5.0, 0.0)) + Vector3.UP * 1.05, 46.0, 0.0)
 	var run := create_tween().set_parallel()
 	for i in gang.size():
-		var to := _at(4.7 + 0.35 * (i % 2) + (1.2 if i > 3 else 0.0), (i - (mini(gang.size(), 5) - 1) / 2.0) * 1.35)
 		gang[i].play("yugurish", 0.15, 1.2)
 		gang[i].rotation.y = (_way + PI) - PI / 2.0
-		run.tween_property(gang[i], "position", world.ground.spot(to), 0.95 + 0.12 * (i % 3))
-	for i in guards.size():
-		guards[i].play("himoya", 0.2, 0.8)
+		run.tween_property(gang[i], "position", world.ground.spot(_at(4.8 if i == 0 else 5.9 + 0.35 * (i % 2) + (1.2 if i > 3 else 0.0), _lane(i) * 1.45)), _pace(0.95 + 0.12 * (i % 3)))
+	for g in guards:
+		g.play("himoya", 0.2, 0.8)
 	var scene := _scene
 	await run.finished
+	if scene == _scene:
+		_over_shoulder()
+
+
+## The first stands in the middle, the others to his right and left in turn.
+static func _lane(i: int) -> float:
+	return ceilf(i / 2.0) * (1.0 if i % 2 == 1 else -1.0)
+
+
+## The chief as the first guard sees him.
+func _over_shoulder() -> void:
+	_aim(_at(1.45, 0.42), 1.66, gang[0].position + Vector3.UP * 1.12, 42.0, 0.2)
+
+
+## The chief shows what he is about to do; the others only wait.
+func tell(move: String) -> void:
+	_over_shoulder()
+	gang[0].play(move, 0.16)
+	for i in range(1, gang.size()):
+		gang[i].play("chekin" if i % 2 == 1 else "yon", 0.4, 0.8)
+	for g in guards:
+		g.play("turish", 0.3)
+
+
+## What came of it: `how` is 1 when the guard had read him, -1 when he had not.
+func reply(move: String, answer: String, how: int) -> void:
+	var chief := gang[0]
+	var man := guards[0]
+	if how == 0:
+		man.play("himoya", 0.1, 1.3)
+	else:
+		man.play({"qalqon": "himoya", "saf": "himoya", "hamla": "hujum"}[answer], 0.1, 1.5)
+	if move != "chekin":
+		chief.play("hujum", 0.08, 1.6)
+	var scene := _scene
+	await _wait(0.35)
 	if scene != _scene:
 		return
+	if how > 0:
+		chief.play("zarba", 0.06)
+	elif how < 0:
+		man.play("zarba", 0.06)
+	await _wait(0.55)
+
+
+## The last blows. Waits until it is over; `won` says who is still standing.
+func decide(won: bool) -> void:
+	_aim(_at(4.4, 6.6), 1.5, world.ground.spot(_at(5.0, 0.0)) + Vector3.UP * 1.05, 46.0, 0.0)
+	var scene := _scene
 	for i in gang.size():
 		gang[i].play("hujum", 0.12, 1.1 + 0.15 * (i % 2))
 	for i in guards.size():
@@ -270,4 +315,9 @@ func _aim(spot: Vector2, tall: float, target: Vector3, angle: float, up: float) 
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(_pace(seconds)).timeout
+
+
+## Without a screen nobody watches: the tests need not wait.
+static func _pace(seconds: float) -> float:
+	return seconds * (0.05 if DisplayServer.get_name() == "headless" else 1.0)

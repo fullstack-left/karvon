@@ -1,18 +1,21 @@
 class_name MenuScreen
 extends Screen
 ## The first thing one sees: the Seven Bandits light up one by one and turn
-## out to be a camel. Below, leather tags on the caravan rope.
+## out to be a camel. Under it the real one stands by the fire. Below, leather tags on the caravan rope.
 
 const TAGS := "res://assets/brend/yorliq_%s.png"
 
 var _time := 0.0
 var _tags: Array[Control] = []
+var _fire := Fire.new()
 
 
 func _ready() -> void:
 	super()
 	Sound.play("tovush/qongiroq_katta_1", 0.5)
 	game.world.heaven.show_figure(0.0)
+	_fire.position = game.world.ground.spot(Game.MENU_PLACE + Vector2(1.55, -1.55))
+	game.world.add_child(_fire)
 
 
 func _build() -> void:
@@ -106,9 +109,11 @@ func _draw_rope(rope: Control) -> void:
 
 
 func _process(delta: float) -> void:
+	if not self in game.windows: # a journey has begun in this very frame, the clock is its own now
+		return
 	_time += delta
-	# the camel is drawn in two seconds, then fades to a hint
-	game.world.heaven.show_figure(smoothstep(0.7, 2.2, _time) * lerpf(1.0, 0.45, smoothstep(3.0, 7.0, _time)))
+	# the camel is drawn in two seconds, then fades a little
+	game.world.heaven.show_figure(smoothstep(0.7, 2.2, _time) * lerpf(1.0, 0.72, smoothstep(4.0, 9.0, _time)))
 	game.world.clock.time = 90.3 + minf(_time * 0.01, 6.0)
 	for i in _tags.size():
 		var t := _tags[i]
@@ -119,6 +124,7 @@ func _process(delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	_fire.queue_free()
 	game.world.heaven.show_figure(0.0)
 
 

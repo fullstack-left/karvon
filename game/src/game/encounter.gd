@@ -91,21 +91,8 @@ func bandits() -> void:
 				else:
 					said = [{"who": "", "text": Loc.t("qaroqchi.quvdi")}]
 			"jang":
-				var men := k.guards
-				var won := Bandits.fight(k)
-				await _fight(men, won)
+				var won := await Fight.play(game, k.guards, boss != "", Bandits.win_chance.bind(k), Bandits.fight.bind(k))
 				await game.result(name, words.won if won else words.lost, before)
-
-
-func _fight(men: int, won: bool) -> void:
-	game.held = true
-	game.hud.visible = false
-	Sound.play("tovush/qilich_sugurish")
-	var blows := game.create_tween().set_loops(4)
-	blows.tween_interval(0.45)
-	blows.tween_callback(func() -> void: Sound.any("tovush/qilich_zarba", 3))
-	await game.world.stage.clash(men, won)
-	game.held = false
 
 
 func _options() -> Array:

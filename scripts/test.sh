@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 godot="${1:-godot}"
 bad=0
 "$godot" --headless --path game --import >/dev/null 2>&1
-for t in rules bots story ground ride sky journey caravan guide places scenes prologue windows; do
+for t in rules bots story first ground ride sky journey caravan guide places scenes prologue windows; do
 	echo "== $t"
 	"$godot" --headless --path game -s "tests/$t.gd" >/tmp/karvon_test.txt 2>&1 || bad=1
 	grep -v '^Godot Engine\|^$' /tmp/karvon_test.txt | head -40

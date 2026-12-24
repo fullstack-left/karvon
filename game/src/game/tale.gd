@@ -60,13 +60,27 @@ func quest(id: String) -> void:
 		Story.start(k, id)
 	var before := Tally.take(k)
 	var picked: String = ends[maxi(i, 0)]
-	var text := Story.finish(k, id, picked)
+	var text := await _fight(id, picked) if q.ends[picked].has("fight") else Story.finish(k, id, picked)
 	var end: String = k.quests[id].end
 	var more: Array = words.ends[picked].say if end == picked else words.ends[picked].say + words.ends[end].say
 	told.append(id)
 	await game.result(title, text, before, more)
 	await settle_if_met()
 	game.save()
+
+
+## Swords in a quest: the same fight as on the road, only the price is written
+## in the quest. Returns what the player reads.
+func _fight(id: String, picked: String) -> String:
+	var end: Dictionary = k.world.story.quests[id].ends[picked]
+	var enemy: Array = game.talk.quests[id].say.filter(func(l: Dictionary) -> bool: return l.who != "" and l.who != "sanjar")
+	var model: String = game.model(enemy[0].who) if not enemy.is_empty() else "qaroqchi"
+	game.world.stage.block(int(end.fight), model)
+	var text := [""]
+	await Fight.play(game, k.guards, true, Bandits.duel_chance.bind(k, int(end.fight)), func() -> bool:
+		text[0] = Story.finish(k, id, picked)
+		return k.quests[id].end == end.yes)
+	return text[0]
 
 
 ## A scene may end with riders on the horizon.

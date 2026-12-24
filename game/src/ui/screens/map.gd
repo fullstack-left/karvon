@@ -18,6 +18,7 @@ func _init(owner_game: Game) -> void:
 	sheet = MapSheet.new(game)
 	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sheet.tapped.connect(choose)
+	sheet.lit = Nudge.town(k) if Nudge.want(k) == "yol" else ""
 	add_child(sheet)
 	_over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -180,7 +181,7 @@ func _way() -> Array:
 	out.append(Kit.small(Kit.para(_advice(p), "IzohQora"), 20))
 	out.append(_dear(p.to, p.days))
 	var go := Kit.button(Loc.t("xarita.chiqish"), "TugmaSariq", func() -> void: game.ride_out(road), "tuya_qora", 84)
-	out.append(go)
+	out.append(Nudge.light(go, sheet.lit == to and to != ""))
 	out.append(_guide())
 	if game.trip.knows(road):
 		out.append(Kit.small(Kit.button(Loc.t("xarita.otkaz"), "TugmaYashil", _send, "", 64), 26))

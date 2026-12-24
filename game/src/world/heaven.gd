@@ -63,7 +63,7 @@ func _init(time: Clock) -> void:
 	var sky: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/stars.json"))
 	stars.mesh = _star_mesh(sky.stars + sky.dust, _star_paint)
 	_figure_paint.shader = _star_paint.shader
-	figure.mesh = _star_mesh(sky.camel.map(func(p: Array) -> Array: return p + [5.4, 9000]), _figure_paint)
+	figure.mesh = _star_mesh(sky.camel.map(func(p: Array) -> Array: return p + [3.1, 9000]), _figure_paint)
 	figure.visible = false
 	var disc := QuadMesh.new()
 	disc.size = Vector2.ONE * far() * 0.053

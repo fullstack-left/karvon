@@ -17,6 +17,19 @@
 | [Sunless Sea](https://www.failbettergames.com/news/trade-in-the-skies-roche-limit) | Yo'l bir marta topilsa, cheksiz takrorlanadi | Bozor to'ladi, xabar almashadi |
 | [Merchants of Kaidan](https://steamcommunity.com/app/294020/negativereviews/?l=english&browsefilter=toprated&filterLanguage=default) | Oxiri zerikarli, hikoya kam | Har 1–3 safarda hikoya qadami |
 
+## Ikkinchi qarash (24-dekabr)
+
+| Manba | Nima deyilgan | Bizda nima qilinadi |
+|---|---|---|
+| [Merchants of the Silk Road, 1.0.1](https://gaugedb.com/app/5501230/merchants-of-the-silk-road) | Sinovchilar birinchi safarni tushunmagan, "keyingi qadam" oynasi qo'shilgan | 3.13: keyingi qadam yozuvda emas, bosiladigan joyning o'zida |
+| [Caribbean Hunt sharhlari](https://gamebrain.co/game/the-pirate-caribbean-hunt) | Oynalari yangi o'yinchiga chalkash, bir xil ish ko'p | 3.13 va 3.18 |
+| [King of Seas](https://www.thesixthaxis.com/2021/06/02/king-of-seas-review/) | Savdo sayoz, xarita katta va bir xil | 3.16, 3.17: yo'lda har kuni ko'radigan narsa |
+| [Apple: Onboarding for Games](https://developer.apple.com/app-store/onboarding-for-games/) | Bir uzun dars emas, kerak paytda qisqa darslar, o'yinchi o'zi bajarsin | 3.13 |
+| [Unity: 10 tips](https://unity.com/how-to/10-first-time-user-experience-tips-games) | Qoidalar asta ochilsin | Birinchi safarda faqat kerakli tugma yonadi |
+
+O'zimizda topilgani: 22 voqeaning ko'pi bo'sh cho'l fonida o'tadi; jangda o'yinchi faqat qarab turadi; qo'l tashlashdagi
+chizma yuz 3D odamlarga yarashmaydi; SSENARIY.md dagi sahna o'yinlaridan faqat M.1 va qo'l tashlash bor edi.
+
 ## Boshqalardan nima oldik
 
 - **Sunless Skies:** ishlab chiquvchilar bozor simulyatsiyasidan voz kechib, "arzon taklif" va "qimmat

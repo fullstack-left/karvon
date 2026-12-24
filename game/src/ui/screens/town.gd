@@ -12,7 +12,8 @@ func _build() -> void:
 		["saroy", Loc.t("shahar.saroy"), func() -> void: game.open(InnScreen.new(game)), str(k.loads.size()) if k.freight.is_empty() and not k.loads.is_empty() else ""],
 		["odamlar", Loc.t("shahar.odamlar"), _meet, str(people.size()) if not people.is_empty() else ""],
 		["kundalik", Loc.t("shahar.kundalik"), func() -> void: game.open(JournalScreen.new(game)), str(k.points()) if k.points() > 0 else ""],
-	], [Loc.t("shahar.yolga"), func() -> void: game.open(MapScreen.new(game))], func(good: String) -> void: game.open(DealScreen.new(game, good)))
+	], [Loc.t("shahar.yolga"), func() -> void: game.open(MapScreen.new(game))], func(good: String) -> void: game.open(DealScreen.new(game, good)),
+			{"ol": "savdo", "sot": "savdo", "yol": "tab"}.get(Nudge.want(k), ""))
 
 	var talk := Kit.column([Kit.label(Loc.t("kundalik.keyingi"), "NomQora"), Kit.para(Story.journal(k), "MatnQora")], 8)
 	if not people.is_empty():

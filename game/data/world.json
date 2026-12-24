@@ -40,6 +40,8 @@
     "brace": 0.1,
     "grudge": 0.15,
     "max_chance": 0.95,
+    "read": 0.05,
+    "misread": 0.03,
     "dodge": 0.25,
     "dodge_days": 0.5,
     "flee": 0.6,

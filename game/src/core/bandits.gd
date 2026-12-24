@@ -95,13 +95,41 @@ static func flee(k: Karvon) -> bool:
 	return false
 
 
+## Three times in a fight the enemy shows what he is about to do, and each has
+## one answer: a blow from above meets the shield, one who comes round the side
+## meets closed ranks, one who draws back is charged.
+const ANSWERS := {"tepa": "qalqon", "yon": "saf", "chekin": "hamla"}
+const ROUNDS := 3
+
+
+## What they will do, the same thing never three times.
+static func moves(k: Karvon) -> Array[String]:
+	var all: Array = ANSWERS.keys()
+	var out: Array[String] = []
+	for i in ROUNDS:
+		out.append(all[k.rng.randi() % all.size()])
+	if out[0] == out[1] and out[1] == out[2]:
+		out[2] = all[(all.find(out[2]) + 1) % all.size()]
+	return out
+
+
+## 1 read rightly, -1 wrongly, 0 stood and waited. Whoever only guesses neither
+## gains nor loses, whoever watches gains.
+static func read(k: Karvon, move: String, answer: String) -> int:
+	if answer == "":
+		return 0
+	var well: bool = ANSWERS[move] == answer
+	k.bonus.edge = k.bonus.get("edge", 0.0) + (k.world.bandits.read if well else -k.world.bandits.misread)
+	return 1 if well else -1
+
+
 ## The number the player sees is the number that is rolled. Every fight lost
 ## in a row makes the men angrier, so bad luck cannot pile up for ever.
 static func win_chance(k: Karvon) -> float:
 	var b: Dictionary = k.world.bandits
 	var ours := pow(k.guards + 0.3, b.power)
 	var chance := ours / (ours + pow(k.gang.size, b.power))
-	chance += k.flags.get("bahrom_kuch", 0.0) + k.bonus.get("fight", 0.0) + b.grudge * k.grudge
+	chance += k.flags.get("bahrom_kuch", 0.0) + k.bonus.get("fight", 0.0) + k.bonus.get("edge", 0.0) + b.grudge * k.grudge
 	chance += b.brace if k.gang.brace else 0.0
 	chance -= b.brace if k.gang.fled else 0.0
 	return clampf(chance, 0.02, b.max_chance)
@@ -112,6 +140,7 @@ static func fight(k: Karvon) -> bool:
 	var b: Dictionary = k.world.bandits
 	var won := k.rng.randf() < win_chance(k)
 	k.bonus.erase("fight")
+	k.bonus.erase("edge")
 	if won:
 		k.grudge = 0
 		k.money += int(k.gang.size * b.loot)
@@ -140,6 +169,7 @@ static func duel_chance(k: Karvon, size: int) -> float:
 ## A fight that belongs to a quest. What it costs is written in the quest.
 static func duel(k: Karvon, size: int) -> bool:
 	var won := k.rng.randf() < duel_chance(k, size)
+	k.bonus.erase("edge")
 	k.grudge = 0 if won else k.grudge + 1
 	return won
 

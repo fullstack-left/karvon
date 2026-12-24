@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.4.2 ni telefonda sinash (2.11), keyin 2.12 va 3.8**
+**Joriy vazifa: 3.13–3.19 (mukammallashtirish rejasi), telefon sinovi (2.11) yonma-yon**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
@@ -111,6 +111,26 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
 - [x] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa: yulduz, otliqlar, bo'ron, "Qo'yib yubor" (`prologue.gd`).
       *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi (`tests/prologue.gd`: hech narsa
       bosmagan ham yetadi). Odamda sinash 4.1 da.
+### Mukammallashtirish rejasi (24-dekabr)
+
+O'yin boshidan ko'rib chiqildi va o'xshash o'yinlar bilan solishtirildi (`TADQIQOT.md`, "Ikkinchi qarash"). Tartib: avval
+o'yinchi ketib qoladigan joylar, keyin zerikadigan joylar, keyin bezak.
+
+- [ ] **3.13 Birinchi safar yo'l-yo'riqsiz tushunarli** (Opus). Hozir bosiladigan narsa yonib turadi: Odamlar, Savdo, qog'oz, xarita,
+      Buxoro. Matnli dars yo'q. Yangi narsa birinchi chiqqanda bitta gap. *Tayyor:* sinov qo'li faqat yonib turgan joyni
+      bosib, 1.1 ni tugatadi.
+- [ ] **3.14 Jangda qaror** (Opus). Uch marta dushman harakati ko'rinadi, o'yinchi javobini tanlaydi. To'g'ri o'qisa yutish ehtimoli
+      oshadi, adashsa kamayadi. *Tayyor:* hech narsa bosmagan eski foizda qoladi, botlar balansi o'zgarmaydi.
+- [ ] **3.15 Qo'l tashlash 3D da** (Opus). Chizma yuz o'rniga bozordagi savdogar, kayfiyati yuzida. *Tayyor:* uch kayfiyat rasmda ajraladi.
+- [ ] **3.16 Voqealar ko'rinadi** (Opus). 22 voqeaning har birida o'z sahnasi: buyum, hayvon, odam (`data/sahna.json`).
+      *Tayyor:* bo'sh cho'l fonida voqea qolmaydi.
+- [ ] **3.17 Yo'l tirik** (Opus). Qarshidan karvon, ot-aravali dehqon, yolg'iz otliq, qushlar. Karvon bilan salomlashsa, xabar eshitiladi.
+      *Tayyor:* har kuni kamida bitta uchrashuv, telefonda FPS tushmaydi.
+- [ ] **3.18 Sahnalarning o'z o'yini** (Opus). 1.5 mash'ala bilan devor, 2.2 yulduz topish, 2.7 izdan yurish, 2.8 qo'ng'iroq ovozi,
+      Y5 kurash. *Tayyor:* eplay olmagan ham hikoyada qotib qolmaydi.
+- [ ] **3.19 Pul ko'zga ko'rinadi** (Opus). Rustam karvonsaroyi S1, S2 va 2.9 dan keyin 3D da o'zgaradi; kundalikda har safarning
+      foydasi yozilgan hisob daftari. *Tayyor:* uch bosqich uch xil ko'rinadi.
+
 - [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
       *Tayyor:* 4–6 safar, 30–40 daqiqada tugaydi.
 - [ ] **3.9 Qizilqum hududi** (Opus). 2-hududning 11 joyi, Amudaryo, kechuv.

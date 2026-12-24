@@ -17,6 +17,7 @@ func _initialize() -> void:
 	await process_frame
 	var kept := FileAccess.get_file_as_bytes(Save.FILE) if Save.exists() else PackedByteArray()
 	await _talks()
+	await _blades()
 	await _towns()
 	Save.erase()
 	if not kept.is_empty():
@@ -73,6 +74,38 @@ func _talks() -> void:
 		if not game.windows.is_empty():
 			(game.windows[-1] as TalkScreen).back()
 	_check(not game.world.stage.open and not game.world.still, "gulxandan keyin sahna yopilmadi")
+
+
+## A fight, watched and slept through: it ends, the camera comes back, and the
+## words after it are there.
+func _blades() -> void:
+	for sleepy: bool in [false, true]:
+		await _on_the_road()
+		game.k.guards = 3
+		game.k.trip.pos = game.world.rider.place
+		game.k.trip.zone = "shoh"
+		Bandits.meet(game.k, 4)
+		game.later(game.settle)
+		var asked := 0
+		for i in 4000:
+			await process_frame
+			if game.windows.is_empty():
+				if not game.busy:
+					break
+			elif game.windows[-1] is FightScreen:
+				var f: FightScreen = game.windows[-1]
+				if f._open and not sleepy:
+					asked += 1
+					f._answer(FightScreen.ANSWERS[i % 3])
+			else:
+				var t: TalkScreen = game.windows[-1]
+				if t.at < t.lines.size() - 1 or t.choices.is_empty():
+					t._next()
+				else:
+					t._choose(0)
+		_check(sleepy or asked == Bandits.ROUNDS, "jangda %d marta so'raldi" % asked)
+		_check(not game.busy and game.windows.is_empty() and game.k.state == Karvon.State.ROAD, "jang tugamadi")
+		_check(not game.held and not game.world.stage.open and game.world.stage.gang.is_empty(), "jangdan keyin sahna yopilmadi")
 
 
 ## Entering a town again and again neither slows down nor leaves anything behind.

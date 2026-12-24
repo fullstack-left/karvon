@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -191,6 +191,42 @@ func _credit() -> void:
 	Market.arrive(k)
 	_expect(k.money == 1000 - sum and k.credit.is_empty() and k.rep.savdogar == 1.0, "muddati o'tgan nasiya undirilmadi")
 	_expect(not Deals.pay_credit(k), "yo'q qarz to'landi")
+
+
+## Reading the enemy: watching pays, guessing gains nothing, standing still
+## changes nothing, and what was gained does not go on into the next fight.
+func _blades() -> void:
+	var k := Karvon.new(world, 5)
+	k.guards = 4
+	Bandits.meet(k, 5)
+	Bandits.brace(k)
+	var plain := Bandits.win_chance(k)
+	var seen := {}
+	for i in 60:
+		var moves := Bandits.moves(k)
+		_expect(moves.size() == Bandits.ROUNDS and not (moves[0] == moves[1] and moves[1] == moves[2]), "uch marta bir xil hujum: %s" % [moves])
+		for m in moves:
+			seen[m] = true
+	_expect(seen.size() == 3, "hamma hujum chiqmadi")
+	for m: String in Bandits.ANSWERS:
+		_expect(Bandits.read(k, m, "") == 0, "kutgan ham o'zgartirdi")
+	_expect(is_equal_approx(Bandits.win_chance(k), plain), "hech narsa qilmagan odamning ehtimoli o'zgardi")
+	var guess := 0.0
+	for m: String in Bandits.ANSWERS:
+		for answer: String in Bandits.ANSWERS.values():
+			k.bonus.erase("edge")
+			Bandits.read(k, m, answer)
+			guess += k.bonus.edge / 9.0
+	_expect(absf(guess) < 0.01, "tavakkal bosish %+.3f beradi" % guess)
+	k.bonus.erase("edge")
+	for m: String in Bandits.ANSWERS:
+		Bandits.read(k, m, Bandits.ANSWERS[m])
+	_expect(Bandits.win_chance(k) > plain + 0.1, "to'g'ri o'qigan yutmadi: %.2f, %.2f" % [plain, Bandits.win_chance(k)])
+	Bandits.fight(k)
+	_expect(not k.bonus.has("edge"), "jangdagi ustunlik keyingisiga o'tib ketdi")
+	Bandits.read(k, "yon", "saf")
+	Bandits.duel(k, 5)
+	_expect(not k.bonus.has("edge"), "topshiriqdagi jangdan keyin ustunlik qoldi")
 
 
 func _toll() -> void:

@@ -16,6 +16,8 @@ var _columns := {} # good -> its arrows, to let the picture fly between them
 
 func _build() -> void:
 	var mine := Kit.row([Kit.label(Loc.t("bozor.karvonim"), "Nom")], 12)
+	var want := Nudge.want(k)
+	var more: bool = step == 0 and (want == "ol" and Nudge.lacks(k) > 5 or want == "sot" and k.cargo[Nudge.good(k)] > 5) # first a bigger handful
 	var word := Kit.small(Kit.label(_said if _said != "" else Loc.t("bozor.strelka_izoh"), "Nom" if _said != "" else "Izoh", HORIZONTAL_ALIGNMENT_CENTER), 23) as Label
 	if _said != "":
 		word.add_theme_color_override("font_color", Kit.YELLOW if _fine else Trend.color(-1.0, true))
@@ -27,17 +29,19 @@ func _build() -> void:
 		b.custom_minimum_size.x = 72
 		b.toggle_mode = true
 		b.set_pressed_no_signal(step == i)
-		mine.add_child(b)
+		mine.add_child(Nudge.light(b, more and i == 1))
 	var middle := Kit.row([], 6)
 	_columns.clear()
 	for good: String in k.world.goods:
 		var pair := _arrows(good)
+		if want != "" and not more and good == Nudge.good(k) and want != "yol":
+			Nudge.light(pair.get_child(1 if want == "ol" else 0))
 		_columns[good] = pair
 		middle.add_child(Kit.wide(pair))
 	var theirs := Kit.row([Kit.label(Loc.t("bozor.shaharda", {"shahar": game.place_name(k.city)}), "Nom"),
 			Kit.wide(Kit.small(Kit.label(Loc.t("bozor.shaharda_izoh"), "Izoh", HORIZONTAL_ALIGNMENT_RIGHT), 21))], 12)
 	var all := Kit.column([_shelf("PanelBinafsha", mine, _mine), Kit.margins(middle, 18, 0, 18, 0), _shelf("PanelNil", theirs, _theirs)], 0)
-	frame(Loc.t("bozor.nom", {"shahar": game.place_name(k.city)}), all, purse())
+	frame(Loc.t("bozor.nom", {"shahar": game.place_name(k.city)}), all, purse(), true, false, want == "yol")
 
 
 func _shelf(kind: String, head: Control, cell: Callable) -> Control:

@@ -82,9 +82,9 @@ func menu() -> void:
 	world.riding = false
 	hud.visible = false
 	touch.visible = false
-	world.put(MENU_PLACE, 0.4)
+	world.put(MENU_PLACE, 0.22)
 	world.clock.time = 90.3 # the hour when the Seven Bandits stand like a camel
-	world.look(world.ground.spot(MENU_PLACE - Vector2(0, 4.2)) + Vector3.UP * 1.25, Vector2(0.86, -0.12), 78.0)
+	world.look(world.ground.spot(MENU_PLACE - Vector2(3.3, 5.0)) + Vector3.UP * 0.5, Vector2(0.74, -0.12), 84.0)
 	open(MenuScreen.new(self))
 
 
@@ -246,6 +246,8 @@ func _process(_delta: float) -> void:
 
 func set_fast(on: bool) -> void:
 	fast = on
+	if on and k != null:
+		k.flags.tez = true # found, no need to show it again
 	hud.refresh()
 
 

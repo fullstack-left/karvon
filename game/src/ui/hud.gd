@@ -16,6 +16,7 @@ var _fast: TextureButton
 var _camp: TextureButton
 var _camp_label: Label
 var _skip: Button # while a guide leads
+var _lit: Control
 var _notes: Array = []
 var _paper: PanelContainer
 var _note_icon: TextureRect
@@ -132,8 +133,22 @@ func refresh() -> void:
 	_water.text = Loc.t("suv_kun", {"n": roundi(k.water)})
 	_day.text = Loc.t("kun", {"n": k.day})
 	_fast.set_pressed_no_signal(game.fast)
+	_first_trip()
 	_skip.visible = Beasts.has_guide(k) and k.state == Karvon.State.ROAD
 	_rope.queue_redraw()
+
+
+## The long way of the first trip: the clock can run, and that has to be found.
+func _first_trip() -> void:
+	var k := game.k
+	var now: bool = not k.flags.get("tez", false) and k.quests.has(Nudge.QUEST) and not Story.is_done(k, Nudge.QUEST) \
+			and k.state == Karvon.State.ROAD and game.world.clock.time > 16.0
+	if now and _lit == null:
+		note(Loc.t("birinchi_tez"), "tez")
+		_lit = Nudge.light(_fast).get_child(-1)
+	elif not now and _lit != null:
+		_lit.queue_free()
+		_lit = null
 
 
 func _process(delta: float) -> void:

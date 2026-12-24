@@ -11,8 +11,9 @@ var k: Karvon
 
 
 ## `head`: controls at the right end of the title band; `actions`:
-## [picture, text, press, badge]; `tab`: [text, press]; `on_good` takes a good.
-func _init(owner_game: Game, title: String, head: Array, actions: Array, tab: Array, on_good: Callable) -> void:
+## [picture, text, press, badge]; `tab`: [text, press]; `on_good` takes a good;
+## `lit`: the picture of the action to light up, "tab" for the tab.
+func _init(owner_game: Game, title: String, head: Array, actions: Array, tab: Array, on_good: Callable, lit := "") -> void:
 	game = owner_game
 	k = game.k
 	custom_minimum_size.x = WIDTH
@@ -30,12 +31,12 @@ func _init(owner_game: Game, title: String, head: Array, actions: Array, tab: Ar
 	add_child(Kit.panel("PanelBinafsha", Kit.column([_animals(), _measures(), goods], 10)))
 	var row := Kit.row([], 8)
 	for a: Array in actions:
-		row.add_child(_action(a))
+		row.add_child(Nudge.light(_action(a), a[0] == lit))
 	add_child(Kit.panel("PanelNil", row))
 	var go := Kit.button(tab[0], "TugmaSariq", tab[1], "tuya_qora", 88)
 	go.custom_minimum_size.x = 420
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	add_child(go)
+	add_child(Nudge.light(go, lit == "tab"))
 
 
 ## Who walks in the line. What there is none of stays as a faint shape.

@@ -21,6 +21,7 @@ var k: Karvon
 var map: Dictionary
 var road := "" # the chosen one
 var to := "" # the chosen place
+var lit := "" # the only place that matters on the first trip
 var open_roads: Array[String] = [] # those that begin here
 var zoom := 0.0 # pixels per metre
 var middle := Vector2.ZERO
@@ -323,13 +324,28 @@ func _draw_over() -> void:
 	if walker == Vector2.INF and to == "" and k.state == Karvon.State.TOWN: # where one can go from here
 		for r in open_roads:
 			var end := at(map.places[Road.other_end(k, r)].pos)
+			if lit != "" and Road.other_end(k, r) != lit:
+				continue
 			var tip := end - Vector2(0, clampf(zoom / 0.5, 0.78, 1.35) * TOWN * 0.95 + 8.0 * sin(_time * 4.0))
 			var shape := PackedVector2Array([tip, tip + Vector2(-20, -26), tip + Vector2(20, -26)])
 			_over.draw_colored_polygon(shape, Kit.YELLOW)
 			shape.append(tip)
 			_over.draw_polyline(shape, INK, 4.0, true)
+			if lit != "":
+				_glow(end)
 	var spot := at(here())
 	if k.state == Karvon.State.TOWN and walker == Vector2.INF:
 		spot += Vector2(clampf(zoom / 0.5, 0.78, 1.35) * TOWN * 0.52, 6.0)
 	_over.draw_texture_rect(Kit.icon_texture("osma_sariq"), Rect2(spot - Vector2(34, 74), Vector2(68, 66)), false)
 	_over.draw_texture_rect(Kit.icon_texture("tuya_qora"), Rect2(spot - Vector2(23, 68), Vector2(46, 46)), false)
+
+
+## Rings that run out from the place to go to, and the guiding star over it.
+func _glow(end: Vector2) -> void:
+	var big := clampf(zoom / 0.5, 0.78, 1.35) * TOWN
+	for i in 3:
+		var run := fmod(_time * 0.55 + i / 3.0, 1.0)
+		_over.draw_set_transform(end, 0.0, Vector2(1.0, 0.42))
+		_over.draw_arc(Vector2.ZERO, big * (0.5 + run * 0.6), 0.0, TAU, 56, Color(1.0, 0.86, 0.42, 1.0 - run), 7.0, true)
+	_over.draw_set_transform(Vector2.ZERO)
+	Nudge.star(_over, end - Vector2(0, big * 0.95 + 58.0), 22.0 + 5.0 * sin(_time * 4.2), _time)
