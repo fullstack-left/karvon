@@ -115,6 +115,7 @@ func _events() -> void:
 	var stage := game.world.stage
 	var hour := game.world.clock.time
 	game.held = true # no words here to keep the scene open
+	game.busy = true
 	for id: String in game.data.event_list.keys() + ["taklif"]:
 		_check(Scenery.book().has(id), "voqeaning sahnasi yo'q: " + id)
 		if not Scenery.book().has(id):
@@ -131,6 +132,7 @@ func _events() -> void:
 	await process_frame
 	stage.clear()
 	game.held = false
+	game.busy = false
 	_check(is_equal_approx(game.world.clock.time, hour), "sahna o'yin vaqtini o'zgartirdi")
 
 
