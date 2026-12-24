@@ -4,7 +4,7 @@ extends SceneTree
 ## afterwards where it stood, at the same hour.
 ##   godot --headless --path game -s tests/plays.gd
 
-const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot"]
+const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot", "ombor"]
 
 var bad := 0
 var game: Game
@@ -75,6 +75,7 @@ func _one(what: String, hand: String) -> void:
 			await process_frame
 	game.busy = false
 	_check(out[0] != "", name + ": tugamadi")
+	_check(hand != "yomon" or what != "ombor" or out[0] == Play.BAD, name + ": qorovul ko'rmadi")
 	_check(hand != "usta" or out[0] == Play.GOOD, name + ": usta ham yuta olmadi")
 	_check(hand != "usta" or time < 100.0, name + ": %.0f soniya, juda uzoq" % time)
 	_check(game.world.rider.place.distance_to(place) < 0.5, name + ": karvon boshqa joyda qoldi")
@@ -147,6 +148,20 @@ func _oq_ot(p: HorsePlay, good: bool, _i: int) -> void:
 	p._hold.set_pressed_no_signal(not good or not p._looks)
 
 
+func _ombor(p: StorePlay, good: bool, _i: int) -> void:
+	if p._runs or p._to >= StorePlay.HEAPS.size():
+		return
+	var here: float = StorePlay.HEAPS[p._to]
+	if good:
+		# only when he is behind the watchman all the way
+		var goal: float = StorePlay.CHEST if p._to == StorePlay.HEAPS.size() - 1 else StorePlay.HEAPS[p._to + 1]
+		var late: float = (p._gx + p._way * StorePlay.WALK * 1.2 - goal) * -p._way
+		if (p._gx - here) * p._way > StorePlay.HEEL + 0.6 and late < -StorePlay.HEEL - 0.4 or (here - p._gx) * p._way > StorePlay.SIGHT + 4.4:
+			p.run_on()
+	elif p.sees(here + 1.2):
+		p.run_on()
+
+
 # --- in their quests ----------------------------------------------------------
 
 ## Every "play" of data/story.json exists, a lost one leads on or waits.
@@ -159,7 +174,8 @@ func _quests() -> void:
 			if e.has("play"):
 				seen[e.play] = true
 				_check(e.play in ALL, "%s: bunday o'yin yo'q: %s" % [id, e.play])
-				_check(not e.has("else") or q.ends.has(e.else), id + ": \"else\" oxiri yo'q")
+				for where: String in ["else", "win"]:
+					_check(not e.has(where) or q.ends.has(e[where]), "%s: \"%s\" oxiri yo'q" % [id, where])
 	for what: String in ALL:
 		_check(seen.has(what), "hech bir topshiriqda yo'q: " + what)
 	var k := game.k

@@ -34,7 +34,7 @@ func begin() -> void:
 	world.show_hour(104.0)
 	world.add_child(_root)
 	_root.position = world.ground.spot(world.rider.place) + Vector3.UP * SKY
-	_root.add_child(_wall())
+	_root.add_child(bricks(LONG, HIGH))
 	_carve()
 	_lamp.light_color = Color("#ffb066")
 	_lamp.omni_range = LIGHT
@@ -145,21 +145,22 @@ func _place(delta: float) -> void:
 
 
 ## Rows of bricks from the picture all walls are made of; uneven at the top.
-func _wall() -> MeshInstance3D:
+## With a strip of ground at its foot.
+static func bricks(long: float, high: float) -> MeshInstance3D:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var tall := 1.6
 	var wide := 0.5
-	var n := int(LONG / wide) + 12
+	var n := int(long / wide) + 12
 	for row in 3:
 		for i in n:
-			var x := -LONG / 2.0 - 3.0 + i * wide
+			var x := -long / 2.0 - 3.0 + i * wide
 			var y := row * tall - 0.4
 			var corners := [Vector2(x, y), Vector2(x + wide, y), Vector2(x + wide, y + tall), Vector2(x, y + tall)]
 			for c: int in [0, 2, 1, 0, 3, 2]:
 				var p: Vector2 = corners[c]
 				if row == 2:
-					p.y = minf(p.y, HIGH + 0.22 * sin(p.x * 1.7) + 0.16 * sin(p.x * 4.1))
+					p.y = minf(p.y, high + 0.22 * sin(p.x * 1.7) + 0.16 * sin(p.x * 4.1))
 				tool.set_normal(Vector3.BACK)
 				tool.set_uv(Vector2(p.x / (4.0 * tall), lerpf(0.496, 0.379, (p.y - y) / tall)))
 				tool.set_color(Color("#d8b487").darkened(0.10 + 0.08 * sin(p.x * 0.9 + p.y)))
@@ -169,7 +170,7 @@ func _wall() -> MeshInstance3D:
 		tool.set_normal(Vector3.UP)
 		tool.set_uv(Vector2(0.02, 0.45))
 		tool.set_color(Color("#a98256"))
-		tool.add_vertex(Vector3(c.x * (LONG / 2.0 + 3.0), 0.0, (1.0 - c.y) * 7.0))
+		tool.add_vertex(Vector3(c.x * (long / 2.0 + 3.0), 0.0, (1.0 - c.y) * 7.0))
 	var m := MeshInstance3D.new()
 	m.mesh = tool.commit()
 	var paint: StandardMaterial3D = load("res://assets/bino/naqsh.tres").duplicate()

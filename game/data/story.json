@@ -177,7 +177,7 @@
       "ends": {
         "jarima": {"text": "400 tanga to'lab chiqding. Darvozada Shohmurod Oqboshga uzoq qaradi.", "fx": {"money": -400}},
         "kafolat": {"need": {"rep": {"savdogar": 1}}, "text": "Uch savdogar sen uchun qo'l qo'ydi. Shohmurod indamay kuzatdi."},
-        "ombor": {"p": 0.65, "mods": {"iztoparlik": 0.1}, "yes": "topildi", "no": "tutildi", "text": ""},
+        "ombor": {"play": "ombor", "win": "topildi", "else": "tutildi", "p": 0.65, "mods": {"iztoparlik": 0.1}, "yes": "topildi", "no": "tutildi", "text": ""},
         "topildi": {
           "hidden": true,
           "text": "Kumush qutilar topildi. Shokir ushlandi, senga tovon berildi.",
