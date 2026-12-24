@@ -262,8 +262,7 @@
       "place": "qarnob_ovuli",
       "journal": "Qarnob ovulining uchta qo'yini cho'ldan topib kel.",
       "ends": {
-        "topildi": {
-          "text": "Cho'pon kuldi: \"To'rtko'z ham sen bilan ketmoqchi.\"",
+        "topildi": {"play": "qoy", "text": "Cho'pon kuldi: \"To'rtko'z ham sen bilan ketmoqchi.\"",
           "fx": {"rep": {"kochmanchi": 1}, "flag": {"tortkoz": true}}
         }
       }

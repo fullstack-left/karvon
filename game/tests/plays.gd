@@ -4,7 +4,7 @@ extends SceneTree
 ## afterwards where it stood, at the same hour.
 ##   godot --headless --path game -s tests/plays.gd
 
-const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot", "ombor"]
+const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot", "ombor", "qoy"]
 
 var bad := 0
 var game: Game
@@ -146,6 +146,27 @@ func _qongiroq(p: BellPlay, good: bool, i: int) -> void:
 func _oq_ot(p: HorsePlay, good: bool, _i: int) -> void:
 	p._hold.toggle_mode = true
 	p._hold.set_pressed_no_signal(not good or not p._looks)
+
+
+func _qoy(p: SheepPlay, good: bool, i: int) -> void:
+	var rider := game.world.rider
+	if not good:
+		rider.steer = Vector2.ZERO
+		if i > 900:
+			p.back()
+		return
+	for s: Dictionary in p._sheep:
+		if s.home:
+			continue
+		# round it in a bow, wide enough not to frighten it, then at it with the fold behind
+		var out: Vector2 = p._fold.direction_to(s.at)
+		var side: Vector2 = rider.place - s.at
+		var off := side.angle_to(out)
+		var to: Vector2 = s.at
+		if absf(off) > 0.35 and side.length() > 5.0:
+			to = s.at + side.normalized().rotated(clampf(off, -0.7, 0.7)) * 14.0
+		rider.steer = rider.place.direction_to(to) * (0.8 if side.length() > 4.5 else 0.0)
+		return
 
 
 func _ombor(p: StorePlay, good: bool, _i: int) -> void:
