@@ -18,6 +18,7 @@ var hud: Hud
 var sound: Sound
 var at_fire := false
 var held := false # a scene without words is being played
+var riding_play := false # and one rides in it, see Play
 var touch: Touch
 var glass := CanvasLayer.new() # windows
 var windows: Array[Screen] = []
@@ -57,6 +58,8 @@ func _ready() -> void:
 	top.name = "Fps"
 	add_child(top)
 	world.rider.stopped_by.connect(_stopped)
+	world.traffic.met.connect(func(kind: String) -> void: stops.passer(kind))
+	world.birds.flew.connect(Sound.play.bind("tovush/qanot", 0.7))
 	_safe_area()
 	get_viewport().size_changed.connect(_safe_area)
 	add_child(Guard.new(self))
@@ -132,19 +135,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
 	leader = Leader.new(self)
-	for link: Array in [[world.traffic.met, stops.passer], [world.birds.flew, Sound.play.bind("tovush/qanot", 0.7)]]:
-		for old: Dictionary in link[0].get_connections():
-			link[0].disconnect(old.callable)
-		link[0].connect(link[1])
-	trip.found.connect(func(id: String) -> void: hud.note(Loc.t("topildi", {"joy": place_name(id)}), "xarita"))
-	trip.came.connect(func(id: String) -> void: later(stops.at_place.bind(id)))
-	trip.post_near.connect(func(id: String) -> void: later(stops.toll.bind(id)))
-	trip.post_dodged.connect(func(_id: String, seen: bool) -> void:
-		hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
-	trip.ferry_near.connect(func(id: String) -> void: later(stops.ferry.bind(id)))
-	trip.at_gate.connect(func(id: String) -> void: later(arrive.bind(id)))
-	trip.day_over.connect(_day_over)
-	trip.closed.connect(func(_region: int) -> void: hud.note(Loc.t("yopiq_yer"), "xavf", false))
+	Stops.listen(self)
 	world.rider.gate = trip.open_at
 	leader.follow()
 	world.clock.day = k.day
@@ -242,6 +233,10 @@ func _process(_delta: float) -> void:
 	# The last word is said: back behind the caravan before it moves on
 	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w.in_the_open):
 		world.stage.clear()
+	if riding_play:
+		world.riding = true
+		Engine.time_scale = 1.0
+		return
 	if world.riding:
 		world.rider.top = trip.speed()
 		trip.move(world.rider.place)
@@ -398,6 +393,7 @@ func _stand_in_square() -> void:
 func _day_over(out: Dictionary) -> void:
 	later(func() -> void:
 		await settle()
+		await tale.night(out.zone)
 		for id: String in Story.open(k, out.zone):
 			await tale.quest(id)
 		if Beasts.has_guide(k) and k.state == Karvon.State.ROAD:

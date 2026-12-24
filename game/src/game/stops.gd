@@ -18,6 +18,22 @@ func _init(owner_game: Game) -> void:
 	world = game.world
 
 
+## Everything the way can bring becomes a job in the game's queue, or a line at
+## the bottom. Static: a lambda that held this object would keep the whole
+## journey alive for ever, for it is held by the trip and holds it.
+static func listen(game: Game) -> void:
+	var trip := game.trip
+	trip.found.connect(func(id: String) -> void: game.hud.note(Loc.t("topildi", {"joy": game.place_name(id)}), "xarita"))
+	trip.came.connect(func(id: String) -> void: game.later(game.stops.at_place.bind(id)))
+	trip.post_near.connect(func(id: String) -> void: game.later(game.stops.toll.bind(id)))
+	trip.post_dodged.connect(func(_id: String, seen: bool) -> void:
+		game.hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
+	trip.ferry_near.connect(func(id: String) -> void: game.later(game.stops.ferry.bind(id)))
+	trip.closed.connect(func(_region: int) -> void: game.hud.note(Loc.t("yopiq_yer"), "xavf", false))
+	trip.at_gate.connect(func(id: String) -> void: game.later(game.arrive.bind(id)))
+	trip.day_over.connect(game._day_over)
+
+
 func at_place(id: String) -> void:
 	var name := game.place_name(id)
 	if k.world.map.wells.has(id):

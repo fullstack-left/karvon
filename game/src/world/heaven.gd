@@ -29,6 +29,7 @@ var dome := MeshInstance3D.new()
 var stars := MeshInstance3D.new()
 var moon := MeshInstance3D.new()
 var figure := MeshInstance3D.new() # the star camel of the emblem, only in the menu
+var named := {} # the seven and the one that stays: name -> direction
 var _dome_paint := ShaderMaterial.new()
 var _star_paint := ShaderMaterial.new()
 var _moon_paint := ShaderMaterial.new()
@@ -61,6 +62,7 @@ func _init(time: Clock) -> void:
 	dome.mesh = ball
 	_star_paint.shader = preload("res://src/world/stars.gdshader")
 	var sky: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/stars.json"))
+	named = sky.named
 	stars.mesh = _star_mesh(sky.stars + sky.dust, _star_paint)
 	_figure_paint.shader = _star_paint.shader
 	figure.mesh = _star_mesh(sky.camel.map(func(p: Array) -> Array: return p + [3.1, 9000]), _figure_paint)

@@ -114,6 +114,8 @@ func _animal(t: Dictionary) -> void:
 	a.resting = t.get("yotadi", false)
 	add_child(a)
 	a.carry(t.get("yuk", false))
+	if t.get("yovvoyi", false):
+		a.strip()
 	if a.resting:
 		a.step(0.0, 0.0, 10.0)
 		a.player.play("yotish")

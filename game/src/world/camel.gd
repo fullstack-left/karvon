@@ -85,6 +85,14 @@ func carry(bales: bool) -> void:
 		_load.mesh = _pack_mesh(bales)
 
 
+## Without saddle and halter: nobody's animal.
+func strip() -> void:
+	_load.visible = false
+	for piece in _small:
+		piece.queue_free()
+	_small.clear()
+
+
 ## `now` is the speed over the ground, `far` the distance to the camera.
 func step(delta: float, now: float, far: float) -> void:
 	speed = now

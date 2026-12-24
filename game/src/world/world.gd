@@ -22,6 +22,7 @@ var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
 var edge_storm := 0.0 # near the end of the open land
+var timeless := false # a scene is played: one rides, but the day stands still
 var still := false # the camera stands where a scene has put it
 var town_view: Array = [] # and where it goes back to while the caravan is in a town
 
@@ -98,14 +99,16 @@ func enter(town: String) -> void:
 
 func _process(delta: float) -> void:
 	if riding:
-		clock.step(delta)
+		if not timeless:
+			clock.step(delta)
 		rider.step(delta)
 	if not still:
 		rig.step(delta)
 	_follow(delta)
-	guide.step(delta if riding else 0.0001, not stage.open)
-	traffic.step(delta if riding else 0.0, not stage.open)
-	birds.step(delta if riding else 0.0, not stage.open)
+	var alone := stage.open or timeless
+	guide.step(delta if riding and not timeless else 0.0001, not alone)
+	traffic.step(delta if riding and not timeless else 0.0, not alone)
+	birds.step(delta if riding and not timeless else 0.0, not alone)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 
