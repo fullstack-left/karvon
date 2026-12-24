@@ -40,6 +40,7 @@ var _cart_near: Array[Node3D] = []
 var _cart_far: Array[Node3D] = []
 var _clip := ""
 var _wait := 0.0
+var _seen := true # stood before the camera a frame ago
 var _owed := 0.0
 
 
@@ -111,13 +112,15 @@ func step(delta: float, now: float, far: float) -> void:
 			wheel.rotate_x(now * delta / WHEEL)
 		driver.step(delta, far * float(Quality.of("fine")))
 	_gait()
-	# An animal far away moves its legs less often; nobody sees it
+	# Far away, and even more behind the camera, it moves its legs less often
 	_owed += delta
 	_wait -= delta
-	if _wait <= 0.0:
+	var seen := not is_inside_tree() or CameraRig.sees(global_position, 6.0 if cart else 3.0)
+	if _wait <= 0.0 or seen and not _seen:
 		player.advance(_owed)
 		_owed = 0.0
-		_wait = 0.0 if far < NEAR * 2.0 else (0.05 if far < MIDDLE else 0.12)
+		_wait = Quality.of("unseen") if not seen else (0.0 if far < NEAR * 2.0 else (0.05 if far < MIDDLE else 0.12))
+	_seen = seen
 
 
 func _gait() -> void:

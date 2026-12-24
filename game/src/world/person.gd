@@ -31,6 +31,7 @@ var _time := randf() * 9.0
 var _clip := ""
 var _owed := 0.0
 var _wait := 0.0
+var _seen := true # stood before the camera a frame ago
 
 
 func _init(face: String, clip := "turish") -> void:
@@ -123,10 +124,14 @@ func step(delta: float, far: float) -> void:
 		_live(delta)
 	_owed += delta
 	_wait -= delta
-	if visible and _wait <= 0.0:
+	if not visible:
+		return
+	var seen := not is_inside_tree() or CameraRig.sees(global_position)
+	if _wait <= 0.0 or seen and not _seen:
 		player.advance(_owed)
 		_owed = 0.0
-		_wait = 0.0 if far < NEAR * 1.5 else 0.06
+		_wait = Quality.of("unseen") if not seen else (0.0 if far < NEAR * 1.5 else 0.06)
+	_seen = seen
 
 
 ## Eyes that close and lips that move, only on faces one can see.

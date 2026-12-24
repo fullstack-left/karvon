@@ -22,6 +22,7 @@ var meadow: Meadow # grass around the eye
 var stones: Stones
 var _paints: Array[ShaderMaterial] = [] # all that read the baked maps
 var _heights: ImageTexture
+var _sun := Vector3.ZERO
 
 
 func _init(here: Ground) -> void:
@@ -81,6 +82,9 @@ func dress(shader: Shader, turn := 0) -> ShaderMaterial:
 
 ## Where the light comes from: dunes and clouds shade the land by it.
 func shine(sun: Vector3) -> void:
+	if sun == _sun:
+		return
+	_sun = sun
 	scatter.shine(sun)
 	for paint in _paints:
 		paint.set_shader_parameter("sun", sun)

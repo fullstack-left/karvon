@@ -58,6 +58,14 @@ func step(delta: float, seen: bool) -> void:
 		_rest()
 
 
+## One picture of them at this place, see Warm; INF puts them away again.
+func pose(spot: Vector3) -> void:
+	_out = spot != Vector3.INF
+	visible = _out
+	if _out:
+		position = spot
+
+
 func _rest() -> void:
 	_out = false
 	visible = false

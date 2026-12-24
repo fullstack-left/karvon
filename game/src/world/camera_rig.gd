@@ -15,6 +15,9 @@ const WAIT := 1.4 # seconds after the finger is lifted
 const BACK := 1.3 # how fast it swings back, per second
 const DRAG := 1.1 # a drag over the whole screen turns this many full circles
 
+static var _from := Transform3D() # the eye of this frame, for `sees`
+static var _wide := 0.0 # half of the picture at one metre, 0: there is no camera
+
 var rider: Rider
 var camera := Camera3D.new()
 var yaw := 0.0 # map direction the camera looks to
@@ -33,6 +36,27 @@ func _init(who: Rider) -> void:
 	camera.near = 0.2
 	camera.fov = 60.0
 	add_child(camera)
+
+
+## Call when the camera stands where this frame is seen from.
+func note() -> void:
+	_from = camera.transform
+	var screen := camera.get_viewport().get_visible_rect().size if camera.is_inside_tree() else Vector2.ZERO
+	_wide = tan(deg_to_rad(camera.fov) / 2.0) * screen.x / screen.y if screen.y > 0.0 else 0.0
+
+
+## Can a body of `size` metres at this place be in the picture? What is above
+## and below counts as seen.
+static func sees(at: Vector3, size := 2.6) -> bool:
+	if _wide <= 0.0:
+		return true
+	var off := at - _from.origin
+	var deep := -_from.basis.z.dot(off)
+	return deep > -size and absf(_from.basis.x.dot(off)) < maxf(deep, 0.0) * _wide + size * (1.0 + _wide)
+
+
+func _exit_tree() -> void:
+	_wide = 0.0
 
 
 func reset() -> void:

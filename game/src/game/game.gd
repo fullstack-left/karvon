@@ -165,24 +165,10 @@ func save() -> void:
 	})
 
 
-## As many animals behind as the caravan has, with bales as it is loaded.
-## Horses go first, for those who look out; the carts close the line.
+## The animals and people behind the leader, as the rules have them.
 func muster() -> void:
-	var line: Array = []
-	for i in int(k.beasts.ot):
-		line.append([["ot_saman", "ot_jiyron", "ot_qora"][i % 3], false])
-	var others := int(k.beasts.eshak + k.beasts.arava)
-	var camels := mini(k.camels - 1, Caravan.MOST - line.size() - others)
-	var full := ceili(k.fullness() * (camels + others)) # so many carry something
-	for i in camels:
-		line.append([["oddiy", "toq", "oddiy"][i % 3], i < full])
-	for i in int(k.beasts.eshak):
-		line.append([["eshak_kulrang", "eshak_qongir"][i % 2], camels + i < full])
-	for i in int(k.beasts.arava):
-		line.append(["ot_jiyron", full > 0, true])
-	if k.state == Karvon.State.TOWN:
-		line = line.slice(0, 1)
-	world.caravan.line_up(line)
+	var line := Beasts.line(k, Caravan.MOST)
+	world.caravan.line_up(line.slice(0, 1) if k.state == Karvon.State.TOWN else line)
 	world.caravan.crew(crew())
 
 
@@ -242,9 +228,8 @@ func _process(_delta: float) -> void:
 		return
 	if world.riding:
 		world.rider.top = trip.speed()
-		trip.move(world.rider.place)
-		var region := Land.region(k.world.map, world.rider.place + Vector2.from_angle(world.rider.heading) * 70.0)
-		world.edge_storm = move_toward(world.edge_storm, 0.75 if region > int(k.flags.region) else 0.0, _delta * 0.5)
+		trip.ride(world.rider.place, world.rider.heading)
+		world.edge_storm = move_toward(world.edge_storm, 0.75 if trip.at_edge else 0.0, _delta * 0.5)
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
 

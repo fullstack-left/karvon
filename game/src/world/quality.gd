@@ -22,6 +22,7 @@ const TABLE := {
 	"plants": [1.0, 2.0, 5.0], # how many times more grass and bushes
 	"sight": [1.0, 1.0, 1.6], # how much farther the land is drawn
 	"fine": [1.0, 1.2, 3.0], # how much farther the fine meshes are used
+	"unseen": [0.25, 0.034, 0.034], # seconds between two movements of those behind the camera; their shadow may be seen
 	"rich": [false, false, true], # the models with twice the detail (_hd)
 }
 

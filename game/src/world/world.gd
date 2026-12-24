@@ -22,6 +22,7 @@ var traffic: Traffic
 var birds: Birds
 var home: Scenery # the yard before the father's inn, as far as it is bought back
 var _home_level := -1
+var _shaded := Vector2.INF # where the leader stood when the patches were laid
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
@@ -115,12 +116,15 @@ func enter(town: String) -> void:
 
 
 func _process(delta: float) -> void:
+	if get_viewport().disable_3d: # a window covers everything, see Cover
+		return
 	if riding:
 		if not timeless:
 			clock.step(delta)
 		rider.step(delta)
 	if not still:
 		rig.step(delta)
+	rig.note()
 	_follow(delta)
 	var alone := stage.open or timeless
 	guide.step(delta if riding and not timeless else 0.0001, not alone)
@@ -144,6 +148,10 @@ func _follow(delta: float) -> void:
 
 
 func _shade() -> void:
+	# On the square only a hand moves now and then, nobody walks
+	if not riding and not stage.open and _shaded == rider.place and Engine.get_process_frames() % 8 != 0:
+		return
+	_shaded = rider.place
 	var sun := hour.sun()
 	shadows.begin()
 	shadows.add(rider.place, rider.heading, Vector2(1.45, 0.62), 1.7, sun)

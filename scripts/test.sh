@@ -5,12 +5,14 @@
 cd "$(dirname "$0")/.." || exit 1
 godot="${1:-godot}"
 bad=0
+out=$(mktemp) # its own file: two copies of the repository may be tested at once
+trap 'rm -f "$out"' EXIT
 "$godot" --headless --path game --import >/dev/null 2>&1
 for t in rules bots story first plays ground ride sky journey caravan traffic guide places scenes prologue windows whole; do
 	echo "== $t"
-	"$godot" --headless --path game -s "tests/$t.gd" >/tmp/karvon_test.txt 2>&1 || bad=1
-	grep -v '^Godot Engine\|^$' /tmp/karvon_test.txt | head -40
-	if grep -q 'ERROR' /tmp/karvon_test.txt; then bad=1; fi
+	"$godot" --headless --path game -s "tests/$t.gd" >"$out" 2>&1 || bad=1
+	grep -v '^Godot Engine\|^$' "$out" | head -40
+	if grep -q 'ERROR' "$out"; then bad=1; fi
 done
 echo "== hujjatlar"
 python3 -I scripts/hujjat.py || bad=1

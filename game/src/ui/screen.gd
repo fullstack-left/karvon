@@ -44,12 +44,8 @@ func back() -> void:
 ## The frame most windows share: a red band with a title, and the content.
 ## `see_through`: the world behind is part of the picture.
 func frame(title: String, content: Control, extra: Array = [], with_back := true, see_through := false, lit_back := false) -> void:
-	var ground := ColorRect.new()
-	ground.visible = not see_through
-	ground.color = Color("#2C1A36")
-	ground.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(ground)
+	if not see_through:
+		add_child(Cover.new(Color("#2C1A36")))
 	var bar: Array = []
 	if with_back:
 		var b := Kit.button("", "TugmaNil", back, "ortga_oq", 62)

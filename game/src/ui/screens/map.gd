@@ -15,6 +15,7 @@ var _moving := false
 
 func _init(owner_game: Game) -> void:
 	super(owner_game)
+	add_child(Cover.new(MapSheet.INK)) # the land outside need not be drawn
 	sheet = MapSheet.new(game)
 	sheet.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sheet.tapped.connect(choose)
