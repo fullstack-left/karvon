@@ -345,7 +345,7 @@
       "ends": {
         "topdi": {
           "label": "Izdan o'zim yuraman",
-          "hint": "Topsang, ko'chmanchilar obro'si +1",
+          "hint": "Ovulda obro'ying oshadi",
           "say": [
             {"who": "", "text": "Bola uyida. O'tovda qo'ng'iroq osig'liq turibdi, unda otangning muhri bor."},
             {"who": "oqsoqol", "text": "Oq tepaning kunbotar etagidan topganmiz."},
@@ -411,6 +411,7 @@
           "say": [
             {"who": "nosir", "text": "Shartda eski to'qim ham bor.", "unless": "toqim_nosirda"},
             {"who": "", "text": "Xolmat unga boshqa eski to'qimni berdi. Nosir uni quchoqlab chiqib ketdi.", "unless": "toqim_nosirda"},
+          {"who": "", "text": "Kechqurun Oqbosh birinchi marta to'qimini yechdirdi. Chok yorildi, ichida yulduzlar.", "unless": "toqim_nosirda"},
             {"who": "xizmatkor", "text": "Xo'jayin har kecha to'qimga qarab o'tiradi. O'qiy olmayapti.", "need": "toqim_nosirda"},
             {"who": "", "text": "Oqboshning yelkasida eski to'qimning izi qolibdi: tikilgan yulduzlar.", "need": "toqim_nosirda"}
           ]
@@ -438,7 +439,7 @@
       "ends": {
         "topildi": {
           "label": "Minoraga chiqaman",
-          "hint": "To'g'ri ko'rsatsang, 120 tanga",
+          "hint": "Chol 120 tanga beradi",
           "say": [{"who": "chol", "text": "Tepada shamol bormi? Yoshligimda bor edi."}]
         }
       }

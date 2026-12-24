@@ -232,7 +232,7 @@
       "journal": "Oxirgi to'lov: 5 500 tanga. Shundan keyin saroy hujjati qaytadi.",
       "ends": {
         "tolandi": {
-          "text": "Saroy qaytdi. Kechqurun Oqboshning to'qimidagi chok yorildi. Ichida yulduzlar.",
+          "text": "Saroy qaytdi. Qirqinchi tuya uyda ekan.",
           "fx": {"money": -5500, "flag": {"saroy": true}}
         }
       }
@@ -323,7 +323,7 @@
       "need": {"flag_is": {"boshliq_benetnash": "yengildi"}},
       "journal": "Benetnashning jarida sandiq va yulduz toshi bor.",
       "ends": {
-        "olindi": {"text": "Sandiqda 90 tanga va birinchi yulduz toshi.", "fx": {"money": 90, "flag": {"tosh_jar": true}}}
+        "olindi": {"text": "Sandiqda 90 tanga va yulduz toshi.", "fx": {"money": 90, "flag": {"tosh_jar": true}}}
       }
     },
     "J2": {
