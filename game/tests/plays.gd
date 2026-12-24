@@ -174,10 +174,12 @@ func _ombor(p: StorePlay, good: bool, _i: int) -> void:
 		return
 	var here: float = StorePlay.HEAPS[p._to]
 	if good:
-		# only when he is behind the watchman all the way
+		if p._stop > 0.0: # he listens and may turn: wait
+			return
+		# only when he is behind the watchman all the way, even if that one stops the next moment
 		var goal: float = StorePlay.CHEST if p._to == StorePlay.HEAPS.size() - 1 else StorePlay.HEAPS[p._to + 1]
-		var late: float = (p._gx + p._way * StorePlay.WALK * 1.2 - goal) * -p._way
-		if (p._gx - here) * p._way > StorePlay.HEEL + 0.6 and late < -StorePlay.HEEL - 0.4 or (here - p._gx) * p._way > StorePlay.SIGHT + 4.4:
+		var late: float = (p._gx - goal) * -p._way
+		if (p._gx - here) * p._way > StorePlay.HEEL + 0.6 and late < -StorePlay.HEEL - 0.1 or (here - p._gx) * p._way > StorePlay.SIGHT + 4.4:
 			p.run_on()
 	elif p.sees(here + 1.2):
 		p.run_on()
