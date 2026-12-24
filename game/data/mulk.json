@@ -1,0 +1,38 @@
+{
+  "titles": [
+    {"name": "Karvonchi", "worth": 0, "camels": 0, "guards": 10, "opens": "Tuya va mol yig', qarzni uz."},
+    {"name": "Karvonboshi", "worth": 4000, "need": {"debt": true}, "camels": 0, "guards": 12, "opens": "Endi ustaxona ochsang bo'ladi."},
+    {"name": "Savdogar", "worth": 15000, "need": {"shops": 1}, "camels": 0, "guards": 16, "opens": "Endi boshqa shaharlarda o'z saroyingni qursang bo'ladi."},
+    {"name": "Ulug' savdogar", "worth": 80000, "need": {"shops": 3, "inns": 2}, "camels": 8, "guards": 22, "opens": "Karvonga yana 8 tuya qo'shsang bo'ladi."},
+    {"name": "Malik ut-tujjor", "worth": 350000, "need": {"shops": 4, "inns": 3}, "camels": 12, "guards": 30, "opens": "Otangnikidek qirq tuya. Bundan katta savdogar yo'q."}
+  ],
+  "shop_title": 1,
+  "inn_title": 2,
+  "shops": {
+    "samarqand": {"id": "qogozxona", "name": "Qog'ozxona", "text": "Siyob suvi objuvozni yuritadi, latta va po'stloq qog'ozga aylanadi.",
+      "gives": "qogoz", "day": [3, 6, 11], "coin": 14, "price": [1500, 4000, 9500]},
+    "buxoro": {"id": "gilamxona", "name": "Gilamxona", "text": "Dastgohda oylab o'tirishadi. Tuguni qancha mayda bo'lsa, narxi shuncha baland.",
+      "gives": "gilam", "day": [1.6, 3.2, 5.5], "coin": 45, "price": [2200, 5500, 13000]},
+    "shahrisabz": {"id": "kulolxona", "name": "Kulolxona", "text": "Oqsaroyga koshin quygan ustalar xumdonni o'chirmaydi.",
+      "gives": "sopol", "day": [2, 4, 7], "coin": 30, "price": [1800, 4600, 11000]},
+    "xiva": {"id": "konxona", "name": "Ko'nxona", "text": "Teri tuz bilan oshlanadi. Tuz tugasa, ish ham to'xtaydi.",
+      "gives": "moyna", "day": [1.6, 3.2, 5.5], "coin": 30, "raw": "tuz", "price": [2400, 6000, 14000]}
+  },
+  "shop_days": 20,
+  "raw_most": 60,
+  "inns": {
+    "levels": ["Hovli", "Hujralar", "Toq"],
+    "text": ["Ombor va mehmon puli.", "Ombor kattaroq, ustaxona ombori ikki baravar.", "Katta ombor, bozorda sotuvchi haqi yarim."],
+    "price": [2500, 7000, 18000],
+    "guests": [15, 45, 110],
+    "guest_days": 15,
+    "store": [60, 150, 320],
+    "home": "samarqand"
+  },
+  "arms": {
+    "qilich": {"name": "Qilich", "price": [400, 1800, 6000], "power": 0.12},
+    "kamon": {"name": "Kamon", "price": [500, 2200, 7000], "power": 0.10},
+    "sovut": {"name": "Sovut", "price": [600, 2600, 8000], "power": 0.12}
+  },
+  "arms_title": [0, 1, 2]
+}

@@ -133,5 +133,46 @@
   "taklif": {"kamera": [1.6, 1.8, 1.7], "qarash": [5.4, 0.0, 1.1], "bor": [
     {"odam": "savdogar_2", "joy": [4.7, 0.6], "klip": "sotish", "gapiradi": true, "kayfiyat": 2},
     {"hayvon": "eshak_qongir", "joy": [6.6, -0.8], "burchak": 60, "yuk": true},
-    {"bino": "qoplar", "joy": [5.6, 2.2], "boy": 0.8}]}
+    {"bino": "qoplar", "joy": [5.6, 2.2], "boy": 0.8}]},
+  "mulk_0": {"kamera": [2.0, 7.0, 3.4], "qarash": [24.0, 0.0, 1.2], "bor": [
+    {"bino": "qoziqlar", "joy": [22.0, 0.0], "boy": 2.2},
+    {"bino": "chodir", "joy": [27.0, -9.0], "burchak": 20},
+    {"bino": "qoplar", "joy": [18.0, 4.5]},
+    {"bino": "gildirak", "joy": [16.5, -3.5], "burchak": 40},
+    {"odam": "dehqon", "joy": [20.0, 1.6], "klip": "qazish", "burchak": 60},
+    {"odam": "usta", "joy": [17.4, -1.0], "klip": "oylash", "burchak": 160, "kayfiyat": 1},
+    {"hayvon": "eshak_kulrang", "joy": [21.0, 7.0], "burchak": 70, "yuk": true}]},
+  "mulk_1": {"kamera": [-9.0, 9.0, 4.6], "qarash": [26.0, 0.0, 3.4], "bor": [
+    {"bino": "rabot_karmana", "joy": [31.0, 0.0], "burchak": 0},
+    {"bino": "tut", "joy": [17.0, -17.0]},
+    {"bino": "qoplar", "joy": [11.0, 4.6]},
+    {"odam": "qoriqchi", "joy": [11.5, -3.4], "klip": "tayoq_turish", "burchak": 10},
+    {"odam": "dehqon", "joy": [7.0, 3.4], "klip": "silkish", "burchak": 50},
+    {"hayvon": "toq", "joy": [8.6, -9.0], "burchak": 70, "yotadi": true}]},
+  "mulk_2": {"kamera": [-13.0, 10.0, 5.4], "qarash": [26.0, 0.0, 4.0], "bor": [
+    {"bino": "rabot_dabusiya", "joy": [32.0, 0.0], "burchak": 0},
+    {"bino": "tut", "joy": [14.0, -20.0]}, {"bino": "terak", "joy": [30.0, 24.0]},
+    {"olov": [5.0, 7.4]}, {"bino": "dasturxon", "joy": [3.6, 5.0], "burchak": 80},
+    {"odam": "savdogar_2", "joy": [3.2, 7.4], "klip": "otirish_gap", "burchak": 130, "gapiradi": true, "kayfiyat": 2},
+    {"odam": "chol", "joy": [6.4, 5.8], "klip": "otirish", "burchak": 20, "kayfiyat": 2},
+    {"odam": "qoriqchi", "joy": [10.5, -3.6], "klip": "tayoq_turish", "burchak": 10},
+    {"odam": "savdogar", "joy": [8.4, 0.8], "klip": "gaplashish", "burchak": -40, "kayfiyat": 2},
+    {"bino": "gilamlar", "joy": [9.6, -7.0]},
+    {"hayvon": "toq", "joy": [7.0, -10.4], "burchak": 70, "yotadi": true, "yuk": true},
+    {"hayvon": "oddiy", "joy": [8.0, -14.0], "burchak": 78, "yotadi": true}]},
+  "mulk_3": {"kamera": [-20.0, 12.0, 7.0], "qarash": [24.0, 0.0, 5.0], "bor": [
+    {"bino": "karvonsaroy", "joy": [36.0, 0.0], "burchak": 0},
+    {"bino": "tut", "joy": [10.0, -24.0]}, {"bino": "terak", "joy": [38.0, 36.0]},
+    {"bino": "rasta_1", "joy": [6.0, 13.0], "burchak": 60}, {"bino": "rasta_3", "joy": [2.0, 17.0], "burchak": 60}, {"bino": "rasta_2", "joy": [6.0, -13.0], "burchak": -60},
+    {"olov": [1.4, 7.0]}, {"bino": "dasturxon", "joy": [0.0, 4.8], "burchak": 80},
+    {"odam": "savdogar_2", "joy": [-0.4, 7.2], "klip": "otirish_gap", "burchak": 130, "gapiradi": true, "kayfiyat": 2},
+    {"odam": "ayol", "joy": [4.4, 10.8], "klip": "gaplashish", "burchak": 100, "kayfiyat": 2},
+    {"odam": "savdogar", "joy": [5.6, 12.0], "klip": "sotish", "burchak": -60, "kayfiyat": 2},
+    {"odam": "qoriqchi", "joy": [7.0, -3.8], "klip": "tayoq_turish", "burchak": 10},
+    {"odam": "qoriqchi_2", "joy": [7.0, 3.8], "klip": "tayoq_turish", "burchak": -10},
+    {"odam": "chol", "joy": [4.0, 0.6], "klip": "gaplashish_2", "burchak": 30, "kayfiyat": 2},
+    {"bino": "gilamlar", "joy": [5.0, -9.6]},
+    {"hayvon": "toq", "joy": [2.0, -9.0], "burchak": 70, "yotadi": true, "yuk": true},
+    {"hayvon": "oddiy", "joy": [1.0, -13.0], "burchak": 78, "yotadi": true, "yuk": true},
+    {"hayvon": "oddiy", "joy": [-3.0, -5.6], "burchak": 200, "yuk": true, "ustida": "savdogar"}]}
 }

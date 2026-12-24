@@ -13,7 +13,7 @@ extends RefCounted
 const NAMES := {"uz": "O'zbekcha", "ru": "Русский", "en": "English"}
 ## Fields of the data that are read by people. Everything else with a space in
 ## it is a text too; a single word may be an id.
-const WORDS := ["name", "role", "a", "label", "nom", "text", "q", "title", "hint"]
+const WORDS := ["name", "role", "a", "label", "nom", "text", "q", "title", "hint", "opens", "levels"]
 const NEAR := ["ru", "be", "kk", "ky", "tg", "tk", "az", "hy"] # phones where Russian is closer than English
 
 static var language := "uz"

@@ -127,7 +127,7 @@ static func read(k: Karvon, move: String, answer: String) -> int:
 ## in a row makes the men angrier, so bad luck cannot pile up for ever.
 static func win_chance(k: Karvon) -> float:
 	var b: Dictionary = k.world.bandits
-	var ours := pow(k.guards + 0.3, b.power)
+	var ours := pow((k.guards + 0.3) * Estate.power(k), b.power)
 	var chance := ours / (ours + pow(k.gang.size, b.power))
 	chance += k.flags.get("bahrom_kuch", 0.0) + k.bonus.get("fight", 0.0) + k.bonus.get("edge", 0.0) + b.grudge * k.grudge
 	chance += b.brace if k.gang.brace else 0.0

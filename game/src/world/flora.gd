@@ -41,11 +41,11 @@ func _init(land: Ground) -> void:
 	_noise = noise.get_data()
 	var circles := FileAccess.get_file_as_bytes(BUILT).to_float32_array()
 	for i in range(0, circles.size(), 3):
-		_build(Vector2(circles[i], circles[i + 1]), circles[i + 2])
+		keep_clear(Vector2(circles[i], circles[i + 1]), circles[i + 2])
 
 
 ## Keeps plants out of the buildings.
-func _build(at: Vector2, radius: float) -> void:
+func keep_clear(at: Vector2, radius: float) -> void:
 	var low := Vector2i(((at - Vector2.ONE * radius) / LOT).floor())
 	var top := Vector2i(((at + Vector2.ONE * radius) / LOT).floor())
 	for y in range(low.y, top.y + 1):

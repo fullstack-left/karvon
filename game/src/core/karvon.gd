@@ -6,7 +6,7 @@ extends RefCounted
 ##   Market  – prices, orders, villages         Bandits – a meeting on the road
 ##   News    – why prices and dangers change    Events  – what else happens there
 ##   Deals   – handshakes, credit, freight      Story   – quests and the journal
-##   Ledger  – what each trip has brought
+##   Ledger  – what each trip has brought       Estate  – titles, workshops, inns, arms
 ##   Effects – what a choice changes     Beasts  – donkeys, horses, carts, the guide
 ## Every number and text lives in game/data/*.json. No rule needs a picture, so
 ## bots can play the whole game without one.
@@ -20,7 +20,7 @@ const SAVED: Array[String] = [
 	"state", "city", "day", "money", "camels", "guards", "skins", "water", "cargo", "paid", "today",
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
-	"freight", "loads", "beasts", "guide", "history", "ledger",
+	"freight", "loads", "beasts", "guide", "history", "ledger", "title", "shops", "inns", "arms",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -34,6 +34,10 @@ var beasts := Beasts.none() # kind -> how many, see Beasts
 var guide := {} # {road, from, who}: hired for this trip
 var history := {} # town -> good -> prices of the last days, see Market.recall
 var ledger: Array = [] # what everything was worth at each gate, see Ledger
+var title := 0 # standing among merchants, see Estate
+var shops := {} # city -> {level, stock, raw}: workshops of one's own
+var inns := {} # city -> {level, purse, store, paid}: and inns
+var arms := {} # kind -> level
 var guards := 0
 var skins := 0 # extra water skins, one day each
 var water := 0.0 # days of water left
@@ -72,6 +76,7 @@ static func load_world() -> Dictionary:
 	w.news_list = _json("news")
 	w.event_list = _json("events")
 	w.story = _json("story")
+	w.mulk = _json("mulk")
 	return w
 
 
@@ -160,7 +165,7 @@ func water_room() -> float:
 
 
 func camels_max() -> int:
-	return 20 if flags.get("tuyaxona") else int(world.camel.max)
+	return (20 if flags.get("tuyaxona") else int(world.camel.max)) + Estate.more_camels(self)
 
 
 ## One day of feed. The yard at home (quest S1) gives a fifth of it.
@@ -232,7 +237,7 @@ func sell_camel() -> bool:
 
 
 func hire_guard() -> bool:
-	return _hire("guards", int(world.guard.price))
+	return guards < Estate.guards_max(self) and _hire("guards", int(world.guard.price))
 
 
 func buy_skin() -> bool:
@@ -254,8 +259,7 @@ func work() -> void:
 ## Midnight: prices move, orders and news come and go.
 func pass_day() -> void:
 	day += 1
-	if flags.get("saroy"):
-		money += 10 # guests of the caravanserai
+	Estate.pass_day(self)
 	News.pass_day(self)
 	Market.pass_day(self)
 	Story.pass_day(self)

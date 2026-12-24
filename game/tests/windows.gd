@@ -33,7 +33,7 @@ func _initialize() -> void:
 		_see()
 		screen.back()
 	await _saved()
-	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "FightScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "MulkScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "FightScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
 	Options.language = "uz"
@@ -258,7 +258,18 @@ func _saved() -> void:
 				break
 			_press()
 	Market.buy(game.k, "qogoz", 10)
-	for screen: Screen in [MarketScreen.new(game), InnScreen.new(game), DealScreen.new(game, "qogoz", "ol"), DealScreen.new(game, "tuz", "ol")]:
+	game.k.title = 3
+	game.k.money += 60000
+	Estate.build_shop(game.k)
+	for i in MulkScreen.TABS.size():
+		MulkScreen.tab = i
+		var own := MulkScreen.new(game)
+		game.open(own)
+		await process_frame
+		_see()
+		own.back()
+	game.k.title = 0
+	for screen: Screen in [StoreScreen.new(game), MarketScreen.new(game), InnScreen.new(game), DealScreen.new(game, "qogoz", "ol"), DealScreen.new(game, "tuz", "ol")]:
 		game.open(screen)
 		await process_frame
 		_see()

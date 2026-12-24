@@ -44,6 +44,27 @@ func sell_all() -> void:
 			pass
 
 
+## Puts money to work: workshops, inns and arms, as long as enough is left to
+## trade with, and takes along what is ready.
+func invest() -> void:
+	Estate.take_purse(k)
+	var shop: Dictionary = w.mulk.shops.get(k.city, {})
+	if shop.has("raw") and k.shops.has(k.city):
+		Market.buy(k, shop.raw, int(w.mulk.raw_most) * Estate.shop_level(k, k.city) - int(k.shops[k.city].raw))
+		Estate.supply(k, 999)
+	if k.money > Estate.shop_price(k, k.city) * 1.5:
+		Estate.build_shop(k)
+	if k.money > Estate.inn_price(k, k.city) * 1.6:
+		Estate.build_inn(k)
+	for kind: String in w.mulk.arms:
+		if k.money > Estate.arms_price(k, kind) * 3:
+			Estate.arm(k, kind)
+	if k.shops.has(k.city):
+		Estate.fetch(k, int(k.capacity() * 0.6 / w.goods[shop.gives].weight))
+	while Estate.rise(k):
+		pass
+
+
 ## Loads up for one of `options` and leaves. False: nothing pays, better work.
 func set_off(options: Array, through: Array = []) -> bool:
 	if style == "tasodifiy":

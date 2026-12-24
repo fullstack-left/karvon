@@ -8,10 +8,53 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
+
+
+## Workshops, inns, the store and titles: nothing appears from nowhere.
+func _estate() -> void:
+	var k := Karvon.new(world, 4)
+	k.money = 100000
+	_expect(not Estate.build_shop(k), "karvonchi ustaxona ochdi")
+	_expect(Estate.rise(k) and k.title == 1, "boy karvonchi karvonboshi bo'lmadi")
+	_expect(not Estate.rise(k), "ustaxonasiz savdogar bo'ldi")
+	var before := Ledger.worth(k)
+	_expect(Estate.build_shop(k) and Ledger.worth(k) == before, "ustaxonaga ketgan pul boylikdan yo'qoldi")
+	_expect(not Estate.build_inn(k), "savdogar bo'lmay saroy qurdi")
+	for i in 60:
+		k.pass_day()
+	var full := Estate.shop_room(k, "samarqand")
+	_expect(int(k.shops.samarqand.stock) == full, "ombor to'lib to'xtamadi: %s / %d" % [k.shops.samarqand.stock, full])
+	var money := k.money
+	var n := Estate.fetch(k, 9999)
+	_expect(n > 0 and k.load_weight() <= k.capacity() and money - k.money == n * 14 and k.paid.qogoz == n * 14, "tayyor mol noto'g'ri olindi: %d" % n)
+	_expect(Estate.rise(k) and k.title == 2, "savdogar bo'lmadi")
+	k.city = "xiva"
+	_expect(Estate.build_shop(k) and Estate.build_inn(k), "Xivada qurib bo'lmadi")
+	k.cargo.tuz = 5
+	k.paid.tuz = 100
+	k.cargo.qogoz = 0
+	k.paid.qogoz = 0
+	_expect(Estate.supply(k, 99) == 5 and k.cargo.tuz == 0 and k.paid.tuz == 0, "tuz ustaxonaga berilmadi")
+	for i in 30:
+		k.pass_day()
+	_expect(absf(k.shops.xiva.stock - 5.0) < 0.01, "tuz tugagach ham ishladi: %s" % k.shops.xiva.stock)
+	_expect(k.inns.xiva.purse == 15 * 15 and Estate.take_purse(k) == 225 and Estate.take_purse(k) == 0, "mehmon puli noto'g'ri")
+	Market.buy(k, "moyna", 4)
+	var worth := Ledger.worth(k)
+	_expect(Estate.put_in(k, "moyna", 99) == 4 and k.cargo.moyna == 0 and Ledger.worth(k) == worth, "ombor boylikni o'zgartirdi")
+	_expect(Market.give_back(k, "moyna", 4) == 0, "ombordagi mol bozorga qaytarildi")
+	_expect(Estate.take_out(k, "moyna", 3) == 3 and Estate.stored(k, "xiva", "moyna") == 1 and Market.sellable(k, "moyna") == 3, "ombordan olib sotib bo'lmaydi")
+	var chance := 0.0
+	k.guards = 4
+	k.gang = {"size": 5, "brace": false, "fled": false}
+	chance = Bandits.win_chance(k)
+	_expect(Estate.arm(k, "qilich") and Bandits.win_chance(k) > chance, "qilich jangda yordam bermadi")
+	var again := Karvon.from_save(world, k.to_save())
+	_expect(again.shops == k.shops and again.inns == k.inns and again.arms == k.arms and again.title == k.title, "mulk saqlanmadi")
 
 
 func _map() -> void:

@@ -287,7 +287,7 @@ static func _sell_unit(k: Karvon, good: String, shift: float, ordered: bool) -> 
 		more += k.world.rep.order_bonus if k.rank("savdogar") >= 2 else 0.0
 		more += k.world.orders.promise_bonus if k.orders[k.city].promised else 0.0
 	return maxi(1, floori(usual(k.world, k.city, good) * News.factor(k, k.city, good) * glut(k.world, shift)
-			* (1.0 - k.world.market.seller_cut) * more))
+			* (1.0 - k.world.market.seller_cut * (0.5 if Estate.inn_level(k, k.city) >= 3 else 1.0)) * more))
 
 
 ## The share of the purchase price that `count` units on board carry.

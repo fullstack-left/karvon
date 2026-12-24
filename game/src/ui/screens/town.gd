@@ -10,6 +10,7 @@ func _build() -> void:
 	var panel := CaravanPanel.new(game, game.place_name(k.city), [Kit.label(Loc.t("kun", {"n": k.day})), Kit.tag("tanga_oq", Loc.number(k.money)), Kit.three_lines(back)], [
 		["savdo", Loc.t("shahar.bozor"), func() -> void: game.open(MarketScreen.new(game))],
 		["saroy", Loc.t("shahar.saroy"), func() -> void: game.open(InnScreen.new(game)), str(k.loads.size()) if k.freight.is_empty() and not k.loads.is_empty() else ""],
+		["ustaxona", Loc.t("mulk.qisqa"), func() -> void: game.open(MulkScreen.new(game)), _ready_here()],
 		["odamlar", Loc.t("shahar.odamlar"), _meet, str(people.size()) if not people.is_empty() else ""],
 		["kundalik", Loc.t("shahar.kundalik"), func() -> void: game.open(JournalScreen.new(game)), str(k.points()) if k.points() > 0 else ""],
 	], [Loc.t("shahar.yolga"), func() -> void: game.open(MapScreen.new(game))], func(good: String) -> void: game.open(DealScreen.new(game, good)),
@@ -20,6 +21,9 @@ func _build() -> void:
 		talk.add_child(Kit.row([Kit.icon("xabar_qora", 34), Kit.para(_who(people), "IzohQora")], 10))
 	if int(k.flags.get("qarz", 0)) > 0:
 		talk.add_child(Kit.label(Loc.t("shahar.qarz", {"n": Loc.number(k.flags.qarz)}), "IzohQora"))
+	if k.title > 0 or int(k.flags.get("qarz", 0)) == 0:
+		for w: Dictionary in Estate.wants(k).filter(func(w: Dictionary) -> bool: return w.have < w.need).slice(0, 1):
+			talk.add_child(Kit.row([Kit.icon("tamga_qora", 34), Kit.para("%s. %s" % [Loc.t("mulk.keyingi", {"nom": k.world.mulk.titles[k.title + 1].name}), Loc.t("mulk.shart_" + w.what, {"a": Loc.number(w.have), "b": Loc.number(w.need)})], "IzohQora")], 10))
 	talk.add_child(HSeparator.new())
 	for line in _heard():
 		talk.add_child(Kit.row([Kit.icon(line[0] + "_qora", 34), Kit.para(line[1], "IzohQora")], 10))
@@ -31,6 +35,12 @@ func _build() -> void:
 	var all := Kit.margins(Kit.row([panel, Kit.space(), paper], 0), 14 + game.safe.x, 10, 14 + game.safe.y, 6)
 	all.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(all)
+
+
+## What waits for the caravan in this town: finished goods or the guests' money.
+func _ready_here() -> String:
+	var n := int(k.shops.get(k.city, {}).get("stock", 0.0))
+	return str(n) if n > 0 else ("+" if int(k.inns.get(k.city, {}).get("purse", 0)) > 0 else "")
 
 
 func _who(people: Array) -> String:

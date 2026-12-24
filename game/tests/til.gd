@@ -126,7 +126,14 @@ func _screens() -> void:
 	for good: String in game.k.world.goods:
 		list.append(DealScreen.new(game, good, "ol"))
 		list.append(GoodScreen.new(game, good))
+	game.k.title = 2
+	game.k.shops = {"samarqand": {"level": 2, "stock": 88.0, "raw": 0}, "buxoro": {"level": 1, "stock": 14.0, "raw": 0}}
+	for i in MulkScreen.TABS.size():
+		list.append(MulkScreen.new(game))
+	list.append(StoreScreen.new(game))
 	for window: Screen in list:
+		if window is MulkScreen:
+			MulkScreen.tab = (MulkScreen.tab + 1) % MulkScreen.TABS.size()
 		game.open(window)
 		await process_frame
 		if window is MenuScreen:

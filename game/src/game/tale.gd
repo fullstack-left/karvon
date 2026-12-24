@@ -161,7 +161,19 @@ func report(before: Dictionary) -> void:
 		before = Tally.take(k)
 
 
+## A step up among merchants is told on the square, before everybody.
+func promote() -> void:
+	if not Estate.rise(k):
+		return
+	var spec: Dictionary = k.world.mulk.titles[k.title]
+	game.later(func() -> void:
+		Sound.play("tovush/shox")
+		await game.say(Loc.t("mulk.yangi_martaba", {"nom": spec.name}), game.talk.titles[k.title - 1], spec.opens)
+		game.save())
+
+
 ## A window has changed something: tell what came of it.
 func after(before: Dictionary) -> void:
+	promote()
 	if k.quests.keys().any(func(id: String) -> bool: return k.quests[id].done and not id in told):
 		game.later(report.bind(before))

@@ -16,9 +16,10 @@ var _columns := {} # good -> its arrows, to let the picture fly between them
 
 func _build() -> void:
 	var mine := Kit.row([Kit.label(Loc.t("bozor.karvonim"), "Nom")], 12)
-	var want := Nudge.want(k)
+	var words := _shelf_words()
+	var want := Nudge.want(k) if not self is StoreScreen else ""
 	var more: bool = step == 0 and (want == "ol" and Nudge.lacks(k) > 5 or want == "sot" and k.cargo[Nudge.good(k)] > 5) # first a bigger handful
-	var word := Kit.small(Kit.label(_said if _said != "" else Loc.t("bozor.strelka_izoh"), "Nom" if _said != "" else "Izoh", HORIZONTAL_ALIGNMENT_CENTER), 23) as Label
+	var word := Kit.small(Kit.label(_said if _said != "" else words[2], "Nom" if _said != "" else "Izoh", HORIZONTAL_ALIGNMENT_CENTER), 23) as Label
 	if _said != "":
 		word.add_theme_color_override("font_color", Kit.YELLOW if _fine else Trend.color(-1.0, true))
 	mine.add_child(Kit.wide(word))
@@ -38,10 +39,16 @@ func _build() -> void:
 			Nudge.light(pair.get_child(1 if want == "ol" else 0))
 		_columns[good] = pair
 		middle.add_child(Kit.wide(pair))
-	var theirs := Kit.row([Kit.label(Loc.t("bozor.shaharda", {"shahar": game.place_name(k.city)}), "Nom"),
-			Kit.wide(Kit.small(Kit.label(Loc.t("bozor.shaharda_izoh"), "Izoh", HORIZONTAL_ALIGNMENT_RIGHT), 21))], 12)
+	var theirs := Kit.row([Kit.label(words[0], "Nom"),
+			Kit.wide(Kit.small(Kit.label(words[1], "Izoh", HORIZONTAL_ALIGNMENT_RIGHT), 21))], 12)
 	var all := Kit.column([_shelf("PanelBinafsha", mine, _mine), Kit.margins(middle, 18, 0, 18, 0), _shelf("PanelNil", theirs, _theirs)], 0)
-	frame(Loc.t("bozor.nom", {"shahar": game.place_name(k.city)}), all, purse(), true, false, want == "yol")
+	frame(words[3], all, purse(), true, false, want == "yol")
+
+
+## Name of the lower shelf, a line about it, about the arrows, and the title.
+func _shelf_words() -> Array:
+	var here := {"shahar": game.place_name(k.city)}
+	return [Loc.t("bozor.shaharda", here), Loc.t("bozor.shaharda_izoh"), Loc.t("bozor.strelka_izoh"), Loc.t("bozor.nom", here)]
 
 
 func _shelf(kind: String, head: Control, cell: Callable) -> Control:
@@ -111,7 +118,7 @@ func _cell(good: String, side: String, count: String, price: int, trend: Control
 		lines.append(Kit.row([Kit.icon("tanga_qora", 24), Kit.small(Kit.label(Loc.number(price), "NomQora"), 27)], 4, BoxContainer.ALIGNMENT_CENTER))
 	if trend:
 		lines.append(trend)
-	var b := Kit.cell(Kit.column(lines, -4, BoxContainer.ALIGNMENT_CENTER), func() -> void: game.open(DealScreen.new(game, good, side)), empty)
+	var b := Kit.cell(Kit.column(lines, -4, BoxContainer.ALIGNMENT_CENTER), (func() -> void: game.open(DealScreen.new(game, good, side))) if side != "" else Callable(), empty)
 	b.custom_minimum_size = Vector2(100, 160)
 	if count != "":
 		Kit.mark(b, count)

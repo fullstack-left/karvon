@@ -3,7 +3,7 @@ import bpy, sys, os
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.dont_write_bytecode = True
 import traceback, importlib
 R = {}
-for m in ('mollar', 'tirik', 'amallar'):
+for m in ('mollar', 'tirik', 'amallar', 'mulk'):
     if os.path.exists(f'{D}/{m}.py'):
         for f in importlib.import_module(m).HAMMASI: R[f.__name__] = f
 n = sys.argv[1:] or list(R)

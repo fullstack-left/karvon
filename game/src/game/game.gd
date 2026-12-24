@@ -349,6 +349,7 @@ func ride_out(road: String) -> void:
 ## The rope at the top shows this road, and others travel on it.
 func _take_road(road: String) -> void:
 	hud.start(road)
+	world.inns.know(k)
 	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
 	if "samarqand" in k.world.map.roads[road].ends:
 		world.settle_home(Story.home(k))

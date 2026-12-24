@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.5.0 ni telefonda sinash (2.11), yonma-yon tabiat (yovvoyi hayvonlar)**
+**Joriy vazifa: 3B.2 (jang sahnasi), RIVOJ.md bo'yicha**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -148,6 +148,18 @@ o'yinchi ketib qoladigan joylar, keyin zerikadigan joylar, keyin bezak.
       *Tayyor:* uch tilda ham matn tugma va oynaga sig'adi.
 
 **O'tish sharti:** sen boshidan oxirigacha xatosiz o'ynab chiqasan.
+
+## 3B-bosqich. Rivojlanish va sarguzasht (24-dekabr sinovidan keyin)
+
+Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
+
+- [x] **3B.1 Martaba, ustaxona, o'z saroying, aslaha** (Opus). *Tayyor:* `tests/growth.gd`: botlar 23, 56, 142 va 341-kunda martabaga
+      yetadi, pul keraksiz bo'lib qolmaydi. Oyna `screens/mulk.gd`, 3D saroy `world/inns.gd`.
+- [ ] **3B.2 Jang sahnasi** (Opus). Sanjarni o'yinchi boshqaradi. *Tayyor:* sinovda usta qo'l yutadi, bosmagan yutqazadi, 30 FPS.
+- [ ] **3B.3 Topshiriqlar taxtasi** (Opus). Ov, kuzatuv, qidiruv, xazina, xat, katta buyurtma.
+- [ ] **3B.4 Kunchiqar** (Opus). Toshkent, Xo'jand, Qo'qon, uch yo'l, po'lat va atlas, 3-bob.
+- [ ] **3B.5 Shaharlar jonliroq** (Opus). Kirish uchishi, har shaharning o'z belgisi.
+- [ ] **3B.6 Ikkinchi karvon** (Opus).
 
 ## 4-bosqich. Odamlarda sinash
 

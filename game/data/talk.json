@@ -407,7 +407,7 @@
       "ends": {
         "tolandi": {
           "label": "Saroyni qaytaraman",
-          "hint": "5 500 tanga. Mehmonlardan kuniga 10 tanga tushadi",
+          "hint": "5 500 tanga. Mehmon puli: kuniga 15 tanga",
           "say": [
             {"who": "nosir", "text": "Shartda eski to'qim ham bor.", "unless": "toqim_nosirda"},
             {"who": "", "text": "Xolmat unga boshqa eski to'qimni berdi. Nosir uni quchoqlab chiqib ketdi.", "unless": "toqim_nosirda"},
@@ -662,6 +662,19 @@
       {"who": "saodat", "text": "Bilaguzuk qo'lda turmaydi, o'g'lim. Yo'lda turadi."}
     ]
   },
+  "titles": [
+    [{"who": "chol", "text": "Qarzini uzgan yigit shumi? Bozor bunday gapni eshitib turadi."},
+     {"who": "xolmat", "text": "Karvonboshi dedingizmi? Tuyalar buni allaqachon bilardi."}],
+    [{"who": "chol", "text": "Bozor oqsoqollari maslahat qildi. Mana to'n: savdogarning yelkasi yalang'och yurmaydi."},
+     {"who": "sanjar", "text": "Otam ham shunday to'n kiyganmi?"},
+     {"who": "chol", "text": "Kiygan. Yengi uzunroq edi, qo'li ochiq odam edi-da."}],
+    [{"who": "chol", "text": "Uch shaharda sening tamg'ang bilan mol ketyapti. Endi so'zing qog'ozdan qimmat."},
+     {"who": "zumrad", "text": "Seni avval Rustamning o'g'li deyishardi. Endi Rustamni sening otang deyishyapti.", "need": "zumrad"},
+     {"who": "xolmat", "text": "Tuyaxonada yana sakkizta joy ochdim. Tizzam rozi emas."}],
+    [{"who": "chol", "text": "Malik ut-tujjor! Bu nomni yigirma yildan beri hech kimga berishmagan."},
+     {"who": "saodat", "text": "Devorda qirqta halqa bor edi, o'g'lim. Bugun hammasi band."},
+     {"who": "xolmat", "text": "Qirqta. O'zim sanadim, ikki marta."}]
+  ],
   "towns": {
     "shahrisabz": [
       "Oqsaroyning tomidan Samarqand ko'rinadi deyishadi. Chiqib ko'rgan yo'q.",

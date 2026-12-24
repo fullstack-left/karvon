@@ -4,6 +4,7 @@ extends Node3D
 ## It moves only while `riding`; what the ride means is up to Journey.
 
 const HOME := "rustam_saroyi" # the father's caravanserai, see settle_home
+const HOME_TOWN := "samarqand"
 const HOME_SEEN := 170.0
 const BESIDE := 0.36 # in a town the camera turns this much, so the sight stands beside the window
 
@@ -20,6 +21,8 @@ var places: Places
 var guide: Guide
 var traffic: Traffic
 var birds: Birds
+var inns: Inns # built by the player
+var gaze := Vector2.INF # a scene far from the leader: the land is made ready there
 var home: Scenery # the yard before the father's inn, as far as it is bought back
 var _home_level := -1
 var _shaded := Vector2.INF # where the leader stood when the patches were laid
@@ -42,9 +45,10 @@ func _init(map: Dictionary) -> void:
 	guide = Guide.new(self)
 	traffic = Traffic.new(self)
 	birds = Birds.new(self)
+	inns = Inns.new(self)
 	heaven.mirror = (terrain.water.mesh as PlaneMesh).material
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, inns, shadows]:
 		add_child(node)
 
 
@@ -69,6 +73,29 @@ func settle_home(level: int) -> void:
 	home.fill(Scenery.book()["uy_%d" % level])
 
 
+## The plot or the inn in this town, from in front of its gate and to the left
+## of a window that stands on the right.
+func look_at_inn(city: String, level: int) -> void:
+	var spec: Dictionary
+	var yard: Scenery
+	if city == HOME_TOWN:
+		settle_home(maxi(_home_level, 0))
+		yard = home
+		spec = Scenery.book()["uy_%d" % _home_level]
+		inns.drop()
+	else:
+		inns.show_yard(city, level)
+		yard = inns.yard
+		spec = Scenery.book()["mulk_%d" % level]
+	var eye: Array = spec.get("oyna", spec.kamera)
+	var to: Array = spec.qarash
+	gaze = yard.place
+	terrain.follow(gaze)
+	var from := ground.spot(yard.at(eye[0], eye[1])) + Vector3.UP * float(eye[2])
+	var way := ground.spot(yard.at(to[0], to[1])) + Vector3.UP * float(to[2]) - from
+	look(from, Vector2(atan2(way.y, Vector2(way.x, way.z).length()), atan2(-way.x, -way.z) - 0.27), 58.0)
+
+
 ## An event of the night is seen by night, whenever the rules have thrown it.
 ## Below zero: the sky goes by the clock again.
 func show_hour(time: float) -> void:
@@ -82,6 +109,7 @@ func show_hour(time: float) -> void:
 
 ## Back behind the caravan.
 func unlook() -> void:
+	gaze = Vector2.INF
 	if not town_view.is_empty():
 		look(town_view[0], town_view[1], town_view[2])
 		return
@@ -92,6 +120,7 @@ func unlook() -> void:
 
 func put(place: Vector2, way: float) -> void:
 	town_view = []
+	gaze = Vector2.INF
 	stage.clear()
 	stage.empty_square()
 	still = false
@@ -135,12 +164,13 @@ func _process(delta: float) -> void:
 		home.visible = rider.place.distance_to(home.place) < HOME_SEEN
 		if home.visible:
 			home.step(delta, rig.camera.position)
+	inns.step(delta, rig.camera.position)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 
 
 func _follow(delta: float) -> void:
-	terrain.follow(rider.place)
+	terrain.follow(rider.place if gaze == Vector2.INF else gaze)
 	terrain.shine(hour.sun())
 	places.follow(rider.place)
 	storm.step(delta if riding else 0.0, rig.camera.position, heaven.env.fog_light_color)

@@ -13,6 +13,7 @@ Godot 4.7.2, GDScript. Avval Android va brauzer, keyin Windows (Steam).
 - `docs/DUNYO.md`: xarita, koordinatalar, vaqt, texnik chegara. 3D ishda kerak.
 - `docs/SSENARIY.md`: hikoya va topshiriqlar. Faqat aytilgan bobni o'qi.
 - `docs/VOQEALAR.md`: qaroqchi boshliqlari, yo'l voqealari, yon topshiriqlar.
+- `docs/RIVOJ.md`: martaba, ustaxona, o'z saroying, jang, topshiriqlar, Kunchiqar va yangi 3-bob. 3B ishida kerak.
 - `docs/TADQIQOT.md`: o'xshash o'yinlardan saboqlar. Yangi tizim o'ylashdan oldin qara.
 
 ## Kod
@@ -23,7 +24,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `events.json` voqealar, `story.json` topshiriqlar.
 - `game/src/core/karvon.gd`: bitta o'yinning holati. Yangi maydon `SAVED` ro'yxatiga ham yoziladi.
 - Shu papkada: `land.gd` xarita, `road.gd` kunlar, `beasts.gd` eshak, ot, arava va yo'lboshchi, `bandits.gd` uchrashuv, `events.gd` voqea, `market.gd`
-  narx, `news.gd` xabar, `deals.gd` bitimlar, `story.gd` topshiriq, `effects.gd` tanlov oqibati.
+  narx, `estate.gd` martaba, ustaxona, saroy va aslaha (`data/mulk.json`), `news.gd` xabar, `deals.gd` bitimlar, `story.gd` topshiriq, `effects.gd` tanlov oqibati.
 - 3D ochiq dunyo uchun: `Road.wander`, har kun oxirida `Road.day_at(k, joy, o'tilgan_joylar)`, shaharda
   `Road.enter`. Avto-yo'l uchun: `Road.depart` va `Road.next_day`.
 - 3D model: Blender oynasiz (`pip install bpy`), skript bilan. Binolar

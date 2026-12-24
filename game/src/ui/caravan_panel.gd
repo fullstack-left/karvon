@@ -84,7 +84,7 @@ func _pocket(good: String, on_good: Callable) -> Button:
 func _action(a: Array) -> Button:
 	var picture := Kit.picture(a[0], 70)
 	picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var b := Kit.cell(Kit.column([picture, Kit.small(Kit.label(a[1], "NomQora", HORIZONTAL_ALIGNMENT_CENTER), 22)], -4, BoxContainer.ALIGNMENT_CENTER), a[2])
+	var b := Kit.cell(Kit.column([picture, Kit.fit(Kit.small(Kit.label(a[1], "NomQora", HORIZONTAL_ALIGNMENT_CENTER), 22), 126.0)], -4, BoxContainer.ALIGNMENT_CENTER), a[2])
 	b.custom_minimum_size = Vector2(100, 108)
 	if a.size() > 3 and a[3] != "":
 		Kit.mark(b, a[3])
