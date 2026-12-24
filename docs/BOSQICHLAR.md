@@ -1,12 +1,11 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.4.0 ni telefonda sinash (2.11), keyin 2.12 va 3.7**
+**Joriy vazifa: 0.4.1 ni telefonda sinash (2.11), keyin 2.12 va 3.8**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tabiat: yer, o'simlik va tosh tayyor (13 xil o'simlik, `flora.gd`). Qolgani: suv yuzasi, qirg'oq, hayvon va qushlar.
 - Ot razvedkasi (10 m/s, karvon kutadi) yozilmagan. Ot karvonda va qaroqchilarda bor.
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
-- 3.7 muqaddima: matni tayyor (`talk.json`, M.1–M.2), sahnasi yozilmagan.
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
 
@@ -72,7 +71,8 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       5 yangi mol. *Tayyor:* botlar balansi saqlangan, `tests/places.gd` toza.
 - [x] **2.15 Ot, eshak, arava va yo'lboshchi** (Opus). *Tayyor:* `tests/guide.gd`: yo'lboshchi karvonni hamma yo'ldan
       ikki tomonga o'zi olib o'tadi, o'yinchi ikkinchi o'rinda.
-- [ ] **2.12 Uch xil sifat** (Opus). Yengil, yaxshi, yuqori (`quality.gd`), Windows versiya, 2K model va tabiat.
+- [ ] **2.12 Uch xil sifat** (Opus). Yengil, yaxshi, yuqori (`quality.gd`), 2K model va tabiat tayyor, Windows nusxasi
+      GitHub'da yig'iladi (`karvon-windows.zip`). Qoldi: videokartali kompyuterda sinash.
       *Tayyor:* desktopda soya, tuman va o'simlik to'liq, telefonda 30 FPS saqlanadi.
 - [ ] **2.11 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
       *Tayyor:* oddiy telefonda 20 daqiqa 30 FPS, yuklanish 15 soniyadan oshmaydi.
@@ -100,8 +100,9 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       telefonda ochilib, tanlanadi.
 - [x] **3.1b Yangi oynalar** (Opus). Karvon oynasi (shahar va yo'l), ikki qatorli bozor, savdo oynasi (surgich),
       karvonsaroyda olti karta, realistik mol rasmlari. *Tayyor:* `tests/windows.gd` hammasini bosib chiqadi.
-- [ ] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa jadvali soniyasigacha.
-      *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi.
+- [x] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa: yulduz, otliqlar, bo'ron, "Qo'yib yubor" (`prologue.gd`).
+      *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi (`tests/prologue.gd`: hech narsa
+      bosmagan ham yetadi). Odamda sinash 4.1 da.
 - [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.
       *Tayyor:* 4–6 safar, 30–40 daqiqada tugaydi.
 - [ ] **3.9 Qizilqum hududi** (Opus). 2-hududning 11 joyi, Amudaryo, kechuv.

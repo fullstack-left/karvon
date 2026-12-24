@@ -23,8 +23,10 @@ var glass := CanvasLayer.new() # windows
 var windows: Array[Screen] = []
 var jobs: Array[Callable] = []
 var busy := false
+var _shift := 0 # a scene that was left half way must not hold up the next journey
 var tale: Tale
 var stops: Stops
+var intro: Prologue # while it plays there is no journey yet
 var goal := "" # the town chosen on the map
 var fast := false
 var safe := Vector2.ZERO # camera cut-outs left and right, in design pixels
@@ -75,6 +77,7 @@ func begin() -> void:
 
 func menu() -> void:
 	_drop_windows()
+	_forget_jobs()
 	world.riding = false
 	hud.visible = false
 	touch.visible = false
@@ -82,6 +85,19 @@ func menu() -> void:
 	world.clock.time = 90.3 # the hour when the Seven Bandits stand like a camel
 	world.look(world.ground.spot(MENU_PLACE - Vector2(0, 4.2)) + Vector3.UP * 1.25, Vector2(0.86, -0.12), 78.0)
 	open(MenuScreen.new(self))
+
+
+## The first journey from the menu: the prologue, then Samarqand.
+func begin_story() -> void:
+	_drop_windows()
+	k = null
+	intro = Prologue.new(self)
+	add_child(intro)
+	var played := intro
+	await intro.play()
+	intro = null
+	new_game()
+	played.leave()
 
 
 func new_game(seed_value := 0) -> void:
@@ -107,7 +123,7 @@ func load_game() -> bool:
 
 func _begin(journey: Karvon, extra: Dictionary) -> void:
 	_drop_windows()
-	jobs.clear()
+	_forget_jobs()
 	k = journey
 	goal = extra.get("goal", "")
 	fast = false
@@ -195,14 +211,25 @@ func _work() -> void:
 	busy = true
 	set_fast(false)
 	touch.release()
+	var mine := _shift
 	while not jobs.is_empty():
 		await jobs.pop_front().call()
+		if mine != _shift:
+			return
 	busy = false
 	if k != null and k.state == Karvon.State.ROAD:
 		muster()
 
 
+func _forget_jobs() -> void:
+	jobs.clear()
+	busy = false
+	_shift += 1
+
+
 func _process(_delta: float) -> void:
+	if intro != null:
+		return
 	world.riding = k != null and not busy and windows.is_empty() and k.state == Karvon.State.ROAD
 	# The last word is said: back behind the caravan before it moves on
 	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w is TalkScreen):
@@ -417,7 +444,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _back() -> void:
-	if not windows.is_empty():
+	if intro != null:
+		intro.skipped = true
+	elif not windows.is_empty():
 		windows[-1].back()
 	elif k != null and not busy:
 		open(PauseScreen.new(self))

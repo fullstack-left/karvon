@@ -41,7 +41,7 @@ func _build() -> void:
 	add_child(rope)
 	var saved := Save.read(game.data)
 	if saved.is_empty():
-		_tag("davom", Loc.t("menyu.yangi"), Loc.t("menyu.birinchi"), func() -> void: game.new_game())
+		_tag("davom", Loc.t("menyu.yangi"), Loc.t("menyu.birinchi"), func() -> void: game.begin_story())
 	else:
 		var j: Karvon = saved.k
 		var where: String = game.place_name(j.city) if j.state == Karvon.State.TOWN else Loc.t("menyu.yolda")
@@ -123,7 +123,7 @@ func _exit_tree() -> void:
 
 
 func _new() -> void:
-	game.open(ConfirmScreen.new(game, Loc.t("menyu.ishonch"), Loc.t("menyu.yangi"), func() -> void: game.new_game()))
+	game.open(ConfirmScreen.new(game, Loc.t("menyu.ishonch"), Loc.t("menyu.yangi"), func() -> void: game.begin_story()))
 
 
 func back() -> void:

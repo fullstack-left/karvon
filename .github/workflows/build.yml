@@ -1,7 +1,7 @@
 name: Yig'ish
 
-# Android APK va brauzer versiyasi. Commit nomida [apk] bo'lsa yoki qo'lda ishga tushirilsa yig'iladi.
-#   APK:     Releases bo'limidagi "sinov" (doim eng oxirgisi)
+# Android APK, Windows va brauzer versiyasi. Commit nomida [apk] bo'lsa yoki qo'lda ishga tushirilsa yig'iladi.
+#   APK va Windows: Releases bo'limidagi "sinov" (doim eng oxirgisi)
 #   Brauzer: GitHub Pages yoqilgan bo'lsa, sayt; bo'lmasa, faqat yig'iladi
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
           path: |
             ~/godot
             ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT }}-1
+          key: godot-${{ env.GODOT }}-2
       - name: Godot va shablonlar
         if: steps.godot.outputs.cache-hit != 'true'
         run: |
@@ -46,7 +46,7 @@ jobs:
           curl -fsSLo g.zip $url/Godot_v$GODOT-stable_linux.x86_64.zip
           curl -fsSLo t.tpz $url/Godot_v$GODOT-stable_export_templates.tpz
           unzip -q g.zip && mv Godot_v$GODOT-stable_linux.x86_64 ~/godot
-          unzip -qj t.tpz templates/version.txt templates/android_release.apk templates/web_nothreads_release.zip -d "$to"
+          unzip -qj t.tpz templates/version.txt templates/android_release.apk templates/web_nothreads_release.zip templates/windows_release_x86_64.exe -d "$to"
           rm g.zip t.tpz
 
       # Sinov kaliti: ochiq repoga yozilmaydi. Kesh 7 kun ishlatilmasa o'chadi, shunda
@@ -78,13 +78,15 @@ jobs:
           v=$VERSION-$GITHUB_RUN_NUMBER
           sed -i "s|^config/version=.*|config/version=\"$v\"|" game/project.godot
           sed -i "s|^version/name=.*|version/name=\"$v\"|; s|^version/code=.*|version/code=$GITHUB_RUN_NUMBER|" game/export_presets.cfg
-          mkdir -p export/web
+          mkdir -p export/web export/windows
           ~/godot --headless --path game --import 2>&1 | tee log.txt
           ~/godot --headless --path game --export-release Web ../export/web/index.html 2>&1 | tee -a log.txt
           ~/godot --headless --path game --export-release Android ../export/karvon.apk 2>&1 | tee -a log.txt
+          ~/godot --headless --path game --export-release Windows ../export/windows/Karvon.exe 2>&1 | tee -a log.txt
           # Godot xato bo'lsa ham 0 qaytarishi mumkin
           if grep -q "ERROR" log.txt; then echo "::error::Yig'ishda xato bor"; exit 1; fi
-          test -s export/web/index.wasm && test -s export/web/index.pck && test -s export/karvon.apk
+          test -s export/web/index.wasm && test -s export/web/index.pck && test -s export/karvon.apk && test -s export/windows/Karvon.exe
+          (cd export/windows && zip -q9 ../karvon-windows.zip Karvon.exe)
 
       - name: APK tekshiruvi
         run: |
@@ -100,8 +102,8 @@ jobs:
         run: |
           gh release view sinov >/dev/null 2>&1 || gh release create sinov --prerelease --title "Karvon, sinov" --notes "-"
           gh release edit sinov --title "Karvon, sinov $VERSION-$GITHUB_RUN_NUMBER" \
-            --notes "Eng oxirgi sinov versiyasi: $(git log -1 --format=%s). Telefonda karvon.apk ni yuklab, o'rnat."
-          gh release upload sinov export/karvon.apk --clobber
+            --notes "Eng oxirgi sinov versiyasi: $(git log -1 --format=%s). Telefonda karvon.apk ni yuklab, o'rnat. Kompyuterda karvon-windows.zip ni ochib, Karvon.exe ni ishga tushir."
+          gh release upload sinov export/karvon.apk export/karvon-windows.zip --clobber
 
       - name: Pages yoqilganmi?
         id: pages

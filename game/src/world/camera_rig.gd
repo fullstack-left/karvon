@@ -19,7 +19,9 @@ var rider: Rider
 var camera := Camera3D.new()
 var yaw := 0.0 # map direction the camera looks to
 var pitch := PITCH
+var rest := PITCH # the pitch it returns to by itself
 var zoom := 1.0
+var beside := ASIDE
 var dragging := false
 var _idle := 9.0
 var _pivot := Vector3.ZERO
@@ -35,7 +37,7 @@ func _init(who: Rider) -> void:
 
 func reset() -> void:
 	yaw = rider.heading
-	pitch = PITCH
+	pitch = rest
 	_pivot = rider.position + Vector3.UP * PIVOT
 	_look()
 
@@ -59,7 +61,7 @@ func step(delta: float) -> void:
 		var off := angle_difference(yaw, rider.heading)
 		var pull := 1.0 - 0.85 * smoothstep(1.6, 3.0, absf(off))
 		yaw = wrapf(yaw + off * (1.0 - exp(-BACK * pull * delta)), -PI, PI)
-		pitch = lerpf(pitch, PITCH, 1.0 - exp(-BACK * 0.6 * delta))
+		pitch = lerpf(pitch, rest, 1.0 - exp(-BACK * 0.6 * delta))
 	var goal := rider.position + Vector3.UP * PIVOT
 	# Up and down softly, so the steps of the sand do not shake the picture
 	_pivot = Vector3(goal.x, lerpf(_pivot.y, goal.y, 1.0 - exp(-7.0 * delta)), goal.z)
@@ -70,7 +72,7 @@ func _look() -> void:
 	var back := Vector3(-cos(yaw) * cos(pitch), sin(pitch), sin(yaw) * cos(pitch))
 	var far := FAR * zoom
 	# Aside only while looking along the caravan from behind
-	var aside := ASIDE * maxf(0.0, cos(angle_difference(yaw, rider.heading))) * zoom
+	var aside := beside * maxf(0.0, cos(angle_difference(yaw, rider.heading))) * zoom
 	var right := Vector3(sin(yaw), 0, cos(yaw)) * aside
 	var spot := _pivot + right + back * far
 	# Sand between the camera and the rider: come closer instead of diving in

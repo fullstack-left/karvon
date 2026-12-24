@@ -105,12 +105,12 @@ O'yinchi deyarli hech narsa o'qimasdan tushunishi kerak.
 
 | Soniya | Ekranda | O'yinchi o'rganadi |
 |---|---|---|
-| 0–10 | Tun, qum, tuyalar qo'ng'irog'i. Yozuv: "Qizilqum, 1446" | – |
-| 10–40 | Uzoqda yorqin yulduz. "Temirqoziqqa qarab yur" | Joystik |
-| 40–60 | Shox ovozi. Kamera o'zi orqaga buriladi, o'yinchi davom ettiradi | Kamera |
-| 60–80 | Bo'ron kuchayadi, "Tezlash" tugmasi yonadi | Tezlik |
+| 0–10 | Tun, qum, tuyalar qo'ng'irog'i. Yozuv: "Qizilqum, 1446". Karvon o'zi yuryapti | – |
+| 10–40 | Yulduz atrofida halqa, chetda bo'lsa strelka. "Temirqoziqqa qarab yur". 16 soniyada topmasa, karvon o'zi buriladi | Joystik |
+| 40–60 | Shox ovozi. Kamera o'zi orqaga qaraydi: mash'alli olti otliq | Kamera |
+| 60–80 | Bo'ron kuchayadi, "Tezlash" tugmasi yonadi. 9 soniyada bosmasa, o'zi tezlashadi | Tezlik |
 | 80–100 | Rustam Oqboshga: "Uyga, Oqbosh. Uyga." Tugma: "Qo'yib yubor" | Tanlov tugmasi |
-| 100–120 | Qorong'ilik. "Uch yildan keyin". Samarqand tongi, Oqbosh boshini ko'taradi | – |
+| 100–120 | Qorong'ilik, keyin Samarqand. "Uch yildan keyin. Samarqand, Rustam karvonsaroyi." Istalgan payt "O'tkazib yuborish" bor | – |
 
 ---
 
