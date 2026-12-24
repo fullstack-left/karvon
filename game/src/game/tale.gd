@@ -53,8 +53,12 @@ func quest(id: String) -> void:
 		choices.append({"text": Loc.t("keyinroq"), "kind": "TugmaKul"})
 	if choices.size() == 1 and not words.ends[ends[0]].has("label"):
 		choices = []
+	if q.get("home"):
+		game.at_home()
 	var i := await game.ask(title, words.say, choices)
 	if i >= ends.size():
+		if q.get("home"):
+			game.come_to_town()
 		return
 	if dear:
 		Story.start(k, id)
@@ -69,7 +73,11 @@ func quest(id: String) -> void:
 	var end: String = k.quests[id].end
 	var more: Array = words.ends[picked].say if end == picked else words.ends[picked].say + words.ends[end].say
 	told.append(id)
+	if q.get("home"):
+		game.at_home() # and there it stands, as it is now
 	await game.result(title, text, before, more)
+	if q.get("home"):
+		game.come_to_town()
 	await settle_if_met()
 	game.save()
 

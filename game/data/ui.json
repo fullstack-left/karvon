@@ -199,6 +199,12 @@
     "xarita.suv_bor": "Bu yerda suv topiladi.",
 
     "kundalik.ishlar": "Ishlar",
+    "kundalik.daftar": "Daftar",
+    "daftar.boylik": "Boyliging",
+    "daftar.izoh": "Pul, mol, hayvonlar va saroyga to'langani birga.",
+    "daftar.safarlar": "Safarlar",
+    "daftar.kun": "{n} kun",
+    "daftar.bosh": "Birinchi safaringdan keyin shu yerda foydasi yoziladi.",
     "kundalik.obro": "Obro'",
     "kundalik.konikma": "Ko'nikma",
     "kundalik.keyingi": "Keyingi qadam",

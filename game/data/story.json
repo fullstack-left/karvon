@@ -190,6 +190,7 @@
       "title": "Hovli",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["1.7"], "money": 1500},
       "journal": "Saroyni bo'lib-bo'lib qaytar: hovli 1 500 tanga.",
       "ends": {
@@ -232,6 +233,7 @@
       "title": "Tuyaxona",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["S1", "2.6"], "money": 3000},
       "journal": "Saroyning tuyaxonasini qaytar: 3 000 tanga.",
       "ends": {
@@ -245,6 +247,7 @@
       "title": "Saroy",
       "main": true,
       "place": "samarqand",
+      "home": true,
       "need": {"done": ["2.8", "S2"], "money": 5500},
       "journal": "Oxirgi to'lov: 5 500 tanga. Shundan keyin saroy hujjati qaytadi.",
       "ends": {

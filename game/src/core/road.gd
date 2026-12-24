@@ -197,6 +197,7 @@ static func day_risk(k: Karvon, zone: Dictionary) -> float:
 static func _leave(k: Karvon, trip: Dictionary) -> void:
 	if k.flags.get("sotdi"):
 		k.bonus.erase("sell")
+	Ledger.note(k)
 	k.today = {}
 	k.haggle = {}
 	k.trip = trip

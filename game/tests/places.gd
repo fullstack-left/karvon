@@ -23,6 +23,7 @@ func _initialize() -> void:
 		_plan(Plan.new(map, id))
 		places.follow(map.places[id].pos, true)
 	_roads(places)
+	_neighbours()
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
 	places.free()
 	quit(mini(bad, 1))
@@ -50,6 +51,22 @@ func _plan(plan: Plan) -> void:
 				continue
 			var need := (Plan.radius(a.model) + Plan.radius(b.model)) * 0.72
 			_check(a.at.distance_to(b.at) > need, "%s: %s va %s ustma-ust (%d m, kerak %d)" % [plan.id, a.model, b.model, a.at.distance_to(b.at), need])
+
+
+## A house of the suburb must not stand before the gate of the next place.
+func _neighbours() -> void:
+	var plans := {}
+	for id: String in map.places:
+		if Plan.all().places.has(id):
+			plans[id] = Plan.new(map, id)
+	for a: String in plans:
+		for b: String in plans:
+			if a >= b or map.places[a].pos.distance_to(map.places[b].pos) > 420.0:
+				continue
+			for p: Dictionary in plans[a].pieces:
+				for q: Dictionary in plans[b].pieces:
+					var need := (Plan.radius(p.model) + Plan.radius(q.model)) * 0.72
+					_check(p.at.distance_to(q.at) > need, "%s dagi %s bilan %s dagi %s ustma-ust" % [a, p.model, b, q.model])
 
 
 ## Every road from end to end with nothing in the way, up to the gates.

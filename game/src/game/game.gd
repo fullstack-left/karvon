@@ -108,7 +108,10 @@ func new_game(seed_value := 0) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	_begin(Karvon.new(data, seed_value if seed_value != 0 else int(rng.randi()), true), {})
-	later(func() -> void: await say("", talk.prologue["M.3"], Loc.t("boshi")))
+	later(func() -> void:
+		at_home()
+		await say("", talk.prologue["M.3"], Loc.t("boshi"))
+		come_to_town())
 	later(tale.scenes.bind(k.city))
 	later(town)
 
@@ -366,12 +369,23 @@ func ride_out(road: String) -> void:
 func _take_road(road: String) -> void:
 	hud.start(road)
 	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
+	if "samarqand" in k.world.map.roads[road].ends:
+		world.settle_home(Story.home(k))
 
 
 ## The land behind a scene, when the caravan was moved over the map.
 func stand_on_road(place: Vector2, way: float) -> void:
 	world.put(place, way)
 	muster()
+
+
+## Before the father's caravanserai, where everything about it is said and paid.
+func at_home() -> void:
+	world.settle_home(Story.home(k))
+	world.put(world.home.at(-1.5, -4.6), -PI / 2.0)
+	world.clock.time = 60.0
+	muster()
+	world.stage.watch_home("uy_%d" % Story.home(k))
 
 
 func come_to_town() -> void:
