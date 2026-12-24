@@ -1,0 +1,58 @@
+{
+  "from_title": 1,
+  "stay": [8, 12],
+  "count": [2, 3],
+  "most": 3,
+  "reach": 42.0,
+  "pay": [0, 420, 950, 1900, 3400],
+  "gang": [0, 6, 9, 13, 18],
+  "bulk": [0, 40, 70, 110, 160],
+  "kinds": {
+    "ov": {
+      "name": "Qaroqchi uyasi", "picture": "qilich", "pay": 1.2, "days": 12, "rep": {"hokim": 1},
+      "text": "Hokim {n} kishilik to'daning uyasini bosganga pul beradi. Uya {shahar} yo'lidan chetda, tepalar orasida.",
+      "todo": "{n} kishilik uyani bos",
+      "done": "Uya bosildi. Mukofotni istagan shahar hokimi beradi."
+    },
+    "kuzatuv": {
+      "name": "Mehmonni eltish", "picture": "karvonboshi", "pay": 1.0, "days": 14, "rep": {"savdogar": 1},
+      "guests": [
+        {"text": "Hirotdan kelgan elchi {shahar} shahriga borishi kerak. Dushmani ko'p, yo'lda poylashyapti."},
+        {"text": "Kelinni {shahar} shahriga eltish kerak. Sepi og'ir, hidini olgan qaroqchi ham bor."},
+        {"text": "Tabib {shahar} shahriga dori olib ketyapti. Sandig'ini oltin deb o'ylaganlar izidan tushgan."},
+        {"text": "Rasadxona olimi {shahar} shahriga kitob olib ketyapti. Kitobga xaridor o'g'rilar ham bor."}
+      ],
+      "todo": "Mehmonni {shahar} shahriga yetkaz",
+      "done": "Mehmon sog'-omon yetib keldi."
+    },
+    "qidiruv": {
+      "name": "Yo'qolgan karvon", "picture": "tuya", "pay": 1.1, "days": 14, "rep": {"savdogar": 1, "kochmanchi": 1},
+      "text": "Bir karvon {shahar} yo'lidan chiqib ketgan. Qidirganlar xaritaga uch joyni belgilagan, odamlar birida.",
+      "todo": "Yo'qolgan karvonni belgilangan uch joydan qidir",
+      "empty": "Bu yerda sovuq kul va eski iz bor, xolos. Karvon boshqa joyda.",
+      "ask": "Qum ustida yangi iz ko'rindi. Shamol ko'mib ulgurmagan, izdan yursa bo'ladi.",
+      "found": "Izlar jarlikka olib bordi. To'rt kishi va ikki tuya tirik ekan, suvi ertalab tugagan.",
+      "late": "Izni shamol ko'mib ketdi. Odamlarni kech topding: tirik, lekin moli yo'qolgan. Haqning yarmini berishdi."
+    },
+    "xazina": {
+      "name": "Eski xarita parchasi", "picture": "xarita", "pay": 1.5, "days": 30, "cost": 0.12, "rep": {},
+      "text": "Ko'zi ojiz chol xarita parchasini sotyapti: '{a} bilan {b} orasida, yo'lning teng yarmida, uch tosh ostida.'",
+      "todo": "{a} bilan {b} orasi, teng o'rtadagi uch tosh",
+      "ask": "Uch tosh. Eng kattasiga oy o'yilgan, xaritadagi belgining o'zi.",
+      "found": "Bel barobar qazilganda ketmon sandiqqa tegdi. Ichida eski dirham va zanglagan muhr bor.",
+      "trap": "Sandiq ochilishi bilan tepada ot kishnadi. Parchani boshqalar ham sotib olgan ekan."
+    },
+    "xat": {
+      "name": "Shoshilinch xat", "picture": "qogoz", "pay": 0.75, "days": 0, "rep": {"hokim": 1},
+      "text": "Hokimning xati {shahar} shahriga {kun} kunda yetishi kerak. Yuki yarimdan oshgan tuya ulgurmaydi.",
+      "todo": "Xatni {shahar} shahriga yetkaz",
+      "done": "Xat vaqtida yetdi. Muhrni ko'rib, darvozabon yo'l bo'shatdi."
+    },
+    "buyurtma": {
+      "name": "Katta buyurtma", "picture": "buyurtma", "pay": 0.5, "days": 24, "over": 0.2, "rep": {"savdogar": 1},
+      "text": "{shahar} savdogarlariga {n} {mol} kerak. Donasiga {narx} tanga, bo'lib-bo'lib topshirsang ham bo'ladi.",
+      "todo": "{shahar} shahriga yana {n} {mol} topshir",
+      "done": "Buyurtma to'liq topshirildi."
+    }
+  }
+}

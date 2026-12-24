@@ -22,6 +22,7 @@ var guide: Guide
 var traffic: Traffic
 var birds: Birds
 var inns: Inns # built by the player
+var spots: Spots # what the errands lead to
 var gaze := Vector2.INF # a scene far from the leader: the land is made ready there
 var home: Scenery # the yard before the father's inn, as far as it is bought back
 var _home_level := -1
@@ -46,9 +47,10 @@ func _init(map: Dictionary) -> void:
 	traffic = Traffic.new(self)
 	birds = Birds.new(self)
 	inns = Inns.new(self)
+	spots = Spots.new(self)
 	heaven.mirror = (terrain.water.mesh as PlaneMesh).material
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, inns, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, inns, spots, shadows]:
 		add_child(node)
 
 
@@ -165,6 +167,7 @@ func _process(delta: float) -> void:
 		if home.visible:
 			home.step(delta, rig.camera.position)
 	inns.step(delta, rig.camera.position)
+	spots.step(delta, rig.camera.position)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 

@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -272,38 +272,30 @@ func _ledger() -> void:
 
 ## Reading the enemy: watching pays, guessing gains nothing, standing still
 ## changes nothing, and what was gained does not go on into the next fight.
+## What a battle has cost is what was seen in it, neither more nor less.
 func _blades() -> void:
 	var k := Karvon.new(world, 5)
-	k.guards = 4
+	k.guards = 3
+	k.camels = 8
+	k.cargo.tuz = 100
+	k.grudge = 2
 	Bandits.meet(k, 5)
-	Bandits.brace(k)
 	var plain := Bandits.win_chance(k)
-	var seen := {}
-	for i in 60:
-		var moves := Bandits.moves(k)
-		_expect(moves.size() == Bandits.ROUNDS and not (moves[0] == moves[1] and moves[1] == moves[2]), "uch marta bir xil hujum: %s" % [moves])
-		for m in moves:
-			seen[m] = true
-	_expect(seen.size() == 3, "hamma hujum chiqmadi")
-	for m: String in Bandits.ANSWERS:
-		_expect(Bandits.read(k, m, "") == 0, "kutgan ham o'zgartirdi")
-	_expect(is_equal_approx(Bandits.win_chance(k), plain), "hech narsa qilmagan odamning ehtimoli o'zgardi")
-	var guess := 0.0
-	for m: String in Bandits.ANSWERS:
-		for answer: String in Bandits.ANSWERS.values():
-			k.bonus.erase("edge")
-			Bandits.read(k, m, answer)
-			guess += k.bonus.edge / 9.0
-	_expect(absf(guess) < 0.01, "tavakkal bosish %+.3f beradi" % guess)
-	k.bonus.erase("edge")
-	for m: String in Bandits.ANSWERS:
-		Bandits.read(k, m, Bandits.ANSWERS[m])
-	_expect(Bandits.win_chance(k) > plain + 0.1, "to'g'ri o'qigan yutmadi: %.2f, %.2f" % [plain, Bandits.win_chance(k)])
-	Bandits.fight(k)
-	_expect(not k.bonus.has("edge"), "jangdagi ustunlik keyingisiga o'tib ketdi")
-	Bandits.read(k, "yon", "saf")
-	Bandits.duel(k, 5)
-	_expect(not k.bonus.has("edge"), "topshiriqdagi jangdan keyin ustunlik qoldi")
+	Bandits.brace(k)
+	_expect(Bandits.win_chance(k) > plain and Bandits.spirit(k) > 0.0, "saf tortish yordam bermadi")
+	k.guards = 10
+	var money := k.money
+	Bandits.battle_over(k, {"won": true, "fought": true, "lost": 0.0, "fallen": 0, "beaten": 4})
+	_expect(k.money == money + 4 * int(world.bandits.loot) and k.guards == 10 and k.cargo.tuz == 100 and k.grudge == 0, "toza g'alaba nimadir oldi")
+	Bandits.meet(k, 5)
+	Bandits.battle_over(k, {"won": true, "fought": true, "lost": 0.2, "fallen": 5, "beaten": 4})
+	_expect(k.cargo.tuz == 80 and k.guards == 8, "olib ketilgan yuk yoki yaralilar noto'g'ri: %d, %d" % [k.cargo.tuz, k.guards])
+	Bandits.meet(k, 5)
+	Bandits.battle_over(k, {"won": false, "fought": true, "lost": 0.6, "fallen": 0, "beaten": 1})
+	_expect(k.cargo.tuz == 32 and k.grudge == 1, "mag'lubiyat noto'g'ri: %d" % k.cargo.tuz)
+	k.guards = 1
+	Bandits.hurt_men(k, 9)
+	_expect(k.guards == 0, "qo'riqchilar noldan kam")
 
 
 func _toll() -> void:
@@ -576,3 +568,76 @@ func _expect(ok: bool, text: String) -> void:
 		if not failed or randf() < 0.05 or text.length() < 40:
 			print("XATO: ", text)
 		failed = true
+
+
+## The board: every kind can be had, taken, done and lost, and what it says is
+## true of the land.
+func _board() -> void:
+	var seen := {}
+	for g in 60:
+		var k := Karvon.new(world, g + 1)
+		k.title = 1 + g % 4
+		k.money = 5000
+		k.camels = 40
+		for id: String in world.map.places:
+			k.places[id] = true
+		var town := k.city
+		Board.arrive(k)
+		var list := Board.offers(k)
+		_expect(list.size() >= 2 and list.size() <= 3, "taxtada %d ta" % list.size())
+		for job: Dictionary in list.duplicate():
+			seen[job.kind] = seen.get(job.kind, 0) + 1
+			_expect("{" not in Loc.fill(Board.text(k, job), Board.slots(k, job)), "matnda bo'sh joy: " + job.kind)
+			for pos: Vector2 in job.get("spots", []):
+				_expect(Board.open_land(k, pos), "%s: joyi noto'g'ri" % job.kind)
+			var money := k.money
+			_expect(Board.take(k, job) and k.money == money - int(job.get("cost", 0)) and not job in Board.offers(k), "olinmadi: " + job.kind)
+			money = k.money
+			var held := k.jobs.size()
+			match job.kind:
+				"ov":
+					_expect(Board.here(k, job.spots[0])[0] == job, "uya topilmadi")
+					Board.raided(k, job, false)
+					_expect(Board.here(k, job.spots[0]).is_empty(), "uyg'oq uyaga yana kirildi")
+					Board.raided(k, job, true)
+					Board.settle(k)
+				"kuzatuv", "xat":
+					Board.settle(k)
+					_expect(k.jobs.size() == held, "yo'lga chiqmasdan haq to'landi")
+					k.city = job.to
+					Board.settle(k)
+					k.city = town
+				"qidiruv", "xazina":
+					Board.found(k, job)
+				"buyurtma":
+					k.cargo[job.good] = 5
+					_expect(Board.deliver(k, job) == 5 and k.cargo[job.good] == 0, "bo'lib topshirilmadi")
+					k.cargo[job.good] = 500
+					Board.deliver(k, job)
+					_expect(job.done, "buyurtma tugamadi")
+					Board.settle(k)
+			_expect(k.jobs.size() == held - 1 and k.money >= money + int(job.pay), "haq to'lanmadi: " + job.kind)
+	_expect(seen.size() == world.taxta.kinds.size(), "taxtada chiqmagan tur bor: %s" % [seen.keys()])
+	var k := Karvon.new(world, 3)
+	k.title = 2
+	Board.arrive(k)
+	for job: Dictionary in Board.offers(k).duplicate():
+		Board.take(k, job)
+	var copy := Karvon.from_save(world, k.to_save())
+	_expect(copy.jobs == k.jobs and copy.board == k.board, "taxta saqlanmadi")
+	for i in 40:
+		k.pass_day()
+	_expect(k.jobs.is_empty() and not k.jobs_over.is_empty(), "muddati o'tgan topshiriq qoldi")
+	# The guest is attacked once, and is lost with the battle
+	k.jobs = [{"id": 1, "kind": "kuzatuv", "from": k.city, "to": "buxoro", "road": "shoh_yoli", "until": 999, "days": 9, "pay": 100, "done": false, "guest": 0, "size": 6}]
+	k.jobs_over = []
+	Road.wander(k)
+	var fights := 0
+	for i in 5:
+		var out := Road.day_at(k, Vector2(-400, 300), [])
+		if out.get("attack", false):
+			fights += int(k.gang.size == 6)
+			Bandits.battle_over(k, {"won": false, "fought": true, "lost": 0.1, "fallen": 0, "beaten": 0})
+		k.event = {}
+		k.state = Karvon.State.ROAD
+	_expect(fights == 1 and k.jobs.is_empty() and k.jobs_over.size() == 1, "mehmon: %d hujum, %d topshiriq" % [fights, k.jobs.size()])

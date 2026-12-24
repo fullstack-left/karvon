@@ -96,14 +96,25 @@ func bandits() -> void:
 				else:
 					said = [{"who": "", "text": Loc.t("qaroqchi.quvdi")}]
 			"jang":
-				var won := await Fight.play(game, k.guards, boss != "", Bandits.win_chance.bind(k), Bandits.fight.bind(k))
+				var out := await Fight.battle(game, k.gang.size, game.model(boss) if boss != "" else "")
+				var won: bool = out.won
+				if out.fought:
+					Bandits.battle_over(k, out)
+				else:
+					won = Bandits.fight(k)
+				await game.result(name, words.won if won else words.lost, before)
+			"topshir":
+				var won := await Fight.quick(game, k.guards, Bandits.fight.bind(k))
 				await game.result(name, words.won if won else words.lost, before)
 
 
 func _options() -> Array:
 	var list: Array = [{
 		"id": "jang", "text": Loc.t("qaroqchi.jang"), "kind": "", "picture": "xavf_oq",
-		"hint": Loc.t("qaroqchi.jang_izoh", {"p": roundi(Bandits.win_chance(k) * 100.0), "n": k.guards}),
+		"hint": Loc.t("qaroqchi.jang_izoh", {"n": k.guards}),
+	}, {
+		"id": "topshir", "text": Loc.t("qaroqchi.topshir"), "picture": "qoriqchi_oq", "open": k.guards > 0,
+		"hint": Loc.t("ehtimol", {"p": roundi(Bandits.win_chance(k) * 100.0)}),
 	}, {
 		"id": "tolash", "text": Loc.t("qaroqchi.tolash", {"n": Loc.number(Bandits.ransom(k))}), "picture": "tanga_oq",
 		"hint": Loc.t("qaroqchi.mol_bilan") if k.money < Bandits.ransom(k) else "",

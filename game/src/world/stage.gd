@@ -223,37 +223,6 @@ func _over_shoulder() -> void:
 	_aim(_at(1.45, 0.42), 1.66, gang[0].position + Vector3.UP * 1.12, 42.0, 0.2)
 
 
-## The chief shows what he is about to do; the others only wait.
-func tell(move: String) -> void:
-	_over_shoulder()
-	gang[0].play(move, 0.16)
-	for i in range(1, gang.size()):
-		gang[i].play("chekin" if i % 2 == 1 else "yon", 0.4, 0.8)
-	for g in guards:
-		g.play("turish", 0.3)
-
-
-## What came of it: `how` is 1 when the guard had read him, -1 when he had not.
-func reply(move: String, answer: String, how: int) -> void:
-	var chief := gang[0]
-	var man := guards[0]
-	if how == 0:
-		man.play("himoya", 0.1, 1.3)
-	else:
-		man.play({"qalqon": "himoya", "saf": "himoya", "hamla": "hujum"}[answer], 0.1, 1.5)
-	if move != "chekin":
-		chief.play("hujum", 0.08, 1.6)
-	var scene := _scene
-	await _wait(0.35)
-	if scene != _scene:
-		return
-	if how > 0:
-		chief.play("zarba", 0.06)
-	elif how < 0:
-		man.play("zarba", 0.06)
-	await _wait(0.55)
-
-
 ## The last blows. Waits until it is over; `won` says who is still standing.
 func decide(won: bool) -> void:
 	_aim(_at(4.4, 6.6), 1.5, world.ground.spot(_at(5.0, 0.0)) + Vector3.UP * 1.05, 46.0, 0.0)

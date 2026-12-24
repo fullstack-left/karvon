@@ -21,6 +21,7 @@ const SAVED: Array[String] = [
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
 	"freight", "loads", "beasts", "guide", "history", "ledger", "title", "shops", "inns", "arms",
+	"board", "jobs", "jobs_over",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -32,6 +33,9 @@ var money := 0
 var camels := 0
 var beasts := Beasts.none() # kind -> how many, see Beasts
 var guide := {} # {road, from, who}: hired for this trip
+var board := {} # town -> what hangs at its gate, see Board
+var jobs: Array = [] # errands taken
+var jobs_over: Array = [] # [job, done?], until the player has read it
 var history := {} # town -> good -> prices of the last days, see Market.recall
 var ledger: Array = [] # what everything was worth at each gate, see Ledger
 var title := 0 # standing among merchants, see Estate
@@ -77,6 +81,7 @@ static func load_world() -> Dictionary:
 	w.event_list = _json("events")
 	w.story = _json("story")
 	w.mulk = _json("mulk")
+	w.taxta = _json("taxta")
 	return w
 
 
@@ -263,6 +268,7 @@ func pass_day() -> void:
 	News.pass_day(self)
 	Market.pass_day(self)
 	Story.pass_day(self)
+	Board.pass_day(self)
 
 
 # --- saving -----------------------------------------------------------------

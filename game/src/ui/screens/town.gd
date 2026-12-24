@@ -16,7 +16,11 @@ func _build() -> void:
 	], [Loc.t("shahar.yolga"), func() -> void: game.open(MapScreen.new(game))], func(good: String) -> void: game.open(DealScreen.new(game, good)),
 			{"ol": "savdo", "sot": "savdo", "yol": "tab"}.get(Nudge.want(k), ""))
 
-	var talk := Kit.column([Kit.label(Loc.t("kundalik.keyingi"), "NomQora"), Kit.para(Story.journal(k), "MatnQora")], 8)
+	var talk := Kit.column([], 8)
+	if k.title >= int(Board.book(k).from_title):
+		talk.add_child(Kit.small(Kit.button(Loc.t("taxta.tugma", {"n": Board.offers(k).size()}), "", func() -> void: game.open(BoardScreen.new(game)), "buyurtma_oq", 72), 23))
+	for piece: Control in [Kit.label(Loc.t("kundalik.keyingi"), "NomQora"), Kit.para(Story.journal(k), "MatnQora")]:
+		talk.add_child(piece)
 	if not people.is_empty():
 		talk.add_child(Kit.row([Kit.icon("xabar_qora", 34), Kit.para(_who(people), "IzohQora")], 10))
 	if int(k.flags.get("qarz", 0)) > 0:

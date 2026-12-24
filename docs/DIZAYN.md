@@ -71,7 +71,7 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 ## Kelishilgan qarorlar
 
 - Dunyo **ochiq**, lekin hududma-hudud ochiladi. Avval bitta kichik hudud chiroyli qilinadi.
-- Jang boshida foiz bilan hal bo'ladi, taktik jang keyin.
+- Jangda o'yinchi Sanjarni o'zi yuritadi (0.6.0 dan); istamasa, qo'riqchilarga topshiradi, unda foiz hal qiladi.
 - Avval Android va brauzer, keyin Windows (Steam).
 - Kontrabanda: soliqsiz kumush va tuz. Giyohvand modda va qon yo'q, yosh chegarasi 12+.
 - Ko'p o'yinchili rejim qilinmaydi.

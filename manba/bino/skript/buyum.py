@@ -4,7 +4,7 @@ import math
 from asos import *  # noqa: F403
 
 ROYXAT = {}
-UZOQSIZ = {"qoplar", "gilamlar", "koza", "dutor", "mashala", "sandiq", "gildirak", "dasturxon", "qoziqlar", "quduq_quruq", "qoy", "qoy_oyoq", "qora"}
+UZOQSIZ = {"qoplar", "gilamlar", "koza", "dutor", "mashala", "sandiq", "gildirak", "dasturxon", "qoziqlar", "quduq_quruq", "qoy", "qoy_oyoq", "qora", "qilich_q", "qalqon_q", "kamon_q", "oq_q", "sadoq_q"}
 
 
 def bino(nom):
@@ -242,3 +242,83 @@ def qora(t):
         a = -PI / 2 + s_ * .42
         t.tayoq((R * math.cos(a), R * math.sin(a), -.2), (R * math.cos(a), R * math.sin(a), 1.7), .075, .06, YOGOCH, 6)
     t.tayyor(asos=.2, uzun=1.5)
+
+
+# Qo'lda ushlanadigan aslaha: ushlaydigan joyi nolda, uchi yuqorida
+PULAT, MIS = Boyoq("c9d2da", ola=.03, burchak=40), Boyoq("c08a36", ola=.05)
+
+
+@bino("qilich_q")
+def qilich_q(t):
+    """Egri qilich, dami +x tomonda."""
+    t.tayoq((0, 0, -.10), (0, 0, .09), .017, .020, Boyoq("3a1c12"), 6)
+    t.shar((0, 0, -.125), .026, MIS, 7, 5)
+    t.tayoq((-.085, 0, .10), (.085, 0, .10), .013, .013, MIS, 6)
+    N, L = 9, .78
+    P = lambda q: (-.17 * q * q, .11 + L * q)  # ensa egri chizig'i
+    for i in range(N):
+        a, b = i / N, (i + 1) / N
+        wa, wb = [.050 * (1 - .25 * q) * min(1, (1 - q) * 5 + .02) for q in (a, b)]
+        (xa, za), (xb, zb) = P(a), P(b)
+        for s in (-1, 1):
+            q = [(xa - wa * .5, s * .006, za), (xa + wa * .5, 0, za), (xb + wb * .5, 0, zb), (xb - wb * .5, s * .006, zb)]
+            t.yuza(q if s < 0 else q[::-1], None, PULAT, True)
+        q = [(xa - wa * .5, -.006, za), (xb - wb * .5, -.006, zb), (xb - wb * .5, .006, zb), (xa - wa * .5, .006, za)]
+        t.yuza(q, None, PULAT, True)
+    t.tayyor(asos=.05, uzun=.4, yer=False)
+
+
+@bino("qalqon_q")
+def qalqon_q(t):
+    """Dumaloq qalqon, yuzi +z tomonda."""
+    q = Boyoq("8e2119", ola=.08)
+    t.aylana(0, 0, [(.33, -.03), (.34, 0), (.30, .02), (.20, .055), (.09, .075), (.0, .08)], 18, q)
+    t.aylana(0, 0, [(.0, -.0), (.20, .02), (.33, -.03)], 18, Boyoq("5a3a20", ola=.1))
+    for r, z in ((.335, .004), (.19, .062)):
+        t.aylana(0, 0, [(r - .016, z), (r, z + .016), (r + .014, z - .002)], 18, MIS)
+    t.aylana(0, 0, [(.085, .075), (.07, .105), (.035, .125), (0, .13)], 12, MIS)
+    for i in range(8):
+        a = 2 * PI * i / 8
+        t.shar((.265 * math.cos(a), .265 * math.sin(a), .04), .017, MIS, 5, 4)
+    t.tayyor(asos=.05, uzun=.4, yer=False)
+
+
+@bino("kamon_q")
+def kamon_q(t):
+    """Kamon tik turadi, ipi -x tomonda."""
+    N = 14
+    P = lambda q: (.10 - .42 * abs(q) ** 2.0 + .10 * abs(q) ** 6 * 1.6, 0, .66 * q)
+    for i in range(N):
+        a, b = -1 + 2 * i / N, -1 + 2 * (i + 1) / N
+        m = Boyoq("7d1c16") if abs((a + b) / 2) < .16 else YOGOCH.bosh(rang="8a4a20")
+        t.tayoq(P(a), P(b), .024 * (1 - .55 * abs(a)), .024 * (1 - .55 * abs(b)), m, 6, uchlar=False)
+    t.tayoq(P(-.98), P(.98), .004, .004, OQ, 4, uchlar=False)
+    t.tayyor(asos=.05, uzun=.4, yer=False)
+
+
+@bino("oq_q")
+def oq_q(t):
+    """O'q: uchi +z tomonda, bo'yi 0,8 m."""
+    t.tayoq((0, 0, -.36), (0, 0, .36), .008, .008, YOGOCH, 5)
+    t.aylana(0, 0, [(.017, .35), (.010, .38), (0, .44)], 5, PULAT)
+    for i in range(3):
+        a = 2 * PI * i / 3
+        x, y = math.cos(a), math.sin(a)
+        for s in (0, 1):
+            q = [(x * .008, y * .008, -.36), (x * .045, y * .045, -.37), (x * .045, y * .045, -.24), (x * .008, y * .008, -.20)]
+            t.yuza(q if s else q[::-1], None, Boyoq("d8d0bc"), False)
+    t.tayyor(asos=.05, uzun=.4, yer=False)
+
+
+@bino("sadoq_q")
+def sadoq_q(t):
+    """Yelkadagi sadoq, og'zi yuqorida."""
+    t.aylana(0, 0, [(.045, -.30), (.055, -.28), (.075, .26), (.082, .28), (.07, .28), (.0, .20)], 9, Boyoq("28507c", ola=.1))
+    for z in (-.24, .0, .24):
+        t.aylana(0, 0, [(.066 + .02 * z, z), (.076 + .02 * z, z + .015), (.066 + .02 * z, z + .03)], 9, MIS)
+    for i in range(5):
+        a = 2 * PI * i / 5
+        x, y = .035 * math.cos(a), .035 * math.sin(a)
+        t.tayoq((x, y, .15), (x * 1.3, y * 1.3, .42), .006, .006, YOGOCH_T, 4)
+        t.tayoq((x * 1.25, y * 1.25, .33), (x * 1.3, y * 1.3, .42), .016, .010, Boyoq("d8d0bc" if i % 2 else "b32a1e"), 4)
+    t.tayyor(asos=.05, uzun=.4, yer=False)

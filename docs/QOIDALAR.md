@@ -172,9 +172,10 @@ Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DU
 - *Gaplashish:* qaroqchilar obro'si +1 da 50% ehtimol bilan, +2 da doim to'lov yarmiga tushadi.
 - *Qochish:* arzon va og'ir mol tashlanadi, karvon yarim bo'shaydi. 4 tuya bilan 50%, 12 tuya bilan 30%.
 - *Jang:* `yutish = q^1,3 / (q^1,3 + t^1,3)`, q = qo'riqchi + 0,3, t = to'da. Bahrom bilan +10%.
-- *Jangda qaror:* uch marta boshlig'i nima qilmoqchi ekanini ko'rsatadi. Tepadan ursa qalqon, yondan kelsa saf, chekinsa hamla.
-  To'g'risi +5%, adashgani −3%, kutib turgan o'zgarmaydi. Tavakkal bosish foyda bermaydi (`bandits.read`, `misread`). Vaqt 3,2, 2,7
-  va 2,3 soniya, nomdor boshliq bilan 0,4 ga kam. Bahrom birinchisini aytib beradi.
+  Bu foiz faqat jang qo'riqchilarga topshirilganda tashlanadi.
+- *Jangni o'zi boshqarsa* (`data/jang.json`, `src/battle/`): oqibat ko'rgani bilan bir xil. Olib ketilgan har tuya yuki shuncha ulush
+  yukni oladi (ko'pi `lost_most` 60%), yiqilgan qo'riqchilarning `stay_behind` 40% i qoladi, har yiqitilgan qaroqchi 25 tanga
+  (martaba bilan ko'proq). Saf tortish, alam va Bahromning gapi qo'riqchilarni kuchaytiradi. Yutqazgach yuk ustiga hayvon ham ketishi mumkin.
 
 | Qo'riqchi | 3 qaroqchi | 5 | 7 | 10 |
 |---|---|---|---|---|
@@ -238,3 +239,16 @@ Kuniga bittasi, uzoqdan kelgani (karvon, arava, chopar), sen bilmagan bitta xaba
 
 Har darvozadan chiqishda boylik yoziladi (`ledger.gd`): pul, mol (olingan narxida), hayvonlar va meshlar (do'kon narxida), qarz va
 saroyga to'langani. Shuning uchun tuya olish yoki saroyga to'lash "zarar" bo'lib ko'rinmaydi. Ikki yozuv orasidagi farq bitta safar foydasi.
+
+## Topshiriqlar taxtasi
+
+Karvonboshi martabasidan boshlab har shaharda 2–3 qog'oz, 8–12 kun turadi; bir vaqtda uchtasi olinadi (`data/taxta.json`).
+
+- *Uya:* yo'ldan 120–260 m chetda. Bosilsa, haqini istagan shahar beradi; qaytarilsa, ertaga yana urinish mumkin.
+- *Mehmon:* yo'lning ikkinchi kuni albatta hujum bo'ladi. Jang yutqazilsa, mehmon ham ketadi. To'lab qutulsa, mehmon qoladi.
+- *Yo'qolgan karvon:* uch joyning biri. Izdan adashmay borsa to'liq haq, adashsa yarmi.
+- *Xarita parchasi:* narxi haqning 12% i. Ikki belgining teng o'rtasi; 35% ida boshqa to'da ham shu yerda.
+- *Xat:* yo'l kuni + 1. Yarimdan og'ir karvon ulgurmaydi. *Katta buyurtma:* bozor narxidan 20% qimmat, bo'lib topshiriladi, bozorni to'ldirmaydi.
+
+Muddati o'tgan yoki voz kechilgan topshiriq o'sha guruh obro'sidan 0,5 oladi, bajarilgani 0,5 qo'shadi. Haq martaba bilan o'sadi:
+420, 950, 1 900, 3 400 tanga atrofida.

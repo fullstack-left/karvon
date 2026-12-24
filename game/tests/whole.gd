@@ -6,6 +6,7 @@ extends SceneTree
 
 const MOST := 400000 # steps
 
+const Hand := preload("res://tests/hand.gd")
 var bad := 0
 var game: Game
 var first := true # which hand plays: the one that takes the first answer and wins, or the other
@@ -178,9 +179,12 @@ func _answer(top: Screen) -> void:
 			top.end(Play.GOOD)
 		else:
 			top.back()
-	elif top is FightScreen:
-		if top._open:
-			top._answer(FightScreen.ANSWERS[trips % 3])
+	elif top is BattleScreen:
+		if trips % 3 == 2 and top._time < BattleScreen.CHANCE:
+			top.back()
+		elif not top.battle.ended:
+			Hand.lead(top.battle, 2, 0.05)
+			top.battle.tick(0.05)
 	elif top is TownScreen:
 		_in_town(top)
 	else:

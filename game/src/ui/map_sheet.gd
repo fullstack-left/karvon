@@ -323,7 +323,26 @@ func _storm() -> void:
 		draw_rect(Rect2(0, 0, till, size.y), thick)
 
 
+## Where the errands lead: a den, three guesses, the two marks of a torn map.
+func _errands() -> void:
+	for s: Array in Board.spots(k):
+		if s[0].kind == "xazina":
+			var a := at(map.places[s[0].a].pos)
+			var b := at(map.places[s[0].b].pos)
+			_over.draw_dashed_line(a, b, Color(INK, 0.9), 7.0, 18.0)
+			_over.draw_dashed_line(a, b, Kit.YELLOW, 3.5, 18.0)
+			for end in [a, b]:
+				_over.draw_arc(end, 24.0 + 3.0 * sin(_time * 4.0), 0.0, TAU, 32, Kit.YELLOW, 4.0, true)
+			continue
+		var spot := at(s[2])
+		var big := 25.0 + 2.0 * sin(_time * 4.0)
+		_over.draw_circle(spot, big + 4.0, Kit.LIGHT)
+		_over.draw_circle(spot, big, Kit.RED if s[0].kind == "ov" else Kit.BLUE)
+		_over.draw_texture_rect(Kit.icon_texture("xavf_oq" if s[0].kind == "ov" else "tuya_oq"), Rect2(spot - Vector2(17, 17), Vector2(34, 34)), false)
+
+
 func _draw_over() -> void:
+	_errands()
 	if walker == Vector2.INF and to == "" and k.state == Karvon.State.TOWN: # where one can go from here
 		for r in open_roads:
 			var end := at(map.places[Road.other_end(k, r)].pos)

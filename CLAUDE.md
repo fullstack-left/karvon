@@ -36,9 +36,10 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `leader.gd` yo'lboshchi va yo'lni o'tkazish; `guard.gd` FPS va xotira qorovuli; `save.gd`, `options.gd`.
 - Tillar: manba o'zbekcha, tarjima `data/til/ru.json` va `en.json` (`ui` kalit bilan, `gap` o'zbekcha matn bilan, `shakl` ismlarning kelishigi), o'quvchisi `ui/loc.gd`.
   Matn qo'shilsa yoki o'zgarsa: `python3 scripts/til.py --kam ru`, `--kam en`, keyin `tests/til.gd`. Matnni kodga yozma.
+- Topshiriqlar taxtasi: qoida `core/board.gd` (`data/taxta.json`), o'yindagi yurishi `src/game/errands.gd`, yerdagi joyi `world/spots.gd`, masofa ko'rsatkichi `ui/pointer.gd`.
 - Oynalar `game/src/ui/screens/`, karvon oynasi `caravan_panel.gd`, xarita `map_sheet.gd` (`data/xarita.json`, rasmi `scripts/xarita.py`), narx strelkasi va chizig'i `trend.gd`, bo'laklari `kit.gd`, rasmlar `assets/ui/rasm` (`scripts/rasm.py`), matni `data/ui.json`, suhbatlar `data/talk.json`.
 - Sahna o'yinlari `game/src/play/` (asosi `play.gd`: devor, yulduz, iz, qo'ng'iroq, kurash, oq ot, ombor, qo'ylar), `story.json` da "play" bilan ulanadi. Jang
-  `game/src/game/fight.gd`, birinchi safarda yonadigan joy `nudge.gd`, har safar foydasi `core/ledger.gd`.
+  `game/src/game/fight.gd` boshlaydi, `game/src/battle/` olib boradi (`battle` jang, `captain` o'yinchi, `minds` boshqalar, `fighter` bitta odam, `battle_screen` barmoq va belgilar; sonlar `data/jang.json`), birinchi safarda yonadigan joy `nudge.gd`, har safar foydasi `core/ledger.gd`.
 - Voqea sahnalari `data/sahna.json` (kim, nima, qayerda, kamera), quruvchisi `scenery.gd`. Yo'lovchilar `traffic.gd`, qushlar `birds.gd`,
   otaning saroyi `World.settle_home` ("uy_0".."uy_3"). Buyumlar manbasi `manba/bino/skript/buyum.py`, yangi harakatlar `manba/odam/skript/kliplar2.py`.
 - Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga

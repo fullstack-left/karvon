@@ -6,6 +6,7 @@ extends SceneTree
 const SIZE := Vector2i(1280, 720)
 const TOWNS := {"samarqand": 1, "buxoro": 1, "xiva": 1}
 
+const Hand := preload("res://tests/hand.gd")
 var bad := 0
 var game: Game
 var rng := RandomNumberGenerator.new()
@@ -33,7 +34,7 @@ func _initialize() -> void:
 		_see()
 		screen.back()
 	await _saved()
-	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "MulkScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "FightScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "MulkScreen", "BoardScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "BattleScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
 	Options.language = "uz"
@@ -116,7 +117,7 @@ func _finish() -> void:
 ## come until it has happened once.
 func _robbed() -> void:
 	for i in 20:
-		if seen.has("FightScreen"):
+		if seen.has("BattleScreen"):
 			return
 		await _start()
 		game.new_game(50 + i)
@@ -170,9 +171,12 @@ func _ride() -> void:
 
 func _press() -> void:
 	var top: Screen = game.windows[-1]
-	if top is FightScreen:
-		if top._open and rng.randf() < 0.8:
-			top._answer(FightScreen.ANSWERS[rng.randi() % 3])
+	if top is BattleScreen:
+		if rng.randf() < 0.01:
+			top.back()
+		elif not top.battle.ended:
+			Hand.lead(top.battle, rng.randi() % 3, 0.05)
+			top.battle.tick(0.05)
 		return
 	if top is TalkScreen and top.at < top.lines.size() - 1:
 		top._next()
@@ -268,6 +272,15 @@ func _saved() -> void:
 		await process_frame
 		_see()
 		own.back()
+	Board.arrive(game.k)
+	game.k.money += 5000
+	Board.take(game.k, Board.offers(game.k)[0])
+	var board := BoardScreen.new(game)
+	game.open(board)
+	await process_frame
+	_see()
+	board.back()
+	game.k.jobs = []
 	game.k.title = 0
 	for screen: Screen in [StoreScreen.new(game), MarketScreen.new(game), InnScreen.new(game), DealScreen.new(game, "qogoz", "ol"), DealScreen.new(game, "tuz", "ol")]:
 		game.open(screen)

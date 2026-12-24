@@ -4,7 +4,7 @@ Manbasi manba/belgi (Blender). O'yinda 192x192, chetiga hoshiya qoldirilmaydi.""
 import glob, os, sys
 from PIL import Image
 
-UNUSED = ("paxta", "parvarish", "tezlik", "xavf", "yem", "yuk")  # hali oynada yo'q
+UNUSED = ("paxta", "parvarish", "tezlik", "xavf", "yem")  # hali oynada yo'q
 there = os.path.join(os.path.dirname(__file__), "../game/assets/ui/rasm")
 for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.png"))):
     name = os.path.basename(f)

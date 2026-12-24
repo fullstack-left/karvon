@@ -123,11 +123,12 @@ func _fight(id: String, picked: String) -> String:
 	var enemy: Array = game.talk.quests[id].say.filter(func(l: Dictionary) -> bool: return l.who != "" and l.who != "sanjar")
 	var model: String = game.model(enemy[0].who) if not enemy.is_empty() else "qaroqchi"
 	game.world.stage.block(int(end.fight), model)
-	var text := [""]
-	await Fight.play(game, k.guards, true, Bandits.duel_chance.bind(k, int(end.fight)), func() -> bool:
-		text[0] = Story.finish(k, id, picked)
-		return k.quests[id].end == end.yes)
-	return text[0]
+	var out := await Fight.battle(game, int(end.fight), model if model != "qaroqchi" else "")
+	if not out.fought:
+		return Story.finish(k, id, picked)
+	Bandits.hurt_men(k, out.fallen)
+	k.grudge = 0 if out.won else k.grudge + 1
+	return Story.finish(k, id, end.yes if out.won else end.no)
 
 
 ## A scene may end with riders on the horizon.
@@ -142,7 +143,7 @@ func _odds(end: Dictionary, hint: String) -> String:
 	if end.has("p"):
 		chance = Events.chance(k, end)
 	elif end.has("fight"):
-		chance = Bandits.duel_chance(k, int(end.fight))
+		return Loc.t("qaroqchi.duel_izoh", {"n": int(end.fight)}) + ("" if hint == "" else ". " + hint)
 	if chance < 0.0:
 		return hint
 	var odds := Loc.t("ehtimol", {"p": roundi(clampf(chance, 0.0, 1.0) * 100.0)})

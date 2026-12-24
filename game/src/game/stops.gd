@@ -34,6 +34,13 @@ static func listen(game: Game) -> void:
 	trip.day_over.connect(game._day_over)
 
 
+func stopped(what: String) -> void:
+	if what == "suv":
+		game.hud.note(Loc.t("suv_yol_bermadi"), "suv", false)
+	elif what == "chegara":
+		game.hud.note(Loc.t("chegara"), "xavf", false)
+
+
 func at_place(id: String) -> void:
 	var name := game.place_name(id)
 	if k.world.map.wells.has(id):

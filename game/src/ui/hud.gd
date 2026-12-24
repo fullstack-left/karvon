@@ -100,6 +100,9 @@ func _ready() -> void:
 	_skip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_skip.position += Vector2(-24 - game.safe.y, -238)
 
+	var pointer := Pointer.new(game)
+	add_child(pointer)
+	pointer.position = Vector2(26 + game.safe.x, 150)
 	_note_icon = Kit.icon("xabar_qora", 46)
 	_note_text = Kit.para("", "IzohQora", 430)
 	_paper = Kit.panel("Xabar", Kit.row([_note_icon, _note_text], 14))

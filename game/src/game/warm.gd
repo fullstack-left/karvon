@@ -18,6 +18,7 @@ var _bar := ProgressBar.new()
 var _rest := 0 # frames to let the last step be drawn
 var _drawn := 0 # so many of the last steps are pictures
 var _play: Play
+var _battle: Battle
 
 
 func _init(owner_game: Game) -> void:
@@ -75,7 +76,9 @@ func _plan() -> void:
 		world.storm.visible = true)
 	for id: String in RARE:
 		_steps.append(world.stage.dress.bind(id))
+	_steps.append(_begin_battle)
 	_steps.append(func() -> void:
+		_battle.queue_free()
 		world.storm.strength = 0.0
 		world.stage.horizon(3) # dust under hoofs
 		world.birds.pose(world.ground.spot(world.stage._at(30.0, -2.0))))
@@ -87,6 +90,17 @@ func _plan() -> void:
 		world.stage.clear()
 		world.caravan.size_up(0, 0))
 	_drawn = _steps.size() - read
+
+
+## Blades, bows, the arc of a blow and the dust: all of it at once.
+func _begin_battle() -> void:
+	var k := Karvon.new(game.data, 1)
+	k.guards = 2
+	k.arms = {"kamon": 1}
+	_battle = Battle.new(game, 4, "", Vector2.INF, k)
+	game.world.stage.clear()
+	game.world.add_child(_battle)
+	_battle.rehearse()
 
 
 func _begin_play(id: String) -> void:

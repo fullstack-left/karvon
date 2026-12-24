@@ -117,6 +117,7 @@ func _go(road: String, through: Array) -> bool:
 	for good: String in k.cargo:
 		if k.cargo[good] > 0:
 			loads[good] = loads.get(good, 0) + 1
+	_errands(road)
 	return Road.depart(k, road, through)
 
 
@@ -303,12 +304,34 @@ func travel(at_place := Callable()) -> void:
 				villages += k.world.goods[a.good].price * Deals.sell_to_village(k, place)
 		if at_place.is_valid():
 			at_place.call(out)
+		_seek()
 		while k.state in [Karvon.State.WARNING, Karvon.State.BANDITS, Karvon.State.EVENT]:
 			if k.state == Karvon.State.EVENT:
 				_answer()
 			else:
 				_meet()
 	push_error("safar tugamadi")
+
+
+## Errands that lie beside this road cost half a day each.
+func _seek() -> void:
+	for s: Array in Board.spots(k):
+		var job: Dictionary = s[0]
+		if job.road != k.trip.get("road") or k.trip.days != 2 or k.state != Karvon.State.ROAD or int(job.get("rest", 0)) > k.day:
+			continue
+		Road.delay(k, k.world.map.speed * 0.5)
+		if job.kind == "ov":
+			Board.raided(k, job, pick.randf() < Bandits.duel_chance(k, int(job.size)))
+		elif job in k.jobs:
+			Board.found(k, job, 1.0 if pick.randf() < 0.7 else 0.5)
+
+
+## What the board offers and the chosen road can do.
+func _errands(road: String) -> void:
+	for job: Dictionary in Board.offers(k).duplicate():
+		if job.kind in ["xat", "kuzatuv"] and job.to == Road.other_end(k, road) or job.kind in ["ov", "qidiruv", "xazina"] and job.road == road:
+			if job.kind != "xat" or Road.preview(k, road).days <= job.days:
+				Board.take(k, job)
 
 
 func _answer() -> void:

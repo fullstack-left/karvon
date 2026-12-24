@@ -60,7 +60,7 @@ func _skip(game: Game, road: String, from: String, part: float) -> void:
 	for i in 20000:
 		if k.state == Karvon.State.TOWN and not game.busy:
 			break
-		if game.windows.is_empty() or not (game.windows[-1] is TalkScreen or game.windows[-1] is Play) or not await _answer(game):
+		if game.windows.is_empty() or not (game.windows[-1] is TalkScreen or game.windows[-1] is Play or game.windows[-1] is BattleScreen) or not await _answer(game):
 			Engine.time_scale = 50.0
 			await process_frame
 	Engine.time_scale = 1.0

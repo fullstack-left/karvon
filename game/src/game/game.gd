@@ -27,6 +27,7 @@ var busy := false
 var _shift := 0 # a scene that was left half way must not hold up the next journey
 var tale: Tale
 var stops: Stops
+var errands: Errands
 var leader: Leader
 var intro: Prologue # while it plays there is no journey yet
 var goal := "" # the town chosen on the map
@@ -61,7 +62,7 @@ func _ready() -> void:
 	top.layer = 3
 	top.name = "Fps"
 	add_child(top)
-	world.rider.stopped_by.connect(_stopped)
+	world.rider.stopped_by.connect(func(what: String) -> void: stops.stopped(what))
 	world.traffic.met.connect(func(kind: String) -> void: stops.passer(kind))
 	world.birds.flew.connect(Sound.play.bind("tovush/qanot", 0.7))
 	_safe_area()
@@ -141,6 +142,8 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	trip = Journey.new(k, world.clock)
 	tale = Tale.new(self, extra.get("told", []))
 	stops = Stops.new(self)
+	errands = Errands.new(self)
+	world.spots.know(k)
 	leader = Leader.new(self)
 	Stops.listen(self)
 	world.rider.gate = trip.open_at
@@ -225,6 +228,7 @@ func _process(_delta: float) -> void:
 	if world.riding:
 		world.rider.top = trip.speed()
 		trip.ride(world.rider.place, world.rider.heading)
+		errands.look(world.rider.place)
 		world.edge_storm = move_toward(world.edge_storm, 0.75 if trip.at_edge else 0.0, _delta * 0.5)
 	Engine.time_scale = 4.0 if fast and world.riding else 1.0
 
@@ -299,7 +303,7 @@ func arrive(id: String) -> void:
 	if led != "" and trip.led % 3 == 0: # not after every trip
 		await say("", [{"who": led, "text": talk.guide[led].end}])
 	trip.led += int(led != "")
-	await tale.report(before)
+	await tale.report(await errands.report(before))
 	save()
 	await town()
 
@@ -350,6 +354,7 @@ func ride_out(road: String) -> void:
 func _take_road(road: String) -> void:
 	hud.start(road)
 	world.inns.know(k)
+	world.spots.know(k)
 	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
 	if "samarqand" in k.world.map.roads[road].ends:
 		world.settle_home(Story.home(k))
@@ -389,6 +394,7 @@ func _stand_in_square() -> void:
 func _day_over(out: Dictionary) -> void:
 	later(func() -> void:
 		await settle()
+		await errands.report(Tally.take(k))
 		await tale.night(out.zone)
 		for id: String in Story.open(k, out.zone):
 			await tale.quest(id)
@@ -407,13 +413,6 @@ func settle() -> void:
 			await road.bandits()
 	if not k.trip.has("line"): # else the rules count the lost hours themselves
 		trip.lose_time()
-
-
-func _stopped(what: String) -> void:
-	if what == "suv":
-		hud.note(Loc.t("suv_yol_bermadi"), "suv", false)
-	elif what == "chegara":
-		hud.note(Loc.t("chegara"), "xavf", false)
 
 
 # --- small things -----------------------------------------------------------

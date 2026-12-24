@@ -275,6 +275,10 @@ static func _attacked(k: Karvon, zone: Dictionary, passed: Array) -> bool:
 	if boss != "":
 		Bandits.meet(k, int(k.world.story.bosses[boss].size), boss)
 		return true
+	var waiting := Board.ambush(k)
+	if waiting > 0:
+		Bandits.meet(k, waiting)
+		return true
 	if k.day < k.calm_until or k.rng.randf() >= day_risk(k, zone):
 		return false
 	Bandits.meet(k, k.rng.randi_range(int(zone.gang[0]), int(zone.gang[1])))
@@ -289,6 +293,8 @@ static func _arrive(k: Karvon, out: Dictionary) -> Dictionary:
 	k.log.trips += 1
 	Market.arrive(k)
 	Story.reached(k, k.city)
+	Board.settle(k)
+	Board.arrive(k)
 	out.arrived = true
 	return out
 

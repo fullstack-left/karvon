@@ -1,35 +1,53 @@
 class_name Fight
 extends RefCounted
-## A fight from the first cry to the last man standing. The chance is known
-## before it, moves with what the player reads in the enemy, and is rolled once.
-
-const SECONDS := [3.2, 2.7, 2.3] # to look and to answer, shorter every time
-const CHIEF := 0.4 # a chief is quicker by so much
+## Swords, from the first cry to the last man standing. Either the player leads
+## the battle himself (Battle), or his men settle it by the number he was shown.
 
 
-## `chance` tells it now, `roll` decides and returns true for a win.
-static func play(game: Game, men: int, chief: bool, chance: Callable, roll: Callable) -> bool:
-	var stage := game.world.stage
-	var k := game.k
+## `chief`: the model of a chief or "". `camp`: we attack them there.
+## Returns {won, fought, lost: 0..1 of the load, fallen: guards, beaten}.
+static func battle(game: Game, size: int, chief: String, camp := Vector2.INF) -> Dictionary:
+	var raid := camp != Vector2.INF
+	var world := game.world
+	var place := world.rider.place
+	var way := world.rider.heading
+	world.stage.clear()
 	game.held = true
 	game.hud.visible = false
-	k.bonus.erase("edge")
+	world.timeless = true
+	if world.clock.sun().y < 0.3:
+		world.show_hour(66.0)
+	world.spots.rouse()
+	var b := Battle.new(game, size, chief, camp)
+	world.caravan.visible = false
+	world.rider.visible = false
+	world.add_child(b)
+	var screen := BattleScreen.new(game, b)
+	game.open(screen)
+	Sound.play("tovush/shox")
+	Sound.play("tovush/qilich_sugurish")
+	screen.says(Loc.t("jangda.boshla" if not raid else "jangda.uya"), Kit.YELLOW, 3.0)
+	b.over.connect(func(_won: bool) -> void: screen.over.emit())
+	await screen.over
+	var out := {"won": b._won, "fought": not screen.skipped, "lost": b.lost(), "fallen": b.fallen, "beaten": b.beaten}
+	game.close(screen)
+	b.queue_free()
+	world.caravan.visible = true
+	world.rider.visible = true
+	world.timeless = false
+	world.show_hour(-1.0)
+	game.stand_on_road(place, way)
+	game.held = false
+	return out
+
+
+## The men fight without him: they run together, and the number is thrown.
+static func quick(game: Game, men: int, roll: Callable) -> bool:
+	var stage := game.world.stage
+	game.held = true
+	game.hud.visible = false
 	Sound.play("tovush/qilich_sugurish")
 	await stage.charge(men)
-	var screen := FightScreen.new(game, chance)
-	game.open(screen)
-	var moves := Bandits.moves(k)
-	for i in moves.size():
-		stage.tell(moves[i])
-		# The strong man has seen many fights: he calls out the first one
-		screen.warn(Loc.t("jang.bahrom", {"nima": Loc.t("jang." + moves[i])}) if i == 0 and k.flags.get("bahrom") else Loc.t("jang.qara"))
-		var answer: String = await screen.ask(SECONDS[i] - (CHIEF if chief else 0.0))
-		var how := Bandits.read(k, moves[i], answer)
-		Sound.any("tovush/qilich_zarba", 3)
-		screen.show_result(how, moves[i])
-		await stage.reply(moves[i], answer, how)
-	game.close(screen)
-	game.hud.visible = false
 	var won: bool = roll.call()
 	var blows := game.create_tween().set_loops(3)
 	blows.tween_interval(0.45)

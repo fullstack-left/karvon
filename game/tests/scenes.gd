@@ -4,6 +4,8 @@ extends SceneTree
 ## inner buffer (memory runs out), a town that is slow to enter.
 ##   godot --headless --path game -s tests/scenes.gd
 
+const Hand := preload("res://tests/hand.gd")
+
 var bad := 0
 var game: Game
 
@@ -93,18 +95,20 @@ func _blades() -> void:
 			if game.windows.is_empty():
 				if not game.busy:
 					break
-			elif game.windows[-1] is FightScreen:
-				var f: FightScreen = game.windows[-1]
-				if f._open and not sleepy:
-					asked += 1
-					f._answer(FightScreen.ANSWERS[i % 3])
+			elif game.windows[-1] is BattleScreen:
+				var f: BattleScreen = game.windows[-1]
+				asked += 1
+				for j in 6:
+					if not f.battle.ended:
+						Hand.lead(f.battle, 0 if sleepy else 2, 0.05)
+						f.battle.tick(0.05)
 			else:
 				var t: TalkScreen = game.windows[-1]
 				if t.at < t.lines.size() - 1 or t.choices.is_empty():
 					t._next()
 				else:
 					t._choose(0)
-		_check(sleepy or asked == Bandits.ROUNDS, "jangda %d marta so'raldi" % asked)
+		_check(asked > 0, "jang bo'lmadi")
 		_check(not game.busy and game.windows.is_empty() and game.k.state == Karvon.State.ROAD, "jang tugamadi")
 		_check(not game.held and not game.world.stage.open and game.world.stage.gang.is_empty(), "jangdan keyin sahna yopilmadi")
 

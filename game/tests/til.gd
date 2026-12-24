@@ -131,9 +131,26 @@ func _screens() -> void:
 	for i in MulkScreen.TABS.size():
 		list.append(MulkScreen.new(game))
 	list.append(StoreScreen.new(game))
+	for half in 2: # every kind once on the board and once taken
+		list.append(BoardScreen.new(game))
+	var every := {}
+	for id: String in game.k.world.map.places:
+		game.k.places[id] = true
+	for i in 60:
+		game.k.board = {}
+		Board.arrive(game.k)
+		for job: Dictionary in Board.offers(game.k):
+			job.until = game.k.day + 24
+			every[job.kind] = job
+	var half: Array = every.values()
+	_check(half.size() == 6, "taxtada hamma tur yo'q")
 	for window: Screen in list:
 		if window is MulkScreen:
 			MulkScreen.tab = (MulkScreen.tab + 1) % MulkScreen.TABS.size()
+		if window is BoardScreen:
+			game.k.board.samarqand.list = half.slice(0, 3)
+			game.k.jobs = half.slice(3)
+			half = half.slice(3) + half.slice(0, 3)
 		game.open(window)
 		await process_frame
 		if window is MenuScreen:
@@ -155,6 +172,8 @@ func _screens() -> void:
 func look(where: String, top: Control) -> void:
 	for node: Node in top.find_children("*", "Control", true, false):
 		var c := node as Control
+		if c is ScrollContainer and c.is_visible_in_tree():
+			_check(c.global_position.x >= -1.0 and c.get_global_rect().end.x <= SIZE.x + 1.0, "%s: ro'yxat ekrandan chiqib ketdi: %s" % [where, c.get_global_rect()])
 		if not (c is Label or c is Button) or not c.is_visible_in_tree() or c.size.x <= 1.0:
 			continue
 		looked += 1
