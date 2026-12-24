@@ -4,7 +4,7 @@ import math
 from asos import *  # noqa: F403
 
 ROYXAT = {}
-UZOQSIZ = {"qoplar", "gilamlar", "koza", "dutor", "mashala", "sandiq", "gildirak", "dasturxon", "qoziqlar", "quduq_quruq"}
+UZOQSIZ = {"qoplar", "gilamlar", "koza", "dutor", "mashala", "sandiq", "gildirak", "dasturxon", "qoziqlar", "quduq_quruq", "qoy", "qoy_oyoq", "qora"}
 
 
 def bino(nom):
@@ -195,3 +195,50 @@ def qoziqlar(t):
         t.tayoq((1.15 + .05 * (i % 3), -.9 + .02 * i, .05 + .055 * (i // 3)), (1.05 + .06 * (i % 3), 1.05, .05 + .055 * (i // 3)), .024, .020, YOGOCH, 5)
     t.aylana(-1.25, .1, [(.06, .02), (.24, .10), (.30, .26), (.31, .34), (.27, .33), (0, .20)], 12, Boyoq("2f2a28", ola=.1))
     t.tayyor(asos=.25, uzun=1.4)
+
+
+@bino("qoy")
+def qoy(t):
+    """Hisori qo'y: jigarrang jun, dumbasi katta, qulog'i osilgan. Oyog'i alohida (qoy_oyoq), kodda qadam tashlaydi."""
+    jun = Boyoq("6a4632", ola=.20, burchak=80)
+    och = Boyoq("7d5640", ola=.18, burchak=80)
+    bosh = Boyoq("3a2419", ola=.10, burchak=70)
+    t.shar((0, .02, .66), .33, jun, 14, 9, (.84, 1.36, .92), .13, k=1.5, seed=3)
+    t.shar((0, .50, .66), .20, och, 11, 7, (1.10, .72, .95), .10, k=1.4, seed=5)      # dumba
+    t.shar((0, -.40, .74), .19, jun, 10, 7, (.86, .95, 1.10), .10, k=1.4, seed=7)      # bo'yin juni
+    t.tayoq((0, -.44, .84), (0, -.60, 1.00), .105, .085, bosh, 8)
+    t.shar((0, -.66, 1.01), .105, bosh, 10, 7, (.80, 1.45, .92), 0.0)                  # bosh
+    t.shar((0, -.79, .965), .062, Boyoq("2b1a12"), 8, 5, (.85, 1.0, .85), 0.0)         # tumshuq
+    for x in (-1, 1):
+        t.tayoq((x * .075, -.58, 1.06), (x * .175, -.57, .90), .034, .020, bosh, 5)    # osilgan quloq
+        t.shar((x * .078, -.72, 1.045), .014, Boyoq("e8c98a"), 5, 4)
+    t.tayyor(asos=.1, uzun=.8)
+
+
+@bino("qoy_oyoq")
+def qoy_oyoq(t):
+    """Bitta oyoq: tepasi nolda, pastga qaraydi."""
+    t.tayoq((0, 0, .06), (0, .01, -.24), .055, .036, Boyoq("4a2f20", ola=.1), 6)
+    t.tayoq((0, .01, -.24), (0, 0, -.46), .033, .028, Boyoq("2e1c13"), 6)
+    t.tayoq((0, -.01, -.45), (0, -.01, -.50), .038, .042, Boyoq("191009"), 6)
+    t.tayyor(asos=.05, uzun=.3, yer=False)
+
+
+@bino("qora")
+def qora(t):
+    """Cho'pon qo'rasi: qoziqlar va shox-shabba, og'zi ochiq (old tomoni). Ichi 6 m."""
+    R, n = 5.2, 26
+    for i in range(n):
+        a = -PI / 2 + .42 + (2 * PI - .84) * i / (n - 1)
+        x, y = R * math.cos(a), R * math.sin(a)
+        h = 1.05 + .16 * math.sin(i * 2.7)
+        t.tayoq((x, y, -.2), (x + .05 * math.sin(i), y + .05 * math.cos(i * 1.7), h), .05, .035, YOGOCH, 5)
+        if i:
+            for z in (.34, .66, .92):
+                q = .06 * math.sin(i * 3.1 + z * 9)
+                t.tayoq((x0, y0, z + q), (x, y, z - q * .6), .026, .020, YOGOCH_T if (i + int(z * 9)) % 2 else YOGOCH, 4, uchlar=False)
+        x0, y0 = x, y
+    for s_ in (-1, 1):
+        a = -PI / 2 + s_ * .42
+        t.tayoq((R * math.cos(a), R * math.sin(a), -.2), (R * math.cos(a), R * math.sin(a), 1.7), .075, .06, YOGOCH, 6)
+    t.tayyor(asos=.2, uzun=1.5)

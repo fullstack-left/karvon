@@ -49,7 +49,7 @@ func leave() -> void:
 func dress() -> void:
 	_face.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_face.draw.connect(func() -> void: burn(_face, Vector2(size.x / 2.0 - 220.0, 92.0), 440.0, _left / SECONDS))
+	_face.draw.connect(func() -> void: burn(_face, Vector2(size.x / 2.0 - 220.0, 112.0), 440.0, _left / SECONDS))
 	add_child(_face)
 
 

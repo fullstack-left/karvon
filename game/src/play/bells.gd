@@ -66,7 +66,7 @@ func dress() -> void:
 	add_child(_count)
 	_count.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_count.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_count.position.y = 78
+	_count.position.y = 96
 
 
 func _move_bell() -> void:
