@@ -1,4 +1,5 @@
-"""Kodda ishlatilgan matn kalitlari va ovoz fayllari haqiqatan bormi? Ortiqcha kalitlar ham aytiladi."""
+"""Kodda ishlatilgan matn kalitlari, ovoz va model fayllari haqiqatan bormi? Ortiqcha kalitlar ham aytiladi."""
+import fnmatch
 import glob
 import json
 import os
@@ -28,6 +29,16 @@ for nom in set(re.findall(r'"((?:tovush|interfeys|muhit|musiqa)/[a-z_0-9%]+)"', 
 for nom, soni in re.findall(r'Sound\.any\("([a-z_/]+)", (\d)', hammasi) + re.findall(r'[^.]any\("([a-z_/]+)", (\d)', hammasi):
     if not os.path.exists(os.path.join(ovoz, f"{nom}_{soni}.ogg")):
         xato.append(f"ovoz yo'q: {nom}_{soni}")
+
+# Yig'ilgan o'yinda (APK, brauzer, Windows) sahnalarning buyumlari ham bo'lsin: yig'ish sozlamasi ularni tashlab ketmasin
+buyumlar = set(re.findall(r'"(?:bino|qolida)"\s*:\s*"([a-z_0-9]+)"', open(os.path.join(ILDIZ, "data", "sahna.json"), encoding="utf-8").read()))
+kerak = {f"assets/bino/{b}.glb" for b in buyumlar} | set(re.findall(r'"res://(assets/[a-z_0-9/]+\.[a-z0-9]+)"', hammasi))
+for nom, tashla in re.findall(r'^name="(\w+)"\n(?:.*\n)*?exclude_filter="([^"]*)"', open(os.path.join(ILDIZ, "export_presets.cfg"), encoding="utf-8").read(), re.M):
+    for fayl in sorted(kerak):
+        if any(fnmatch.fnmatch(fayl, q.strip()) for q in tashla.split(",")):
+            xato.append(f"{nom} yig'ilganda tushib qoladi: {fayl}")
+        elif not os.path.exists(os.path.join(ILDIZ, fayl)):
+            xato.append(f"fayl yo'q: {fayl}")
 
 for f, t in kod.items():
     if t.count("\n") > 460:
