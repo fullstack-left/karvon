@@ -20,6 +20,7 @@ var _bar: Control
 
 func _init(owner_game: Game, how_likely: Callable) -> void:
 	super(owner_game)
+	in_the_open = true
 	chance = how_likely
 	_was = _now()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -24,6 +24,7 @@ var _left := 0.0
 
 func _init(owner_game: Game, head: String, said: Array, options: Array, result: Array = [], time := 0.0) -> void:
 	super(owner_game)
+	in_the_open = true
 	title = head
 	lines = said
 	choices = options

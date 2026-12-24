@@ -234,7 +234,7 @@ func _process(_delta: float) -> void:
 		return
 	world.riding = k != null and not busy and windows.is_empty() and k.state == Karvon.State.ROAD
 	# The last word is said: back behind the caravan before it moves on
-	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w is TalkScreen):
+	if world.stage.open and not held and not windows.any(func(w: Screen) -> bool: return w.in_the_open):
 		world.stage.clear()
 	if world.riding:
 		world.rider.top = trip.speed()
@@ -257,7 +257,7 @@ func open(screen: Screen) -> Screen:
 	Sound.play("interfeys/ui_qogoz" if screen is TalkScreen else "interfeys/ui_kigiz", 0.6)
 	screen.z_index = windows.size() * 4 # a raised patch must not show through the next window
 	for w in windows:
-		w.visible = not screen is TalkScreen # people talk in the open, not behind a stall
+		w.visible = not screen.in_the_open # people talk in the open, not behind a stall
 	windows.append(screen)
 	glass.add_child(screen)
 	screen.closed.connect(close.bind(screen))

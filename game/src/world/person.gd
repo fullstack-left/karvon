@@ -24,6 +24,7 @@ var away := false # is somewhere else now: not drawn
 var _fine: Array[MeshInstance3D] = []
 var _far: MeshInstance3D
 var talking := false # moves the lips
+var mood := 1 # 0 cross, 1 calm, 2 pleased: read on the face
 var _face: MeshInstance3D
 var _blink := randf_range(0.5, 4.0) # seconds until the eyes close
 var _time := randf() * 9.0
@@ -137,18 +138,14 @@ func _live(delta: float) -> void:
 	_shape("kiprik", 1.0 - absf(_blink + 0.08) / 0.08 if _blink < 0.0 else 0.0)
 	var word := maxf(0.0, sin(_time * 13.0) * 0.6 + sin(_time * 7.3) * 0.5) if talking else 0.0
 	_shape("ogiz", word * 0.75)
-	_shape("qovoq", 0.5 + 0.5 * sin(_time * 0.9) if talking else 0.0)
+	_shape("qovoq", 1.0 if mood == 0 else (0.5 + 0.5 * sin(_time * 0.9) if talking and mood == 1 else 0.0))
+	_shape("jilmay", 0.85 + 0.15 * sin(_time * 1.3) if mood == 2 else 0.0)
 
 
 func _shape(name: String, much: float) -> void:
 	var i := _face.find_blend_shape_by_name(name)
 	if i >= 0:
 		_face.set_blend_shape_value(i, clampf(much, 0.0, 1.0))
-
-
-func smile(much: float) -> void:
-	if _face:
-		_shape("jilmay", much)
 
 
 ## Colour, and on better devices the weave of the cloth and the wrinkles.

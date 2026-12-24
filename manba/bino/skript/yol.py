@@ -20,8 +20,14 @@ CHARM = Boyoq("8a5a34", ola=0.15, burchak=60)
 ARQON = Boyoq("b89a68", ola=0.1, burchak=80)
 
 
+@bino("quduq_quruq")
+def quduq_quruq(t):
+    """Suvi yo'q: oxurida qum."""
+    quduq(t, "c79c68")
+
+
 @bino("quduq")
-def quduq(t):
+def quduq(t, oxur="3f5f5e"):
     """Quduq: xom g'isht halqa, ayri yog'och, g'altak, charm chelak, oxur."""
     u = t.uzoq
     n = 8 if u else 12
@@ -65,7 +71,7 @@ def quduq(t):
         j = (i + 1) % 4
         t.yuza([(*P[i], .52), (*P[j], .52), (*Q[j], .52), (*Q[i], .52)], None, ox)
         t.yuza([(*Q[j], .30), (*Q[i], .30), (*Q[i], .52), (*Q[j], .52)], None, ox)
-    t.yuza([(*q, .36) for q in Q], None, Boyoq("3f5f5e", ola=0.03, eskir=0))
+    t.yuza([(*q, .36) for q in Q], None, Boyoq(oxur, ola=0.03, eskir=0))
     for i, (x, y, r) in enumerate(((-1.5, -1.0, .26), (-1.0, -1.45, .2), (1.4, -1.2, .24), (-1.65, .9, .2))):
         t.shar((x, y, 0.05), r, TOSH, 5, 3, (1, 1, .8), .3, seed=i)
     t.tayyor(asos=0.6, uzun=4)

@@ -18,6 +18,7 @@ var horses: Array[Camel] = [] # under them, until it comes to blades
 var guards: Array[Person] = []
 var folk: Array[Person] = [] # the people of the town the caravan is in
 var fire: Fire
+var scenery: Scenery # what an event looks like
 var _late: Array[Callable] = [] # townspeople still to come, one in a frame
 var open := false
 var _place := Vector2.ZERO
@@ -42,6 +43,8 @@ func _process(delta: float) -> void:
 		p.step(delta, eye.distance_to(p.global_position))
 	for h in horses:
 		h.step(delta, 0.0, eye.distance_to(h.position))
+	if scenery != null:
+		scenery.step(delta, eye)
 
 
 ## Somebody says something: he comes up if he is not here yet, and the camera
@@ -73,6 +76,26 @@ func speak(who: String, model: String) -> void:
 	_face(cast[who], -0.36 if who == "sanjar" else 0.42)
 
 
+## Bargaining on the square: the merchant faces the player, the go-between holds
+## out his hand. `mood` as in Person; `shaken`: they have agreed.
+func bargain(model: String, mood: int, shaken: bool) -> void:
+	_start()
+	var spot := _at(1.9, 1.5)
+	if not cast.has("savdo"):
+		_clear_people(cast.values())
+		cast.clear()
+		_enter("savdo", model, spot, _way + PI)
+		_enter("dallol", "chol" if model != "chol" else "usta", spot - Vector2.from_angle(_way + PI / 2.0) * 1.05 + Vector2.from_angle(_way) * 0.25, _way + PI - 0.75)
+		cast.dallol.play("qol_berish", 0.0)
+	var man: Person = cast.savdo
+	man.mood = mood
+	man.play("qol_berish" if shaken else ["qovush", "oylash", "sotish"][mood], 0.3)
+	cast.dallol.mood = 2 if shaken else 1
+	var eye := spot + Vector2.from_angle(_way + PI + 0.16) * 2.15
+	_aim(eye, 1.58, man.position + Vector3.UP * 1.50, 40.0, 0.2)
+	world.look(world.rig.camera.position, Vector2(world.rig.camera.rotation.x, world.rig.camera.rotation.y - 0.27), 40.0) # the words stand on the right
+
+
 ## The evening: a fire in front of the first camel, everybody round it.
 func camp(people: Array) -> void:
 	clear()
@@ -86,6 +109,35 @@ func camp(people: Array) -> void:
 		var p := _enter(people[i][0], people[i][1], spot, (middle - spot).angle())
 		p.play("otirish", 0.0)
 	_aim(middle + Vector2.from_angle(_way + 0.3) * 5.4, 1.35, world.ground.spot(middle) + Vector3.UP * 0.75, 46.0, 0.16)
+
+
+## Something lies, stands or comes along on the road: `id` in data/sahna.json.
+func dress(id: String) -> void:
+	var spec: Dictionary = Scenery.book()[id]
+	clear()
+	_start()
+	scenery = Scenery.new(world, _place, _way)
+	add_child(scenery)
+	scenery.fill(spec)
+	for r in world.caravan.riders:
+		r.away = r.who != "" and r.who in scenery.ours()
+	if spec.get("karvon_yotadi"):
+		world.caravan.rest(true)
+	if spec.has("soat"):
+		world.show_hour(spec.soat)
+	var from: Array = spec.kamera
+	var to: Array = spec.qarash
+	_aim(_at(from[0], from[1]), from[2], world.ground.spot(_at(to[0], to[1])) + Vector3.UP * to[2], spec.get("kenglik", 46.0), spec.get("yuqori", 0.3))
+
+
+## Dust on the horizon: `count` riders are coming.
+func horizon(count: int) -> void:
+	clear()
+	_start()
+	scenery = Scenery.new(world, _place, _way)
+	add_child(scenery)
+	scenery.riders(count)
+	_aim(_at(-3.4, 2.5), 2.9, world.ground.spot(_at(60.0, -2.5)) + Vector3.UP * 1.6, 24.0, 0.42)
 
 
 ## Riders bar the way: `count` of them, the chief a step ahead.
@@ -246,6 +298,11 @@ func clear() -> void:
 	if fire:
 		fire.queue_free()
 		fire = null
+	if scenery != null:
+		scenery.queue_free()
+		scenery = null
+		world.caravan.rest(false)
+		world.show_hour(-1.0)
 	_lamp.visible = false
 	for r in world.caravan.riders:
 		r.away = false
@@ -309,7 +366,7 @@ func _aim(spot: Vector2, tall: float, target: Vector3, angle: float, up: float) 
 	var to := target - from
 	var pitch := atan2(to.y, Vector2(to.x, to.z).length()) - atan(up * tan(deg_to_rad(angle) / 2.0))
 	world.look(from, Vector2(pitch, atan2(-to.x, -to.z)), angle)
-	_lamp.visible = fire == null and world.clock.sun().y < 0.02
+	_lamp.visible = fire == null and world.hour.sun().y < 0.02
 	_lamp.position = from + Vector3.UP * 0.7
 	_lamp.light_energy = 1.1
 

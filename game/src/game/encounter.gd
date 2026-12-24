@@ -22,6 +22,7 @@ func event() -> void:
 		await _offer()
 		return
 	var spec: Dictionary = k.world.event_list[k.event.id]
+	game.world.stage.dress(k.event.id)
 	if spec.get("storm"):
 		game.world.storm.blow(12.0)
 	var options := Events.choices(k)
@@ -40,6 +41,7 @@ func event() -> void:
 ## A merchant on the road sells cheaply.
 func _offer() -> void:
 	var o: Dictionary = k.event.offer
+	game.world.stage.dress("taklif")
 	var spec: Dictionary = k.world.goods[o.good]
 	var cost := roundi(spec.price * (1.0 - o.cut))
 	var room := int((k.capacity() - k.load_weight()) / spec.weight)
@@ -58,6 +60,7 @@ func bandits() -> void:
 	var before := Tally.take(k)
 	var name: String = k.world.story.bosses[boss].name if boss != "" else Loc.t("qaroqchi.nom")
 	if k.state == Karvon.State.WARNING:
+		game.world.stage.horizon(k.gang.size)
 		var i := await game.ask(Loc.t("qaroqchi.chang", {"n": k.gang.size}), [{"who": "", "text": words.warning}], [
 			{"text": Loc.t("qaroqchi.saf"), "kind": "", "hint": Loc.t("qaroqchi.saf_izoh", {"p": roundi(k.world.bandits.brace * 100.0)})},
 			{"text": Loc.t("qaroqchi.aylan"), "hint": Loc.t("qaroqchi.aylan_izoh", {"p": roundi(Bandits.dodge_chance(k) * 100.0)})},

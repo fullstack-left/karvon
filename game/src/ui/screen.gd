@@ -7,6 +7,7 @@ signal closed
 
 var game: Game
 var k: Karvon
+var in_the_open := false # people act in the world behind it, no other window in between
 
 
 func _init(owner_game: Game) -> void:

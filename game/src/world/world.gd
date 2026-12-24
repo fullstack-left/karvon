@@ -8,6 +8,7 @@ const BESIDE := 0.36 # in a town the camera turns this much, so the sight stands
 var ground := Ground.load_file()
 var terrain := Terrain.new(ground)
 var clock := Clock.new()
+var hour := clock # what the sky shows: the clock, or for a scene another hour
 var heaven := Heaven.new(clock)
 var storm := Storm.new()
 var rider: Rider
@@ -42,6 +43,17 @@ func look(from: Vector3, turn: Vector2, angle: float) -> void:
 	rig.camera.position = from
 	rig.camera.rotation = Vector3(turn.x, turn.y, 0)
 	rig.camera.fov = angle
+
+
+## An event of the night is seen by night, whenever the rules have thrown it.
+## Below zero: the sky goes by the clock again.
+func show_hour(time: float) -> void:
+	hour = clock
+	if time >= 0.0:
+		hour = Clock.new()
+		hour.day = clock.day
+		hour.time = time
+	heaven.clock = hour
 
 
 ## Back behind the caravan.
@@ -94,7 +106,7 @@ func _process(delta: float) -> void:
 
 func _follow(delta: float) -> void:
 	terrain.follow(rider.place)
-	terrain.shine(clock.sun())
+	terrain.shine(hour.sun())
 	places.follow(rider.place)
 	storm.step(delta if riding else 0.0, rig.camera.position, heaven.env.fog_light_color)
 	heaven.storm = maxf(storm.strength, edge_storm)
@@ -102,7 +114,7 @@ func _follow(delta: float) -> void:
 
 
 func _shade() -> void:
-	var sun := clock.sun()
+	var sun := hour.sun()
 	shadows.begin()
 	shadows.add(rider.place, rider.heading, Vector2(1.45, 0.62), 1.7, sun)
 	for i in caravan.camels.size():

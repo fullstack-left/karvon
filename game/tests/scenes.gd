@@ -18,6 +18,7 @@ func _initialize() -> void:
 	var kept := FileAccess.get_file_as_bytes(Save.FILE) if Save.exists() else PackedByteArray()
 	await _talks()
 	await _blades()
+	await _events()
 	await _towns()
 	Save.erase()
 	if not kept.is_empty():
@@ -106,6 +107,31 @@ func _blades() -> void:
 		_check(sleepy or asked == Bandits.ROUNDS, "jangda %d marta so'raldi" % asked)
 		_check(not game.busy and game.windows.is_empty() and game.k.state == Karvon.State.ROAD, "jang tugamadi")
 		_check(not game.held and not game.world.stage.open and game.world.stage.gang.is_empty(), "jangdan keyin sahna yopilmadi")
+
+
+## Every event has a scene of its own, and nothing of it is left on the road.
+func _events() -> void:
+	await _on_the_road()
+	var stage := game.world.stage
+	var hour := game.world.clock.time
+	game.held = true # no words here to keep the scene open
+	for id: String in game.data.event_list.keys() + ["taklif"]:
+		_check(Scenery.book().has(id), "voqeaning sahnasi yo'q: " + id)
+		if not Scenery.book().has(id):
+			continue
+		stage.dress(id)
+		await process_frame
+		_check(stage.open and game.world.still, "sahna ochilmadi: " + id)
+		_check(stage.scenery.get_child_count() > 0 or Scenery.book()[id].get("karvon_yotadi", false), "sahna bo'sh: " + id)
+		stage.clear()
+		await process_frame
+		_check(stage.scenery == null and game.world.hour == game.world.clock and not game.world.caravan.lead.resting and not game.world.still, "sahnadan nimadir qoldi: " + id)
+		_check(game.world.caravan.riders.all(func(p: Person) -> bool: return not p.away), "karvondagi odam yo'qoldi: " + id)
+	stage.horizon(9)
+	await process_frame
+	stage.clear()
+	game.held = false
+	_check(is_equal_approx(game.world.clock.time, hour), "sahna o'yin vaqtini o'zgartirdi")
 
 
 ## Entering a town again and again neither slows down nor leaves anything behind.
