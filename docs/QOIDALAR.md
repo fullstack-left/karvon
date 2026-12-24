@@ -10,6 +10,19 @@
 - Yuk yarmidan oshsa, karvon sekinlashadi: to'la karvon **30% sekin**. 4 kunlik yo'l 6 kun bo'ladi.
 - Tuya 240 tangaga olinadi, 144 ga sotiladi. Oxirgi ikkitasi sotilmaydi.
 
+**Boshqa hayvonlar** (`world.json` dagi `beasts`, kodda `beasts.gd`). Har biri bitta ishda yaxshi:
+
+| Hayvon | Narxi | Yuk | Yem, kuniga | Ko'pi | Foydasi | Kamchiligi |
+|---|---|---|---|---|---|---|
+| Eshak | 95 | 4 | 1 | 6 | Eng arzon yuk joyi | Cho'lda suvni 6% ko'p ichadi |
+| Ot | 320 | 0 | 3 | 3 | Xavf −8%, qochish va aylanib o'tish +7% | Yuk tashimaydi, suv +10% |
+| Ot arava | 460 | 24 | 6 | 2 | Ikki yarim tuyacha yuk | Qumda sekin (Qizilqumda ikki baravar), suv +15%, qochish −5% |
+
+Sotilganda narxining 60% i qaytadi. Jangda yutqazilsa, avval eshak, arava yoki ot ketadi, tuya emas.
+
+**Yo'lboshchi.** Yo'l tanlashda yollanadi: kuniga 9 tanga, bir safarga. Karvonni o'zi boshlab boradi
+(o'yinchi ikkinchi o'rinda), xavf 15% kamayadi. Oyto'ldi hamroh bo'lgach, bu tekin.
+
 ## 2. Narx
 
 `narx = odatiy narx × xabar × bozor to'lishi`
@@ -18,13 +31,18 @@
 
 <!-- narxlar -->
 
-| Mol | Og'irligi | Samarqand | Buxoro | Xiva | Qaroqchiga qiziqligi |
-|---|---|---|---|---|---|
-| Tuz | 2 | 30 | 21 | **11** | × 0,5 |
-| Qog'oz | 1 | **36** | 72 | 90 | × 0,7 |
-| Gilam | 2 | 195 | **105** | 188 | × 1 |
-| Mo'yna | 1 | 252 | 198 | **126** | × 1 |
-| Ipak | 1 | **180** | 264 | 336 | × 1,4 |
+| Mol | Og'irligi | Samarqand | Buxoro | Xiva | Shahrisabz | Qaroqchiga qiziqligi |
+|---|---|---|---|---|---|---|
+| Tuz | 2 | 30 | 21 | **11** | 25 | × 0,5 |
+| Qog'oz | 1 | **36** | 72 | 90 | 66 | × 0,7 |
+| Gilam | 2 | 195 | **105** | 188 | 180 | × 1 |
+| Mo'yna | 1 | 252 | 198 | **126** | 225 | × 1 |
+| Ipak | 1 | **180** | 264 | 336 | 228 | × 1,4 |
+| Bug'doy | 2 | 18 | 20 | 22 | **10** | × 0,3 |
+| Quruq meva | 1 | 56 | 86 | 101 | **52** | × 0,5 |
+| Sopol | 2 | 121 | 138 | 150 | **80** | × 0,7 |
+| Ziravor | 1 | 336 | **238** | 336 | 350 | × 1,3 |
+| Chinni | 2 | **240** | 320 | 400 | 336 | × 1,3 |
 
 <!-- /narxlar -->
 
@@ -73,18 +91,23 @@ yo'l har safar boshqacha.
 | Xitoydan katta ipak karvoni keldi. Samarqandda ipak arzon. | – | ipak × 0,65 | 7–11 |
 | Gilamdo'zlar tayyor ishini chiqardi. Buxoroda gilam arzon. | – | gilam × 0,65 | 7–11 |
 | Samarqand bozorida yong'in bo'ldi, do'konlar gilam va qog'ozsiz qoldi. | Buxoro, Xiva | gilam × 1,5, qog'oz × 1,3 | 8–12 |
-| Samarqandda katta sayil: hamma narsa tez sotilyapti. | Buxoro, Xiva | hamma mol × 1,15 | 5–8 |
+| Samarqandda katta sayil: hamma narsa tez sotilyapti. | Buxoro, Xiva | tuz × 1,15, qog'oz × 1,15, gilam × 1,15, mo'yna × 1,15, ipak × 1,15 | 5–8 |
 | Qizilqumda yangi to'da paydo bo'ldi. Karvonlar aylanib o'tyapti. | Qarnob cho'li | xavf +14 | 8–12 |
 | Hokim Qizilqumga otliq chiqardi. Qaroqchilar jimib qoldi. | Qarnob cho'li | xavf −22 | 8–12 |
 | Shoh yo'lida tamg'achi almashdi: soliq ikki baravar. | Daryo yo'li | tamg'a × 2 | 8–12 |
 | Amudaryo toshdi. Kemalar sekin, Daryo yo'li ikki kunga cho'zildi. | – | yo'l +2 kun | 8–12 |
+| Oqsaroyda ta'mir boshlandi, ustalar ko'paydi. Shahrisabzda qog'oz va ziravor qimmatladi. | – | qog'oz × 1,45, ziravor × 1,3 | 8–12 |
+| Shahrisabz bog'larida hosil mo'l. Quruq meva va bug'doy arzonladi. | Samarqand | quruq meva × 0,7, bug'doy × 0,7 | 8–12 |
+| Buxoroda non qimmat: bug'doy yetib kelmayapti. | Xiva | bug'doy × 1,8, quruq meva × 1,25 | 8–12 |
+| Hind karvoni keldi. Buxoroda ziravor arzon, chinni ham ko'p. | – | ziravor × 0,65, chinni × 0,85 | 7–11 |
+| Buxoroda xumdonlar yorildi, sopol talash. | Xiva, Samarqand | sopol × 1,6, chinni × 1,15 | 8–12 |
 
 <!-- /xabarlar -->
 
 ## 6. Yo'l bo'yidagi savdo
 
-Dabusiya, Karmana, Amul va Hazorasp vaqti-vaqti bilan ozgina mol so'raydi va o'rtacha narxdan **35%
-qimmat** oladi. Bu faqat uzoq, xavfsiz yo'llarda bor: ular sekin, lekin yo'l-yo'lakay savdo bo'ladi.
+Dabusiya, G'ijduvon, Karmana, Nasaf, Amul va Hazorasp vaqti-vaqti bilan ozgina mol so'raydi va o'rtacha
+narxdan **50% qimmat** oladi. Bu faqat uzoq, xavfsiz yo'llarda bor: ular sekin, lekin yo'l-yo'lakay savdo bo'ladi.
 
 ## 7. Kira yuk
 
@@ -102,7 +125,8 @@ Savdogarlar obro'si +1 da 300, +2 da 800, +3 da 2 000 tangagacha mol olasan. Nar
 
 | Nima | Qancha |
 |---|---|
-| Yem | Har tuyaga kuniga 3 |
+| Yem | Har tuyaga kuniga 3, eshakka 1, otga 3, aravaga 6 |
+| Yo'lboshchi | Kuniga 9, bir safarga |
 | Qo'riqchi | Yollash 40, kuniga 3 |
 | Mesh | 30, bir marta |
 | Tamg'a | Yuk qiymatining 3%. Qog'ozi 10 kun, ko'rsatilgan yukkagina o'tadi |
@@ -120,7 +144,7 @@ Pul yetmasa, qo'riqchilar ketadi. Yemga ham yetmasa, karvon 30% sekin yuradi.
 
 ## 11. Xavf
 
-`xavf = hudud xavfi × (0,2 + 1,3 × yuk / (yuk + 1500)) × (1 − 0,7 × qo'riqchi / (qo'riqchi + 4))`
+`xavf = hudud xavfi × (0,2 + 1,3 × yuk / (yuk + 1500)) × (1 − 0,7 × qo'riqchi / (qo'riqchi + 3))`
 
 Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DUNYO.md` da. Bo'sh karvon hech kimga kerak emas, boy karvon chaqiradi.
 
@@ -128,9 +152,9 @@ Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DU
 |---|---|---|---|---|
 | 0 | 0 | 3% | 10% | 12% |
 | 1 000 | 0 | 7% | 36% | 45% |
-| 1 000 | 5 | 4% | 22% | 27% |
-| 3 000 | 5 | 7% | 33% | 40% |
-| 8 000 | 10 | 6% | 32% | 40% |
+| 1 000 | 5 | 4% | 20% | 25% |
+| 3 000 | 5 | 6% | 30% | 37% |
+| 8 000 | 10 | 6% | 30% | 37% |
 
 - Bir hujumdan keyin **4 kun tinch**. Bir kunda hujum ham, voqea ham bo'lmaydi.
 - Foizni jo'nashdan oldin ko'rasan va u aynan shu foiz.
@@ -157,7 +181,7 @@ Natija 3–70% orasida. *Yuk* = qiymati × qaroqchiga qiziqligi. Hudud xavfi `DU
 
 **3-qadam. Oqibat.**
 - *Yutsang:* har qaroqchi uchun 25 tanga. 30% ehtimol bilan bitta qo'riqchi yaralanadi.
-- *Yutqazsang:* yukning 40% i, qo'riqchilarning 30% i, 50% ehtimol bilan bitta tuya ketadi.
+- *Yutqazsang:* yukning 50% i, qo'riqchilarning 30% i, 50% ehtimol bilan bitta hayvon ketadi.
 - **Alam:** ketma-ket har yutqazishdan keyin yutish ehtimoli +15%. Omadsizlik cheksiz davom etmaydi.
 
 ## 13. Yo'l voqealari

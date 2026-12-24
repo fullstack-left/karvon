@@ -109,7 +109,7 @@ func _post() -> void:
 	k.cargo.qogoz = 30
 	var log := _ride(k, "shoh_yoli")
 	_check(log.post == 1, "Dabusiya posti %d marta to'xtatdi" % log.post)
-	_check(log.came == ["rustam_saroyi", "dabusiya", "karmana", "raboti_malik", "vobkent"], "Shoh yo'lidagi joylar: %s" % [log.came])
+	_check(log.came == ["rustam_saroyi", "dabusiya", "karmana", "raboti_malik", "gijduvon", "vobkent"], "Shoh yo'lidagi joylar: %s" % [log.came])
 	# 300 metres to the side of the post the patrol sees one caravan in three
 	var caught := 0
 	for i in 200:

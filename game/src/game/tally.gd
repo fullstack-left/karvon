@@ -8,7 +8,7 @@ const PICTURES := {"savdogar": "tarozi", "kochmanchi": "tuya", "hokim": "tamga",
 
 static func take(k: Karvon) -> Dictionary:
 	return {
-		"money": k.money, "camels": k.camels, "guards": k.guards, "skins": k.skins, "water": k.water, "day": k.day,
+		"money": k.money, "camels": k.camels, "guards": k.guards, "beasts": k.beasts.duplicate(), "skins": k.skins, "water": k.water, "day": k.day,
 		"xp": k.xp, "cargo": k.cargo.duplicate(), "rep": k.rep.duplicate(), "clues": k.clues.size(),
 		"debt": k.flags.get("qarz", 0), "places": k.places.size(), "freight": k.freight.get("lost", 0.0),
 	}
@@ -21,6 +21,10 @@ static func changes(k: Karvon, before: Dictionary) -> Array:
 		var d: int = now[what[0]] - before[what[0]]
 		if d != 0:
 			_add(list, what[1], Loc.t("ozgarish." + what[0], {"n": Loc.signed(d)}), d > 0)
+	for kind: String in now.beasts:
+		var d: int = now.beasts[kind] - before.beasts[kind]
+		if d != 0:
+			_add(list, kind, "%s %s" % [Loc.signed(d), Loc.letters(k.world.beasts[kind].name.to_lower())], d > 0)
 	for good: String in now.cargo:
 		var d: int = now.cargo[good] - before.cargo[good]
 		if d != 0:

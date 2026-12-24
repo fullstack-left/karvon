@@ -3,6 +3,8 @@ extends Node3D
 ## The open land: ground, sky, storm, the caravan and the camera behind it.
 ## It moves only while `riding`; what the ride means is up to Journey.
 
+const BESIDE := 0.36 # in a town the camera turns this much, so the sight stands beside the window
+
 var ground := Ground.load_file()
 var terrain := Terrain.new(ground)
 var clock := Clock.new()
@@ -12,6 +14,7 @@ var rider: Rider
 var caravan: Caravan
 var stage: Stage
 var places: Places
+var guide: Guide
 var shadows := Shadows.new(ground)
 var rig: CameraRig
 var riding := false
@@ -27,8 +30,9 @@ func _init(map: Dictionary) -> void:
 	caravan = Caravan.new(ground, rider.model)
 	stage = Stage.new(self)
 	places = Places.new(ground, map)
+	guide = Guide.new(self)
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, shadows]:
 		add_child(node)
 
 
@@ -71,7 +75,7 @@ func enter(town: String) -> void:
 	var v: Array = plan.spec.view
 	var from: Vector3 = ground.spot(plan.spot(v[0], v[1])) + Vector3.UP * v[2]
 	var to: Vector3 = ground.spot(plan.spot(v[3], v[4])) + Vector3.UP * v[5] - from
-	town_view = [from, Vector2(atan2(to.y, Vector2(to.x, to.z).length()), atan2(-to.x, -to.z)), v[6]]
+	town_view = [from, Vector2(atan2(to.y, Vector2(to.x, to.z).length()), atan2(-to.x, -to.z) + BESIDE), v[6]]
 	unlook()
 	stage.fill_square(plan)
 
@@ -83,6 +87,7 @@ func _process(delta: float) -> void:
 	if not still:
 		rig.step(delta)
 	_follow(delta)
+	guide.step(delta if riding else 0.0001, not stage.open)
 	caravan.step(delta, rider.place, rider.speed if riding else 0.0, rig.camera.position)
 	_shade()
 
@@ -104,6 +109,8 @@ func _shade() -> void:
 		var c := caravan.camels[i]
 		if c.position.distance_squared_to(rig.camera.position) < 3600.0:
 			shadows.add(caravan.places[i], c.rotation.y + PI / 2.0, Vector2(1.45, 0.62), 1.7, sun)
+	if guide.visible:
+		shadows.add(Vector2(guide.horse.position.x, -guide.horse.position.z), guide.horse.rotation.y + PI / 2.0, Vector2(1.2, 0.45), 1.5, sun)
 	for p: Person in stage.cast.values() + stage.gang + stage.guards + stage.folk:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)

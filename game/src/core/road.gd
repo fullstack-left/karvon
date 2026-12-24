@@ -42,16 +42,17 @@ static func preview(k: Karvon, road: String, through: Array = []) -> Dictionary:
 	var safe := 1.0
 	while gone < length - SLACK:
 		var zone := Land.zone(map, Land.point(line, clampf(gone + step / 2.0, 0.0, length)))
+		var today := step * Beasts.pace(k, zone)
 		out.days += 1
 		if zone.get("dry", false):
 			out.thirst += int(water < 1.0)
-			water = maxf(0.0, water - 1.0)
+			water = maxf(0.0, water - Beasts.thirst(k))
 		for s: Dictionary in stops:
-			if s.along > gone and s.along <= gone + step:
+			if s.along > gone and s.along <= gone + today:
 				water = minf(k.water_room(), water + map.wells.get(s.place, 0.0))
 				out.places.append(s.place)
 		safe *= 1.0 - day_risk(k, zone)
-		gone += step
+		gone += today
 	out.risk = roundi((1.0 - safe) * 100.0)
 	out.cost = out.days * (k.feed() + k.wages()) + int(map.roads[road].get("fee", 0))
 	out.toll = Deals.toll(k, road) if map.roads[road].has("post") else 0
@@ -80,7 +81,7 @@ static func next_day(k: Karvon) -> Dictionary:
 		return _arrive(k, {"places": []})
 	var step := speed(k)
 	var zone := _step_into(k, Land.point(t.line, minf(t.gone + step / 2.0, t.length)))
-	step *= _spend(k, zone)
+	step *= _spend(k, zone) * Beasts.pace(k, zone)
 	k.pass_day()
 	t.days += 1
 	var held := minf(step, t.hold)
@@ -95,7 +96,8 @@ static func next_day(k: Karvon) -> Dictionary:
 
 ## One day anywhere on the open map, for a caravan that leaves the roads. The
 ## 3D world moves it and tells which places it passed; `pace` in the answer
-## says how much slower hunger and thirst make it tomorrow. `safe` is a night
+## says how much slower hunger and thirst make it tomorrow; what the land does
+## to wheels the ride asks Beasts.pace for itself. `safe` is a night
 ## behind the walls of a rabot or in a village: nobody attacks there.
 static func day_at(k: Karvon, pos: Vector2, passed: Array, safe := false) -> Dictionary:
 	var zone := _step_into(k, pos)
@@ -146,7 +148,7 @@ static func risk(k: Karvon, danger: float, heat: float, guards: int) -> float:
 	var greed: float = r.greed[0] + r.greed[1] * heat / (heat + r.rich_cargo)
 	var cover: float = r.guards_max_cut * guards / (guards + r.guards_half)
 	var scout: float = 1.0 - k.world.skills.iztoparlik.risk * k.skills.iztoparlik
-	return clampf(danger * greed * (1.0 - cover) * scout, r.min, r.max)
+	return clampf(danger * greed * (1.0 - cover) * scout * Beasts.scouting(k), r.min, r.max)
 
 
 static func danger(k: Karvon, zone: Dictionary) -> float:
@@ -219,7 +221,7 @@ static func _spend(k: Karvon, zone: Dictionary) -> float:
 		if k.water < 1.0:
 			pace *= k.world.water.thirst_speed
 			k.guards = maxi(0, k.guards - 1)
-		k.water = maxf(0.0, k.water - 1.0)
+		k.water = maxf(0.0, k.water - Beasts.thirst(k))
 	return pace
 
 
@@ -263,6 +265,7 @@ static func _attacked(k: Karvon, zone: Dictionary, passed: Array) -> bool:
 static func _arrive(k: Karvon, out: Dictionary) -> Dictionary:
 	k.city = k.trip.to
 	k.trip = {}
+	k.guide = {}
 	k.state = Karvon.State.TOWN
 	k.log.trips += 1
 	Market.arrive(k)

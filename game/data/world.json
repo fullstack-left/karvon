@@ -2,12 +2,18 @@
   "start": {"city": "samarqand", "money": 1000, "camels": 4, "guards": 0, "skins": 0},
   "goal": 10000,
   "camel": {"price": 240, "carries": 10, "feed": 3, "max": 12, "resale": 0.6},
+  "beasts": {
+    "eshak": {"name": "Eshak", "price": 95, "carries": 4, "feed": 1, "max": 6, "dry": 0.06, "scout": 0, "escape": 0},
+    "ot": {"name": "Ot", "price": 320, "carries": 0, "feed": 3, "max": 3, "dry": 0.1, "scout": 0.08, "escape": 0.07},
+    "arava": {"name": "Ot arava", "price": 460, "carries": 24, "feed": 6, "max": 2, "dry": 0.15, "scout": 0, "escape": -0.05}
+  },
+  "guide": {"price": 9, "scout": 0.15},
   "guard": {"price": 40, "wage": 3},
   "water": {"base": 3, "skin_price": 30, "skins_max": 5, "thirst_speed": 0.6},
   "slow_when_full": 0.3,
   "work": {"days": 5, "pay": 150},
   "market": {"seller_cut": 0.06, "settle_per_day": 0.12, "noise": 0.02, "swing": 0.8},
-  "news": {"every_days": 3.5, "max": 4, "heard": 2},
+  "news": {"every_days": 2.8, "max": 5, "heard": 2},
   "orders": {"every_days": 7, "bonus": 0.6, "lasts": [4, 7], "promise_bonus": 0.05, "promise_rep": 0.5},
   "haggle": {"moods": [[1, 3], [2, 5], [3, 7]], "asks": [2, 4, 6], "tries": 2},
   "credit": {"limit": [0, 300, 800, 2000], "extra": 0.1, "days": 12},
@@ -16,7 +22,7 @@
     "min": 3,
     "max": 70,
     "rich_cargo": 1500,
-    "guards_half": 4,
+    "guards_half": 3,
     "guards_max_cut": 0.7,
     "calm_days": 4,
     "greed": [0.2, 1.3]
@@ -24,7 +30,7 @@
   "bandits": {
     "ransom": 0.5,
     "ransom_min": 15,
-    "plunder": 0.4,
+    "plunder": 0.5,
     "loot": 25,
     "extra_per_value": 2500,
     "guards_lost": 0.3,
@@ -64,16 +70,28 @@
     "qogoz": {"name": "Qog'oz", "price": 60, "weight": 1, "depth": 0.007, "heat": 0.7, "order": [10, 20]},
     "gilam": {"name": "Gilam", "price": 150, "weight": 2, "depth": 0.011, "heat": 1.0, "order": [6, 12]},
     "moyna": {"name": "Mo'yna", "price": 180, "weight": 1, "depth": 0.0125, "heat": 1.0, "order": [6, 12]},
-    "ipak": {"name": "Ipak", "price": 240, "weight": 1, "depth": 0.014, "heat": 1.4, "order": [5, 10]}
+    "ipak": {"name": "Ipak", "price": 240, "weight": 1, "depth": 0.014, "heat": 1.4, "order": [5, 10]},
+    "don": {"name": "Bug'doy", "price": 16, "weight": 2, "depth": 0.003, "heat": 0.3, "order": [20, 35]},
+    "meva": {"name": "Quruq meva", "price": 75, "weight": 1, "depth": 0.0075, "heat": 0.5, "order": [10, 18]},
+    "sopol": {"name": "Sopol", "price": 115, "weight": 2, "depth": 0.0095, "heat": 0.7, "order": [7, 14]},
+    "ziravor": {"name": "Ziravor", "price": 280, "weight": 1, "depth": 0.0165, "heat": 1.3, "order": [4, 8]},
+    "chinni": {"name": "Chinni", "price": 320, "weight": 2, "depth": 0.0175, "heat": 1.3, "order": [4, 8]}
   },
   "cities": {
-    "samarqand": {"tuz": 1.5, "qogoz": 0.6, "gilam": 1.3, "moyna": 1.4, "ipak": 0.75},
-    "buxoro": {"tuz": 1.05, "qogoz": 1.2, "gilam": 0.7, "moyna": 1.1, "ipak": 1.1},
-    "xiva": {"tuz": 0.55, "qogoz": 1.5, "gilam": 1.25, "moyna": 0.7, "ipak": 1.4}
+    "samarqand": {"tuz": 1.5, "qogoz": 0.6, "gilam": 1.3, "moyna": 1.4, "ipak": 0.75,
+      "don": 1.1, "meva": 0.75, "sopol": 1.05, "ziravor": 1.2, "chinni": 0.75},
+    "buxoro": {"tuz": 1.05, "qogoz": 1.2, "gilam": 0.7, "moyna": 1.1, "ipak": 1.1,
+      "don": 1.25, "meva": 1.15, "sopol": 1.2, "ziravor": 0.85, "chinni": 1.0},
+    "xiva": {"tuz": 0.55, "qogoz": 1.5, "gilam": 1.25, "moyna": 0.7, "ipak": 1.4,
+      "don": 1.4, "meva": 1.35, "sopol": 1.3, "ziravor": 1.2, "chinni": 1.25},
+    "shahrisabz": {"tuz": 1.25, "qogoz": 1.1, "gilam": 1.2, "moyna": 1.25, "ipak": 0.95,
+      "don": 0.6, "meva": 0.7, "sopol": 0.7, "ziravor": 1.25, "chinni": 1.05}
   },
-  "asks": {"every_days": 6, "lasts": [6, 10], "price": 1.35, "units": [0.07, 0.12]},
+  "asks": {"every_days": 6, "lasts": [6, 10], "price": 1.5, "units": [0.07, 0.12]},
   "villages": {
     "dabusiya": ["qogoz", "moyna", "tuz"],
+    "gijduvon": ["tuz", "sopol", "chinni"],
+    "nasaf": ["qogoz", "ziravor", "don"],
     "karmana": ["tuz", "gilam", "ipak"],
     "amul": ["tuz", "gilam", "ipak"],
     "hazorasp": ["qogoz", "gilam", "moyna"]

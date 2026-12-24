@@ -67,6 +67,42 @@ func frame(title: String, content: Control, extra: Array = [], with_back := true
 	add_child(all)
 
 
+## A small window in the middle, the world or the last window dimmed behind it.
+func popup(title: String, picture: String, under: String, content: Control, wide := 860.0) -> void:
+	var words := Kit.column([Kit.label(title, "SarlavhaQora"), Kit.label(under, "IzohQora")], -6, BoxContainer.ALIGNMENT_CENTER)
+	var pocket := PanelContainer.new()
+	pocket.add_theme_stylebox_override("panel", Kit.pocket())
+	pocket.add_child(Kit.picture(picture, 96))
+	var paper := Kit.panel("PanelOq", Kit.column([Kit.row([pocket, Kit.wide(words), closer()], 18), content], 10))
+	paper.custom_minimum_size.x = wide
+	centred(paper, 0.6)
+
+
+## `node` in the middle of the screen, what is behind darkened by `dim`.
+func centred(node: Control, dim := 0.0) -> void:
+	if dim > 0.0:
+		var shade := ColorRect.new()
+		shade.color = Color(Kit.DARK, dim)
+		shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(shade)
+	var middle := CenterContainer.new()
+	middle.set_anchors_preset(Control.PRESET_FULL_RECT)
+	middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	middle.add_child(node)
+	add_child(middle)
+
+
+## The red cross in the corner.
+func closer() -> Button:
+	var b := Kit.button("", "", back, "yopish_oq", 62)
+	b.custom_minimum_size = Vector2(66, 62)
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_theme_constant_override("icon_max_width", 34)
+	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	return b
+
+
 ## Money, load and day: what one looks at before every decision.
 func purse() -> Array:
 	return [

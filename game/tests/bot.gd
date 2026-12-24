@@ -58,15 +58,18 @@ func set_off(options: Array, through: Array = []) -> bool:
 	for road: String in options:
 		for new_guards: int in {"aqlli": [0, 2, 5, 9], "yangi": [0, 1]}.get(style, [0]):
 			for new_camels: int in ([0, 1] if style == "yangi" else [0, 1, 3]):
-				var plan := _plan(road, new_guards, new_camels)
-				if plan.rate > best.rate:
-					best = plan
+				for new_carts: int in ([0, 1] if style in ["aqlli", "ehtiyotkor"] and new_camels == 0 else [0]):
+					var plan := _plan(road, new_guards, new_camels, new_carts)
+					if plan.rate > best.rate:
+						best = plan
 	if best.rate <= 0.0 and through.is_empty() and options.size() > 1:
 		return false
 	if not best.has("road"):
 		return _go(options[0], through)
 	for i in best.camels:
 		k.buy_camel()
+	for i in best.carts:
+		Beasts.buy(k, "arava")
 	for i in best.guards:
 		k.hire_guard()
 	_load(best)
@@ -116,16 +119,22 @@ func _load(plan: Dictionary) -> void:
 
 ## Best cargo for one road and what the trip earns a day on average. New
 ## camels have to pay for themselves in 40 days, new guards in 20.
-func _plan(road: String, new_guards: int, new_camels: int) -> Dictionary:
+func _plan(road: String, new_guards: int, new_camels: int, new_carts := 0) -> Dictionary:
 	var to := Road.other_end(k, road)
 	var guards := k.guards + new_guards
 	var camels := mini(k.camels + new_camels, k.camels_max())
 	var zones := _zones_of(road)
 	var days := zones.size()
-	var each_camel := k.capacity() / k.camels
-	var room := camels * each_camel
-	var daily: float = camels * w.camel.feed + guards * w.guard.wage
-	var purse: float = k.money - spare - new_guards * w.guard.price - (camels - k.camels) * k.camel_price() - daily * days * 1.3
+	var cart: Dictionary = w.beasts.arava
+	var carts := mini(k.beasts.arava + new_carts, int(cart.max))
+	var room := camels * k.camel_carries() + carts * int(cart.carries)
+	var daily: float = camels * w.camel.feed + carts * cart.feed + guards * w.guard.wage
+	var wheels := 1.0 # how many times longer the way is on wheels
+	if carts > 0:
+		wheels = 0.0
+		for z: Dictionary in zones:
+			wheels += 1.0 / z.get("wheels", 1.0) / zones.size()
+	var purse: float = k.money - spare - new_guards * w.guard.price - (camels - k.camels) * k.camel_price() - (carts - k.beasts.arava) * cart.price - daily * days * 1.3
 	if purse <= 0.0:
 		return {"rate": -1e9}
 	var toll: float = Deals.toll_rate(k, road) if w.map.roads[road].has("post") else 0.0
@@ -186,7 +195,7 @@ func _plan(road: String, new_guards: int, new_camels: int) -> Dictionary:
 				freight = true
 				profit += f.pay * 0.9
 				space -= f.weight
-	var slow: float = 1.0 + w.slow_when_full * maxf(0.0, 0.5 - float(space) / room) * 2.0
+	var slow: float = wheels * (1.0 + w.slow_when_full * maxf(0.0, 0.5 - float(space) / room) * 2.0)
 	var safe := 1.0
 	var gang: float = 4.0 + value / w.bandits.extra_per_value
 	for z: Dictionary in zones:
@@ -201,8 +210,8 @@ func _plan(road: String, new_guards: int, new_camels: int) -> Dictionary:
 		if v in w.map.roads[road].via and load.has(a.get("good", "")):
 			profit += mini(a.units, load[a.good]) * maxf(0.0, a.price - _guess(to, a.good, k.day + days) * 0.9)
 	# Four days on top: a trip also takes the player's time in the market.
-	var rate: float = profit / (days * slow + 4.0) - (camels - k.camels) * k.camel_price() / 40.0 - new_guards * w.guard.price / 20.0
-	return {"rate": rate, "road": road, "to": to, "days": ceili(days * slow), "load": load, "guards": new_guards, "camels": camels - k.camels, "freight": freight}
+	var rate: float = profit / (days * slow + 4.0) - (camels - k.camels) * k.camel_price() / 40.0 - (carts - k.beasts.arava) * cart.price / 40.0 - new_guards * w.guard.price / 20.0
+	return {"rate": rate, "road": road, "to": to, "days": ceili(days * slow), "load": load, "guards": new_guards, "camels": camels - k.camels, "carts": carts - k.beasts.arava, "freight": freight}
 
 
 func _guess(city: String, good: String, on_day: int) -> float:

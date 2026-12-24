@@ -71,6 +71,17 @@ func _ready() -> void:
 	map.add_child(face)
 	_under(map, 86).text = Loc.t("xarita")
 
+	var load := Kit.button("", "KatakNil", func() -> void: game.open(CaravanScreen.new(game)))
+	load.size = Vector2(146, 136)
+	add_child(load)
+	load.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
+	load.position += Vector2(-22 - game.safe.y, 172)
+	var camel := Kit.icon("tuya_oq", 70)
+	camel.position = Vector2(38, 14)
+	camel.size = Vector2(70, 70)
+	load.add_child(camel)
+	_under(load, 86).text = Loc.t("karvon.nom")
+
 	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", Loc.t("qonish"), 80, func() -> void: game.stops.camp())
 	_camp_label = _camp.get_child(1)
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))

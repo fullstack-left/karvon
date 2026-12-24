@@ -14,6 +14,7 @@ const ARC := [0.0, 0.17, -0.17, 0.34, -0.34, 0.5, -0.5] # the gang, its chief in
 var world: World
 var cast := {} # who -> Person, those who talk
 var gang: Array[Person] = []
+var horses: Array[Camel] = [] # under them, until it comes to blades
 var guards: Array[Person] = []
 var folk: Array[Person] = [] # the people of the town the caravan is in
 var fire: Fire
@@ -39,6 +40,8 @@ func _process(delta: float) -> void:
 	var eye := world.rig.camera.position
 	for p: Person in cast.values() + gang + guards + folk:
 		p.step(delta, eye.distance_to(p.global_position))
+	for h in horses:
+		h.step(delta, 0.0, eye.distance_to(h.position))
 
 
 ## Somebody says something: he comes up if he is not here yet, and the camera
@@ -54,7 +57,7 @@ func speak(who: String, model: String) -> void:
 		return
 	_start()
 	if not gang.is_empty() and who != "sanjar" and not cast.has(who):
-		_face(gang[0], 0.0)
+		_face_rider()
 		return
 	if not cast.has("sanjar"):
 		_enter("sanjar", "karvonboshi", _at(0.95, 1.75), _way)
@@ -94,8 +97,15 @@ func block(count: int, chief: String) -> void:
 	for i in mini(count, ARC.size()):
 		var spot := _at(0.0, 0.0) + Vector2.from_angle(_way + ARC[i]) * (8.0 if i == 0 else 9.4 + 0.5 * (i % 2))
 		var model := chief if i == 0 else ["qaroqchi", "qaroqchi_2"][i % 2] as String
-		gang.append(_person(model, spot, _way + PI))
-	_aim(_at(-2.2, 2.9), 2.5, world.ground.spot(_at(8.6, 0.0)) + Vector3.UP * 1.3, 42.0, 0.3)
+		var horse := Camel.new("ot_oq" if i == 0 and chief == "qora_bori" else ["ot_qora", "ot_jiyron"][i % 3 / 2])
+		horse.position = world.ground.spot(spot)
+		horse.rotation.y = _way + PI / 2.0 + [0.0, 0.25, -0.2, 0.1][i % 4]
+		add_child(horse)
+		horses.append(horse)
+		var rider := Person.new(model)
+		rider.mount(horse)
+		gang.append(rider)
+	_aim(_at(-2.2, 2.9), 2.5, world.ground.spot(_at(8.6, 0.0)) + Vector3.UP * 1.7, 44.0, 0.3)
 
 
 ## Blades. Waits until it is over; `won` says who is still standing.
@@ -103,6 +113,7 @@ func clash(ours: int, won: bool) -> void:
 	_start()
 	_clear_people(cast.values())
 	cast.clear()
+	_dismount()
 	for i in clampi(ours, 1, 4):
 		var spot := _at(3.0 - 0.3 * (i % 2), (i - (ours - 1) / 2.0) * 1.5)
 		guards.append(_person(["qoriqchi", "qoriqchi_2"][i % 2], spot, _way))
@@ -134,6 +145,15 @@ func clash(ours: int, won: bool) -> void:
 		if scene != _scene:
 			return
 	await _wait(1.5)
+
+
+## Down from the horses; those stay behind their riders.
+func _dismount() -> void:
+	for i in gang.size():
+		var on := horses[i]
+		var p := _person(gang[i].model, Vector2(on.position.x, -on.position.z) - Vector2.from_angle(_way) * 1.2, _way + PI)
+		gang[i].queue_free()
+		gang[i] = p
 
 
 ## Sellers behind their stalls, some buyers in front, others where the plan
@@ -172,6 +192,9 @@ func clear() -> void:
 	open = false
 	_scene += 1
 	_clear_people(cast.values() + gang + guards)
+	for h in horses:
+		h.queue_free()
+	horses.clear()
 	cast.clear()
 	gang.clear()
 	guards.clear()
@@ -226,6 +249,12 @@ func _face(p: Person, side: float) -> void:
 	var at := Vector2(p.position.x, -p.position.z)
 	var nose := p.rotation.y + PI / 2.0
 	_aim(at + Vector2.from_angle(nose + side) * 2.15, EYE - 0.06, p.position + Vector3.UP * EYE, 37.0, 0.36)
+
+
+## The chief in the saddle, from a little below.
+func _face_rider() -> void:
+	var at := Vector2(horses[0].position.x, -horses[0].position.z)
+	_aim(at - Vector2.from_angle(_way + 0.35) * 4.2, 1.7, horses[0].position + Vector3.UP * 2.2, 36.0, 0.3)
 
 
 ## Camera at `spot`, `tall` metres over the ground, with `target` at `up` of

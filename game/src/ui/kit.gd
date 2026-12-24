@@ -11,6 +11,7 @@ const BLUE := Color("#26396F")
 const PURPLE := Color("#3A2446")
 const GREEN := Color("#14706B")
 const GREY := Color("#8D8490")
+const SAND := Color("#E7DAC0")
 
 static var _theme: Theme
 
@@ -55,8 +56,11 @@ static func button(text: String, kind: String, press: Callable, picture := "", h
 	return b
 
 
+## A flat sign; what has none (the newer goods) is shown by its picture.
 static func icon_texture(name: String) -> Texture2D:
-	return theme().get_icon(name, "Karvon")
+	if theme().has_icon(name, "Karvon"):
+		return theme().get_icon(name, "Karvon")
+	return load("res://assets/ui/rasm/%s.png" % name.trim_suffix("_oq").trim_suffix("_qora"))
 
 
 static func icon(name: String, size := 48.0) -> TextureRect:
@@ -67,6 +71,79 @@ static func icon(name: String, size := 48.0) -> TextureRect:
 	r.custom_minimum_size = Vector2(size, size)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
+
+
+## A painted picture of a thing itself: goods, animals, men (assets/ui/rasm).
+static func picture(name: String, size := 96.0) -> TextureRect:
+	var r := icon("tanga_oq", size)
+	r.texture = load("res://assets/ui/rasm/%s.png" % name)
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	return r
+
+
+## A picture with a number beside it.
+static func count(name: String, text: String, kind := "Nom", size := 54.0) -> HBoxContainer:
+	return row([picture(name, size), label(text, kind)], 6, BoxContainer.ALIGNMENT_CENTER)
+
+
+## A light pocket in the felt where a picture lies. Empty ones are only a trace.
+static func pocket(empty := false) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(SAND, 0.13) if empty else SAND
+	s.border_color = Color(SAND, 0.3) if empty else SAND.darkened(0.22)
+	s.set_border_width_all(3)
+	s.set_corner_radius_all(16)
+	s.set_content_margin_all(6)
+	return s
+
+
+## A button that is such a pocket, with `inside` on it.
+static func cell(inside: Control, press: Callable, empty := false) -> Button:
+	var b := button("", "TugmaKul", press)
+	for state: String in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		var s := pocket(empty)
+		if state == "pressed":
+			s.bg_color = s.bg_color.darkened(0.12)
+		b.add_theme_stylebox_override(state, s)
+	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mute(inside)
+	b.add_child(inside)
+	return b
+
+
+## Settings and the way out: three strands of rope.
+static func three_lines(press: Callable) -> Button:
+	var b := button("", "TugmaNil", press, "", 62)
+	b.custom_minimum_size.x = 66
+	b.draw.connect(func() -> void:
+		for i in 3:
+			b.draw_line(Vector2(19, 19 + i * 11), Vector2(47, 19 + i * 11), LIGHT, 5.0))
+	return b
+
+
+## A felt tag in the upper right corner of `on`.
+static func mark(on: Control, text: String, size := 24, left := false) -> void:
+	var m := panel("Yorliq", small(label(text, "Nom", HORIZONTAL_ALIGNMENT_CENTER), size))
+	m.custom_minimum_size = Vector2(42, 40)
+	on.add_child(m)
+	mute(m)
+	m.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT if left else Control.PRESET_TOP_RIGHT)
+	m.grow_horizontal = Control.GROW_DIRECTION_END if left else Control.GROW_DIRECTION_BEGIN
+	m.position.y = -6
+
+
+## The mouse goes through `node` and everything on it.
+static func mute(node: Control) -> void:
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():
+		if child is Control:
+			mute(child)
+
+
+## Another size of letters for a label or a button.
+static func small(node: Control, size: int) -> Control:
+	node.add_theme_font_size_override("font_size", size)
+	return node
 
 
 static func panel(kind: String, child: Control = null) -> PanelContainer:

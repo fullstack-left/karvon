@@ -152,6 +152,7 @@ def main():
     with open(FAYL, "wb") as f:
         f.write(b"YER1" + iz(m) + struct.pack("<5i", x0, y0, QADAM, eni, boyi))
         f.write(zlib.compress(h.tobytes() + belgi.tobytes(), 9))
+    print('endi: python3 manba/tabiat/relyef.py va tools/joylar.gd')
     print(f"yer.bin: {eni}x{boyi}, balandlik {h.min():.1f}..{h.max():.1f} m, {os.path.getsize(FAYL) // 1024} KB")
     if "--rasm" in sys.argv:
         rasm(h.astype(float), belgi / 255.0, sys.argv[-1])

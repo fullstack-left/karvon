@@ -42,6 +42,7 @@ func _play_all(style: String, tune := Callable(), title := "") -> Dictionary:
 	var loads := {}
 	var herd := 0.0
 	var armed := 0.0
+	var carts := 0.0
 	for g in GAMES:
 		var k := Karvon.new(world, g + 1)
 		var bot := Bot.new(k, style, g)
@@ -61,6 +62,7 @@ func _play_all(style: String, tune := Callable(), title := "") -> Dictionary:
 		events += k.log.events
 		herd += k.camels
 		armed += k.guards
+		carts += k.beasts.arava
 		streaks.append(bot.streak)
 		for r: String in bot.roads:
 			roads[r] = roads.get(r, 0) + bot.roads[r]

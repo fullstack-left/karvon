@@ -51,6 +51,8 @@ func _build() -> void:
 			var send := Kit.button(Loc.t("xarita.yuborish"), "TugmaYashil", _send, "", 92)
 			send.add_theme_font_size_override("font_size", 24)
 			buttons.add_child(send)
+		if road != "":
+			side.add_child(_guide())
 		var go := Kit.button(Loc.t("xarita.chiqish"), "TugmaSariq", func() -> void: game.ride_out(road), "tuya_qora", 92)
 		go.disabled = road == ""
 		buttons.add_child(Kit.wide(go))
@@ -65,6 +67,19 @@ func _build() -> void:
 	add_child(hold)
 	hold.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	hold.offset_left = -492 - game.safe.y
+
+
+## A man who leads: the caravan follows him by itself and one only watches.
+func _guide() -> Button:
+	var price := Beasts.guide_price(k, road)
+	var b := Kit.button(Loc.t("xarita.yolboshchi_tekin") if price == 0 else Loc.t("xarita.yolboshchi", {"n": price}), "TugmaNil", func() -> void:
+		if Beasts.hire_guide(k, road):
+			game.ride_out(road), "", 76)
+	b.icon = load("res://assets/ui/rasm/yolboshchi.png")
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	b.add_theme_constant_override("icon_max_width", 60)
+	b.disabled = k.money < price
+	return Kit.small(b, 26)
 
 
 func trip_known(r: String) -> bool:

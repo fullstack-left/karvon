@@ -49,6 +49,7 @@ boradi: qumda 39 ta tuya topiladi, **qirqinchisi qani?** Javob o'yin boshidan yo
 | **Zumrad**, 25 | Buxorolik savdogar | Bozordagi har gapni biladi | Hamma shaharning buyurtma va xabarlarini biladi |
 | **Mirzo Salim**, 24 | Rasadxona shogirdi | Kunduzi qo'rqoq, kechasi botir | Tunda adashmaysan |
 | **Oyto'ldi**, 20 | Ko'chmanchi iztopar | To'g'ri so'z, hazilni tushunmaydi | Qaroqchini 20 soniya oldin aytadi, aylanib o'tish +20% |
+| **Nurmat**, 45 | Yo'lboshchi, saroyda yollanadi | Yo'l bilan xuddi eski tanishidek gaplashadi | Karvonni o'zi boshlab boradi, xavf −15% |
 | **Saodat opa** | Ona | Kuchli, yig'lamaydi | Uyda tekin tunash va ozuqa |
 | **Nosir sarrof**, 50 | Dushman | Shirinso'z, hisobchi | – |
 | **Amir Shohmurod** | Asosiy dushman | Sovuq, sabrli. Birinchi marta 2.6 da ko'rinadi | – |
@@ -70,6 +71,10 @@ boradi: qumda 39 ta tuya topiladi, **qirqinchisi qani?** Javob o'yin boshidan yo
 - Har bob yangi hudud va bitta yangi qoida ochadi. Shunda dunyo ochiq, lekin o'yinchi adashmaydi.
 - Fasl bob bilan almashadi, kun soni bilan emas. Sekin o'ynagan odamda ham 4-bob kuzga to'g'ri keladi.
 - **Kundalik** doim keyingi asosiy qadamni bitta gapda ko'rsatadi. Qolgan vaqt o'yinchiniki.
+- **Yo'lboshchi hikoyani buzmaydi:** Nurmat bilan ketganda ham voqea, qaroqchi, post va topshiriq o'z joyida
+  chiqadi, karvon to'xtaydi va tanlov o'yinchida qoladi. Qayta o'tiladigan uzoq yo'llar uchun u eng qulay.
+  2.7 dan keyin yo'lni Oyto'ldi boshlaydi, haq so'ramaydi. Gaplari `talk.json` dagi `guide` da.
+  Birinchi safardan boshlab yollasa bo'ladi, lekin yo'ldan chetdagi joylarni faqat o'zi yurgan o'yinchi topadi.
 - **Hikoya jim turmaydi:** botlarda har 1–3 safarda bitta asosiy qadam bo'ladi. Savdo va hikoya
   aralashib yuradi, "avval pul yig', keyin hikoya" degan joy yo'q.
 
@@ -546,8 +551,11 @@ yo'l izlarni ochadi.
   ([Iranica](https://www.iranicaonline.org/articles/khiva)). Pahlavon Mahmud Xivada hurmatlangan polvon va shoir.
 - Turkiy xalqlarda Katta Ayiq "yetti qaroqchi", Qutb yulduzi "temir qoziq" deyiladi
   ([manba](https://cultural.kz/?p=3466)).
+- Shahrisabz o'rta asrlarda Kesh deyilgan, Oqsaroy 1380–1404-yillarda qurilgan, XVI asrda buzilgan: 1449-yilda
+  hali butun ([manba](https://depts.washington.edu/silkroad/cities/uz/shahr/shahr.html)). Samarqanddan u yerga
+  Taxtaqoracha dovoni orqali o'tiladi ([manba](https://en.wikivoyage.org/wiki/Shakhrisabz)).
 
-**To'qima:** Sanjar, Rustam, Nosir, Shohmurod, Yetti qaroqchi to'dasi, 1446-yilgi karvon, Tuproqqal'aga
+**To'qima:** Nurmat, Sanjar, Rustam, Nosir, Shohmurod, Yetti qaroqchi to'dasi, 1446-yilgi karvon, Tuproqqal'aga
 yashirilgan nusxa. Masofa va kunlar o'yin uchun qisqartirilgan.
 
 ## Matn yozish qoidasi

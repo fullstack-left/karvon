@@ -17,6 +17,7 @@ var knob := Vector2.ZERO # -1..1
 var locked := false
 var fingers := {} # camera fingers: index -> position
 var _near_lock := false
+var pilot := Callable() # steers while nobody touches the stick, see Guide
 
 
 func _init(who: Rider, view: CameraRig) -> void:
@@ -108,7 +109,10 @@ func _process(_delta: float) -> void:
 		want = keys.normalized() * (1.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 0.6)
 	elif locked:
 		want = Vector2.UP * 0.6 # a locked stick walks, the caravan can keep up
-	order(want)
+	if want == Vector2.ZERO and pilot.is_valid():
+		rider.steer = pilot.call()
+	else:
+		order(want)
 
 
 ## Screen up means "where the camera looks".

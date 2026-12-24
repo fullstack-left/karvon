@@ -30,6 +30,7 @@
     "suvchi": {"name": "Suvchi", "role": "Hayvak qudug'i", "model": "dehqon"},
     "bakovul": {"name": "Bakovul", "role": "kurash hakami", "model": "savdogar"},
     "hokim_odami": {"name": "Hokim odami", "role": "Samarqanddan", "model": "qoriqchi"},
+    "nurmat": {"name": "Nurmat", "role": "yo'lboshchi", "model": "dehqon"},
     "gumbazchi": {"name": "Gumbazchi usta", "role": "Eski sardoba", "model": "usta"}
   },
   "quests": {
@@ -661,6 +662,15 @@
     ]
   },
   "towns": {
+    "shahrisabz": [
+      "Oqsaroyning tomidan Samarqand ko'rinadi deyishadi. Chiqib ko'rgan yo'q.",
+      "Mayizni shu yerdan ol. Buxoroda uni uch kishi bo'lib sanashadi.",
+      "Dovonda tuya terlaydi, egasi undan ham ko'p.",
+      "Kulolning xumiga tushib ketgan echki bor. Hali chiqmoqchi emas.",
+      "Bug'doy arzon. Tegirmonchi esa qimmat.",
+      "Nasaf dashtida suv yo'q. Bor deganlar ham qaytmagan.",
+      "Sopolni somonga o'ra. Bir marta o'ramaganman, endi maydasini sotaman."
+    ],
     "samarqand": [
       "Siyobda qog'oz arzon. Unga yozadigan gap topilmayapti.",
       "Rasadxonada tuni bilan chiroq yonadi. Ular qachon uxlaydi?",
@@ -691,6 +701,20 @@
       "Qog'oz yo'q, hisobni devorga yozyapman. Devor ham tugayapti.",
       "Kemani kutdim. U ham meni kutgan ekan, narigi qirg'oqda."
     ]
+  },
+  "guide": {
+    "nurmat": {
+      "start": ["Men oldinda yuraman, sen ortimdan. Charchasang, ot ustida uxlasang ham bo'ladi.", "Yo'lni yigirma yil yurganman. Yigirma birinchisida ham o'sha yo'l."],
+      "road": ["Izlar yangi. Bizdan oldin katta karvon o'tibdi.", "Shu burilishdan keyin shamol to'xtaydi. Har safar shunday.", "Bu yerda bir marta adashganman. Endi hammaga o'zim ko'rsataman."],
+      "dry": ["Qumda shoshma. Shoshgan suvini birinchi tugatadi.", "Ko'lga o'xshagani ko'l emas. Qarama, ortimdan yur.", "Kechqurun shamol yo'lni ko'madi. Yo'l esa joyida turaveradi."],
+      "end": "Mana, darvoza. Yana yo'lga chiqsang, saroydan so'ra: Nurmat qayerda, deb."
+    },
+    "oytoldi": {
+      "start": ["Ortimdan yur. Men to'xtasam, sen ham to'xta."],
+      "road": ["Uch otliq. Kecha o'tgan, qaytmagan.", "Bu yo'lni bolaligimda yalangoyoq yurganman."],
+      "dry": ["Bu yerda quduq bor edi. Ko'milgan. Keyingisini bilaman.", "Tuyalar burnini shimolga tutdi. Suv o'sha yoqda."],
+      "end": "Yetdik. Shahar menga tor, saroyda bo'laman."
+    }
   },
   "camp": [
     {"who": "xolmat", "text": "Olovga yaqinroq o'tir. Men qo'rqoqman, sen to'sib turasan."},

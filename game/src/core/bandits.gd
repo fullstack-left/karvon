@@ -23,7 +23,7 @@ static func brace(k: Karvon) -> void:
 
 static func dodge_chance(k: Karvon) -> float:
 	return k.world.bandits.dodge + k.world.skills.iztoparlik.dodge * k.skills.iztoparlik \
-			+ (0.2 if k.flags.get("oytoldi") else 0.0)
+			+ (0.2 if k.flags.get("oytoldi") else 0.0) + Beasts.escape(k)
 
 
 ## Tries to go round them, which takes half a day. Caught, the caravan has had
@@ -79,7 +79,7 @@ static func ballast(k: Karvon) -> Dictionary:
 
 ## A small caravan can run, a big one hardly.
 static func flee_chance(k: Karvon) -> float:
-	return maxf(0.1, k.world.bandits.flee - k.world.bandits.flee_camel * k.camels)
+	return clampf(k.world.bandits.flee - k.world.bandits.flee_camel * k.camels + Beasts.escape(k), 0.1, 0.9)
 
 
 ## Throws the ballast off and runs. Caught, there is no second try.
@@ -122,7 +122,7 @@ static func fight(k: Karvon) -> bool:
 		k.grudge += 1
 		Effects.lose_cargo(k, b.plunder)
 		k.guards -= ceili(k.guards * b.guards_lost)
-		if k.camels > 2 and k.rng.randf() < b.camel_lost:
+		if k.rng.randf() < b.camel_lost and Beasts.lose_one(k) == "" and k.camels > 2:
 			k.camels -= 1
 	_over(k, "yengildi" if won else "yutdi")
 	return won

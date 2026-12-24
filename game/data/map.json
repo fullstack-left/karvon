@@ -16,6 +16,12 @@
     "benetnash_jari": {"name": "Bo'ri jari", "type": ["y"], "at": [700, -420], "region": 1, "star": true},
     "qarnob_ovuli": {"name": "Qarnob ovuli", "type": ["o"], "at": [1200, -500], "region": 1},
     "tashlandiq_bog": {"name": "Tashlandiq bog'", "type": ["s"], "at": [950, 620], "region": 1, "star": true},
+    "shahrisabz": {"name": "Shahrisabz", "type": ["sh"], "at": [1560, -930], "region": 1},
+    "taxtaqoracha": {"name": "Taxtaqoracha dovoni", "type": ["k", "q"], "at": [1760, -520], "region": 1},
+    "nasaf": {"name": "Nasaf qal'asi", "type": ["r", "q"], "at": [700, -1010], "region": 1},
+    "urgut": {"name": "Urgut chinorlari", "type": ["s"], "at": [2010, -330], "region": 1, "star": true},
+    "gijduvon": {"name": "G'ijduvon bozori", "type": ["o"], "at": [330, 660], "region": 1},
+    "nurota": {"name": "Nurota chashmasi", "type": ["o", "q"], "at": [620, 1650], "region": 1, "star": true},
     "amul": {"name": "Amul kechuvi", "type": ["r", "q"], "at": [-700, -900], "region": 2},
     "tuyamoyin": {"name": "Tuyamo'yin darasi", "type": ["y"], "at": [-2100, 150], "region": 2, "star": true},
     "hazorasp": {"name": "Hazorasp qal'asi", "type": ["r"], "at": [-2150, 800], "region": 2},
@@ -35,10 +41,12 @@
   "roads": {
     "shoh_yoli": {
       "name": "Shoh yo'li",
-      "via": ["samarqand", "dabusiya", "karmana", "raboti_malik", "vobkent", "buxoro"],
+      "via": ["samarqand", "dabusiya", "karmana", "raboti_malik", "gijduvon", "vobkent", "buxoro"],
       "post": "dabusiya"
     },
     "qum_yoli": {"name": "Qum yo'li", "via": ["samarqand", "qarnob_qudugi", "buxoro"]},
+    "kesh_yoli": {"name": "Dovon yo'li", "via": ["samarqand", "taxtaqoracha", "shahrisabz"]},
+    "nasaf_yoli": {"name": "Nasaf yo'li", "via": ["shahrisabz", "nasaf", "buxoro"]},
     "daryo_yoli": {
       "name": "Daryo yo'li",
       "via": ["buxoro", "amul", [-1500, -600], "tuyamoyin", "hazorasp", "xiva"],
@@ -63,6 +71,9 @@
   "wells": {
     "qarnob_qudugi": 9,
     "raboti_malik": 9,
+    "taxtaqoracha": 9,
+    "nasaf": 9,
+    "nurota": 9,
     "amul": 9,
     "kechuv": 9,
     "hazorasp": 9,
@@ -93,9 +104,34 @@
       "gang": [2, 4]
     },
     {
+      "id": "dovon", "region": 1,
+      "name": "Dovon yo'li",
+      "rule": "road",
+      "road": "kesh_yoli",
+      "reach": 150,
+      "danger": 50,
+      "days": 2,
+      "wheels": 0.8,
+      "gang": [2, 4]
+    },
+    {
+      "id": "nasaf", "region": 1,
+      "name": "Nasaf dashti",
+      "rule": "road",
+      "road": "nasaf_yoli",
+      "reach": 130,
+      "danger": 62,
+      "days": 3,
+      "wheels": 0.9,
+      "gang": [2, 5],
+      "dry": true,
+      "storm": 0.05
+    },
+    {
       "id": "qalalar", "region": 3,
       "name": "Qal'alar o'lkasi",
       "rule": "box",
+      "wheels": 0.5,
       "x": [-9999, -1000],
       "y": [1500, 9999],
       "danger": 45,
@@ -117,6 +153,7 @@
       "id": "qizilqum", "region": 2,
       "name": "Qizilqum",
       "rule": "box",
+      "wheels": 0.5,
       "x": [-9999, 0],
       "y": [-9999, 9999],
       "danger": 62,
@@ -139,6 +176,7 @@
       "id": "qarnob", "region": 1,
       "name": "Qarnob cho'li",
       "rule": "box",
+      "wheels": 0.75,
       "x": [0, 9999],
       "y": [-9999, 300],
       "danger": 50,

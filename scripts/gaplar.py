@@ -122,6 +122,11 @@ def rest():
             text(town, t)
     lines("camp", TALK["camp"], 0, 14)
     ok(10 <= len(TALK["camp"]) <= 14, "camp: 10–14 ta gap bo'lishi kerak")
+    for who, said in TALK["guide"].items():
+        speakers.add(who)
+        same("guide " + who, said, ("start", "road", "dry", "end"))
+        for t in said["start"] + said["road"] + said["dry"] + [said["end"]]:
+            text("guide " + who, t)
     for p, who in TALK["people"].items():
         ok(p in speakers, "people: %s hech qayerda gapirmaydi" % p)
         ok(set(who) == ({"name", "role", "model"} if p else {"name", "role"}) and (p == "" or who["name"] and who["role"] and os.path.exists(os.path.join(ROOT, "game", "assets", "odam", who.get("model", "") + ".glb"))), "people: %s to'liq emas" % p)
@@ -157,7 +162,7 @@ except (OSError, ValueError) as e:
 STORY, WORLD = json.loads(read("game/data/story.json")), json.loads(read("game/data/world.json"))
 FLAGS, speakers = set(flags(STORY)), set()
 
-same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp"))
+same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp", "guide"))
 if not bad:
     for check in (quests, bosses, rest, repeats, scenario):
         check()

@@ -18,6 +18,7 @@ static var _bodies := {} # kept, so that nobody is read from the disk twice
 
 var player := AnimationPlayer.new()
 var skeleton: Skeleton3D
+var model := "" # his files in assets/odam
 var who := "" # set for those who also take part in scenes
 var away := false # is somewhere else now: not drawn
 var _fine: Array[MeshInstance3D] = []
@@ -31,7 +32,8 @@ var _owed := 0.0
 var _wait := 0.0
 
 
-func _init(model: String, clip := "turish") -> void:
+func _init(face: String, clip := "turish") -> void:
+	model = face
 	var file := best(model)
 	var body: Node3D = _body(file).instantiate()
 	body.rotation.y = PI # made facing +z, the world looks towards -z

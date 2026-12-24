@@ -94,5 +94,35 @@
     "roads": ["daryo_yoli"],
     "longer": 1200,
     "days": [8, 12]
+  },
+  "oqsaroy": {
+    "text": "Oqsaroyda ta'mir boshlandi, ustalar ko'paydi. {shahar}da qog'oz va ziravor qimmatladi.",
+    "cities": ["shahrisabz"],
+    "goods": {"qogoz": 1.45, "ziravor": 1.3},
+    "days": [8, 12]
+  },
+  "hosil": {
+    "text": "{shahar} bog'larida hosil mo'l. Quruq meva va bug'doy arzonladi.",
+    "cities": ["shahrisabz", "samarqand"],
+    "goods": {"meva": 0.7, "don": 0.7},
+    "days": [8, 12]
+  },
+  "qurgoq": {
+    "text": "{shahar}da non qimmat: bug'doy yetib kelmayapti.",
+    "cities": ["buxoro", "xiva"],
+    "goods": {"don": 1.8, "meva": 1.25},
+    "days": [8, 12]
+  },
+  "hind": {
+    "text": "Hind karvoni keldi. {shahar}da ziravor arzon, chinni ham ko'p.",
+    "cities": ["buxoro"],
+    "goods": {"ziravor": 0.65, "chinni": 0.85},
+    "days": [7, 11]
+  },
+  "xumdon": {
+    "text": "{shahar}da xumdonlar yorildi, sopol talash.",
+    "cities": ["buxoro", "xiva", "samarqand"],
+    "goods": {"sopol": 1.6, "chinni": 1.15},
+    "days": [8, 12]
   }
 }

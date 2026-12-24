@@ -20,6 +20,10 @@ to'ldirish arzon.
 - **Avto-yo'l:** bir marta o'zing o'tgan yo'lga keyin karvonni o'zi yuborsa bo'ladi. Kun, xarajat va xavf
   xuddi shunday hisoblanadi (`road.gd` dagi `depart` va `next_day`). Qaroqchi, voqea yoki yangi joy
   chiqsa, boshqaruv senga qaytadi.
+- **Yo'lboshchi bilan:** xaritada yo'lboshchi yollansa, u oldinda yo'l bo'ylab ketadi, Oqbosh ortidan o'zi
+  yuradi. O'yinchi karvonda **ikkinchi** va faqat tomosha qiladi. Tayoqcha bosilsa, jilov o'yinchida;
+  qo'yib yuborilsa, yana ergashadi. Kun, voqea va qaroqchi odatdagidek (`guide.gd`, `beasts.gd`).
+- **Arava va qum:** arava bor bo'lsa, qumda karvon sekinlashadi: har hududning `wheels` soni.
 - **Yo'lsiz yurish:** yo'ldan chiqib, xohlagan tomonga ketsa ham har kuni xuddi shu qoidalar ishlaydi
   (`day_at`): yem, suv, xavf va voqea o'sha yerning hududiga qarab.
 - **Qo'nish:** istalgan joyda to'xtab, tongni kutsa bo'ladi. Rabot va ovulda xavf yo'q. Ochiq cho'lda
@@ -29,8 +33,10 @@ to'ldirish arzon.
 
 | ID | Nuqtalar | Uzunlik | Kun |
 |---|---|---|---|
-| `shoh_yoli` | Samarqand → Dabusiya → Karmana → Raboti Malik → Vobkent → Buxoro | 2 856 m | 5 |
+| `shoh_yoli` | Samarqand → Dabusiya → Karmana → Raboti Malik → G'ijduvon → Vobkent → Buxoro | 2 857 m | 5 |
 | `qum_yoli` | Samarqand → Qarnob qudug'i → Buxoro | 1 802 m | 3 |
+| `kesh_yoli` | Samarqand → Taxtaqoracha dovoni → Shahrisabz | 928 m | 2 |
+| `nasaf_yoli` | Shahrisabz → Nasaf → Buxoro | 2 093 m | 4 |
 | `daryo_yoli` | Buxoro → Amul → (−1500, −600) → Tuyamo'yin → Hazorasp → Xiva | 4 158 m | 7 |
 | `qizilqum` | Buxoro → Eski sardoba → Kechuv → Xiva | 2 403 m | 4 |
 
@@ -43,11 +49,11 @@ to'ldirish arzon.
 
 ## Kashf qilish
 
-- Boshida xaritada faqat Samarqand, Buxoro va Shoh yo'li bor. Qolgani qum rangida.
+- Boshida xaritada faqat Samarqand, Buxoro, Shahrisabz va ular orasidagi yo'llar bor. Qolgani qum rangida.
 - Joyga 150 m yaqin borilsa, xaritaga tushadi. Ko'rish nuqtasiga (**k**) chiqilsa, 500 m atrofi ochiladi.
 - Uzoqdan belgi beriladi: minora, tutun, qushlar yoki kechasi olov. Ekranda strelka chiqmaydi.
 - Topilgan rabot va ovul keyingi safarlarda dam olish joyi bo'ladi.
-- Kundalikda "topildi: 7 / 24" hisobi turadi. Bir hududning hammasi topilsa, Oqboshga yangi bezak.
+- Kundalikda "topildi: 7 / 30" hisobi turadi. Bir hududning hammasi topilsa, Oqboshga yangi bezak.
 
 ## Hududlar va xavf
 
@@ -58,6 +64,8 @@ Joy qaysi hududga kirishini yuqoridan pastga qarab, birinchi mos kelgan qator ha
 | Shahar atrofi | Samarqand, Buxoro, Xivadan 250 m ichida | 0 | – | – | yo'q |
 | Shoh yo'li | yo'ldan 120 m ichida | 10 | 5 | 2–4 | yo'q |
 | Daryo yo'li | yo'ldan 120 m ichida | 12 | 7 | 2–4 | yo'q |
+| Dovon yo'li | yo'ldan 150 m ichida | 50 | 2 | 2–4 | yo'q |
+| Nasaf dashti | yo'ldan 130 m ichida | 62 | 3 | 2–5 | ha |
 | Qal'alar o'lkasi [2] | x ≤ −1000 va y > 1500 | 45 | 2 | 4–8 | ha |
 | Xorazm qirg'og'i | Amudaryoning g'arbi | 25 | 3 | 2–4 | yo'q |
 | Qizilqum | x ≤ 0, Amudaryoning sharqi | 62 | 4 | 3–7 | ha |
@@ -70,7 +78,7 @@ Yuk qiymatining har 2 500 tangasiga to'da yana 1 kishiga ko'payadi.
 [QOIDALAR.md](QOIDALAR.md) da. Shunda butun yo'l bo'yicha ehtimol o'yinchi ko'rgan foizga teng chiqadi.
 Yo'l cho'zilsa, xavfli kunlar ham ko'payadi.
 
-*Misol:* Qizilqum, 3 000 tangalik yuk, 5 qo'riqchi: 4 kunlik o'tishga 40%, kuniga 12%.
+*Misol:* Qizilqum, 3 000 tangalik yuk, 5 qo'riqchi: 4 kunlik o'tishga 37%, kuniga 11%.
 
 ## Suv
 
@@ -104,6 +112,12 @@ Turlari: **sh** shahar, **r** rabot (karvonsaroy), **q** quduq yoki suv, **k** k
 | `raboti_malik` | Raboti Malik | r q | 450, 850 | Otaning muhri (1.5), sardoba |
 | `vobkent` | Vobkent minorasi | k | 150, 450 | Yuqoridan 500 m ochiladi, Y2 |
 | `buxoro` | Buxoro | sh | 0, 0 | Bozor, Zumrad, Minorai Kalon |
+| `gijduvon` | G'ijduvon bozori | o | 330, 660 | Yo'l savdosi, kulollar |
+| `shahrisabz` | Shahrisabz | sh | 1560, −930 | Bozor: meva, bug'doy va sopol arzon |
+| `taxtaqoracha` | Taxtaqoracha dovoni | k q | 1760, −520 | Buloq, yuqoridan 500 m ochiladi |
+| `nasaf` | Nasaf qal'asi | r q | 700, −1010 | Dasht o'rtasida suv, yo'l savdosi |
+| `urgut` | Urgut chinorlari | s ★ | 2010, −330 | Qari chinorlar tagida buloq |
+| `nurota` | Nurota chashmasi | o q ★ | 620, 1650 | Shimoldagi tiniq chashma |
 | `qarnob_qudugi` | Qarnob qudug'i | q | 900, −60 | Qum yo'lining o'rtasi |
 | `qorovul_tepa` | Qorovul tepa | k x | 1300, 250 | Qulagan minora, Qarnob shu yerdan ko'rinadi |
 | `benetnash_jari` | Bo'ri jari | y ★ | 700, −420 | Benetnash |

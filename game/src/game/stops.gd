@@ -98,7 +98,7 @@ func camp() -> void:
 		_said[line.text] = true
 		game.at_fire = true
 		world.caravan.rest(true)
-		world.stage.camp(game.crew())
+		world.stage.camp(game.crew() + ([[k.guide.who, game.model(k.guide.who)]] if Beasts.has_guide(k) else []))
 		await game.say(Loc.t("gulxan"), [line])
 		game.at_fire = false
 		world.caravan.rest(false)

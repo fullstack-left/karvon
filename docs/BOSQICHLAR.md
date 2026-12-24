@@ -1,10 +1,10 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 0.3.0 ni telefonda sinash (2.11), keyin 2.12 va 3.7**
+**Joriy vazifa: 0.4.0 ni telefonda sinash (2.11), keyin 2.12 va 3.7**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tabiat: `muhit` tarmog'i. 1–2-bosqich main'da, 3-bosqich (o'simliklar) tugallanmagan. Keyin tosh, suv, bulut.
-- Ot: `manba/ot` (model, 4 rang, egar, harakatlar). O'yinga ulanmagan: qaroqchilar, Bahrom, razvedka.
+- Ot razvedkasi (10 m/s, karvon kutadi) yozilmagan. Ot karvonda va qaroqchilarda bor.
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
 - 3.7 muqaddima: matni tayyor (`talk.json`, M.1–M.2), sahnasi yozilmagan.
 
@@ -66,6 +66,12 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       *Tayyor:* 3D dagi hujum soni botlar natijasiga mos.
 - [x] **2.10 Ovoz va sayqal** (Sonnet). Qo'ng'iroq, qadam, shamol, olov, 4× tezlik, tugma harakati.
       *Tayyor:* 4× da ham ovoz buzilmaydi, ovozni o'chirsa bo'ladi.
+- [x] **2.13 Xotira va qotish** (Opus). Telefonda xotira oqishi (MSAA + rang tuzatish), shaharga kirishdagi qotish,
+      suhbatdan keyin sahnada qolish. *Tayyor:* `tests/scenes.gd` shu xatolarni ushlaydi. Telefonda tasdiqlash kerak.
+- [x] **2.14 Yangi yerlar** (Opus). Shahrisabz, Taxtaqoracha, Nasaf, Urgut, G'ijduvon, Nurota, ikkita yangi yo'l,
+      5 yangi mol. *Tayyor:* botlar balansi saqlangan, `tests/places.gd` toza.
+- [x] **2.15 Ot, eshak, arava va yo'lboshchi** (Opus). *Tayyor:* `tests/guide.gd`: yo'lboshchi karvonni hamma yo'ldan
+      ikki tomonga o'zi olib o'tadi, o'yinchi ikkinchi o'rinda.
 - [ ] **2.12 Uch xil sifat** (Opus). Yengil, yaxshi, yuqori (`quality.gd`), Windows versiya, 2K model va tabiat.
       *Tayyor:* desktopda soya, tuman va o'simlik to'liq, telefonda 30 FPS saqlanadi.
 - [ ] **2.11 Telefon sinovi** (Opus). Oddiy va kuchli telefonda FPS, qizish, yuklanish vaqti.
@@ -92,6 +98,8 @@ qadam skrinshot, limit ko'p ketadi. Haqiqiy FPS faqat telefonda o'lchanadi, bulu
       ko'nikma sahifasi. *Tayyor:* kundalik doim keyingi qadamni ko'rsatadi.
 - [x] **3.6 Voqea oynasi** (Sonnet). `Events.text` va `Events.choices`. *Tayyor:* 22 voqeaning hammasi
       telefonda ochilib, tanlanadi.
+- [x] **3.1b Yangi oynalar** (Opus). Karvon oynasi (shahar va yo'l), ikki qatorli bozor, savdo oynasi (surgich),
+      karvonsaroyda olti karta, realistik mol rasmlari. *Tayyor:* `tests/windows.gd` hammasini bosib chiqadi.
 - [ ] **3.7 Muqaddima** (Opus). Birinchi 2 daqiqa jadvali soniyasigacha.
       *Tayyor:* hech narsa tushuntirilmagan odam Samarqandga o'zi yetib keladi.
 - [ ] **3.8 1-bob** (Opus). 1.1–1.7 va Y1 (To'rtko'z), Y2, Y5 ning yarmi.

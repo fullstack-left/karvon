@@ -6,7 +6,7 @@ extends RefCounted
 ##   Market  – prices, orders, villages         Bandits – a meeting on the road
 ##   News    – why prices and dangers change    Events  – what else happens there
 ##   Deals   – handshakes, credit, freight      Story   – quests and the journal
-##   Effects – what a choice changes
+##   Effects – what a choice changes     Beasts  – donkeys, horses, carts, the guide
 ## Every number and text lives in game/data/*.json. No rule needs a picture, so
 ## bots can play the whole game without one.
 
@@ -19,7 +19,7 @@ const SAVED: Array[String] = [
 	"state", "city", "day", "money", "camels", "guards", "skins", "water", "cargo", "paid", "today",
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
-	"freight", "loads",
+	"freight", "loads", "beasts", "guide",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -29,6 +29,8 @@ var city := ""
 var day := 1
 var money := 0
 var camels := 0
+var beasts := Beasts.none() # kind -> how many, see Beasts
+var guide := {} # {road, from, who}: hired for this trip
 var guards := 0
 var skins := 0 # extra water skins, one day each
 var water := 0.0 # days of water left
@@ -108,7 +110,11 @@ func open_cities() -> Array:
 # --- totals -----------------------------------------------------------------
 
 func capacity() -> int:
-	return camels * int(world.camel.carries + world.skills.parvarish.carries * skills.parvarish
+	return camels * camel_carries() + Beasts.carries(self)
+
+
+func camel_carries() -> int:
+	return int(world.camel.carries + world.skills.parvarish.carries * skills.parvarish
 			+ (1 if flags.get("tuyaxona") else 0))
 
 
@@ -119,7 +125,7 @@ func load_weight() -> int:
 	return sum + int(freight.get("weight", 0))
 
 
-## How full the camels are, 0..1.
+## How full the caravan is, 0..1.
 func fullness() -> float:
 	return float(load_weight()) / maxi(1, capacity())
 
@@ -155,7 +161,7 @@ func camels_max() -> int:
 
 ## One day of feed. The yard at home (quest S1) gives a fifth of it.
 func feed() -> int:
-	return ceili(camels * world.camel.feed * (0.8 if flags.get("hovli") else 1.0)
+	return ceili((camels * world.camel.feed + Beasts.feed(self)) * (0.8 if flags.get("hovli") else 1.0)
 			* (1.0 - world.skills.parvarish.feed * skills.parvarish))
 
 
@@ -214,7 +220,7 @@ func buy_camel() -> bool:
 
 ## A camel can be sold when money runs out, but never the last two.
 func sell_camel() -> bool:
-	if state != State.TOWN or camels <= 2 or load_weight() > (camels - 1) * capacity() / camels:
+	if state != State.TOWN or camels <= 2 or load_weight() > capacity() - camel_carries():
 		return false
 	camels -= 1
 	money += roundi(world.camel.price * world.camel.resale)
@@ -265,13 +271,21 @@ static func from_save(world_data: Dictionary, bytes: PackedByteArray) -> Karvon:
 	var k := Karvon.new(world_data)
 	for field in SAVED:
 		if data.has(field):
-			k.set(field, data[field])
+			k.set(field, _fill(data[field], k.get(field)))
 	k.rng.seed = data.seed
 	k.rng.state = data.rng
 	return k
 
 
 # --- inside -----------------------------------------------------------------
+
+## An older save knows nothing of goods, towns and animals that came later.
+static func _fill(saved: Variant, fresh: Variant) -> Variant:
+	if saved is Dictionary and fresh is Dictionary:
+		for key: Variant in fresh:
+			saved[key] = _fill(saved[key], fresh[key]) if saved.has(key) else fresh[key]
+	return saved
+
 
 func _hire(what: String, price: int) -> bool:
 	if state != State.TOWN or money < price:

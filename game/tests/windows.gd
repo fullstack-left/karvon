@@ -29,7 +29,7 @@ func _initialize() -> void:
 		_see()
 		screen.back()
 	await _saved()
-	for name: String in ["TownScreen", "MarketScreen", "HaggleScreen", "CaravanScreen", "JournalScreen", "MapScreen", "TalkScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
 	Save.erase()
@@ -91,6 +91,9 @@ func _ride() -> void:
 		return
 	if rng.randf() < 0.004:
 		game.stops.camp()
+		return
+	if rng.randf() < 0.02:
+		game.open(CaravanScreen.new(game))
 		return
 	var goal: Vector2 = k.world.map.places[game.goal].pos
 	var line: PackedVector2Array = k.world.map.roads[game.hud.road].line

@@ -32,6 +32,8 @@ var pos := Vector2.ZERO
 var passed: Array = [] # places since the last evening
 var asked := false # the rules, for this day
 var pace := 1.0 # hunger and thirst of yesterday
+var led := 0 # trips a guide has led since the game was opened
+var wheels := 1.0 # how the land under them slows the carts
 var near := {} # places the caravan is at now
 var track := PackedVector2Array() # since dawn, one point every 20 metres
 var _left := "" # the town it has just left
@@ -66,6 +68,7 @@ func leave(goal: Vector2) -> Vector2:
 	_far_from = {}
 	_round = false
 	pace = 1.0
+	wheels = 1.0
 	pos = home + home.direction_to(goal) * LEAVE
 	track = PackedVector2Array([pos])
 	_way = PackedVector2Array([pos])
@@ -89,6 +92,7 @@ func move(to: Vector2) -> void:
 	if track.is_empty() or track[-1].distance_to(pos) > 20.0:
 		track.append(pos)
 		_way.append(pos)
+		wheels = Beasts.pace(k, Land.zone(map, pos))
 	for id: String in map.places:
 		_look(id, map.places[id], pos.distance_to(map.places[id].pos))
 		if k.state != Karvon.State.ROAD:
@@ -98,7 +102,7 @@ func move(to: Vector2) -> void:
 
 ## Metres per second in the saddle, as fast as the load and the thirst allow.
 func speed() -> float:
-	return Rider.WALK * Road.speed(k) / map.speed * pace
+	return Rider.WALK * Road.speed(k) / map.speed * pace * wheels
 
 
 ## May the caravan go there? The storm at the edge of the chapter says no.

@@ -8,7 +8,7 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
@@ -16,7 +16,7 @@ func _init() -> void:
 
 func _map() -> void:
 	var m: Dictionary = world.map
-	for road: Array in [["shoh_yoli", 5], ["qum_yoli", 3], ["daryo_yoli", 7], ["qizilqum", 4]]:
+	for road: Array in [["shoh_yoli", 5], ["qum_yoli", 3], ["daryo_yoli", 7], ["qizilqum", 4], ["kesh_yoli", 2], ["nasaf_yoli", 4]]:
 		var days := ceili((m.roads[road[0]].length - Road.SLACK) / m.speed)
 		_expect(days == road[1], "%s %d kun bo'lib qoldi" % [road[0], days])
 	for id: String in m.places:
@@ -372,6 +372,52 @@ func _unlucky() -> void:
 
 
 # --- inside -----------------------------------------------------------------
+
+## Every animal does what the caravanserai promises, and none is free money.
+func _beasts() -> void:
+	var k := Karvon.new(world, 5)
+	k.money = 5000
+	var room := k.capacity()
+	var feed := k.feed()
+	for kind in Beasts.KINDS:
+		var spec: Dictionary = world.beasts[kind]
+		var purse := k.money
+		for i in int(spec.max) + 2:
+			Beasts.buy(k, kind)
+		_expect(k.beasts[kind] == int(spec.max), "%s chegaradan ko'p olindi" % kind)
+		_expect(k.money == purse - int(spec.price) * int(spec.max), "%s puli noto'g'ri" % kind)
+		room += int(spec.carries) * int(spec.max)
+		_expect(k.capacity() == room, "%s ko'taradigan yuk qo'shilmadi" % kind)
+		_expect(Beasts.resale(k, kind) < int(spec.price), "%s sotib foyda qilsa bo'ladi" % kind)
+	_expect(k.feed() > feed and Beasts.thirst(k) > 1.0, "hayvonlar yemaydi yoki ichmaydi")
+	_expect(Beasts.scouting(k) < 1.0, "ot xavfni kamaytirmadi")
+	for z: Dictionary in world.map.zones:
+		_expect(Beasts.pace(k, z) <= 1.0 and Beasts.pace(k, z) >= 0.4, "arava %s da noto'g'ri yuradi" % z.id)
+	k.cargo.don = int(k.capacity() / world.goods.don.weight)
+	_expect(not Beasts.sell(k, "arava"), "to'la arava yuki bilan sotildi")
+	k.cargo.don = 0
+	_expect(Beasts.sell(k, "arava") and Beasts.sell(k, "eshak") and Beasts.sell(k, "ot"), "bo'sh hayvon sotilmadi")
+	var kept := Karvon.from_save(world, k.to_save())
+	_expect(kept.beasts == k.beasts, "hayvonlar saqlanmadi")
+
+
+## A guide costs money, lowers the risk, is kept in the save and leaves in town.
+func _guide() -> void:
+	var k := Karvon.new(world, 6)
+	k.money = 10
+	_expect(not Beasts.hire_guide(k, "qum_yoli"), "pulsiz yo'lboshchi yollandi")
+	k.money = 1000
+	k.cargo.ipak = 10
+	var risk: int = Road.preview(k, "qum_yoli").risk
+	var price := Beasts.guide_price(k, "qum_yoli")
+	_expect(Beasts.hire_guide(k, "qum_yoli") and k.money == 1000 - price, "yo'lboshchi haqi noto'g'ri")
+	_expect(Road.preview(k, "qum_yoli").risk < risk, "yo'lboshchi xavfni kamaytirmadi")
+	_expect(Karvon.from_save(world, k.to_save()).guide == k.guide, "yo'lboshchi saqlanmadi")
+	Road.enter(k, "buxoro")
+	_expect(not Beasts.has_guide(k), "yo'lboshchi shaharda ham qoldi")
+	k.flags.oytoldi = true
+	_expect(Beasts.guide_price(k, "qum_yoli") == 0, "Oyto'ldi haq so'radi")
+
 
 func _on_road(seed_value: int) -> Karvon:
 	var k := Karvon.new(world, seed_value)

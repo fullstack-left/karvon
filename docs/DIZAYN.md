@@ -62,10 +62,10 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 | Shart | Hozir |
 |---|---|
 | Tasodifiy bosgan yutmaydi | 200 kunda 0% |
-| Ehtiyotkor ham, tavakkalchi ham yetadi, o'ylagan tezroq | 10 000 tangaga 64, 55 va 46 kun |
-| Yangi o'yinchi ham hikoyani tugatadi | 10–18 safar |
+| Ehtiyotkor ham, tavakkalchi ham yetadi, o'ylagan tezroq | 10 000 tangaga 61, 49 va 43 kun |
+| Yangi o'yinchi ham hikoyani tugatadi | 12–20 safar |
 | Bir yo'lda ketma-ket qatnash shart emas | O'rtacha 3 safar |
-| Hech bir mol keraksiz emas | Har biri safarlarning 30% idan ko'pida |
+| Hech bir mol keraksiz emas | Har biri safarlarning 10% idan ko'pida |
 | Shaharning o'zida tekin pul yo'q | Hamma mol, buyurtma, xabar va qo'l tashlash bilan sinalgan |
 
 ## Kelishilgan qarorlar
@@ -75,14 +75,18 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 - Avval Android va brauzer, keyin Windows (Steam).
 - Kontrabanda: soliqsiz kumush va tuz. Giyohvand modda va qon yo'q, yosh chegarasi 12+.
 - Ko'p o'yinchili rejim qilinmaydi.
+- **Karvon bitta oyna** (24-dekabr): shaharda ham, yo'lda ham hayvonlar, odamlar, yuk, tezlik va mollar bir joyda
+  ko'rinadi, ostida ishlar qatori va katta "Yo'lga chiqish". Bozor: tepada karvon, pastda shahar, bir xil mol
+  bir ustunda. Mol rasmlari chizilgan (realistik), tugma belgilari namat uslubida qoladi.
+- Tuyadan boshqa eshak, ot va ot arava olinadi. Yo'lboshchi yollansa, karvon o'zi yuradi, o'yinchi ikkinchi.
 
 ## Versiyalar
 
 | | 1-versiya | 2-versiya | 3-versiya |
 |---|---|---|---|
 | **Hikoya** | Muqaddima, 1–2-bob | 3-bob | 4–5-bob, uch xil oxir |
-| **Dunyo** | Zarafshon, Qizilqum, Xorazm: 24 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
-| **Savdo** | 5 mol, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva (buziladi), chinni (sinadi), ombor | Kontrabanda, qora bozor, pora |
+| **Dunyo** | Zarafshon, Shahrisabz, Qizilqum, Xorazm: 30 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
+| **Savdo** | 10 mol, eshak, ot, arava, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva buziladi, chinni sinadi, ombor | Kontrabanda, qora bozor, pora |
 | **Qaroqchi** | To'lash, gaplashish, qochish, jang; 3 boshliq | Yana 2 boshliq | Saf tortib taktik jang; yana 2 |
 | **Karvonboshi** | Hamrohlar, obro', 4 ko'nikma | Ota ustoz: har ko'nikmaga maxsus usul | Yollanma ikkinchi karvon |
 
