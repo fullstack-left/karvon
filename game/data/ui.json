@@ -555,7 +555,7 @@
     "qala.nom_yulduz": "Yulduz qo'rg'on",
     "qala.nom_rustam": "Rustamobod",
     "qala.nom_oqbosh": "Oqbosh qal'a",
-    "menyu.suho": "Suho: qaroqchi yo'li",
+    "menyu.suho": "Suho",
     "menyu.suho_savol": "Suho yo'lda. Davom etasanmi yoki yangi yoz boshlansinmi?",
     "menyu.boshidan": "Boshidan",
     "suho.kirish": "1446-yil yozi. Qizilqumda yetti qaroqchi bor deyishadi. Aslida sakkizta.",
@@ -624,6 +624,7 @@
     "jangda.navkar": "Navkarlarni yeng!",
     "ozgarish.sadoqat": "Sadoqat {n}",
     "ozgarish.dahshat": "Dahshat {n}",
-    "ozgarish.quvgin": "Quvg'in {n}"
+    "ozgarish.quvgin": "Quvg'in {n}",
+    "menyu.suho_izoh": "Qaroqchi yo'li"
   }
 }

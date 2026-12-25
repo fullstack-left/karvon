@@ -63,10 +63,10 @@ func _build() -> void:
 		_tag("davom", Loc.t("menyu.davom"), Loc.t("menyu.saqlangan", {"joy": where, "kun": j.day, "n": Loc.number(j.money)}), func() -> void: game.load_game())
 		_tag("yangi", Loc.t("menyu.yangi"), "", _new)
 	if Save.exists(Save.SUHO):
-		_tag("yangi", Loc.t("menyu.suho"), "", func() -> void:
+		_tag("yangi", Loc.t("menyu.suho"), Loc.t("menyu.suho_izoh"), func() -> void:
 			game.open(ConfirmScreen.new(game, Loc.t("menyu.suho_savol"), Loc.t("menyu.davom"), game.load_game.bind(Save.SUHO), Loc.t("menyu.boshidan"), Band.start.bind(game))))
 	else:
-		_tag("yangi", Loc.t("menyu.suho"), "", func() -> void: Band.start(game))
+		_tag("yangi", Loc.t("menyu.suho"), Loc.t("menyu.suho_izoh"), func() -> void: Band.start(game))
 	_tag("sozlama", Loc.t("sozlama.nom"), "", func() -> void: game.open(OptionsScreen.new(game)))
 	_hang()
 	resized.connect(_hang)
@@ -88,7 +88,7 @@ func _tag(shape: String, text: String, line: String, press: Callable) -> void:
 	var words: Array = [Kit.label(text, "SarlavhaQora" if big else "Nom", HORIZONTAL_ALIGNMENT_LEFT if big else HORIZONTAL_ALIGNMENT_CENTER)]
 	words[0].add_theme_font_size_override("font_size", 40 if big else 27)
 	if line != "":
-		words.append(Kit.label(line, "IzohQora"))
+		words.append(Kit.label(line, "IzohQora" if big else "Izoh", HORIZONTAL_ALIGNMENT_LEFT if big else HORIZONTAL_ALIGNMENT_CENTER))
 	var inside := Kit.margins(Kit.column(words, -6, BoxContainer.ALIGNMENT_CENTER), 26 if big else 8, 26, 20 if big else 8, 6)
 	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE

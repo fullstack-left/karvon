@@ -148,6 +148,22 @@ Zumrad birinchi savdo karvonini boshlab keladi. *Tanlov:* boj (600 tanga, bozor 
 ### Q7 Nom
 Shaharcha bo'lgach. Yulduz qo'rg'on, Rustamobod yoki Oqbosh qal'a: nom xaritaga va oynalarga yoziladi.
 
+## Ikkinchi o'yin: Sakkizinchi yulduz (Suho)
+
+Bosh menyudan ochiladi, saqlanishi alohida. **1446-yil yozi:** asosiy hikoyadan uch yil oldin, qirq tuya kechasi narigi tomondan. Asosiy sir
+(Rustamning taqdiri) aytilmaydi: bo'ronda "boshqa ko'rmading". Qoidasi `QOIDALAR.md` da, matni `story.json` va `talk.json` da ("suho").
+
+| ID | Nomi | Nima bo'ladi | Tanlov |
+|---|---|---|---|
+| R1 | Suho | Mizar bolaning ko'zini osmonda sinaydi: "Sakkizta" | - |
+| R2 | Qora bozor | Xaridorning uzugida tarozi: Nosir sarrofning belgisi | Jim turish yoki so'rash |
+| R3 | Muhri yo'q karvon | Ayol va ikki bola. Ular Suhoning yongan ovulidan | O'tkazish, non berish yoki tuyasini olish |
+| R4 | Fekda | Yettinchi keladi, puli tugamaydi | Kuzatish yoki ishonish |
+| R5 | Uch halqali xat | Amir o'z yo'lidagi karvonni sotyapti. Karvonboshi: Rustam | Aytish yoki shubhalanish |
+| R6 | Qirq tuya | Bo'ron, tun, o'n ikki qilich. Sandiqlarda qum va tosh | Jang natijasi |
+| R7 | Oq bosh | Tongda yolg'iz tuya, to'qimida yangi chok | Yo'l berish yoki ushlash |
+| R8 | Sakkizinchi | Olov atrofida: kim sotqin? | Fekdani aytish yoki o'zing ketish |
+
 ## Birinchi 2 daqiqa
 
 O'yinchi deyarli hech narsa o'qimasdan tushunishi kerak.
@@ -599,6 +615,14 @@ Ko'zguda osmon joyiga tushadi: uch tepalik, Ayozqal'a. Nosir va Shohmurod xarita
 | Q5 | Birinchi qamal | qal'a, 2-qadam, birinchi qamal | `qala` | yon |
 | Q6 | Bozor kuni | qal'a, 3-qadam, Q5 | `qala` | yon |
 | Q7 | Nom | qal'a, 5-qadam, Q6 | `qala` | yon |
+| R1 | Suho | – | `uya` | asosiy |
+| R2 | Qora bozor | karvon 2 | `uya` | asosiy |
+| R3 | Muhri yo'q karvon | karvon 3, R2 | `yol` | asosiy |
+| R4 | Fekda | karvon 5, R3 | `uya` | asosiy |
+| R5 | Uch halqali xat | karvon 6, dahshat 15, R4 | `uya` | asosiy |
+| R6 | Qirq tuya | karvon 7, R5 | `uya` | asosiy |
+| R7 | Oq bosh | R6 | `uya` | asosiy |
+| R8 | Sakkizinchi | karvon 8, R7 | `uya` | asosiy |
 | Y1 | Uch qo'y | – | `qarnob_ovuli` | yon |
 | Y2 | Minoradagi chol | – | `vobkent` | yon |
 | Y3 | Ming ot | – | `hazorasp` | yon |

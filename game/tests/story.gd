@@ -75,9 +75,11 @@ func _unseen() -> Array[String]:
 func _opens(id: String, end: String) -> bool:
 	var q: Dictionary = world.story.quests[id]
 	var need: Dictionary = q.get("need", {})
-	if q.get("main"):
+	if q.get("main") and not q.get("suho"):
 		return false
-	var k := Karvon.new(world, 1, true)
+	var k := Karvon.new(world, 1, true) if not q.get("suho") else Outlaw.begin(world, 1)
+	if Outlaw.on(k):
+		k.outlaw.merge({"raids": 99, "fear": 99.0}, true)
 	k.flags.region = 4
 	k.money = 99999
 	k.flags.merge(need.get("flag_is", {}), true)

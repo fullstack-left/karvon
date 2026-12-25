@@ -44,6 +44,8 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
 - Karvonga hujum: qoida `core/raid.gd` (`data/qaroqchi.json`, `k.infamy` badnomlik), o'yindagi yurishi `src/game/robbery.gd`, sinov `tests/talon.gd`.
 - O'z qal'asi: qoida `core/fort.gd` (`data/qala.json`, `k.fort`), yurishi `src/game/lord.gd`, 3D `world/forts.gd` (devor va uylar `joylar.json` dagi `forts`,
   har qadam tayyor yig'ilgan, odamlari `sahna.json` da `qala_1..5`), oynasi `screens/qala.gd`; sinovlar `tests/qala.gd`, `tests/qorgon.gd`.
+- Suho (qaroqchi bo'lib o'ynash, alohida o'yin va fayl `suho.sav`): qoida `core/outlaw.gd` (`k.outlaw`, sonlar `data/qaroqchi.json` da `suho`), yurishi `src/game/band.gd`,
+  uyasi `screens/den.gd`, topshiriqlari R1-R8 (`"suho": true`), mo'ljali taxta ishi `talon`; sinov `tests/suho.gd`.
 - Kunchiqar (3-hudud): shaharga kirish uchishi `ui/screens/arrival.gd` (`joylar.json` da `belgi`), Qo'qon bosqichlari `sahna.json` da `qoqon_1..3` (`World.grow`),
   ikkinchi karvon `core/second.gd` (`mulk.json` da `second`), obidalar manbasi `manba/bino/skript/yodgor.py`. Yangi mol `world.json` da `region` bilan ochiladi.
 - Voqea sahnalari `data/sahna.json` (kim, nima, qayerda, kamera), quruvchisi `scenery.gd`. Yo'lovchilar `traffic.gd`, qushlar `birds.gd`, jayron va tulki `wild.gd` (to'ri `manba/yovvoyi/yasa.py`, `tools/yovvoyi.gd`),

@@ -34,7 +34,7 @@ func _init(owner_game: Game, fight: Battle) -> void:
 	battle.word = func(key: String) -> void: says(Loc.t(key), Kit.YELLOW if key in ["jangda.qaytdi", "jangda.qaytardi", "jangda.qochdi"] else Kit.LIGHT)
 	in_the_open = true
 	_buttons = {"zarba": [Vector2(-122, -128), 84.0, "qilich"], "qalqon": [Vector2(-292, -92), 62.0, "sovut"], "kamon": [Vector2(-262, -236), 56.0, "kamon"], "chap": [Vector2(-106, -290), 50.0, ""]}
-	for name: String in ["qilich", "sovut", "kamon", "yuk", "saroy", "karvonboshi"]:
+	for name: String in ["qilich", "sovut", "kamon", "yuk", "saroy", "karvonboshi", "odamlar"]:
 		_pics[name] = load("res://assets/ui/rasm/%s.png" % name)
 
 
@@ -294,7 +294,7 @@ func _edge(f: Fighter, camera: Camera3D) -> void:
 
 func _top() -> void:
 	var left := 24.0 + game.safe.x
-	draw_texture_rect(_pics.karvonboshi, Rect2(left, 12, 78, 78), false)
+	draw_texture_rect(_pics.karvonboshi if not Outlaw.on(battle.k) else _pics.odamlar, Rect2(left, 12, 78, 78), false)
 	draw_rect(Rect2(left + 84, 30, 286, 28), Color(Kit.DARK, 0.8))
 	var part := maxf(0.0, battle.hero.hp / battle.hero.most)
 	draw_rect(Rect2(left + 88, 34, 278.0 * part, 20), Color("#62C46B") if part > 0.35 else Color("#E8443A"))

@@ -291,6 +291,18 @@ Savdogar martabasidan, Q1 dagi hujjat bilan, uch joydan birida (`fort.gd`, sonla
 - *Chopar* ikki kun oldin keladi. 2 800 metrdan yaqin bo'lsang, uch qo'riqchi bilan otda yetib borib, darvoza oldidagi jangni o'zing boshqarasan.
 - *O'lchov* (`tests/qala.gd`): hammasi 125 ming tanga turadi, 170 kun atrofida o'zini qoplaydi, oxirida kuniga 1 250 tanga beradi.
 
+## Suho: qaroqchi yo'li
+
+Alohida o'yin (`outlaw.gd`, `src/game/band.gd`, `screens/den.gd`, sonlar `data/qaroqchi.json` dagi `suho`). Suho ham `Karvon`: odami `guards`, yuk tuyasi `camels`.
+
+- *Sadoqat (0-100):* yutuq +3, teng bo'lish +5, ko'pini yigitlarga berish +14, o'ziga olish -10, kambag'alni talash -18, och qolish kuniga -9.
+  25 dan pastda har kecha bir odam ketadi.
+- *Dahshat:* yutuq +5 (muhrli +8). Oshgani sari karvon ham, soqchi ham ko'payadi. "Yarmini tashlab ket" ehtimoli shunga qarab.
+- *Quvg'in:* karvon +17 (muhrli +24), uyada kuniga 2-5 kamayadi, yo'lda 0,4 barobar. Yo'lda navkar uchrashi mumkin, 95 dan oshsa uyani bosishadi.
+- *Pistirma:* soqchining 30% i ulgurmaydi, kechasi 45% i. Yo'ldan o'tayotgan karvonda hamma uyg'oq.
+- *Uya:* to'rt qadam (bepul, 900, 2 800, 7 000), 8-34 kishi. Xaridor narxning 60% ini beradi.
+- *O'lchov* (`tests/suho.gd`): adolatli boshliq hikoyani 40 kun atrofida tugatadi, ochko'z boshliqning odami tarqab ketadi, shafqatsizning uyasi tez-tez bosiladi.
+
 ## Ikkinchi karvon
 
 Ulug' savdogar martabasidan, ikki shaharda o'z saroying bo'lsa (`second.gd`, sonlar `data/mulk.json`). Sarmoya: 5 000, 15 000 yoki 40 000.

@@ -523,7 +523,9 @@
     "qala.nom_yulduz": "Звёздная крепость",
     "qala.nom_rustam": "Рустамабад",
     "qala.nom_oqbosh": "Крепость Окбоша",
-    "menyu.suho": "Сухо: путь разбойника",
+    "menyu.suho": "Сухо",
+    "menyu.suho_savol": "Сухо в пути. Продолжить или начать новое лето?",
+    "menyu.boshidan": "Сначала",
     "suho.kirish": "Лето 1446 года. Говорят, в Кызылкуме семь разбойников. На самом деле их восемь.",
     "suho.uya": "Логово",
     "suho.toda": "Шайка",
@@ -591,8 +593,7 @@
     "ozgarish.sadoqat": "Верность {n}",
     "ozgarish.dahshat": "Страх {n}",
     "ozgarish.quvgin": "Погоня {n}",
-    "menyu.suho_savol": "Сухо в пути. Продолжить или начать новое лето?",
-    "menyu.boshidan": "Сначала"
+    "menyu.suho_izoh": "Путь разбойника"
   },
   "shakl": {
     "Самарканд": {

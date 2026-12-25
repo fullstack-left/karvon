@@ -124,6 +124,8 @@ def need(n):
             out.append("%d ustaxona" % v)
         elif k == "shop":
             out.append(MULK["shops"][v]["name"])
+        elif k == "outlaw":
+            out += ["%s %d" % ({"raids": "karvon", "fear": "dahshat", "den": "uya"}[x], v[x]) for x in v]
         elif k == "fort":
             out.append("qal'a, %d-qadam" % v)
         elif k == "debt":

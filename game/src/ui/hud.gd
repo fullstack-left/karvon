@@ -19,6 +19,7 @@ var _camp_label: Label
 var _skip: Button # while a guide leads
 var _raid: Button # while somebody passes who carries something
 var _lit: Control
+var _line: Label # under the button of the caravan
 var _notes: Array = []
 var _fixed := {} # label or button -> its key
 var _paper: PanelContainer
@@ -85,7 +86,8 @@ func _ready() -> void:
 	camel.position = Vector2(38, 14)
 	camel.size = Vector2(70, 70)
 	load.add_child(camel)
-	_fixed[_under(load, 86)] = "karvon.nom"
+	_line = _under(load, 86)
+	_fixed[_line] = "karvon.nom"
 
 	_camp = _diamond("romb_katta", Vector2(-226, -222), "qonish_oq", "", 80, func() -> void: game.stops.camp())
 	_camp_label = _camp.get_child(1)
@@ -158,6 +160,7 @@ func refresh() -> void:
 		_drops[i].visible = i < room
 		_drops[i].modulate.a = 1.0 if i < roundi(k.water) else 0.25
 	_water.text = Loc.t("suv_kun", {"n": roundi(k.water)})
+	_line.text = Loc.t("karvon.nom" if not Outlaw.on(k) else "suho.toda")
 	if Outlaw.on(k): # not water but the amir is what he has to think of
 		_water.text = Loc.t("suho.quvgin", {"n": roundi(k.outlaw.hunt)})
 		for i in 5:

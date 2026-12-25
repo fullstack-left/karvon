@@ -523,7 +523,9 @@
     "qala.nom_yulduz": "Star Fort",
     "qala.nom_rustam": "Rustamabad",
     "qala.nom_oqbosh": "Oqbosh Fort",
-    "menyu.suho": "Suho: the outlaw",
+    "menyu.suho": "Suho",
+    "menyu.suho_savol": "Suho is on the road. Go on, or begin a new summer?",
+    "menyu.boshidan": "From the start",
     "suho.kirish": "Summer, 1446. They say there are seven bandits in the Kyzylkum. In truth there are eight.",
     "suho.uya": "The den",
     "suho.toda": "The band",
@@ -591,8 +593,7 @@
     "ozgarish.sadoqat": "Loyalty {n}",
     "ozgarish.dahshat": "Fear {n}",
     "ozgarish.quvgin": "Hunt {n}",
-    "menyu.suho_savol": "Suho is on the road. Go on, or begin a new summer?",
-    "menyu.boshidan": "From the start"
+    "menyu.suho_izoh": "The outlaw"
   },
   "shakl": {},
   "gap": {
