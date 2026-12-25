@@ -4,12 +4,13 @@ extends SceneTree
 ## Writes what it has seen to user://mehmon_<name>.json.
 
 var game: Game
-var log_ := {"started": [], "ended": [], "why": "", "men": 0, "moved": 0.0, "gap": 0.0, "waves": 0, "packs": [], "rank": 0, "hits": 0}
+var log_ := {"started": [], "ended": [], "why": "", "men": 0, "moved": 0.0, "gap": 0.0, "waves": 0, "packs": [], "rank": 0, "hits": 0, "apart": 0.0}
 var name_ := ""
 var falls := INF
 var _time := 0.0
 var _from := Vector2.INF
 var _hp := -1.0
+var _apart := 0.0 # how long he has been far from where the host sees him
 
 
 func _initialize() -> void:
@@ -59,6 +60,8 @@ func _process(delta: float) -> bool:
 		_lead(a)
 		if a.echo.seen.has(a.hero.number):
 			log_.gap = maxf(log_.gap, a.hero.place.distance_to(a.echo.seen[a.hero.number].place)) if _time > 1.0 else 0.0
+			_apart = _apart + delta if a.hero.place.distance_to(a.echo.seen[a.hero.number].place) > 2.5 else 0.0
+			log_.apart = maxf(log_.apart, _apart)
 			if _from == Vector2.INF:
 				_from = a.hero.place
 			log_.moved = maxf(log_.moved, a.hero.place.distance_to(_from))

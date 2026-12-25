@@ -3,12 +3,26 @@ extends RefCounted
 ## A guest's picture of an Arena: what the host has written is shown between
 ## one letter and the next, and his own man follows his thumb at once.
 
+const FASTEST := 12.0 # metres a second: a leap aside, a horse at full run
+
 var a: Arena
 var seen := {} # number -> {place, going, age, way}, what the host has written last
 
 
 func _init(arena: Arena) -> void:
 	a = arena
+
+
+## How fast he goes between two letters. Letters that were held up come all at
+## once, so the time between them is never taken for less than it was written in.
+static func pace(from: Vector2, to: Vector2, age: float) -> Vector2:
+	return ((to - from) / clampf(age, 1.0 / Arena.RATE, 0.5)).limit_length(FASTEST)
+
+
+## How far his own thumb is believed when the host has been silent for so long:
+## fully for a third of a second, then he slows down and waits.
+static func trust(age: float) -> float:
+	return clampf(1.8 - age * 2.4, 0.0, 1.0)
 
 
 func hear(e: Array) -> void:
@@ -53,7 +67,7 @@ func _take(f: Fighter, bytes: PackedByteArray, at: int) -> void:
 	var before: Dictionary = seen.get(f.number, {})
 	var going := Vector2.ZERO
 	if not before.is_empty():
-		going = (place - before.place) / clampf(before.age, 0.03, 0.3)
+		going = pace(before.place, place, before.age)
 	seen[f.number] = {"place": place, "going": going, "age": 0.0, "way": bytes[at + 5] / 255.0 * TAU}
 	if before.is_empty() or place.distance_to(f.place) > 6.0:
 		f.place = place
@@ -118,7 +132,7 @@ func show(delta: float) -> void:
 		var mine := f == a.hero
 		f.push = Vector2.ZERO
 		if mine and f.ready():
-			f.going = a.captain.stick # his own thumb is not made to wait for the wire
+			f.going = a.captain.stick * trust(s.age) # his own thumb is not made to wait for the wire
 		else:
 			f.going = s.going / maxf(0.1, f.speed)
 		var aim: Vector2 = s.place + s.going * minf(s.age, 0.15)

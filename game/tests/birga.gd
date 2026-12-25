@@ -24,6 +24,7 @@ func _initialize() -> void:
 	book.poyga.gates = 2
 	book.poyga.after = 4
 	_letters()
+	_late()
 	await _alone()
 	await _together()
 	for pid: int in guests:
@@ -55,6 +56,19 @@ func _letters() -> void:
 	for bytes: PackedByteArray in [PackedByteArray(), PackedByteArray([1, 2]), PackedByteArray([255, 255, 255, 255, 9, 9, 9, 9, 1, 2, 3]), var_to_bytes("x".repeat(20000))]:
 		_check(Link.read(bytes) == null, "axlat xat o'qildi: %d bayt" % bytes.size())
 	_check(Link.read(var_to_bytes(["salom", 1])) == ["salom", 1], "to'g'ri xat o'qilmadi")
+
+
+## A wire that stops for a moment: the letters come late and all together. Nobody
+## may be thrown over the field, and one's own man must not walk on alone.
+func _late() -> void:
+	for age: float in [0.0, 0.004, 0.07, 0.6]:
+		var pace := Echo.pace(Vector2.ZERO, Vector2(4.2, 0.0), age).length()
+		_check(pace <= 12.1, "kechikkan xatdan keyin %.0f m/s uchdi (%.3f s)" % [pace, age])
+	_check(absf(Echo.pace(Vector2.ZERO, Vector2(0.3, 0.0), 1.0 / Arena.RATE).length() - 4.5) < 0.1, "oddiy yurish tezligi noto'g'ri")
+	var alone := 0.0
+	for i in 200: # two seconds without a letter
+		alone += 4.5 * Echo.trust(i * 0.01) * 0.01
+	_check(Echo.trust(0.1) == 1.0 and alone < 3.0, "aloqa uzilganda o'z odami %.1f m yolg'iz yurdi" % alone)
 
 
 ## With bots only: every kind of game goes from the start to a result.
@@ -171,9 +185,9 @@ func _together() -> void:
 	var ali: Variant = JSON.parse_string(FileAccess.get_file_as_string("user://mehmon_Ali.json"))
 	if not ali is Dictionary:
 		return
-	print("  Ali ko'rgani: ", ali.started, ", odam %d, %.0f m yurdi, eng katta farq %.1f m, %d marta yaralandi" % [ali.men, ali.moved, ali.gap, ali.hits])
+	print("  Ali ko'rgani: ", ali.started, ", odam %d, %.0f m yurdi, eng katta farq %.1f m (2,5 metrdan uzoq %.2f s turdi), %d marta yaralandi" % [ali.men, ali.moved, ali.gap, ali.apart, ali.hits])
 	_check(ali.started == ["talon", "talon", "himoya", "poyga"] and ali.ended.size() == 3, "Ali o'yinlarni ko'rmadi: %s, %d" % [ali.started, ali.ended.size()])
-	_check(ali.men >= 6 and ali.moved > 3.0 and ali.gap < 3.5 and ali.waves >= 1, "Ali noto'g'ri ko'rdi: %s" % [ali])
+	_check(ali.men >= 6 and ali.moved > 3.0 and ali.gap < 6.5 and ali.apart < 0.6 and ali.waves >= 1, "Ali noto'g'ri ko'rdi: %s" % [ali])
 	_check(ali.why == "birga.uzildi" and ali.rank >= 1, "Ali: %s, o'rni %d" % [ali.why, ali.rank])
 
 
