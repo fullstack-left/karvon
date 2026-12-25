@@ -80,7 +80,8 @@ func _build() -> void:
 # --- at the door ----------------------------------------------------------------------
 
 func _door() -> void:
-	if _finder == null:
+	var near := not OS.has_feature("web") # a browser may not knock at the neighbours' doors
+	if _finder == null and near:
 		_finder = Finder.new()
 		_finder.seek()
 		_finder.found.connect(func(r: Dictionary) -> void:
@@ -99,7 +100,10 @@ func _door() -> void:
 		var words := Kit.column([Kit.label(Loc.t("birga." + mode), "NomQora"), Kit.small(Kit.para(Loc.t("birga.%s_izoh" % mode), "IzohQora"), 20)], 0)
 		var alone := Kit.small(Kit.button(Loc.t("birga.botlar"), "TugmaKul", _host.bind(mode, "yolg'iz"), "", 58), 21)
 		var wifi := Kit.small(Kit.button(Loc.t("birga.wifi"), "", _host.bind(mode, "wifi"), "", 58), 21)
-		var row := Kit.column([wifi, alone] if str(book.server) == "" else [wifi, Kit.small(Kit.button(Loc.t("birga.internet"), "TugmaNil", _host.bind(mode, str(book.server)), "", 58), 21), alone], 6)
+		var ways := [wifi] if near else []
+		if str(book.server) != "":
+			ways.append(Kit.small(Kit.button(Loc.t("birga.internet"), "TugmaNil", _host.bind(mode, str(book.server)), "", 58), 21))
+		var row := Kit.column(ways + [alone], 6)
 		row.custom_minimum_size.x = 196
 		modes.add_child(HSeparator.new())
 		modes.add_child(Kit.row([pocket, Kit.wide(words), row], 12))
@@ -108,20 +112,17 @@ func _door() -> void:
 		Options.player = text.strip_edges().left(14)
 		Party.now.name_ = Options.player if Options.player != "" else Loc.t("birga.ism_yoq")
 		Options.save_file())
-	var side := [Kit.row([Kit.label(Loc.t("birga.ism"), "NomQora"), Kit.wide(name)], 12), HSeparator.new(), Kit.label(Loc.t("birga.yaqinda"), "NomQora"), _list]
+	var side := [Kit.row([Kit.label(Loc.t("birga.ism"), "NomQora"), Kit.wide(name)], 12), HSeparator.new()]
+	if near:
+		side += [Kit.label(Loc.t("birga.yaqinda"), "NomQora"), _list]
+	else:
+		side.append(Kit.small(Kit.para(Loc.t("birga.brauzer"), "IzohQora"), 21))
 	if str(book.server) != "":
 		var code := _field("", Loc.t("birga.kod"), Callable())
 		side.append(HSeparator.new())
 		side.append(Kit.row([Kit.wide(code), Kit.button(Loc.t("birga.kirish"), "TugmaNil", func() -> void: _enter(Party.now.join_code.bind(str(book.server), code.text)), "", 62)], 10))
-	var address := _field("", Loc.t("birga.manzil"), Callable())
-	side.append(HSeparator.new())
-	side.append(Kit.small(Kit.para(Loc.t("birga.manzil_izoh"), "IzohQora"), 19))
-	side.append(Kit.row([Kit.wide(address), Kit.button(Loc.t("birga.kirish"), "TugmaKul", func() -> void:
-		if address.text.strip_edges().is_valid_ip_address():
-			_enter(Party.now.join.bind(address.text.strip_edges(), Link.LanLink.PORT))
-		else:
-			_said = Loc.t("birga.manzil_xato")
-			refresh(), "", 62)], 10))
+	if near:
+		_by_hand(side, _field("", Loc.t("birga.manzil"), Callable()))
 	if _said != "":
 		var why := Kit.para(_said, "NomQora")
 		why.add_theme_color_override("font_color", Kit.RED)
@@ -130,6 +131,18 @@ func _door() -> void:
 		Kit.wide(Kit.panel("PanelOq", Kit.scroll(Kit.margins(modes, 4, 0, 10, 0))), 1.35),
 		Kit.wide(Kit.panel("PanelOq", Kit.scroll(Kit.margins(Kit.column(side, 10), 4, 0, 10, 0))))], 14))
 	_show_rooms()
+
+
+## For a Wi-Fi that hides its people from each other.
+func _by_hand(side: Array, address: LineEdit) -> void:
+	side.append(HSeparator.new())
+	side.append(Kit.small(Kit.para(Loc.t("birga.manzil_izoh"), "IzohQora"), 19))
+	side.append(Kit.row([Kit.wide(address), Kit.button(Loc.t("birga.kirish"), "TugmaKul", func() -> void:
+		if address.text.strip_edges().is_valid_ip_address():
+			_enter(Party.now.join.bind(address.text.strip_edges(), Link.LanLink.PORT))
+		else:
+			_said = Loc.t("birga.manzil_xato")
+			refresh(), "", 62)], 10))
 
 
 func _field(text: String, hint: String, change: Callable) -> LineEdit:
