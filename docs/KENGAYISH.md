@@ -1,6 +1,6 @@
 # Kengayish: qal'a, qaroqchi yo'li, katta janglar, ko'p kishilik o'yin
 
-> 25-dekabr, egasining so'rovi. Tartib: avval 0.8.0 (birinchi versiya to'liq), keyin shu hujjat. Raqamlar `game/data/` da, bu yerda mantiq
+> 25-dekabr, egasining so'rovi. Hammasi 0.9.0 da bor. Raqamlar `game/data/` da, bu yerda mantiq
 > va ssenariy. Har qism `karvon-studiya` tekshiruvidan o'tgan: qaysi ustunga xizmat qiladi, tanlov haqiqiymi, pul qayerdan kirib, qayerga chiqadi.
 
 | Qism | O'yinchi nimani his qiladi | Ustun | Versiya |
@@ -8,8 +8,8 @@
 | Katta janglar | Buyruq beraman, chap beraman, otliq ustimga kelyapti | Yo'l xavfli | 0.9 |
 | Boshqa karvonga hujum | "Olsam bo'ladi. Olaymi?" | Yo'l xavfli, savdo | 0.9 |
 | O'z qal'asi | Cho'lda men qurgan shahar | Savdo, 15-asr | 0.9 |
-| Sakkizinchi yulduz (qaroqchi bo'lib o'ynash) | O'sha kechani narigi tomondan ko'raman | Oila siri | 0.10 |
-| Ko'p kishilik o'yin | Do'stim karvonini qo'riqlayapman yoki talayapman | Yo'l xavfli | 0.10 |
+| Sakkizinchi yulduz (qaroqchi bo'lib o'ynash) | O'sha kechani narigi tomondan ko'raman | Oila siri | 0.9 |
+| Ko'p kishilik o'yin | Do'stim karvonini qo'riqlayapman yoki talayapman | Yo'l xavfli | 0.9 |
 
 ## 1. Katta janglar
 
@@ -124,8 +124,9 @@ turishi, Nosirning uzugi va Fekdaning sotqinligi asosiy o'yinda boshqacha eshiti
 | **Karvon va qaroqchi** | 2–8 | Ikki tomon. Qaroqchilar besh tuyadan yukni olib qochadi, karvonchilar qaytaradi. Uch daqiqa, keyin joy almashadi. Bo'sh o'rinda botlar |
 | **Poyga** | 2–8 | Ochiq dunyoda otda, belgidan belgiga |
 
+- **Kod:** `game/src/net/` (`link` sim, `finder` xona qidirish, `party` xona, `arena` jang, `echo` mehmon ko'rgani, `race` poyga), sonlar `data/birga.json`.
 - **Ulanish:** bitta Wi-Fi yoki telefon tarqatgan internet orqali. O'yin yaqindagi xonalarni o'zi topadi, manzil yozish shart emas.
-- **Uzoqdan:** xona kodi bilan, vositachi server orqali (`server/`). Server manzili bo'lmasa, bu tugma ko'rinmaydi.
+- **Uzoqdan:** xona kodi bilan, vositachi server orqali (`server/README.md`). Server manzili bo'lmasa, bu tugma ko'rinmaydi. Brauzer versiyasida faqat shu yo'l ishlaydi.
 - **Kim hisoblaydi:** xonani ochgan telefon. Qolganlari faqat barmoq harakatini yuboradi, shuning uchun natija hammada bir xil.
 - **Uzilsa:** o'rnini bot oladi, o'yin to'xtamaydi. 60 soniya ichida qaytsa, o'z o'rniga qaytadi.
 

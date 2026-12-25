@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3C.5 (ko'p kishilik o'yin)**. Yonida: 3B.7, o'yinchi 0.8.0 ni telefonda sinaydi.
+**Joriy vazifa: 3C.6 va 3B.7 (0.9.0 ni telefonlarda sinash va tuzatish)**
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -179,8 +179,9 @@ Mantiq va ssenariy: [KENGAYISH.md](KENGAYISH.md).
       `screens/qala.gd`. `tests/qala.gd` balansni, `tests/qorgon.gd` o'yindagi yo'lini tekshiradi.
 - [x] **3C.4 Sakkizinchi yulduz** (Opus). Bosh menyudan alohida o'yin, R1-R8: `core/outlaw.gd`, `src/game/band.gd`, `screens/den.gd`. `tests/suho.gd`: uch xil
       fe'lli botlar va o'yindagi yo'li.
-- [ ] **3C.5 Ko'p kishilik o'yin** (Opus). Birga himoya, Karvon va qaroqchi, Poyga. *Tayyor:* ikki-to'rt nusxa bitta mashinada o'ynab tugatadi,
-      biri uzilsa o'yin to'xtamaydi.
+- [x] **3C.5 Ko'p kishilik o'yin** (Opus). Birga himoya, Karvon va qaroqchi, Poyga: `src/net/`, `screens/party.gd`. Bitta Wi-Fi'da xonani o'zi topadi,
+      uzoqdan kod bilan (`server/`). `tests/birga.gd` uch nusxada uch o'yinni oxirigacha o'ynaydi, biri o'chib qaytadi.
+- [ ] **3C.6 Telefonlarda sinash.** Ikki-to'rt haqiqiy telefon bitta Wi-Fi'da; server qayerga qo'yilishini egasi hal qiladi.
 
 ## 4-bosqich. Odamlarda sinash
 

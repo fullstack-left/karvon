@@ -1,0 +1,40 @@
+{
+  "server": "",
+  "modes": {
+    "himoya": {"most": 4, "picture": "tuya"},
+    "talon": {"most": 8, "picture": "qilich"},
+    "poyga": {"most": 8, "picture": "ot"}
+  },
+  "places": [
+    {"at": [-760, 905], "way": 0.4, "hour": 62},
+    {"at": [1010, 850], "way": 2.6, "hour": 30},
+    {"at": [660, -330], "way": -0.6, "hour": 74}
+  ],
+  "faces": [["karvonboshi", "salim", "bahrom", "zumrad"], ["qaroqchi", "qora_bori", "qaroqchi_2", "qaroqchi"]],
+  "arms": {"qilich": 1, "kamon": 1, "sovut": 1},
+  "himoya": {
+    "helpers": [2, 1, 0, 0],
+    "size": [3, 1.35],
+    "more": 0.62,
+    "most": 13,
+    "heavier": 0.05,
+    "chief_every": 5,
+    "rest": 6.0,
+    "heal": 0.45,
+    "kinds": [["yugurdak", "yugurdak", "qilichboz"], ["yugurdak", "qilichboz", "mergan"], ["qilichboz", "nayzachi", "yugurdak", "mergan", "qalqonli"], ["otliq", "qalqonli", "nayzachi", "polvon", "yugurdak", "mergan", "qilichboz"]]
+  },
+  "talon": {
+    "seconds": 180,
+    "team": 3,
+    "back": [5.0, 4.0],
+    "bots": [["qoriqchi", "qoriqchi", "qoriqchi", "qoriqchi"], ["yugurdak", "qilichboz", "yugurdak", "yugurdak"]]
+  },
+  "poyga": {
+    "gates": 9,
+    "apart": [120, 190],
+    "wide": 9.0,
+    "bots": 3,
+    "bot_speed": [8.4, 9.5],
+    "after": 40
+  }
+}

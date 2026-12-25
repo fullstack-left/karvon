@@ -163,6 +163,8 @@ func _screens() -> void:
 		game._drop_windows()
 	await _second()
 	await _fort()
+	await _den()
+	await _party()
 	var map := MapScreen.new(game)
 	game.open(map)
 	for town: String in ["buxoro", "shahrisabz", "xiva", "rustam_saroyi", "nurota"]:
@@ -235,6 +237,65 @@ func _fort() -> void:
 	k.money = before[1]
 	game.world.forts.know(k)
 	game.world.unlook()
+
+
+## Suho's den, at every step, at home and away.
+func _den() -> void:
+	var mine := game.k
+	var k := Outlaw.begin(game.data, 5)
+	game.k = k
+	k.money = 128400
+	k.outlaw.merge({"loyalty": 100.0, "fear": 100.0, "hunt": 88.0}, true)
+	k.guards = 34
+	for good: String in k.cargo:
+		k.cargo[good] = 9
+	for den in range(1, 5):
+		k.outlaw.den = den
+		k.outlaw.tips = Outlaw.book(k).kinds.keys().map(func(kind: String) -> Dictionary: return Outlaw._tip(k, kind))
+		if den == 4:
+			Outlaw.choose(k, k.outlaw.tips[1])
+		for page in 3:
+			for away: bool in [false, true] if den == 4 else [false]:
+				DenScreen.page = page
+				game.open(DenScreen.new(game, away))
+				await process_frame
+				look("%s, uya %d, %d-bet" % [Loc.language, den, page], game.windows[-1])
+				game._drop_windows()
+	game.k = mine
+	game.world.unlook()
+
+
+## The door, the room and every result of playing together.
+func _party() -> void:
+	var mine := game.k
+	game.k = null
+	Party.rules().server = "wss://uzoq"
+	var s := PartyScreen.new(game)
+	game.open(s)
+	await process_frame
+	s._said = Loc.t("birga.versiya")
+	s._rooms = {"a": {"room": {"address": "10.0.0.1", "port": 1, "name": "WWWWWWWWWWWWWW", "mode": "talon", "count": 3, "most": 8}, "seen": 1 << 40}}
+	s.refresh()
+	await process_frame
+	look("%s, birga eshigi" % Loc.language, s)
+	var p := Party.now
+	for mode: String in ["himoya", "talon", "poyga"]:
+		p.host(mode, "yolg'iz")
+		p.code = "ABCDE"
+		for i in p.most() - 1:
+			p.room.players.append({"id": i + 2, "name": "Wwwwwwwwwwwwww", "side": i % 2, "ready": i % 3 == 0})
+		for guest: bool in [false, true]:
+			p.link = Link.new() if guest else null
+			s._last = {"himoya": {"mode": "himoya", "wave": 12, "beaten": 148}, "talon": {"mode": "talon", "a": 5, "b": 3, "left": [0.0, 20.0], "a_ids": [1], "b_ids": [2]},
+					"poyga": {"mode": "poyga", "list": range(8).map(func(i: int) -> Dictionary: return {"id": i, "name": "Wwwwwwwwwwwwww", "time": 128.4 if i < 5 else -1.0, "rank": i + 1})}}[mode]
+			s.refresh()
+			await process_frame
+			look("%s, xona %s" % [Loc.language, mode], s)
+	p.link = null
+	Party.rules().server = ""
+	game._drop_windows()
+	await process_frame
+	game.k = mine
 
 
 ## Nothing leaves the screen, and no word is wider than what it is written on.

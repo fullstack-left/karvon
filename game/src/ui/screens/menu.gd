@@ -67,6 +67,9 @@ func _build() -> void:
 			game.open(ConfirmScreen.new(game, Loc.t("menyu.suho_savol"), Loc.t("menyu.davom"), game.load_game.bind(Save.SUHO), Loc.t("menyu.boshidan"), Band.start.bind(game))))
 	else:
 		_tag("yangi", Loc.t("menyu.suho"), Loc.t("menyu.suho_izoh"), func() -> void: Band.start(game))
+	_tag("yangi", Loc.t("menyu.birga"), Loc.t("menyu.birga_izoh"), func() -> void:
+		game._drop_windows() # the sky over the menu goes with it
+		game.open(PartyScreen.new(game)))
 	_tag("sozlama", Loc.t("sozlama.nom"), "", func() -> void: game.open(OptionsScreen.new(game)))
 	_hang()
 	resized.connect(_hang)

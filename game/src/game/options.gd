@@ -11,6 +11,7 @@ static var right_stick := false
 static var fps := "-" in str(ProjectSettings.get_setting("application/config/version")) # test builds have a number after the dash
 static var eased := 0 # what Guard had to take off, see there
 static var language := "" # "": not chosen yet, what the phone speaks
+static var player := "" # what his friends read over his head
 static var quality := -1 # -1: whatever fits the device, else a level of Quality
 
 
@@ -24,6 +25,7 @@ static func load_file() -> void:
 		fps = file.get_value("ekran", "fps", fps)
 		quality = file.get_value("ekran", "sifat", quality)
 		eased = file.get_value("ekran", "yengillatish", eased)
+		player = str(file.get_value("birga", "ism", player)).left(14)
 		language = file.get_value("ekran", "til", "uz") # before there were others it was Uzbek
 	if language == "":
 		language = "uz" if Save.exists() else Loc.native()
@@ -39,6 +41,7 @@ static func save_file() -> void:
 	file.set_value("ekran", "sifat", quality)
 	file.set_value("ekran", "yengillatish", eased)
 	file.set_value("ekran", "til", language)
+	file.set_value("birga", "ism", player)
 	file.save(FILE)
 
 

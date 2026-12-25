@@ -163,7 +163,7 @@ func _texts() -> void:
 	for id: String in world.story.quests:
 		var q: Dictionary = world.story.quests[id]
 		_short(id, q.journal)
-		_expect((world.map.places.has(q.place) or q.place == "qala") or q.place in zones, "%s: %s degan joy yo'q" % [id, q.place])
+		_expect((world.map.places.has(q.place) or q.place in ["qala", "uya", "yol"]) or q.place in zones, "%s: %s degan joy yo'q" % [id, q.place])
 		for other: String in q.get("need", {}).get("done", []):
 			_expect(world.story.quests.has(other), "%s: %s degan topshiriq yo'q" % [id, other])
 		for e: String in q.ends:

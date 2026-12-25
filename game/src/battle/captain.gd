@@ -9,6 +9,7 @@ var man: Fighter
 var stick := Vector2.ZERO # on the map, 0..1
 var shield := false
 var arrows := 0
+var pressed: Array = [] # how often each button, counted by a guest
 var spec: Dictionary
 var _combo := 0
 var _combo_left := 0.0

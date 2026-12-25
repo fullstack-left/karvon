@@ -105,7 +105,12 @@ func _field() -> Vector2:
 
 func _ready() -> void:
 	add_child(marks)
-	var n := 0 if mode in ["uya", "navkar"] else (int(book.packs) if mode != "himoya" else clampi(k.camels, 2, int(book.packs)))
+	_kneel(0 if mode in ["uya", "navkar"] else (int(book.packs) if mode != "himoya" else clampi(k.camels, 2, int(book.packs))))
+	_line_up()
+
+
+## The ring of camels with their bales, or the boards of a gate.
+func _kneel(n: int) -> void:
 	for i in n if mode != "qala" else 0:
 		var a := TAU * (i + 0.5) / n
 		var c := Camel.new(["oqbosh", "toq", "oddiy", "toq", "oddiy"][i], false)
@@ -120,6 +125,10 @@ func _ready() -> void:
 		camels.append(c)
 	for i in n:
 		packs.append(0)
+
+
+## He and his guards in front of them.
+func _line_up() -> void:
 	hero = _join("hero", book.hero, model_of_hero, false, middle + Vector2.from_angle(way) * (RING + 2.6 if not raid else (-9.0 if mode != "karvon" else -12.0)))
 	captain.take(hero)
 	var helpers: Array[String] = []

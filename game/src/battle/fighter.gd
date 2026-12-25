@@ -10,6 +10,8 @@ const SLASH := [["chop_1", 0.28], ["chop_2", 0.28], ["chop_3", 0.46]] # clip, se
 
 var body: Person
 var kind := ""
+var number := 0 # on the wire, see Arena
+var name := "" # of the player who leads him
 var spec: Dictionary
 var enemy := false
 var hp := 1.0
