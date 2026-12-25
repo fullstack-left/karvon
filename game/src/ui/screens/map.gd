@@ -131,7 +131,7 @@ func _ways(id: String) -> Array[String]:
 func _place_card() -> Control:
 	var spec: Dictionary = MapSheet.book.places[to]
 	var picture := TextureRect.new()
-	picture.texture = load("res://assets/ui/xarita/%s.png" % spec.picture)
+	picture.texture = load("res://assets/ui/xarita/%s.png" % MapSheet.picture_of(k, to))
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.custom_minimum_size = Vector2(84, 84)

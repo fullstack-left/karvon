@@ -231,7 +231,7 @@ func _clean() -> void:
 	world.storm.strength = 0.0
 	world.rig.rest = CameraRig.PITCH
 	world.rig.beside = CameraRig.ASIDE
-	world.rider.gallop = true
+	world.rider.gallop = false # a caravan never runs
 	world.rider.top = Rider.WALK
 	world.riding = false
 	world.unlook()

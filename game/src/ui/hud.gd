@@ -210,7 +210,7 @@ func _process(delta: float) -> void:
 
 func _draw_way() -> void:
 	var k := game.k
-	if k == null or road == "" or k.state == Karvon.State.TOWN:
+	if k == null or road == "" or game.goal == "" or k.state == Karvon.State.TOWN:
 		return
 	var line: PackedVector2Array = k.world.map.roads[road].line
 	var length: float = k.world.map.roads[road].length

@@ -45,7 +45,7 @@
 |---|---|---|
 | `ikonka-512.png` | Ilova belgisi | 512 × 512 |
 | `sarlavha.png` | Sahifa tepasidagi rasm | 1024 × 500 |
-| `rasm_1..6.png` | Skrinshotlar: yo'l, savdo, jang, qal'a, shahar, xarita | 1920 × 1080 |
+| `rasm_1..8.jpg` | Skrinshotlar: yo'l, savdo, jang, qal'a, shahar, xarita, Suho uyasi, poyga | 1920 × 1080 |
 
 ## Javoblar (Play Console so'rovnomalari)
 

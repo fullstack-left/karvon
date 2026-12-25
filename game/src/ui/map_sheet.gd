@@ -277,7 +277,7 @@ func _place(id: String, town: bool) -> void:
 	if chosen or id == k.city and k.state == Karvon.State.TOWN:
 		draw_arc(Vector2.ZERO, big * 0.64, 0.0, TAU, 48, Kit.YELLOW if chosen else Kit.LIGHT, 6.0, true)
 	draw_set_transform(Vector2.ZERO)
-	draw_texture_rect(_pictures[book.places[id].picture], Rect2(spot - Vector2(big / 2.0, big * 0.84), Vector2(big, big)), false,
+	draw_texture_rect(_pictures[picture_of(k, id)], Rect2(spot - Vector2(big / 2.0, big * 0.84), Vector2(big, big)), false,
 			Color(0.72, 0.62, 0.55, 0.8) if closed else Color.WHITE)
 	var words := game.place_name(id)
 	var font: Font = Kit.theme().get_font("font", "Nom") if town else Kit.theme().default_font
@@ -293,6 +293,13 @@ func _place(id: String, town: bool) -> void:
 		var under := Vector2(spot.x - wide / 2.0, spot.y + big * 0.16 + 17.0)
 		draw_string_outline(font, under, words, HORIZONTAL_ALIGNMENT_LEFT, -1, letters, 7, Color(1.0, 0.95, 0.84, 0.85))
 		draw_string(font, under, words, HORIZONTAL_ALIGNMENT_LEFT, -1, letters, INK)
+
+
+## A fort of one's own is seen on the map as it has grown.
+static func picture_of(who: Karvon, id: String) -> String:
+	if Fort.at(who, id):
+		return "qala" if int(who.fort.step) >= 2 else "chodir"
+	return book.places[id].picture
 
 
 ## Names of deserts, mountains and rivers lie along them, letter by letter.

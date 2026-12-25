@@ -750,11 +750,11 @@
       "journal": "Qora Bo'ri aldanganini biladi. Yana bitta ish, keyin hamma olov atrofida yig'iladi.",
       "ends": {
         "quv": {
-          "text": "Uch yildan keyin Samarqandda bir yigit oq boshli tuyani yetaklab chiqdi. Tepadan uni taniding va kamonni tushirding.",
+          "text": "Uch yildan keyin Samarqanddan oq boshli tuya bilan yigit chiqdi. Taniding va kamonni tushirding.",
           "fx": {"outlaw": {"loyalty": 20, "fear": 10}, "flag": {"suho_oxiri": "bosh"}}
         },
         "ket": {
-          "text": "Uch yildan keyin Samarqand bozorida oq boshli tuyani ko'rding. Yigitga suv uzatding va oting nima, deb so'ramading.",
+          "text": "Uch yildan keyin bozorda oq boshli tuyani ko'rding. Yigitga suv uzatding, otini so'ramading.",
           "fx": {"outlaw": {"hunt": -60}, "flag": {"suho_oxiri": "yol"}}
         }
       }

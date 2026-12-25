@@ -63,7 +63,7 @@ func _watch(leave: float) -> void:
 	_check(not game.windows.is_empty(), name + ": oyna ochilmadi")
 	var w := game.world
 	_check(w.storm.left == 0.0 and w.storm.strength < 0.1, name + ": bo'ron qoldi")
-	_check(is_equal_approx(w.rig.rest, CameraRig.PITCH) and is_equal_approx(w.rig.beside, CameraRig.ASIDE) and w.rider.gallop, name + ": kamera yoki yurish avvalgidek emas")
+	_check(is_equal_approx(w.rig.rest, CameraRig.PITCH) and is_equal_approx(w.rig.beside, CameraRig.ASIDE) and not w.rider.gallop, name + ": kamera yoki yurish avvalgidek emas")
 	_check(not game.touch.pilot.is_valid(), name + ": karvon o'zi ketyapti")
 	var riders := w.caravan.riders
 	_check(riders.size() > 0 and riders[0].who == "sanjar", name + ": Oqboshda Sanjar emas")

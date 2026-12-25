@@ -75,7 +75,7 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 - Jangda o'yinchi Sanjarni o'zi yuritadi (0.6.0 dan); istamasa, qo'riqchilarga topshiradi, unda foiz hal qiladi.
 - Avval Android va brauzer, keyin Windows (Steam).
 - Kontrabanda: soliqsiz kumush va tuz. Giyohvand modda va qon yo'q, yosh chegarasi 12+.
-- Ko'p o'yinchili rejim qilinmaydi.
+- Asosiy hikoya yakka o'yinchi uchun. Do'stlar bilan uchta alohida o'yin bor (25-dekabr, `KENGAYISH.md`): hikoya va saqlangan safarga tegmaydi.
 - **Karvon bitta oyna** (24-dekabr): shaharda ham, yo'lda ham hayvonlar, odamlar, yuk, tezlik va mollar bir joyda
   ko'rinadi, ostida ishlar qatori va katta "Yo'lga chiqish". Bozor: tepada karvon, pastda shahar, bir xil mol
   bir ustunda. Mol rasmlari chizilgan (realistik), tugma belgilari namat uslubida qoladi.
@@ -94,6 +94,7 @@ Botlar har pushda yuzlab o'yin o'ynaydi (`scripts/test.sh`). Shartlar:
 | **Dunyo** | Zarafshon, Shahrisabz, Qizilqum, Xorazm, Shosh va Farg'ona: 43 joy | Qal'alar o'lkasi: yana 4 joy | Butun xarita, yopiq Samarqand |
 | **Savdo** | 12 mol, eshak, ot, arava, buyurtma, xabar, qo'l tashlash, kira, nasiya | Meva buziladi, chinni sinadi, ombor | Kontrabanda, qora bozor, pora |
 | **Qaroqchi** | To'lash, gaplashish, qochish, jang; 3 boshliq | Yana 2 boshliq | Saf tortib taktik jang; yana 2 |
+| **Kengayish** (0.9) | Karvonga hujum, o'z qal'asi, Suho o'yini, do'stlar bilan uch o'yin | – | – |
 | **Karvonboshi** | Hamrohlar, obro', 4 ko'nikma | Ota ustoz: har ko'nikmaga maxsus usul | (ikkinchi karvon 0.7.0 da bor) |
 
 ## Keyinga

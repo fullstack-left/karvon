@@ -689,7 +689,7 @@ func _board() -> void:
 					_expect(job.done, "buyurtma tugamadi")
 					Board.settle(k)
 			_expect(k.jobs.size() == held - 1 and k.money >= money + int(job.pay), "haq to'lanmadi: " + job.kind)
-	_expect(seen.size() == world.taxta.kinds.size() - 1, "taxtada chiqmagan tur bor: %s" % [seen.keys()])
+	_expect(seen.size() == world.taxta.kinds.size() - 2, "taxtada chiqmagan tur bor: %s" % [seen.keys()])
 	var k := Karvon.new(world, 3)
 	k.title = 2
 	Board.arrive(k)

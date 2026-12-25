@@ -12,6 +12,7 @@ var site := ""
 var step_now := 0
 var life: Scenery
 var _people := 0
+var _coming: Array = [] # of the life: not yet there
 
 
 func _init(land: World) -> void:
@@ -63,8 +64,10 @@ func _live(id: String) -> void:
 	var spec: Dictionary = Scenery.book()["qala_%d" % step_now]
 	life = Scenery.new(world, middle(id), front(id))
 	add_child(life)
-	var few := {"bor": spec.bor.filter(func(t: Dictionary) -> bool: return _people >= int(t.get("odamdan", 0)))}
-	life.fill(few)
+	_coming = spec.bor.filter(func(t: Dictionary) -> bool: return _people >= int(t.get("odamdan", 0)))
+	if not world.riding: # a window looks at it: at once. On the ride one after the other, see step()
+		life.fill({"bor": _coming})
+		_coming = []
 
 
 func _drop() -> void:
@@ -80,6 +83,8 @@ func step(delta: float, eye: Vector3) -> void:
 	var m := middle(site)
 	if minf(world.rider.place.distance_to(m), world.gaze.distance_to(m) if world.gaze != Vector2.INF else INF) < NEAR:
 		_live(site)
+		if not _coming.is_empty() and Engine.get_process_frames() % 4 == 0:
+			life.fill({"bor": [_coming.pop_front()]})
 		life.step(delta, eye)
 	else:
 		_drop()
