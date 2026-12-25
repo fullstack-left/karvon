@@ -555,7 +555,7 @@
       "need": {"fort": 2, "done": ["Q2"]},
       "journal": "Qal'a darvozasida bir odam turibdi: qilichini yerga qo'yibdi.",
       "ends": {
-        "ishon": {"p": 0.8, "yes": "sodiq", "no": "xiyonat"},
+        "ishon": {"p": 0.8, "yes": "sodiq", "no": "xiyonat", "text": ""},
         "sodiq": {
           "hidden": true,
           "text": "Turdi devorga chiqdi. O'sha kecha uch marta aylandi, hech kim so'ramagan bo'lsa ham.",

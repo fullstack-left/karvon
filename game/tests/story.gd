@@ -94,7 +94,7 @@ func _opens(id: String, end: String) -> bool:
 	if not id in Story.open(k, q.place):
 		return false
 	Story.start(k, id)
-	return end in Story.endings(k, id)
+	return Story.endings(k, id).any(func(e: String) -> bool: return e == end or end in [q.ends[e].get("yes"), q.ends[e].get("no")])
 
 
 func _play(style: String, plan: Dictionary, explorer: bool, seed_value: int) -> Karvon:
