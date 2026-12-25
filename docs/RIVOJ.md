@@ -80,6 +80,9 @@ O'yinchi Sanjarni o'zi yuritadi. Tuyalar o'rtada cho'kadi, atrofida qo'riqchilar
 - **G'alaba:** to'daning yarmidan ko'pi yiqilsa yoki boshlig'i yengilsa, qolgani qochadi.
 - **Mag'lubiyat:** Sanjar yiqilsa, qo'riqchilar uni olib chiqadi, qaroqchilar olganini olib ketadi. O'yin tugamaydi.
 - **Oqibat ko'rganing bilan bir xil:** nechta tuyaning yuki ketgan bo'lsa, shuncha yuk yo'qoladi; yiqilgan qo'riqchilarning bir qismi ketadi.
+- **Chap berish** (0.8.0): 0,3 soniya zarba tegmaydi. **Buyruq:** Saf, Hujum, Yonimda. **Yangi dushmanlar:** nayzachi, qalqonli, otliq. Boshliq yarim
+  joni qolganda ikki odam chaqiradi.
+- **To'rt tur** (`Battle.mode`): `himoya`, `uya`, `karvon` (biz hujum qilamiz), `qala` (darvoza va minora). Batafsil: `KENGAYISH.md`.
 - **Istamagan jang qilmaydi:** "Bahromga topshiraman" eski foiz bilan hal qiladi. Qon yo'q: yiqilgan tizzalaydi (12+).
 
 ## 6. Topshiriqlar taxtasi

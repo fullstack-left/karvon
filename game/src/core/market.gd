@@ -234,7 +234,7 @@ static func pass_day(k: Karvon) -> void:
 	for c: String in k.open_cities():
 		if k.orders.has(c) and (k.day > k.orders[c].until or k.orders[c].units <= 0):
 			Deals.order_over(k, c)
-		if not k.orders.has(c) and k.rng.randf() < 1.0 / k.world.orders.every_days:
+		if not k.orders.has(c) and k.rng.randf() < 1.0 / k.world.orders.every_days and not Raid.known(k):
 			_post_order(k, c)
 	for v: String in k.world.villages:
 		if k.asks.has(v) and (k.day > k.asks[v].until or k.asks[v].units <= 0):

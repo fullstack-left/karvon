@@ -1,6 +1,6 @@
 # Ish bosqichlari
 
-**Joriy vazifa: 3B.7 (0.7.1 ni telefonda sinash va tuzatish)**
+**Joriy vazifa: 3C.3 (o'z qal'asi)**. Yonida: 3B.7, o'yinchi 0.8.0 ni telefonda sinaydi.
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
@@ -167,6 +167,18 @@ Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
       *0.7.1:* 4× va qotirilgan dasta yangi kunda ham qoladi (`tests/tez.gd`), sekinlashsa sababi aytiladi, ilova ikonkasi (`manba/ikonka`).
 - [x] **3B.8 Hunar chizig'i va hayvonlar** (Opus). H1, H2, H3, H3b, H4 (`tests/story.gd`), jayron va tulki (`world/wild.gd`, `tests/wild.gd`), ot razvedkasi
       (`core/scout.gd`, `play/scouting.gd`), ovozlar balandligi va halqalari o'lchandi (shox va bo'ri 5 dB pasaytirildi).
+
+## 3C-bosqich. Kengayish (25-dekabr so'rovi)
+
+Mantiq va ssenariy: [KENGAYISH.md](KENGAYISH.md).
+
+- [x] **3C.1 Katta janglar** (Opus). Chap berish, buyruq, nayzachi, qalqonli, otliq, to'rt tur jang (`src/battle/`, `flights.gd`), `tests/jang.gd` hammasini
+      usta va bo'sh qo'l bilan o'ynaydi.
+- [x] **3C.2 Karvonga hujum** (Opus). `core/raid.gd`, `game/robbery.gd`, `tests/talon.gd`: uch xil karvon va yopiq darvozaning uch yo'li.
+- [ ] **3C.3 O'z qal'asi** (Opus). Besh qadam, kasblar, bozor, qamal, Q1-Q7. *Tayyor:* botlar qal'a bilan boyib ketmaydi va zarar ham ko'rmaydi.
+- [ ] **3C.4 Sakkizinchi yulduz** (Opus). Bosh menyudan alohida o'yin, R1-R8. *Tayyor:* botlar uch xil fe'l bilan oxirigacha boradi.
+- [ ] **3C.5 Ko'p kishilik o'yin** (Opus). Birga himoya, Karvon va qaroqchi, Poyga. *Tayyor:* ikki-to'rt nusxa bitta mashinada o'ynab tugatadi,
+      biri uzilsa o'yin to'xtamaydi.
 
 ## 4-bosqich. Odamlarda sinash
 

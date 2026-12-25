@@ -147,15 +147,25 @@ func _move(a: Dictionary, spec: Dictionary, delta: float, alert: bool) -> void:
 				a.wait = randf_range(3.0, 9.0)
 				a.off = randf_range(-0.35, 0.35)
 				a.way += a.off * 3.0
-	var ahead: Vector2 = a.at + Vector2.from_angle(want) * 6.0
-	if goal > 0.0 and world.ground.height(ahead) < Ground.WATER + 0.4:
-		want += 1.4
+	if goal > 0.0:
+		for turn: float in [0.0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, PI]:
+			if _dry(a.at + Vector2.from_angle(want + turn) * 4.0) and _dry(a.at + Vector2.from_angle(want + turn) * (6.0 + a.speed)):
+				want += turn
+				break
 	a.way = rotate_toward(a.way, want, delta * (3.2 if alarm else 1.6))
 	a.speed = move_toward(a.speed, goal, delta * (9.0 if alarm else 2.0))
 	a.bow = move_toward(a.bow, bow, delta * (4.0 if alarm else 1.2))
-	a.at += Vector2.from_angle(a.way) * a.speed * delta
+	var next: Vector2 = a.at + Vector2.from_angle(a.way) * a.speed * delta
+	if _dry(next) or not _dry(a.at):
+		a.at = next
+	else: # at the very bank: it turns where it stands
+		a.speed = 0.0
 	var gait := _gait(a, spec)
 	a.step = fposmod(a.step + a.speed * delta / lerpf(spec.stride[0], spec.stride[1], clampf(gait - 1.0, 0.0, 1.0)), 1.0)
+
+
+func _dry(at: Vector2) -> bool:
+	return world.ground.height(at) > Ground.WATER + 0.2
 
 
 static func _gait(a: Dictionary, spec: Dictionary) -> float:

@@ -79,8 +79,13 @@ static func pass_day(k: Karvon) -> void:
 
 # --- what a bad name costs ----------------------------------------------------
 
+## The posts take double and the merchants order nothing of him.
+static func known(k: Karvon) -> bool:
+	return k.infamy >= float(book(k).toll_from)
+
+
 static func toll_times(k: Karvon) -> float:
-	return 2.0 if k.infamy >= float(book(k).toll_from) else 1.0
+	return 2.0 if known(k) else 1.0
 
 
 static func gate_shut(k: Karvon) -> bool:

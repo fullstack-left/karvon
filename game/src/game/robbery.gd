@@ -33,7 +33,7 @@ func ask() -> void:
 		var things: Array = party.goods.keys().map(func(good: String) -> String:
 			return Loc.t("talon.mol", {"n": party.goods[good], "mol": k.world.goods[good].name.to_lower()}))
 		var lines := [{"who": "", "text": Loc.t("talon.yuki", {"nima": ", ".join(things), "narx": Loc.number(party.value)})},
-			{"who": "", "text": Loc.t("talon.soqchi", {"n": party.guards}) if party.guards > 0 else Loc.t("talon.soqchisiz")}]
+			{"who": "", "text": Loc.t("talon.soqchi", {"n": party.guards, "p": roundi(Raid.chance(k, party) * 100.0)}) if party.guards > 0 else Loc.t("talon.soqchisiz")}]
 		if party.sealed:
 			lines.append({"who": "", "text": Loc.t("talon.muhrli")})
 		elif party.poor:

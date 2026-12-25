@@ -41,6 +41,10 @@ func _raid() -> void:
 	var k := Karvon.new(world, 3)
 	k.infamy = 40.0
 	_expect(is_equal_approx(Raid.toll_times(k), 2.0) and not Raid.gate_shut(k), "badnomlik 40 da boj")
+	k.orders.clear()
+	for i in 10:
+		Market.pass_day(k)
+	_expect(k.orders.is_empty(), "badnomga buyurtma berildi")
 	for i in 50:
 		k.pass_day()
 	_expect(k.infamy == 0.0, "badnomlik unutilmadi")

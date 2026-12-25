@@ -267,6 +267,17 @@ Karvonda ot bo'lsa, kuniga bir marta, kechgacha. Sanjar otda bayroqli tepaga cho
 - Qaroqchi bo'lsa: *ustiga bosish* (30% kam odam jangga ulguradi), *aylanib o'tish* (aniq, yarim kun ketadi) yoki *tayyor turish*.
 - 27 metrdan yaqin borsang, sezib qolishadi va o'sha zahoti hujum qilishadi.
 
+## Boshqa karvonga hujum
+
+Yo'lda karvon, dehqon yoki arava 32 metrdan yaqin o'tsa, "Hujum" tugmasi chiqadi (`raid.gd`, `game/robbery.gd`, sonlar `data/qaroqchi.json`).
+
+- *Oldin ko'rinadi:* yuki, narxi, soqchilar soni, yengish ehtimoli va muhri. Jang rejimi: "karvon".
+- *Badnomlik (0-100):* hujum 15, har soqchi uchun yana 1, kambag'al dehqon 22. Kuniga 1 kamayadi. Savdogar obro'si 0,5, muhrli yukda hokim obro'si 1 tushadi.
+- *30 dan:* boj ikki baravar, yangi buyurtma berilmaydi. *60 dan:* darvoza yopiq: tovon (badnomlik × 25 + olingan mol narxining 40% i),
+  kechasi kirish (50% + har tungi yurish darajasi 10%, tutilsa tovon ikki baravar) yoki qaytib ketish.
+- *Uch kun:* hujumdan keyin yo'l huvillaydi, hech kim ehtiyotsiz o'tmaydi.
+- *O'lchov* (`tests/rules.gd`): bitta hujum martabaga qarab 2 300-5 800 tanga beradi, yarmidan ko'pi tovonga qaytib ketadi.
+
 ## Ikkinchi karvon
 
 Ulug' savdogar martabasidan, ikki shaharda o'z saroying bo'lsa (`second.gd`, sonlar `data/mulk.json`). Sarmoya: 5 000, 15 000 yoki 40 000.

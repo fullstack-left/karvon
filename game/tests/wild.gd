@@ -54,6 +54,7 @@ func _initialize() -> void:
 				break
 		print("  %s: %d marta uchradi, eng tezi %.0f m/s" % [trip[0], herds, fastest])
 		_check(herds >= 1 and herds <= 14, trip[0] + ": hayvonlar %d marta" % herds)
+	_bank(game)
 	_check(seen.size() == 2, "faqat %s ko'rindi" % [seen.keys()])
 	_check(game.k.flags.has("korgan_tulki") or game.k.flags.has("korgan_jayron"), "birinchi ko'rish aytilmadi")
 	Save.erase()
@@ -61,6 +62,26 @@ func _initialize() -> void:
 	game.free()
 	await create_timer(0.4).timeout
 	quit(mini(bad, 1))
+
+
+## Chased towards the river from every side they turn along the bank.
+func _bank(game: Game) -> void:
+	var world := game.world
+	var chased := 0
+	for i in 40:
+		var at := Vector2(500.0 + i * 5.0, 940.0 + (i % 8) * 6.0)
+		if world.ground.height(at) < Ground.WATER + 0.7 or not world.wild.gather(["tulki", "jayron"][i % 2], at):
+			continue
+		world.wild.herd = world.wild.herd.filter(func(a: Dictionary) -> bool: return world.wild._dry(a.at))
+		if world.wild.herd.is_empty():
+			continue
+		chased += 1
+		world.rider.place = at + Vector2.from_angle(i * 0.7) * 18.0
+		for j in 80:
+			world.wild.step(0.1, true)
+			for a: Dictionary in world.wild.herd:
+				_check(world.ground.height(a.at) > Ground.WATER, "quvlansa suvga kirdi: %s" % a.at)
+	_check(chased > 8, "daryo bo'yida sinalmadi: %d" % chased)
 
 
 func _check(ok: bool, what: String) -> void:
