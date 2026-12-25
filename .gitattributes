@@ -1,0 +1,14 @@
+# Windows'da ham qator oxiri LF bo'lib qolsin: skriptlar va hujjat sinovi shunga tayanadi
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.scn binary
+*.res binary
+*.bin binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.ico binary
+*.npz binary
