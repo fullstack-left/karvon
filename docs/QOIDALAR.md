@@ -269,7 +269,7 @@ Karvonda ot bo'lsa, kuniga bir marta, kechgacha. Sanjar otda bayroqli tepaga cho
 
 ## Boshqa karvonga hujum
 
-Yo'lda karvon, dehqon yoki arava 32 metrdan yaqin o'tsa, "Hujum" tugmasi chiqadi (`raid.gd`, `game/robbery.gd`, sonlar `data/qaroqchi.json`).
+Yo'lda karvon, dehqon yoki arava 32 metrdan yaqin o'tsa, "Hujum" tugmasi chiqadi (`raid.gd`, `src/game/robbery.gd`, sonlar `data/qaroqchi.json`).
 
 - *Oldin ko'rinadi:* yuki, narxi, soqchilar soni, yengish ehtimoli va muhri. Jang rejimi: "karvon".
 - *Badnomlik (0-100):* hujum 15, har soqchi uchun yana 1, kambag'al dehqon 22. Kuniga 1 kamayadi. Savdogar obro'si 0,5, muhrli yukda hokim obro'si 1 tushadi.

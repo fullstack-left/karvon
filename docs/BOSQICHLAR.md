@@ -174,7 +174,7 @@ Mantiq va ssenariy: [KENGAYISH.md](KENGAYISH.md).
 
 - [x] **3C.1 Katta janglar** (Opus). Chap berish, buyruq, nayzachi, qalqonli, otliq, to'rt tur jang (`src/battle/`, `flights.gd`), `tests/jang.gd` hammasini
       usta va bo'sh qo'l bilan o'ynaydi.
-- [x] **3C.2 Karvonga hujum** (Opus). `core/raid.gd`, `game/robbery.gd`, `tests/talon.gd`: uch xil karvon va yopiq darvozaning uch yo'li.
+- [x] **3C.2 Karvonga hujum** (Opus). `core/raid.gd`, `src/game/robbery.gd`, `tests/talon.gd`: uch xil karvon va yopiq darvozaning uch yo'li.
 - [ ] **3C.3 O'z qal'asi** (Opus). Besh qadam, kasblar, bozor, qamal, Q1-Q7. *Tayyor:* botlar qal'a bilan boyib ketmaydi va zarar ham ko'rmaydi.
 - [ ] **3C.4 Sakkizinchi yulduz** (Opus). Bosh menyudan alohida o'yin, R1-R8. *Tayyor:* botlar uch xil fe'l bilan oxirigacha boradi.
 - [ ] **3C.5 Ko'p kishilik o'yin** (Opus). Birga himoya, Karvon va qaroqchi, Poyga. *Tayyor:* ikki-to'rt nusxa bitta mashinada o'ynab tugatadi,
