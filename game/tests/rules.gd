@@ -8,10 +8,42 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board", "_second", "_scout"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board", "_second", "_scout", "_raid"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
+
+
+## To rob pays once or twice, not for a living: the fines eat it up.
+func _raid() -> void:
+	for title in 5:
+		var gain := 0.0
+		var fines := 0.0
+		for g in 60:
+			var k := Karvon.new(world, g + 1)
+			k.flags.region = 3
+			k.title = title
+			k.camels = 30
+			Road.wander(k)
+			for i in 6:
+				var party := Raid.look(k, ["karvon", "karvon", "arava"][i % 3])
+				var before := k.load_weight()
+				var got := Raid.won(k, party)
+				_expect(k.load_weight() <= k.capacity() and k.load_weight() >= before, "o'lja sig'magan joyga tiqildi")
+				for good: String in got:
+					gain += got[good] * float(world.goods[good].price) * 0.85
+				if Raid.gate_shut(k):
+					fines += Raid.fine(k)
+					Raid.pay_fine(k)
+					_expect(not Raid.gate_shut(k), "tovon to'landi, darvoza hali yopiq")
+		print("talon, martaba %d: bitta hujumdan %4.0f tanga, shundan tovonga %4.0f" % [title, gain / 360.0, fines / 360.0])
+		_expect(fines > gain * 0.25, "talon bexatar daromad bo'lib qoldi")
+	var k := Karvon.new(world, 3)
+	k.infamy = 40.0
+	_expect(is_equal_approx(Raid.toll_times(k), 2.0) and not Raid.gate_shut(k), "badnomlik 40 da boj")
+	for i in 50:
+		k.pass_day()
+	_expect(k.infamy == 0.0, "badnomlik unutilmadi")
 
 
 ## A scout knows the evening beforehand, but does not change its odds.

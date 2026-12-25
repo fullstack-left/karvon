@@ -4,10 +4,10 @@ extends RefCounted
 ## the battle himself (Battle), or his men settle it by the number he was shown.
 
 
-## `chief`: the model of a chief or "". `camp`: we attack them there.
+## `chief`: the model of a chief or "". `camp`: we attack them there. `kind`: see
+## Battle.mode.
 ## Returns {won, fought, lost: 0..1 of the load, fallen: guards, beaten}.
-static func battle(game: Game, size: int, chief: String, camp := Vector2.INF) -> Dictionary:
-	var raid := camp != Vector2.INF
+static func battle(game: Game, size: int, chief: String, camp := Vector2.INF, kind := "", towers := 0) -> Dictionary:
 	var world := game.world
 	var place := world.rider.place
 	var way := world.rider.heading
@@ -18,7 +18,8 @@ static func battle(game: Game, size: int, chief: String, camp := Vector2.INF) ->
 	if world.clock.sun().y < 0.3:
 		world.show_hour(66.0)
 	world.spots.rouse()
-	var b := Battle.new(game, size, chief, camp)
+	var b := Battle.new(game, size, chief, camp, null, kind)
+	b.towers = towers
 	world.caravan.visible = false
 	world.rider.visible = false
 	world.add_child(b)
@@ -26,7 +27,7 @@ static func battle(game: Game, size: int, chief: String, camp := Vector2.INF) ->
 	game.open(screen)
 	Sound.play("tovush/shox")
 	Sound.play("tovush/qilich_sugurish")
-	screen.says(Loc.t("jangda.boshla" if not raid else "jangda.uya"), Kit.YELLOW, 3.0)
+	screen.says(Loc.t({"himoya": "jangda.boshla", "uya": "jangda.uya"}.get(b.mode, "jangda." + b.mode)), Kit.YELLOW, 3.0)
 	b.over.connect(func(_won: bool) -> void: screen.over.emit())
 	await screen.over
 	var out := {"won": b._won, "fought": not screen.skipped, "lost": b.lost(), "fallen": b.fallen, "beaten": b.beaten}

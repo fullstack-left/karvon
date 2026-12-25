@@ -7,6 +7,7 @@ var game: Game
 var k: Karvon
 var trip: Journey
 var world: World
+var robbery: Robbery # falling upon others, and the gates that know of it
 var _said := {} # camp lines already heard
 var _heard := 0 # the day on which somebody told news
 
@@ -16,6 +17,7 @@ func _init(owner_game: Game) -> void:
 	k = game.k
 	trip = game.trip
 	world = game.world
+	robbery = Robbery.new(game)
 
 
 ## Everything the way can bring becomes a job in the game's queue, or a line at
@@ -30,7 +32,9 @@ static func listen(game: Game) -> void:
 		game.hud.note(Loc.t("post.tutildi" if seen else "post.otdi"), "tamga", not seen))
 	trip.ferry_near.connect(func(id: String) -> void: game.later(game.stops.ferry.bind(id)))
 	trip.closed.connect(func(_region: int) -> void: game.hud.note(Loc.t("yopiq_yer"), "xavf", false))
-	trip.at_gate.connect(func(id: String) -> void: game.later(game.arrive.bind(id)))
+	trip.at_gate.connect(func(id: String) -> void: game.later(func() -> void:
+		if game.k.state == Karvon.State.ROAD and await game.stops.robbery.gate(id):
+			await game.arrive(id)))
 	trip.day_over.connect(game._day_over)
 	trip.day_over.connect(func(out: Dictionary) -> void:
 		for why: String in out.slow: # else the player only sees that the camels crawl

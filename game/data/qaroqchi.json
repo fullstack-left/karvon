@@ -1,0 +1,22 @@
+{
+  "raid": {
+    "parties": {
+      "karvon": {"units": [8, 14], "per_title": 5, "goods": 2, "guards": [2, 4], "guards_title": 2, "sealed": 0.35},
+      "arava": {"units": [5, 9], "per_title": 2, "goods": 1, "guards": [1, 2], "guards_title": 1, "sealed": 0.0},
+      "dehqon": {"units": [3, 5], "per_title": 0, "goods": 1, "guards": [0, 0], "guards_title": 0, "sealed": 0.0, "poor": true}
+    },
+    "poor_goods": ["don", "meva", "sopol"],
+    "infamy": 15,
+    "infamy_guard": 1,
+    "infamy_poor": 22,
+    "fade": 1,
+    "toll_from": 30,
+    "gate_from": 60,
+    "fine": 25,
+    "restitution": 0.4,
+    "quiet": 3,
+    "after_fine": 20,
+    "sneak": 0.5,
+    "sneak_skill": 0.1
+  }
+}

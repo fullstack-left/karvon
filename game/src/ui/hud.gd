@@ -17,6 +17,7 @@ var _camp: TextureButton
 var _scout: TextureButton # with a horse in the caravan, once a day
 var _camp_label: Label
 var _skip: Button # while a guide leads
+var _raid: Button # while somebody passes who carries something
 var _lit: Control
 var _notes: Array = []
 var _fixed := {} # label or button -> its key
@@ -103,6 +104,12 @@ func _ready() -> void:
 	_skip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_skip.position += Vector2(-24 - game.safe.y, -238)
 
+	_raid = Kit.small(Kit.button("", "TugmaKul", func() -> void: game.stops.robbery.ask(), "xavf_oq", 64), 22) as Button
+	_raid.visible = false
+	_fixed[_raid] = "talon.tugma"
+	add_child(_raid)
+	_raid.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	_raid.position = Vector2(26 + game.safe.x, 330)
 	var pointer := Pointer.new(game)
 	add_child(pointer)
 	pointer.position = Vector2(26 + game.safe.x, 150)
@@ -152,6 +159,7 @@ func refresh() -> void:
 	_fast.set_pressed_no_signal(game.fast)
 	_first_trip()
 	_skip.visible = Beasts.has_guide(k) and k.state == Karvon.State.ROAD
+	_raid.visible = game.stops.robbery.may()
 	_scout.visible = Scout.may(k) and not game.trip.asked
 	_rope.queue_redraw()
 

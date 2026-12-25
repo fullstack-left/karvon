@@ -199,7 +199,7 @@ static func toll_rate(k: Karvon, road := "") -> float:
 	for n: Dictionary in k.news:
 		if road != "" and n.get("road") == road:
 			rate *= k.world.news_list[n.id].get("tax", 1.0)
-	return rate
+	return rate * Raid.toll_times(k)
 
 
 ## A paid toll holds for ten days and as much cargo as was shown.

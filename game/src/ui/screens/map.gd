@@ -310,6 +310,7 @@ func run(along: float) -> void:
 				await game.tale.scenes(out.zone)
 		_moving = false
 		game.come_to_town()
+		await game.stops.robbery.gate(k.city, true)
 		await game.tale.report(before)
 		game.save()
 		game.back_to_town())
