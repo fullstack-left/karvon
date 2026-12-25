@@ -37,8 +37,12 @@ func _move(good: String, up: bool) -> void:
 		refresh()
 		return
 	var most: int = STEPS[step] if STEPS[step] > 0 else 9999
-	var n := Estate.take_out(k, good, most) if up else Estate.put_in(k, good, most)
+	var n := _take(good, up, most)
 	_said = "%s%d %s" % ["+" if up else "−", n, k.world.goods[good].name]
 	Sound.any("tovush/qop", 2, 0.9)
 	refresh()
 	_fly(good, up)
+
+
+func _take(good: String, up: bool, most: int) -> int:
+	return Estate.take_out(k, good, most) if up else Estate.put_in(k, good, most)

@@ -109,7 +109,7 @@ func _modes() -> void:
 			print("%-28s qo'l %d: %d/%d yutdi, %3.0f s, yo'qotish %2.0f%% %s" % [now, skill, wins, ROUNDS, time / ROUNDS, lost / ROUNDS * 100.0, kinds.keys() if skill == 2 else ""])
 			await process_frame
 		_check(won[2] >= ROUNDS * 3 / 4, "%s: yaxshi qo'l ham yuta olmayapti" % [now])
-		_check(won[0] <= ROUNDS * 2 / 3 or now[5] >= 3, "%s: qarab turgan ham yutadi" % [now]) # three towers hold by themselves
+		_check(won[0] <= ROUNDS * 2 / 3 or now[0] == "qala", "%s: qarab turgan ham yutadi" % [now]) # behind a wall the guards may do it alone
 
 
 ## From the question on the road to the words after the battle.

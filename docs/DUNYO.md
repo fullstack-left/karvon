@@ -178,6 +178,16 @@ Turlari: **sh** shahar, **r** rabot (karvonsaroy), **q** quduq yoki suv, **k** k
 | `oratepa` | O'ratepa | r q | 2920, 150 | Tunash, suv |
 | `zomin` | Zomin archazori | s q ★ | 2720, −60 | Archazor, buloq |
 
+### O'z qal'asi uchun uch joy
+
+Yo'ldan 96 metr narida, karvon doim yonidan o'tadi. Besh qadamning har biri tayyor yig'ilgan (`joylar.json` dagi `forts`, `world/forts.gd`).
+
+| ID | Joy | Tur | x, y | Nima bor |
+|---|---|---|---|---|
+| `qala_bog` | Bog' qo'rg'oni | f | 1158, 680 | Suv mo'l, karvon kam |
+| `qala_zomin` | Zomin qo'rg'oni | f | 2720, 343 | Karvon ko'p, qaroqchi ham |
+| `qala_sarob` | Sarob qo'rg'oni | f | −1528, 928 | Tinch, suv oz |
+
 ### 4-hudud: Qal'alar o'lkasi (4-bob) [2]
 
 | ID | Joy | Tur | x, y | Nima bor |

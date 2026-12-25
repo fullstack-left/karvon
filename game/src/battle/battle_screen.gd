@@ -34,7 +34,7 @@ func _init(owner_game: Game, fight: Battle) -> void:
 	battle.word = func(key: String) -> void: says(Loc.t(key), Kit.YELLOW if key in ["jangda.qaytdi", "jangda.qaytardi", "jangda.qochdi"] else Kit.LIGHT)
 	in_the_open = true
 	_buttons = {"zarba": [Vector2(-122, -128), 84.0, "qilich"], "qalqon": [Vector2(-292, -92), 62.0, "sovut"], "kamon": [Vector2(-262, -236), 56.0, "kamon"], "chap": [Vector2(-106, -290), 50.0, ""]}
-	for name: String in ["qilich", "sovut", "kamon", "yuk", "karvonboshi"]:
+	for name: String in ["qilich", "sovut", "kamon", "yuk", "saroy", "karvonboshi"]:
 		_pics[name] = load("res://assets/ui/rasm/%s.png" % name)
 
 
@@ -187,21 +187,27 @@ func _process(delta: float) -> void:
 	if keys != Vector2.ZERO:
 		want = keys.normalized()
 	if DisplayServer.get_name() != "headless":
-		battle.stick = Vector2(-want.y, -want.x).rotated(battle.way)
+		battle.stick = Vector2(-want.y, -want.x).rotated(sight())
 		battle.shield = "qalqon" in _held.values() or Input.is_physical_key_pressed(KEY_SHIFT) or not DisplayServer.is_touchscreen_available() and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	battle.tick(delta)
 	_look(delta)
 	queue_redraw()
 
 
-## Behind and above him, always looking the way the caravan goes.
+## Which way the camera looks: the way the caravan goes, but before a fort
+## along the wall, so that one sees the gate and those who come for it.
+func sight() -> float:
+	return battle.way + (2.0 if battle.mode == "qala" else 0.0)
+
+
+## Behind and above him.
 func _look(delta: float) -> void:
 	var world := game.world
-	var ahead := Vector2.from_angle(battle.way)
+	var ahead := Vector2.from_angle(sight())
 	var goal := world.ground.spot(battle.hero.place.lerp(battle.middle, 0.2 if not battle.raid else 0.0)) + Vector3(0, 1.0, 0)
 	_eye = goal if _eye == Vector3.INF else _eye.lerp(goal, 1.0 - exp(-7.0 * delta))
-	var high := 3.2 if battle.mode == "qala" else 0.0 # over the wall
-	var from := _eye - Vector3(ahead.x, 0, -ahead.y) * (BACK + high * 0.5) + Vector3.UP * (TALL - 1.0 + high)
+	var high := 2.6 if battle.mode == "qala" else 0.0 # the gate is tall
+	var from := _eye - Vector3(ahead.x, 0, -ahead.y) * (BACK + high) + Vector3.UP * (TALL - 1.0 + high)
 	from.y = maxf(from.y, world.ground.height(Vector2(from.x, -from.z)) + 1.6)
 	var to := _eye + Vector3(ahead.x, 0, -ahead.y) * 1.6 - from
 	if battle.shake > 0.0:
@@ -279,7 +285,7 @@ func _bars() -> void:
 func _edge(f: Fighter, camera: Camera3D) -> void:
 	if not f.enemy or not (f.laden or f.state == Fighter.LIFT or f.target == battle.hero):
 		return
-	var off := (f.place - battle.hero.place).rotated(-battle.way)
+	var off := (f.place - battle.hero.place).rotated(-sight())
 	var turn := Vector2(-off.y, -off.x).normalized()
 	var at := size / 2.0 + turn * minf(size.x / 2.0 / maxf(absf(turn.x), 0.01), size.y / 2.0 / maxf(absf(turn.y), 0.01)) * 0.9
 	var tone := Kit.YELLOW if f.laden or f.state == Fighter.LIFT else Color("#FF5038")
@@ -296,7 +302,7 @@ func _top() -> void:
 		var tone := Color.WHITE if battle.packs[i] == 0 else (Kit.YELLOW if battle.packs[i] == 1 else Color(0.25, 0.2, 0.3, 0.8))
 		if battle.packs[i] == 1:
 			tone.a = 0.55 + 0.45 * sin(_time * 9.0)
-		draw_texture_rect(Kit.icon_texture("tuya_oq" if battle.mode != "qala" else "saroy_oq"), Rect2(left + 88 + i * 46, 62, 40, 40), false, tone)
+		draw_texture_rect(Kit.icon_texture("tuya_oq") if battle.mode != "qala" else _pics.saroy, Rect2(left + 88 + i * 46, 62, 40, 40), false, tone)
 	var there := battle.coming.size() + battle.theirs.filter(func(f: Fighter) -> bool: return f.alive()).size()
 	draw_texture_rect(Kit.icon_texture("xavf_oq"), Rect2(size.x / 2.0 - 52, 18, 50, 50), false)
 	_text(Vector2(size.x / 2.0 + 24, 56), str(there), 42)

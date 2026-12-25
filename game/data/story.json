@@ -506,6 +506,122 @@
         }
       }
     },
+    "Q1": {
+      "title": "Bo'sh yer",
+      "place": "samarqand",
+      "need": {"title": 2, "done": ["S1"]},
+      "journal": "Samarqandda mirob Niyoz otangdan qolgan yer hujjatini saqlayapti.",
+      "ends": {
+        "oldi": {
+          "text": "Uch joy xaritaga tushdi: bog' yonida, Zomin yo'lida va Qizilqum ichida.",
+          "fx": {"xp": 120, "place": ["qala_bog", "qala_zomin", "qala_sarob"], "flag": {"qala_hujjat": true}}
+        }
+      }
+    },
+    "Q2": {
+      "title": "Birinchi oila",
+      "place": "qala",
+      "need": {"fort": 1},
+      "journal": "Qal'angda kulol oilasi kutyapti: orqasidan qarzdor izlab kelishyapti.",
+      "ends": {
+        "tola": {
+          "need": {"money": 300},
+          "text": "Tilxat yirtildi. Sattor kulol o'sha kuni xumdon qazishni boshladi.",
+          "fx": {"money": -300, "xp": 120, "rep": {"savdogar": 0.5}, "fort": {"people": 2, "food": 10}}
+        },
+        "yashir": {
+          "text": "Xizmatkor quruq qaytdi. Lekin hokimga bir narsa deyishi aniq.",
+          "fx": {"xp": 120, "rep": {"hokim": -0.5, "kochmanchi": 0.5}, "fort": {"people": 2}}
+        }
+      }
+    },
+    "Q3": {
+      "title": "Suv qayerda",
+      "place": "qala",
+      "need": {"fort": 2, "done": ["Q2"]},
+      "journal": "Qal'ada eski quduq yetmayapti. Quduqchi uch joyni ko'rsatadi.",
+      "ends": {
+        "chumoli": {
+          "text": "O'n ikki gazda qum nam bo'ldi. O'n beshinchi gazda suv chiqdi, shirin suv.",
+          "fx": {"xp": 200, "fort": {"people": 2, "food": 30}}
+        },
+        "yantoq": {"text": "Suv chiqdi, lekin sho'r. Molga yaraydi, nonga yaramaydi.", "fx": {"xp": 80, "fort": {"food": 10}}},
+        "past": {"text": "Uch kun qazishdi. Pastda faqat tosh va eski ko'za parchasi.", "fx": {"xp": 60}}
+      }
+    },
+    "Q4": {
+      "title": "Sobiq qaroqchi",
+      "place": "qala",
+      "need": {"fort": 2, "done": ["Q2"]},
+      "journal": "Qal'a darvozasida bir odam turibdi: qilichini yerga qo'yibdi.",
+      "ends": {
+        "ishon": {"p": 0.8, "yes": "sodiq", "no": "xiyonat"},
+        "sodiq": {
+          "hidden": true,
+          "text": "Turdi devorga chiqdi. O'sha kecha uch marta aylandi, hech kim so'ramagan bo'lsa ham.",
+          "fx": {"xp": 200, "rep": {"qaroqchi": 0.5}, "fort": {"people": 3}}
+        },
+        "xiyonat": {
+          "hidden": true,
+          "text": "Ikki kundan keyin ombor qulfi ochiq topildi. Turdining o'rni sovuq edi.",
+          "fx": {"xp": 80, "fort": {"purse": -400, "food": -15}}
+        },
+        "yoq": {"text": "U qilichini olmadi. Yalang'och qo'l bilan yo'lga tushdi.", "fx": {"xp": 80, "rep": {"hokim": 0.5}}}
+      }
+    },
+    "Q5": {
+      "title": "Birinchi qamal",
+      "place": "qala",
+      "need": {"fort": 2, "flag": "qala_himoya"},
+      "journal": "Qal'ang birinchi hujumni qaytardi. Odamlar darvozada kutyapti.",
+      "ends": {
+        "devor": {
+          "text": "Har oila devorga bitta g'isht qo'ydi. G'ishtlarda barmoq izi qoldi.",
+          "fx": {"xp": 250, "rep": {"kochmanchi": 0.5}, "fort": {"people": 1}}
+        },
+        "bayram": {
+          "need": {"money": 250},
+          "text": "Tun bo'yi doira chalindi. Ertasi kuni ikki yangi oila keldi: ovozini eshitibdi.",
+          "fx": {"money": -250, "xp": 250, "fort": {"people": 2, "food": -10}}
+        }
+      }
+    },
+    "Q6": {
+      "title": "Bozor kuni",
+      "place": "qala",
+      "need": {"fort": 3, "done": ["Q5"]},
+      "journal": "Qal'angga birinchi savdo karvoni keldi. Zumrad boj haqida so'rayapti.",
+      "ends": {
+        "boj": {
+          "text": "Tamg'a taxtasi ilindi: yulduzli tuya. Bozor endi 20% ko'p tushiradi.",
+          "fx": {"xp": 250, "rep": {"hokim": 0.5}, "fort": {"purse": 600, "toll": 1.2}}
+        },
+        "bojsiz": {
+          "text": "Ikki yil bojsiz. Xabar karvondan tez yurdi: endi oilalar tezroq keladi.",
+          "fx": {"xp": 250, "rep": {"savdogar": 1}, "flag": {"qala_bojsiz": true}}
+        }
+      }
+    },
+    "Q7": {
+      "title": "Nom",
+      "place": "qala",
+      "need": {"fort": 5, "done": ["Q6"]},
+      "journal": "Qal'ang shaharcha bo'ldi. Odamlar unga nom qo'yishni so'rayapti.",
+      "ends": {
+        "yulduz": {
+          "text": "Darvoza tepasiga yettita kumush mix qoqildi. Kechasi ular yaltiraydi.",
+          "fx": {"xp": 600, "rep": {"savdogar": 0.5}, "flag": {"qala_nom": "qala.nom_yulduz"}}
+        },
+        "rustam": {
+          "text": "Onang bir marta ovoz chiqarib o'qidi. Keyin boshqa hech narsa demadi.",
+          "fx": {"xp": 600, "rep": {"kochmanchi": 0.5}, "flag": {"qala_nom": "qala.nom_rustam"}}
+        },
+        "oqbosh": {
+          "text": "Bolalar darvozaga tuya rasmini chizdi. O'rkagi uchta chiqdi, tuzatmadik.",
+          "fx": {"xp": 600, "camels": 1, "flag": {"qala_nom": "qala.nom_oqbosh"}}
+        }
+      }
+    },
     "Y1": {
       "title": "Uch qo'y",
       "place": "qarnob_ovuli",

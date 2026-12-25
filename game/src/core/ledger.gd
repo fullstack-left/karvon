@@ -21,7 +21,7 @@ static func worth(k: Karvon) -> int:
 	for flag: String in PARTS:
 		if k.flags.get(flag):
 			sum += int(k.world.story.quests[PARTS[flag]].need.money)
-	return sum + Estate.worth(k) + Second.worth(k)
+	return sum + Estate.worth(k) + Second.worth(k) + Fort.worth(k)
 
 
 ## The caravan rides out of this town.

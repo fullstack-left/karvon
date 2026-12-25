@@ -46,7 +46,10 @@
     "ayozqala": {"picture": "qala", "text": "Tepadagi qadimiy qal'a."},
     "tuproqqala": {"picture": "qala_past", "text": "Podshohlar shahrining xarobasi."},
     "jonbosqala": {"picture": "qala_past", "text": "Devorida ming tuynuk bor qal'a."},
-    "kohna_kanal": {"picture": "xaroba", "text": "Suvi ketgan qadimiy ariq."}
+    "kohna_kanal": {"picture": "xaroba", "text": "Suvi ketgan qadimiy ariq."},
+    "qala_bog": {"picture": "xaroba", "text": "Yarim qulagan devor va eski quduq. Tuprog'i yumshoq, suvi yaqin."},
+    "qala_zomin": {"picture": "xaroba", "text": "Tog' etagidagi bo'sh devorlar. Farg'onaga ketgan har karvon shu yerdan o'tadi."},
+    "qala_sarob": {"picture": "xaroba", "text": "Qum bosgan devor. Yo'lni bilmagan odam bu yerni topolmaydi."}
   },
   "names": [
     {"text": "QIZILQUM", "at": [-830, 1010], "size": 118, "wide": 1.9, "turn": 8, "kind": "sand"},

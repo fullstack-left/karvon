@@ -23,6 +23,7 @@ var traffic: Traffic
 var birds: Birds
 var wild: Wild
 var inns: Inns # built by the player
+var forts: Forts # and his fort in the open land
 var spots: Spots # what the errands lead to
 var grown: Array[Scenery] = [] # what has been built in a town that rises with the player
 var gaze := Vector2.INF # a scene far from the leader: the land is made ready there
@@ -50,10 +51,11 @@ func _init(map: Dictionary) -> void:
 	birds = Birds.new(self)
 	wild = Wild.new(self)
 	inns = Inns.new(self)
+	forts = Forts.new(self)
 	spots = Spots.new(self)
 	heaven.mirror = (terrain.water.mesh as PlaneMesh).material
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, wild, inns, spots, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, wild, inns, forts, spots, shadows]:
 		add_child(node)
 
 
@@ -151,6 +153,13 @@ func grow(town: String, level: int) -> void:
 			grown.append(g)
 
 
+## What the player has built and what his errands lead to.
+func know(k: Karvon) -> void:
+	inns.know(k)
+	forts.know(k)
+	spots.know(k)
+
+
 ## Into the square of a town: the caravan rests there, the bazaar is busy.
 func enter(town: String) -> void:
 	var plan := Plan.new(places.map, town, false)
@@ -185,6 +194,7 @@ func _process(delta: float) -> void:
 		if home.visible:
 			home.step(delta, rig.camera.position)
 	inns.step(delta, rig.camera.position)
+	forts.step(delta, rig.camera.position)
 	spots.step(delta, rig.camera.position)
 	for g in grown:
 		g.step(delta, rig.camera.position)

@@ -122,6 +122,32 @@ Buxoroda soxta muhrli mol. Farqi: olti yulduz. *Tanlov:* soxtachi Yodgorni ishga
 ### H4 Qirqinchi halqa
 Malik ut-tujjor. Qirqinchi halqa zanglagan: ota uni o'zi uchun qoqqan ekan. Oqbosh o'zi borib o'sha yerga cho'kadi.
 
+## Yon chiziq: Qal'a (ota boshlamagan ish)
+
+**Nega kerak:** saroy ota tomonidan qurilgan, qal'a esa faqat o'yinchiniki. Uch joyni ota belgilagan, tanlov va nom senga qoladi.
+Q1 Samarqandda, qolgani qal'aning o'zida. Qoidasi `QOIDALAR.md` da, sonlari `data/qala.json` da.
+
+### Q1 Bo'sh yer
+Mirob Niyoz sandig'ida otaning yer hujjati: uchta belgi. "Shaharda devor amirniki, cho'lda devor o'zimniki."
+
+### Q2 Birinchi oila
+Sattor kulol, xotini va qizchasi. Orqasidan Nosirning xizmatkori keladi. *Tanlov:* qarzini to'lash (300) yoki yashirish (hokim -0,5).
+
+### Q3 Suv qayerda
+Quduqchi uch joyni ko'rsatadi: yantoq, eng past yer, chumoli uyasi. To'g'risi chumoli uyasi; Oyto'ldi bo'lsa, yantoqdan ogohlantiradi.
+
+### Q4 Sobiq qaroqchi
+Benetnashning odami Turdi soqchi bo'lmoqchi. *Tanlov:* ishonish (80% sodiq, uch odam; 20% ombor kaliti bilan ketadi) yoki rad etish.
+
+### Q5 Birinchi qamal
+Birinchi qaytarilgan hujumdan keyin. *Tanlov:* devorni birga tuzatish (cho'l obro'si) yoki bayram (250 tanga, ikki oila).
+
+### Q6 Bozor kuni
+Zumrad birinchi savdo karvonini boshlab keladi. *Tanlov:* boj (600 tanga, bozor doim +20%) yoki ikki yil bojsiz (oilalar 40% tez keladi).
+
+### Q7 Nom
+Shaharcha bo'lgach. Yulduz qo'rg'on, Rustamobod yoki Oqbosh qal'a: nom xaritaga va oynalarga yoziladi.
+
 ## Birinchi 2 daqiqa
 
 O'yinchi deyarli hech narsa o'qimasdan tushunishi kerak.
@@ -566,6 +592,13 @@ Ko'zguda osmon joyiga tushadi: uch tepalik, Ayozqal'a. Nosir va Shohmurod xarita
 | H3 | Muhr | Savdogar, 2 ustaxona, H1, 500 tanga | `samarqand` | yon |
 | H3b | Soxta tuya | H3, Savdogar | `buxoro` | yon |
 | H4 | Qirqinchi halqa | Malik ut-tujjor, 2.9 | `samarqand` | yon |
+| Q1 | Bo'sh yer | Savdogar, S1 | `samarqand` | yon |
+| Q2 | Birinchi oila | qal'a, 1-qadam | `qala` | yon |
+| Q3 | Suv qayerda | qal'a, 2-qadam, Q2 | `qala` | yon |
+| Q4 | Sobiq qaroqchi | qal'a, 2-qadam, Q2 | `qala` | yon |
+| Q5 | Birinchi qamal | qal'a, 2-qadam, birinchi qamal | `qala` | yon |
+| Q6 | Bozor kuni | qal'a, 3-qadam, Q5 | `qala` | yon |
+| Q7 | Nom | qal'a, 5-qadam, Q6 | `qala` | yon |
 | Y1 | Uch qo'y | – | `qarnob_ovuli` | yon |
 | Y2 | Minoradagi chol | – | `vobkent` | yon |
 | Y3 | Ming ot | – | `hazorasp` | yon |

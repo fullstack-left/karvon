@@ -1,0 +1,45 @@
+{
+  "title": 2,
+  "steps": [
+    {"name": "O'tov", "text": "Eski devor ichida uch o'tov va bitta quduq.", "price": 1200, "homes": 6, "wall": 0, "room": 60, "every": 4.0},
+    {"name": "Qo'rg'oncha", "text": "Past devor, darvoza va birinchi paxsa uylar.", "price": 3500, "homes": 12, "wall": 3, "room": 120, "every": 3.5},
+    {"name": "Qal'a", "text": "Devor odam bo'yidan uch baravar baland. Bozor ochsa bo'ladi.", "price": 8000, "homes": 20, "wall": 6, "room": 220, "every": 3.0},
+    {"name": "Qal'a-qishloq", "text": "Burjlarda mergan, darvoza oldida rastalar, atrofda bog'lar.", "price": 18000, "homes": 32, "wall": 10, "room": 360, "every": 2.3},
+    {"name": "Shaharcha", "text": "Masjid, katta bozor va baland devor. Xaritada endi bu yer ham shahar.", "price": 40000, "homes": 48, "wall": 15, "room": 600, "every": 1.7}
+  ],
+  "sites": {
+    "qala_bog": {"food": 1.5, "market": 0.7, "raid": 1.0, "come": 1.0, "text": "Suv mo'l: ekin 50% ko'p. Lekin karvon kam o'tadi, bozori sust."},
+    "qala_zomin": {"food": 1.0, "market": 1.5, "raid": 0.7, "come": 1.0, "text": "Karvon ko'p: bozor 50% ko'p sotadi. Lekin qaroqchi ham tez-tez keladi."},
+    "qala_sarob": {"food": 0.8, "market": 1.0, "raid": 1.9, "come": 1.5, "text": "Qum yashiradi: hujum ikki baravar kam. Lekin suv oz, odam sekin keladi."}
+  },
+  "hands": 4,
+  "jobs": {
+    "dehqon": {"name": "Dehqon", "nom": "Ekinzor", "text": "Kuniga {n} non yetishtiradi", "step": 1, "food": 5.0, "price": [250, 700, 1800], "picture": "don"},
+    "kulol": {"name": "Kulol", "nom": "Kulolxona", "text": "Kuniga {n} sopol yasaydi", "step": 1, "gives": "sopol", "day": 0.5, "price": [500, 1400, 3600], "picture": "sopol"},
+    "soqchi": {"name": "Soqchi", "nom": "Qorovulxona", "text": "Himoyaga {n} qo'shadi, ikki kishilik non yeydi", "step": 1, "guard": 2.2, "eats": 1, "price": [300, 900, 2400], "picture": "qilich"},
+    "bogbon": {"name": "Bog'bon", "nom": "Bog'", "text": "Kuniga {n} quruq meva beradi", "step": 2, "gives": "meva", "day": 1.1, "price": [500, 1400, 3600], "picture": "meva"},
+    "toquvchi": {"name": "To'quvchi", "nom": "To'quvxona", "text": "Kuniga {n} gilam to'qiydi", "step": 2, "gives": "gilam", "day": 0.33, "price": [900, 2500, 6400], "picture": "gilam"},
+    "rastachi": {"name": "Rastachi", "nom": "Bozor", "text": "Ombordan kuniga {n} tangalik mol sotadi", "step": 3, "sells": 95, "price": [800, 2200, 5600], "picture": "savdo"},
+    "tabib": {"name": "Tabib", "nom": "Shifoxona", "text": "Talansa ham hech kim ketmaydi, yangi oilalar tezroq keladi", "step": 3, "most": 1, "price": [1200], "picture": "qol"},
+    "temirchi": {"name": "Temirchi", "nom": "Temirchixona", "text": "Kuniga {n} po'lat beradi", "step": 4, "gives": "polat", "day": 0.33, "price": [1500, 4000, 10000], "picture": "polat"}
+  },
+  "first": 3,
+  "food_first": 24,
+  "food_room": 7,
+  "don_food": 6,
+  "bread_price": 3,
+  "family": 150,
+  "family_most": 2,
+  "cheap": 0.85,
+  "market_only": 3,
+  "raid_from": 2,
+  "raid_every": [18, 35],
+  "raid_size": [3, 2],
+  "raid_rich": 3500,
+  "raid_more": 6,
+  "warn": 2,
+  "lost": 0.3,
+  "leave": 0.12,
+  "gallop": 1400,
+  "free_years": 1.4
+}

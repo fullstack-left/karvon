@@ -278,6 +278,19 @@ Yo'lda karvon, dehqon yoki arava 32 metrdan yaqin o'tsa, "Hujum" tugmasi chiqadi
 - *Uch kun:* hujumdan keyin yo'l huvillaydi, hech kim ehtiyotsiz o'tmaydi.
 - *O'lchov* (`tests/rules.gd`): bitta hujum martabaga qarab 2 300-5 800 tanga beradi, yarmidan ko'pi tovonga qaytib ketadi.
 
+## O'z qal'asi
+
+Savdogar martabasidan, Q1 dagi hujjat bilan, uch joydan birida (`fort.gd`, sonlar `data/qala.json`, o'yindagi yurishi `src/game/lord.gd`).
+
+- *Besh qadam:* 1 200, 3 500, 8 000, 18 000 va 40 000 tanga. Joy: 6, 12, 20, 32, 48 kishi.
+- *Non:* har kishi kuniga 1, soqchi 2. Dehqon 5 (joyiga qarab 4-7,5). Yetmasa xazinadan sotib olinadi, xazina bo'sh bo'lsa har kuni bir oila ketadi.
+- *Hunar:* bir kishi kuniga 0,5 sopol, 0,33 gilam, 1,1 meva yoki 0,33 po'lat. Binoning har darajasi 4 kishiga ish beradi.
+- *Bozor:* rastachi ombordan kuniga 95 tangalik mol sotadi, narxi 15% arzon. O'zing olib ketib sotsang, qimmatroq.
+- *Hujum:* 2-qadamdan, 18-35 kunda bir (Zominda tez-tez, Sarobda ikki baravar kam). Soni: 3 + 2 × qadam + boylikka qarab yana 6 gacha.
+  `qaytarish = h^1,8 / (h^1,8 + t^1,8)`, h = devor + soqchi × 2,2 + odam × 0,08. Yutqazilsa ombor va xazinaning 30% i va 12% odam ketadi.
+- *Chopar* ikki kun oldin keladi. 2 800 metrdan yaqin bo'lsang, uch qo'riqchi bilan otda yetib borib, darvoza oldidagi jangni o'zing boshqarasan.
+- *O'lchov* (`tests/qala.gd`): hammasi 125 ming tanga turadi, 170 kun atrofida o'zini qoplaydi, oxirida kuniga 1 250 tanga beradi.
+
 ## Ikkinchi karvon
 
 Ulug' savdogar martabasidan, ikki shaharda o'z saroying bo'lsa (`second.gd`, sonlar `data/mulk.json`). Sarmoya: 5 000, 15 000 yoki 40 000.

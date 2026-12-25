@@ -127,7 +127,7 @@ static func open_land(k: Karvon, pos: Vector2) -> bool:
 static func _landmarks(k: Karvon) -> Array:
 	var map: Dictionary = k.world.map
 	var known: Array = map.places.keys().filter(func(id: String) -> bool:
-		return k.places.has(id) and int(map.places[id].region) <= int(k.flags.region))
+		return k.places.has(id) and not "f" in map.places[id].type and int(map.places[id].region) <= int(k.flags.region))
 	var pairs := []
 	for i in known.size():
 		for j in range(i + 1, known.size()):

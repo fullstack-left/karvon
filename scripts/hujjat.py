@@ -124,6 +124,8 @@ def need(n):
             out.append("%d ustaxona" % v)
         elif k == "shop":
             out.append(MULK["shops"][v]["name"])
+        elif k == "fort":
+            out.append("qal'a, %d-qadam" % v)
         elif k == "debt":
             out.append("qarz puli")
         elif k == "clues":
@@ -131,7 +133,7 @@ def need(n):
         elif k == "entered":
             out += ["%d-marta kirish" % x for x in v.values()]
         elif k == "flag":
-            out.append({"bahrom": "Bahrom", "karmana_kurash": "Y5"}[v])
+            out.append({"bahrom": "Bahrom", "karmana_kurash": "Y5", "qala_himoya": "birinchi qamal"}[v])
         elif k == "flag_is":
             out += [STORY["bosses"][f[8:]]["name"] + " yengilgan" for f in v]
     return ", ".join(out) or "–"

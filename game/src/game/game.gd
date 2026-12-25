@@ -355,8 +355,7 @@ func ride_out(road: String) -> void:
 ## The rope at the top shows this road, and others travel on it.
 func _take_road(road: String) -> void:
 	hud.start(road)
-	world.inns.know(k)
-	world.spots.know(k)
+	world.know(k)
 	world.traffic.start(Land.path(k.world.map, road, Road.other_end_of(k.world.map, road, goal)))
 	if "samarqand" in k.world.map.roads[road].ends:
 		world.settle_home(Story.home(k))
@@ -422,7 +421,7 @@ func settle() -> void:
 # --- small things -----------------------------------------------------------
 
 func place_name(id: String) -> String:
-	return Loc.letters(data.map.places[id].name)
+	return Loc.letters(Loc.t(k.flags.qala_nom) if k != null and Fort.at(k, id) and k.flags.has("qala_nom") else data.map.places[id].name)
 
 
 func _safe_area() -> void:

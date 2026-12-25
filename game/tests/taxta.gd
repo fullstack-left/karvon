@@ -48,6 +48,7 @@ func _fresh(number: int) -> Karvon:
 	k.flags.region = 2
 	k.title = 2
 	k.guards = 12
+	k.arms = {"qilich": 1, "kamon": 1, "sovut": 1}
 	k.camels = 12
 	k.money = 9000
 	k.city = "samarqand"
@@ -85,6 +86,11 @@ func _one(kind: String, number: int) -> void:
 			await _reach(job.spots[(number_right + 1) % 3], kind)
 			_check(k.jobs.size() == 1 and job.seen.size() == 1, "noto'g'ri joy hisobga olinmadi")
 		await _reach(job.spots[number_right], kind)
+		if kind == "ov" and job in k.jobs and not job.done: # thrown back: once more, with new men
+			job.rest = 0
+			k.guards = 14
+			game.errands._asked.clear()
+			await _reach(job.spots[number_right], kind)
 	if kind in ["ov", "kuzatuv", "xat"]:
 		if kind == "kuzatuv":
 			job.ridden = 2

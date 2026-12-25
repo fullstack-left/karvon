@@ -35,7 +35,11 @@
     "usta_botir": {"name": "Usta Botir", "role": "Toshkent temirchisi", "model": "usta"},
     "xoqandlik": {"name": "Ergash oqsoqol", "role": "Qo'qon", "model": "chol"},
     "robiya": {"name": "Robiya opa", "role": "atlaschi", "model": "ayol"},
-    "yodgor": {"name": "Yodgor", "role": "muhr kesuvchi", "model": "dehqon"}
+    "yodgor": {"name": "Yodgor", "role": "muhr kesuvchi", "model": "dehqon"},
+    "mirob": {"name": "Mirob Niyoz", "role": "suv taqsimlovchi", "model": "chol"},
+    "kulol": {"name": "Sattor kulol", "role": "kulol", "model": "usta"},
+    "quduqchi": {"name": "Quduqchi", "role": "suv topuvchi", "model": "dehqon"},
+    "turdi": {"name": "Turdi", "role": "sobiq qaroqchi", "model": "qaroqchi_2"}
   },
   "quests": {
     "1.1": {
@@ -747,6 +751,157 @@
             {"who": "saodat", "text": "Endi u qaytsa, joyi band. O'ziga boshqa halqa qoqadi."},
             {"who": "xolmat", "text": "Yo'q, opa. Halqani o'zim qoqib beraman."}
           ]
+        }
+      }
+    },
+    "Q1": {
+      "say": [
+        {"who": "mirob", "text": "Rustamning o'g'lisanmi? Bu qog'oz yigirma yil sandig'imda yotdi."},
+        {"who": "", "text": "Hujjatda uchta belgi: har birida to'rtburchak va ichida yettita nuqta."},
+        {"who": "sanjar", "text": "Otam yer ham olganmi? Bizga aytmagan."},
+        {"who": "mirob", "text": "Qal'a quraman, derdi. Shaharda devor amirniki, cho'lda devor o'zimniki."},
+        {"who": "mirob", "text": "Bittasini tanlay olmay yurdi. Endi sen tanlaysan."}
+      ],
+      "ends": {
+        "oldi": {
+          "label": "Hujjatni olaman",
+          "hint": "Uch joydan birida o'z qal'angni qurasan",
+          "say": [{"who": "mirob", "text": "Suvga yaqin joy yumshoq. Yo'lga yaqin joy boy. Qumdagi joy tinch. O'ylab ko'r."}]
+        }
+      }
+    },
+    "Q2": {
+      "say": [
+        {"who": "kulol", "text": "Karvonboshi, bizga devor kerak. Qo'limdan sopol keladi, xotinim non yopadi."},
+        {"who": "xizmatkor", "text": "To'xtanglar! Bu odam Nosir sarrofga uch yuz tanga qarz!"},
+        {"who": "sanjar", "text": "Nosir sarrof. Yana o'sha daftar."},
+        {"who": "", "text": "Kulolning qizchasi eshakning orqasiga berkindi. Oyog'i ko'rinib turibdi."}
+      ],
+      "ends": {
+        "tola": {
+          "label": "Qarzini to'layman",
+          "hint": "Ikki kishi qo'shiladi, savdogarlar hurmat qiladi",
+          "say": [{"who": "kulol", "text": "Buni ishlab qaytaraman. Sopol sinadi, so'z sinmaydi."}]
+        },
+        "yashir": {
+          "label": "Bunday odamni ko'rmadik",
+          "hint": "Bepul, lekin hokim buni eshitadi",
+          "say": [{"who": "xizmatkor", "text": "Eshakning oltita oyog'i bor ekan. Yozib qo'yaman."}]
+        }
+      }
+    },
+    "Q3": {
+      "say": [
+        {"who": "quduqchi", "text": "Uch joy bor. Birida yantoq gullagan. Birida yer eng past."},
+        {"who": "quduqchi", "text": "Uchinchisida chumoli uyasi, atrofidagi qum tong otguncha nam turadi."},
+        {"who": "oytoldi", "text": "Yantoq sho'r suvni ham ichadi.", "need": "oytoldi"},
+        {"who": "quduqchi", "text": "Haqimni bir marta olaman. Tanla, karvonboshi."}
+      ],
+      "ends": {
+        "yantoq": {
+          "label": "Yantoq gullagan joy",
+          "hint": "Ildizi chuqurga ketadi",
+          "say": [{"who": "quduqchi", "text": "Ildizi chuqur ketadi, bu rost."}]
+        },
+        "past": {
+          "label": "Eng past joy",
+          "hint": "Yomg'ir suvi shu yerga yig'iladi",
+          "say": [{"who": "quduqchi", "text": "Suv pastga oqadi, deyishadi. Yer ustida."}]
+        },
+        "chumoli": {
+          "label": "Chumoli uyasining yoni",
+          "hint": "Qumi tong otguncha nam",
+          "say": [{"who": "quduqchi", "text": "Chumoli yolg'on gapirmaydi. Unga ham suv kerak."}]
+        }
+      }
+    },
+    "Q4": {
+      "say": [
+        {"who": "turdi", "text": "Otim Turdi. Benetnashning odami edim. Endi hech kimniki emasman."},
+        {"who": "sanjar", "text": "Bizning karvonni ham urganmisan?"},
+        {"who": "turdi", "text": "Ikki marta. Birida sen meni otdan yiqitding."},
+        {"who": "bahrom", "text": "Eslayman. Yaxshi yiqilgan edi.", "need": "bahrom"},
+        {"who": "turdi", "text": "Devoringda teshik bor, sharqda. Men bilaman, chunki shuni qidirgandim."}
+      ],
+      "ends": {
+        "ishon": {
+          "label": "Teshikni sen yopasan",
+          "hint": "Uch odam bilan keladi. Aldashi ham mumkin",
+          "say": [{"who": "turdi", "text": "Hech kim menga darvoza kalitini bermagan."}]
+        },
+        "sodiq": {"say": [{"who": "turdi", "text": "Ikki og'aynim ham bor. Ular ham charchagan."}]},
+        "xiyonat": {"say": [{"who": "xolmat", "text": "Kalitni ilib ketibdi. Hech bo'lmasa shunisi bor."}]},
+        "yoq": {
+          "label": "Yo'lingdan qolma",
+          "hint": "Hokim oldida obro' oshadi",
+          "say": [{"who": "turdi", "text": "Bilardim. So'ramasam, o'zimdan xafa bo'lardim."}]
+        }
+      }
+    },
+    "Q5": {
+      "say": [
+        {"who": "kulol", "text": "Darvoza turibdi! Taxtasi yorildi, lekin turibdi!"},
+        {"who": "", "text": "Qizcha yerdan nayza uchini topib oldi. Onasi uni qozon ostiga tashladi."},
+        {"who": "xolmat", "text": "Otang shuni aytgan edi. Devor g'ishtdan emas, odamdan bo'ladi."}
+      ],
+      "ends": {
+        "devor": {
+          "label": "Devorni birga tuzatamiz",
+          "hint": "Cho'l odamlari sizni hurmat qiladi",
+          "say": [{"who": "kulol", "text": "Mening g'ishtim qiyshiq. Shunday tursin."}]
+        },
+        "bayram": {
+          "label": "Bugun bayram qilamiz",
+          "hint": "250 tanga. Ovozi uzoqqa ketadi",
+          "say": [
+            {"who": "bahrom", "text": "Kurash ham bo'ladimi?", "need": "bahrom"},
+            {"who": "xolmat", "text": "Bo'ladi. Oqboshni bog'lab qo'yinglar, nonni yeydi."}
+          ]
+        }
+      }
+    },
+    "Q6": {
+      "say": [
+        {"who": "zumrad", "text": "Buxorodan beri eshitaman: cho'lda bir devor bor, ichida kulgi eshitiladi."},
+        {"who": "sanjar", "text": "Xush kelibsan. Rastalar hali bo'yalmagan."},
+        {"who": "zumrad", "text": "Bo'yoqni ko'rgani kelmadim. Boj qancha?"},
+        {"who": "", "text": "Orqasida o'n ikki tuya va yettita savdogar. Hammasi javobni kutyapti."}
+      ],
+      "ends": {
+        "boj": {
+          "label": "Yigirmadan bir",
+          "hint": "600 tanga, bozor doim 20% ko'p beradi",
+          "say": [{"who": "zumrad", "text": "Arzon ham emas, qimmat ham emas. Otang ham shunday derdi."}]
+        },
+        "bojsiz": {
+          "label": "Ikki yil bojsiz",
+          "hint": "Oilalar 40% tez keladi, obro' oshadi",
+          "say": [{"who": "zumrad", "text": "Bu savdogarning gapi emas. Bu shahar quradigan odamning gapi."}]
+        }
+      }
+    },
+    "Q7": {
+      "say": [
+        {"who": "mirob", "text": "Hujjatga nom kerak. Nomsiz yerga amir egalik qiladi."},
+        {"who": "kulol", "text": "Birov Yulduz qo'rg'on deydi, birov Rustamobod."},
+        {"who": "", "text": "Qizcha qo'lini ko'tardi: Oqbosh qal'a! Hamma kuldi, keyin o'ylab qoldi."},
+        {"who": "mirob", "text": "So'z seniki, karvonboshi. Siyoh quriyapti."}
+      ],
+      "ends": {
+        "yulduz": {
+          "label": "Yulduz qo'rg'on",
+          "hint": "Savdogarlar bu belgini taniydi",
+          "say": [{"who": "salim", "text": "Osmonda yettita, yerda bitta. Hisob to'g'ri."}]
+        },
+        "rustam": {
+          "label": "Rustamobod",
+          "hint": "Cho'l odamlari otangni eslaydi",
+          "say": [{"who": "saodat", "text": "U buni eshitsa, qo'l siltardi. Keyin yashirincha kulardi."}]
+        },
+        "oqbosh": {
+          "label": "Oqbosh qal'a",
+          "hint": "Qal'a karvonga bitta tuya beradi",
+          "say": [{"who": "xolmat", "text": "Oqbosh bilib turibdi. Qara, bo'ynini cho'zib yuribdi."}]
         }
       }
     },

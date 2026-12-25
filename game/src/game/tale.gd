@@ -156,6 +156,7 @@ func _odds(end: Dictionary, hint: String) -> String:
 
 ## Quests that ended by themselves: goods sold, an order filled, a day too late.
 func report(before: Dictionary) -> void:
+	await game.stops.lord.news()
 	for id: String in k.quests:
 		if not k.quests[id].done or id in told:
 			continue

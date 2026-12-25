@@ -17,18 +17,24 @@ var map: Dictionary = Karvon.load_world().map
 func _initialize() -> void:
 	var sum := 0
 	for id: String in map.places:
-		sum += _build(id)
+		for level in Plan.all().forts.size() if Plan.all().places.get(id, {}).has("fort") else 1:
+			sum += _build(id, level)
 	FileAccess.open(Flora.BUILT, FileAccess.WRITE).store_buffer(circles.to_byte_array())
 	print("joylar: %d ta joy, %d ming uchburchak (yaqin nusxa)" % [map.places.size(), sum / 1000])
 	quit()
 
 
-func _build(id: String) -> int:
-	var plan := Plan.new(map, id)
+func _build(id: String, level: int) -> int:
+	var plan := Plan.new(map, id, true, level)
 	var node := Node3D.new()
 	node.name = id
 	var solids: Array = []
 	var blocks := {}
+	if plan.spec.has("fort") and level == 0: # neither in the yard nor on the way to the gate
+		circles.append_array([plan.middle.x, plan.middle.y, 30.0])
+		for x in [44.0, 56.0, 68.0, 80.0]:
+			var on_way := plan.spot(x, 0.0)
+			circles.append_array([on_way.x, on_way.y, 8.0])
 	for p: Dictionary in plan.pieces:
 		_fence(solids, p)
 		circles.append_array([p.at.x, p.at.y, Plan.radius(p.model) + 1.0])
@@ -49,7 +55,7 @@ func _build(id: String) -> int:
 	node.set_meta("made_from", fingerprint())
 	var scene := PackedScene.new()
 	scene.pack(node)
-	var error := ResourceSaver.save(scene, Places.FILE % id, ResourceSaver.FLAG_COMPRESS)
+	var error := ResourceSaver.save(scene, Places.file(id, level), ResourceSaver.FLAG_COMPRESS)
 	if error != OK:
 		push_error("%s saqlanmadi: %d" % [id, error])
 	node.free()
@@ -86,7 +92,7 @@ func _weld(pieces: Array, home: Vector3, near: bool) -> MeshInstance3D:
 		middle += (ground.spot(p.at) - home) / pieces.size()
 	for p: Dictionary in pieces:
 		switch = maxf(switch, Plan.all().models[p.model][1])
-		var turn := Basis(Vector3.UP, p.way - PI / 2.0) * Basis.from_scale(Vector3(p.stretch, 1, 1))
+		var turn := Basis(Vector3.UP, p.way - PI / 2.0) * Basis.from_scale(Vector3(p.stretch, p.tall, 1))
 		var at := Transform3D(turn, ground.spot(p.at) - home - middle)
 		var found := _parts(p.model + ("" if near else "_uzoq"))
 		for material: String in found:

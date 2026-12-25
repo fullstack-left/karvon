@@ -2,7 +2,8 @@ class_name Plan
 extends RefCounted
 ## Turns data/joylar.json into a list of buildings with their places. Walls
 ## and gates follow the roads of the map; houses fill the room that is left.
-## A piece is {model, at: map position, way: where its front looks, stretch}.
+## A piece is {model, at: map position, way: where its front looks, stretch, tall}.
+## A fort of the player's own ("fort") has one plan for every step it has grown.
 
 const FILE := "res://data/joylar.json"
 const GATE := 64.0 # from the middle of a town to a gate, just outside Journey.GATE
@@ -31,15 +32,15 @@ static func all() -> Dictionary:
 
 ## `whole`: with walls and houses, as tools/joylar.gd needs it. The game itself
 ## only asks where the stalls, the caravan and the camera stand.
-func _init(world_map: Dictionary, place: String, whole := true) -> void:
+func _init(world_map: Dictionary, place: String, whole := true, level := 0) -> void:
 	map = world_map
 	id = place
 	spec = all().places.get(place, {})
 	middle = map.places[place].pos
 	_rng.seed = hash(place)
 	way = deg_to_rad(spec.get("way", 0.0))
-	for p: Array in spec.get("pieces", []):
-		_add(p[0], spot(p[1], p[2]), way + deg_to_rad(p[3]))
+	for p: Array in spec.get("pieces", []) if not spec.has("fort") else all().forts[level]:
+		_add(p[0], spot(p[1], p[2]), way + deg_to_rad(p[3]), p[4] if p.size() > 4 else 1.0, p[5] if p.size() > 5 else 1.0)
 	if not whole:
 		return
 	if spec.has("wall"):
@@ -55,8 +56,8 @@ func spot(x: float, y: float) -> Vector2:
 	return middle + Vector2(x, y).rotated(way)
 
 
-func _add(model: String, at: Vector2, front: float, stretch := 1.0) -> void:
-	pieces.append({"model": model, "at": at, "way": front, "stretch": stretch})
+func _add(model: String, at: Vector2, front: float, stretch := 1.0, tall := 1.0) -> void:
+	pieces.append({"model": model, "at": at, "way": front, "stretch": stretch, "tall": tall})
 
 
 static func radius(model: String) -> float:

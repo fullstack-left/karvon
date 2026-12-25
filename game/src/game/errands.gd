@@ -96,6 +96,7 @@ func _treasure(job: Dictionary) -> void:
 ## Tells about every errand that is over, paid or broken off. Returns what the
 ## next report has to start from.
 func report(before: Dictionary) -> Dictionary:
+	await game.stops.lord.news()
 	while not k.jobs_over.is_empty():
 		var over: Array = k.jobs_over.pop_front()
 		var spec := Board.spec(k, over[0])

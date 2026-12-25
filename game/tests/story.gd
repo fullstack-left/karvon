@@ -87,6 +87,8 @@ func _opens(id: String, end: String) -> bool:
 	for city: String in world.mulk.shops:
 		if city == need.get("shop") or k.shops.size() < int(need.get("shops", 0)):
 			k.shops[city] = {"level": 1, "stock": 0.0, "raw": 0}
+	if need.has("fort"):
+		k.fort = {"site": "qala_bog", "step": int(need.fort), "people": 5, "hands": {}, "built": {}, "food": 9.0, "store": {}, "purse": 0.0, "news": []}
 	for other: String in need.get("done", []):
 		k.quests[other] = {"done": true, "have": 0, "until": 0, "end": ""}
 	if not id in Story.open(k, q.place):

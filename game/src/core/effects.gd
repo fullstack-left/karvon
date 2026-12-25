@@ -52,7 +52,8 @@ static func apply(k: Karvon, fx: Dictionary) -> void:
 			"hear":
 				News.hear(k, int(v))
 			"place":
-				k.places[v] = true
+				for id: String in v if v is Array else [v]:
+					k.places[id] = true
 			"clue":
 				if not v in k.clues:
 					k.clues.append(v)
@@ -67,6 +68,8 @@ static func apply(k: Karvon, fx: Dictionary) -> void:
 			"for_days": # a flag that wears off: {"xafa": 10}
 				for flag: String in v:
 					k.flags[flag] = k.day + int(v[flag])
+			"fort": # {"people": 1, "food": 10, "purse": 100, "toll": 1.2, "soqchi": 1}
+				Fort.gain(k, v)
 			"gang":
 				Bandits.meet(k, int(v))
 			_:
@@ -146,6 +149,10 @@ static func fits(k: Karvon, need: Dictionary) -> bool:
 			"cargo":
 				for item: String in v:
 					good = good and k.cargo[item] >= int(v[item])
+			"fort": # so many steps, 0: none yet
+				good = int(k.fort.get("step", 0)) >= int(v) if int(v) > 0 else k.fort.is_empty()
+			"people":
+				good = int(k.fort.get("people", 0)) >= int(v)
 			"done":
 				good = v.all(func(id: String) -> bool: return Story.is_done(k, id))
 			_:

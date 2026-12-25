@@ -86,6 +86,7 @@ static func load_world() -> Dictionary:
 	w.mulk = _json("mulk")
 	w.taxta = _json("taxta")
 	w.bandit = _json("qaroqchi")
+	w.qala = _json("qala")
 	return w
 
 
@@ -280,6 +281,7 @@ func pass_day() -> void:
 	Board.pass_day(self)
 	Second.pass_day(self)
 	Raid.pass_day(self)
+	Fort.pass_day(self)
 
 
 # --- saving -----------------------------------------------------------------

@@ -123,7 +123,7 @@ def hisobla(m):
     qum = tepalik(96, 10) + 0.28 * tepalik(41, 20)
     tekis = silliq(12, 48, yol)  # yo'l ustida 0
     for p in m["places"].values():
-        r = 190 if "sh" in p["type"] else (30 if "s" in p["type"] else 58)  # binolar tekis yerda tursin
+        r = 190 if "sh" in p["type"] else (30 if "s" in p["type"] else 80 if "f" in p["type"] else 58)  # binolar tekis yerda tursin
         tekis = np.minimum(tekis, silliq(r, r + 60, np.hypot(X - p["at"][0], Y - p["at"][1])))
     kenglik = 5.0 + 4.0 * shovqin(620, 30) + 0.5 * shovqin(90, 31)
     h = np.maximum(kenglik, 1.0) * (0.12 + 0.88 * silliq(10, 260, qirgoq)) + 0.35

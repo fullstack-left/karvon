@@ -14,6 +14,7 @@ var ground: Ground
 var map: Dictionary
 var built := {} # id -> Node3D
 var solids := {} # id -> [[middle, half size, way], ...]
+var grown := {} # id -> how far a fort of one's own has grown, see raise()
 var _coming := {} # id -> true: being read
 var _looked := Vector2.INF # from where it looked last
 
@@ -49,8 +50,25 @@ func solid(pos: Vector2) -> bool:
 	return false
 
 
+static func file(id: String, level := 0) -> String:
+	return FILE % (id if level == 0 else "%s_%d" % [id, level])
+
+
+## The fort at this place has grown (or a new game has begun).
+func raise(id: String, level: int) -> void:
+	if int(grown.get(id, 0)) == level:
+		return
+	grown[id] = level
+	_coming.erase(id)
+	if built.has(id):
+		built[id].queue_free()
+		built.erase(id)
+		solids.erase(id)
+		_read(id, true)
+
+
 func _read(id: String, at_once: bool) -> void:
-	var path := FILE % id
+	var path := file(id, int(grown.get(id, 0)))
 	if DisplayServer.get_name() == "headless": # its renderer breaks when a mesh is made in another thread
 		_stand(id, load(path))
 		return

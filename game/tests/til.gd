@@ -162,6 +162,7 @@ func _screens() -> void:
 		look("%s, %s" % [Loc.language, window.get_script().get_global_name()], window)
 		game._drop_windows()
 	await _second()
+	await _fort()
 	var map := MapScreen.new(game)
 	game.open(map)
 	for town: String in ["buxoro", "shahrisabz", "xiva", "rustam_saroyi", "nurota"]:
@@ -195,6 +196,45 @@ func _second() -> void:
 	k.title = before[0]
 	k.inns = before[1]
 	k.money = before[2]
+
+
+## Every step of the fort with much of everything.
+func _fort() -> void:
+	var k := game.k
+	var before := [k.title, k.money]
+	k.title = 4
+	k.money = 900000
+	k.flags.qala_hujjat = true
+	for site: String in k.world.qala.sites:
+		k.fort = {}
+		Fort.found(k, site)
+		while k.fort.step < 5:
+			Fort.grow(k)
+			k.fort.people = int(Fort.step(k).homes)
+			for job: String in k.world.qala.jobs:
+				Fort.build(k, job)
+			k.fort.purse = 12840.0
+			k.fort.store = {"gilam": 88.0, "polat": 44.0, "sopol": 70.0}
+			for page in 2:
+				QalaScreen.page = page
+				game.open(QalaScreen.new(game))
+				await process_frame
+				look("%s, %s %d-qadam, %d-bet" % [Loc.language, site, k.fort.step, page], game.windows[-1])
+				game._drop_windows()
+		if site == "qala_bog":
+			for nom: String in ["qala.nom_yulduz", "qala.nom_rustam", "qala.nom_oqbosh"]:
+				k.flags.qala_nom = nom
+				game.open(QalaStore.new(game))
+				await process_frame
+				look("%s, qal'a ombori" % Loc.language, game.windows[-1])
+				game._drop_windows()
+	k.fort = {}
+	k.flags.erase("qala_nom")
+	k.flags.erase("qala_hujjat")
+	k.title = before[0]
+	k.money = before[1]
+	game.world.forts.know(k)
+	game.world.unlook()
 
 
 ## Nothing leaves the screen, and no word is wider than what it is written on.

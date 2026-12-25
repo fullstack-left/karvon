@@ -23,7 +23,7 @@ static func is_done(k: Karvon, id: String) -> bool:
 static func open(k: Karvon, place: String) -> Array:
 	return k.world.story.quests.keys().filter(func(id: String) -> bool:
 		var q: Dictionary = k.world.story.quests[id]
-		return q.place == place and not k.quests.has(id) and k.flags.has("qarz") and Effects.fits(k, q.get("need", {})))
+		return (q.place == place or q.place == "qala" and Fort.at(k, place)) and not k.quests.has(id) and k.flags.has("qarz") and Effects.fits(k, q.get("need", {})))
 
 
 static func start(k: Karvon, id: String) -> void:

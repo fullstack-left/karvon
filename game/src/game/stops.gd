@@ -8,6 +8,7 @@ var k: Karvon
 var trip: Journey
 var world: World
 var robbery: Robbery # falling upon others, and the gates that know of it
+var lord: Lord # of a fort of his own
 var _said := {} # camp lines already heard
 var _heard := 0 # the day on which somebody told news
 
@@ -18,6 +19,7 @@ func _init(owner_game: Game) -> void:
 	trip = game.trip
 	world = game.world
 	robbery = Robbery.new(game)
+	lord = Lord.new(game)
 
 
 ## Everything the way can bring becomes a job in the game's queue, or a line at
@@ -58,13 +60,16 @@ func at_place(id: String) -> void:
 
 ## Is there somebody at this place who wants something of the caravan?
 func waits(id: String) -> bool:
-	return k.asks.has(id) and k.day <= k.asks[id].until and k.cargo[k.asks[id].good] > 0 or not Story.open(k, id).is_empty()
+	return k.asks.has(id) and k.day <= k.asks[id].until and k.cargo[k.asks[id].good] > 0 or not Story.open(k, id).is_empty() or lord.waits(id)
 
 
 func call_at(id: String) -> void:
 	if k.asks.has(id) and k.day <= k.asks[id].until:
 		await _village(id)
-	await game.tale.scenes(id)
+	if k.world.qala.sites.has(id):
+		await lord.come(id)
+	else:
+		await game.tale.scenes(id)
 
 
 func _village(id: String) -> void:

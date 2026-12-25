@@ -34,7 +34,7 @@ func _initialize() -> void:
 		_see()
 		screen.back()
 	await _saved()
-	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "MulkScreen", "BoardScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "BattleScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
+	for name: String in ["TownScreen", "MarketScreen", "DealScreen", "HaggleScreen", "InnScreen", "MulkScreen", "QalaScreen", "QalaStore", "BoardScreen", "CaravanScreen", "GoodScreen", "JournalScreen", "MapScreen", "TalkScreen", "BattleScreen", "OptionsScreen", "PauseScreen", "MenuScreen"]:
 		_check(seen.has(name), "bu oyna biror marta ochilmadi: " + name)
 	_check(trips >= 6, "qo'l faqat %d marta shaharga yetdi" % trips)
 	Options.language = "uz"
@@ -279,6 +279,18 @@ func _saved() -> void:
 		await process_frame
 		_see()
 		own.back()
+	game.k.flags.qala_hujjat = true
+	Fort.found(game.k, "qala_bog")
+	Fort.grow(game.k)
+	for i in 3:
+		QalaScreen.page = i % 2
+		var fort: Screen = QalaScreen.new(game) if i < 2 else QalaStore.new(game)
+		game.open(fort)
+		await process_frame
+		_see()
+		fort.back()
+	game.k.fort = {}
+	game.world.unlook()
 	Board.arrive(game.k)
 	game.k.money += 5000
 	Board.take(game.k, Board.offers(game.k)[0])

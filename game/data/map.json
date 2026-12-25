@@ -49,7 +49,10 @@
     "ayozqala": {"name": "Ayozqal'a", "type": ["k", "x"], "at": [-1500, 1900], "region": 4, "star": true},
     "tuproqqala": {"name": "Tuproqqal'a", "type": ["x"], "at": [-1800, 1780], "region": 4, "star": true},
     "jonbosqala": {"name": "Jonbosqal'a", "type": ["y"], "at": [-1100, 1750], "region": 4, "star": true},
-    "kohna_kanal": {"name": "Ko'hna kanal", "type": ["s"], "at": [-1350, 1600], "region": 4, "star": true}
+    "kohna_kanal": {"name": "Ko'hna kanal", "type": ["s"], "at": [-1350, 1600], "region": 4, "star": true},
+    "qala_bog": {"name": "Bog' qo'rg'oni", "type": ["f"], "at": [1158, 680], "region": 1},
+    "qala_zomin": {"name": "Zomin qo'rg'oni", "type": ["f"], "at": [2720, 343], "region": 3},
+    "qala_sarob": {"name": "Sarob qo'rg'oni", "type": ["f"], "at": [-1528, 928], "region": 2}
   },
   "roads": {
     "shoh_yoli": {
