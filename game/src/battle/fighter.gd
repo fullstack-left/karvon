@@ -3,7 +3,7 @@ extends RefCounted
 ## One man in a battle: where he stands, what he is doing and how much he can
 ## still take. What he wants is decided by Battle; numbers: data/jang.json.
 
-enum { FREE, WIND, REST, STAGGER, GUARD, DRAW, LIFT, DOWN, GONE }
+enum { FREE, WIND, REST, STAGGER, GUARD, DRAW, LIFT, DODGE, DOWN, GONE }
 
 const TURN := 11.0 # how fast he turns, 1/s
 const SLASH := [["chop_1", 0.28], ["chop_2", 0.28], ["chop_3", 0.46]] # clip, seconds from its start to the blow
@@ -33,6 +33,11 @@ var shown := 0.0 # his bar is seen for so long
 var down_for := 0.0
 var fleeing := false
 var side := 1.0 # goes round his man this way
+var led := false # by a player, not by Minds
+var raged := false # a chief who has bled
+var mount: Camel # under a rider, until he is thrown
+var rush := 0 # a rider: 0 comes, 1 has gone by
+var goal := Vector2.ZERO # and where he rides to
 var _sack: Node3D
 var _bow: Node3D
 var _blade: Node3D
@@ -53,10 +58,64 @@ func _init(what: String, numbers: Dictionary, model: String, foe: bool, tougher:
 	if what == "hero":
 		_blade = _hold("RightHandItem", "qilich_q", Vector3(PI, 0, 0))
 		_shield = _hold("LeftHandItem", "qalqon_q", Vector3(-PI / 2.0, 0, 0))
+	if spec.get("spear", false):
+		_spear()
+	if spec.get("shield", false):
+		_hold("LeftHandItem", "qalqon_q", Vector3(-PI / 2.0, 0, 0))
+	if spec.get("horse", false):
+		mount = Camel.new(["ot_qora", "ot_saman", "ot_jiyron"].pick_random())
+		body.mount(mount)
 	if what == "hero" or spec.get("bow", false):
 		_bow = _hold("LeftHandItem", "kamon_q", Vector3(0, PI, 0))
 		_bow.visible = what != "hero"
 		_hold("UpperChest", "sadoq_q", Vector3(0.2, 0, 0.5), Vector3(0.05, 0.05, -0.17))
+
+
+## A long shaft with a blade, held in the middle.
+func _spear() -> void:
+	var hand := BoneAttachment3D.new()
+	hand.bone_name = "RightHandItem"
+	body.skeleton.add_child(hand)
+	for part: Array in [[CylinderMesh.new(), 2.5, 0.018, Color("#6B4A2C"), 0.45], [CylinderMesh.new(), 0.26, 0.03, Color("#9AA0A6"), 1.8]]:
+		var rod: CylinderMesh = part[0]
+		rod.height = part[1]
+		rod.top_radius = part[2] if part[1] > 1.0 else 0.0
+		rod.bottom_radius = part[2]
+		rod.radial_segments = 5
+		rod.rings = 0
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = part[3]
+		paint.roughness = 0.8
+		var m := MeshInstance3D.new()
+		m.mesh = rod
+		m.material_override = paint
+		m.position = Vector3(0, part[4], 0)
+		hand.add_child(m)
+
+
+## What stands in the world for him: the horse as long as he sits on one.
+func node() -> Node3D:
+	return mount if mount else body
+
+
+## Off the horse. It is handed back, to run away by itself.
+func thrown(to: Node3D) -> Camel:
+	var horse := mount
+	mount = null
+	body.get_parent().remove_child(body)
+	to.add_child(body)
+	speed = spec.speed * 0.42
+	rush = 0
+	return horse
+
+
+func leap(to: Vector2, seconds: float) -> void:
+	begin(DODGE, seconds)
+	target = null
+	push = to * 11.0
+	_arm(false)
+	body._clip = ""
+	body.play("yon", 0.04, 2.6)
 
 
 func _hold(bone: String, thing: String, turn: Vector3, at := Vector3.ZERO) -> Node3D:
@@ -143,7 +202,8 @@ func stagger(seconds: float, from: Vector2, force: float) -> void:
 func fall() -> void:
 	state = DOWN
 	_arm(false)
-	body.play("yiqilish", 0.1, 1.2)
+	if mount == null:
+		body.play("yiqilish", 0.1, 1.2)
 	unload()
 
 
@@ -178,11 +238,15 @@ func step(delta: float, ground: Ground, eye: Vector3) -> void:
 		pace = going.limit_length(1.0) * speed * (0.38 if state == GUARD else (0.15 if state == WIND else (0.72 if laden else 1.0)))
 	place += (pace + push) * delta
 	push = push.move_toward(Vector2.ZERO, delta * 14.0)
-	if state == FREE and pace.length() > 0.2 and target == null or state == FREE and kind == "hero" and pace.length() > 0.2 or fleeing and alive():
+	if mount and pace.length() > 0.5:
+		way = lerp_angle(way, pace.angle(), 1.0 - exp(-4.0 * delta))
+	elif state == FREE and pace.length() > 0.2 and target == null or state == FREE and kind == "hero" and pace.length() > 0.2 or fleeing and alive():
 		way = lerp_angle(way, pace.angle(), 1.0 - exp(-TURN * delta))
-	elif target != null and alive() and state != LIFT and state != STAGGER and kind != "hero":
+	elif target != null and alive() and state != LIFT and state != STAGGER and kind != "hero" and mount == null:
 		way = lerp_angle(way, (target.place - place).angle(), 1.0 - exp(-TURN * 0.8 * delta))
-	if state == FREE:
+	if mount and alive():
+		pass # he sits, see below
+	elif state == FREE:
 		if laden and pace.length() > 0.2:
 			body.play("yukli", 0.2, pace.length() / 2.6)
 		elif pace.length() < 0.2 and enemy and target != null:
@@ -197,6 +261,11 @@ func step(delta: float, ground: Ground, eye: Vector3) -> void:
 		body.play("qazish", 0.2, 1.4)
 	elif state == DOWN:
 		down_for += delta
-	body.position = ground.spot(place) - Vector3.UP * maxf(0.0, down_for - 3.0) * 0.4
-	body.rotation.y = way - PI / 2.0
-	body.step(delta, eye.distance_to(body.position))
+	var at := ground.spot(place) - Vector3.UP * maxf(0.0, down_for - 3.0) * 0.4
+	var far := eye.distance_to(at)
+	node().position = at
+	node().rotation.y = way - PI / 2.0
+	if mount:
+		mount.step(delta, pace.length(), far)
+		body.ride(pace.length())
+	body.step(delta, far)

@@ -454,7 +454,19 @@
     "razvedka.kutaman": "We wait and are ready",
     "razvedka.aylandi": "The caravan passed quietly on the other side of the ravine. Their fire was still burning.",
     "razvedka.bosdi": "It was over before they found their swords. The soup on the fire was ours.",
-    "razvedka.boldi": "They were not asleep. We had to fall back."
+    "razvedka.boldi": "They were not asleep. We had to fall back.",
+    "jangda.chap": "Dodged!",
+    "jangda.otdan": "Out of the saddle!",
+    "jangda.gazab": "The chief is furious!",
+    "jangda.taxta": "A board of the gate is broken!",
+    "jangda.tugma_saf": "Hold",
+    "jangda.tugma_hujum": "Attack",
+    "jangda.tugma_yonimda": "With me",
+    "jangda.buyruq_saf": "Hold! Keep your place",
+    "jangda.buyruq_hujum": "Attack! Go for whoever you see",
+    "jangda.buyruq_yonimda": "To me! We go together",
+    "jangda.karvon": "Beat the guards and the load is yours",
+    "jangda.qala": "Hold the gate!"
   },
   "shakl": {},
   "gap": {

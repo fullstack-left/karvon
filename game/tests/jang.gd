@@ -25,6 +25,7 @@ func _initialize() -> void:
 	game.ride_out("shoh_yoli")
 	var line := Land.path(game.k.world.map, "shoh_yoli", "samarqand")
 	game.world.put(Land.point(line, 480.0), 2.9)
+	await _modes()
 	await _odds()
 	await _whole()
 	Save.erase()
@@ -74,6 +75,41 @@ func _odds() -> void:
 		_check(won[2] >= won[0], "%s: yaxshi qo'l yomonroq" % [now])
 		_check(won[2] >= ROUNDS * 3 / 4, "%s: yaxshi qo'l ham yuta olmayapti" % [now])
 		_check(won[0] <= ROUNDS / 2, "%s: qarab turgan ham yutadi" % [now])
+
+
+## The other kinds of battle: a strange caravan that is attacked, and the gate of
+## one's own fort. [mode, guards, foes, title, arms, archers on the wall]
+func _modes() -> void:
+	var k := game.k
+	var place := game.world.rider.place
+	for now: Array in [["karvon", 6, 6, 1, 1, 0], ["karvon", 14, 12, 3, 2, 0], ["qala", 6, 9, 2, 1, 1], ["qala", 14, 18, 3, 2, 3]]:
+		k.guards = now[1]
+		k.title = now[3]
+		k.arms = {"qilich": now[4], "kamon": now[4], "sovut": now[4]}
+		var won := []
+		for skill in 3:
+			var wins := 0
+			var time := 0.0
+			var lost := 0.0
+			var kinds := {}
+			for i in ROUNDS:
+				var b := Battle.new(game, now[2], "", place + Vector2(22, 0), null, now[0])
+				b.towers = now[5]
+				b.order = Array(BattleScreen.ORDERS)[i % 3]
+				game.world.add_child(b)
+				var t := Hand.through(b, skill)
+				_check(b.ended, "%s: jang tugamadi" % [now])
+				time += t
+				wins += int(b._won)
+				lost += b.lost()
+				for f in b.theirs:
+					kinds[f.kind] = true
+				b.free()
+			won.append(wins)
+			print("%-28s qo'l %d: %d/%d yutdi, %3.0f s, yo'qotish %2.0f%% %s" % [now, skill, wins, ROUNDS, time / ROUNDS, lost / ROUNDS * 100.0, kinds.keys() if skill == 2 else ""])
+			await process_frame
+		_check(won[2] >= ROUNDS * 3 / 4, "%s: yaxshi qo'l ham yuta olmayapti" % [now])
+		_check(won[0] <= ROUNDS * 2 / 3 or now[5] >= 3, "%s: qarab turgan ham yutadi" % [now]) # three towers hold by themselves
 
 
 ## From the question on the road to the words after the battle.

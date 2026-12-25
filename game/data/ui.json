@@ -486,6 +486,18 @@
     "razvedka.kutaman": "Tayyor turib kutamiz",
     "razvedka.aylandi": "Karvon jarning narigi tomonidan jimgina o'tib ketdi. Gulxan hali yonib turibdi.",
     "razvedka.bosdi": "Ular qilichini topguncha hammasi tugadi. Gulxandagi sho'rva esa bizga qoldi.",
-    "razvedka.boldi": "Ular uxlamagan ekan. Chekinishga to'g'ri keldi."
+    "razvedka.boldi": "Ular uxlamagan ekan. Chekinishga to'g'ri keldi.",
+    "jangda.chap": "Chap berding!",
+    "jangda.otdan": "Otdan yiqildi!",
+    "jangda.gazab": "Boshliq g'azablandi!",
+    "jangda.taxta": "Darvozaning bir taxtasi sindi!",
+    "jangda.tugma_saf": "Saf",
+    "jangda.tugma_hujum": "Hujum",
+    "jangda.tugma_yonimda": "Yonimda",
+    "jangda.buyruq_saf": "Saf! Joyingdan qo'zg'alma",
+    "jangda.buyruq_hujum": "Hujum! Kimni ko'rsang, shunga bor",
+    "jangda.buyruq_yonimda": "Yonimga! Birga yuramiz",
+    "jangda.karvon": "Soqchilarni yeng, yuk seniki",
+    "jangda.qala": "Darvozani saqla!"
   }
 }

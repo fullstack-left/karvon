@@ -21,6 +21,7 @@ var _buttons := {} # name -> [middle from the lower right corner, radius, pictur
 var _pics := {} # name -> Texture2D, held here because the painting itself does not hold them
 var _word: Label
 var _out: Button
+var _order: Button # what the guards do now, the next thing at a touch
 var _rest: Control # the battle stands still
 var _word_left := 0.0
 var _eye := Vector3.INF
@@ -32,7 +33,7 @@ func _init(owner_game: Game, fight: Battle) -> void:
 	battle = fight
 	battle.word = func(key: String) -> void: says(Loc.t(key), Kit.YELLOW if key in ["jangda.qaytdi", "jangda.qaytardi", "jangda.qochdi"] else Kit.LIGHT)
 	in_the_open = true
-	_buttons = {"zarba": [Vector2(-122, -128), 84.0, "qilich"], "qalqon": [Vector2(-292, -92), 62.0, "sovut"], "kamon": [Vector2(-262, -236), 56.0, "kamon"]}
+	_buttons = {"zarba": [Vector2(-122, -128), 84.0, "qilich"], "qalqon": [Vector2(-292, -92), 62.0, "sovut"], "kamon": [Vector2(-262, -236), 56.0, "kamon"], "chap": [Vector2(-106, -290), 50.0, ""]}
 	for name: String in ["qilich", "sovut", "kamon", "yuk", "karvonboshi"]:
 		_pics[name] = load("res://assets/ui/rasm/%s.png" % name)
 
@@ -51,6 +52,11 @@ func _build() -> void:
 	_out.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_out.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_out.position += Vector2(-18 - game.safe.y, 14)
+	_order = Kit.small(Kit.button("", "TugmaNil", next_order, "qoriqchi_oq", 64), 21) as Button
+	add_child(_order)
+	_order.position = Vector2(22 + game.safe.x, 116)
+	_order.visible = battle.ours.any(func(f: Fighter) -> bool: return not f.led) or battle.k.guards > 0
+	_tell()
 	_rest = Kit.panel("Oyna", Kit.margins(Kit.column([
 		Kit.label(Loc.t("jangda.toxtadi"), "Sarlavha", HORIZONTAL_ALIGNMENT_CENTER),
 		Kit.button(Loc.t("jangda.davom"), "", _pause.bind(false)),
@@ -83,6 +89,20 @@ func _pause(on: bool) -> void:
 func _give_up() -> void:
 	_pause(false)
 	battle.decide(false)
+
+
+const ORDERS := ["saf", "hujum", "yonimda"]
+
+
+func next_order() -> void:
+	battle.order = ORDERS[(ORDERS.find(battle.order) + 1) % ORDERS.size()]
+	_tell()
+	says(Loc.t("jangda.buyruq_" + battle.order), Kit.YELLOW, 1.4)
+	Sound.play("tovush/shox", 0.35, 1.25)
+
+
+func _tell() -> void:
+	_order.text = Loc.t("jangda.tugma_" + battle.order)
 
 
 func says(text: String, tone := Kit.LIGHT, seconds := 1.9) -> void:
@@ -121,6 +141,8 @@ func _input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_SPACE, KEY_J: battle.captain.strike()
 			KEY_F, KEY_K: battle.captain.shoot()
+			KEY_Q, KEY_C, KEY_L: battle.captain.dodge()
+			KEY_E, KEY_TAB: next_order()
 
 
 func _hit(at: Vector2) -> String:
@@ -138,6 +160,7 @@ func _press(name: String) -> void:
 	match name:
 		"zarba": battle.captain.strike()
 		"kamon": battle.captain.shoot()
+		"chap": battle.captain.dodge()
 
 
 func _notification(what: int) -> void:
@@ -177,7 +200,8 @@ func _look(delta: float) -> void:
 	var ahead := Vector2.from_angle(battle.way)
 	var goal := world.ground.spot(battle.hero.place.lerp(battle.middle, 0.2 if not battle.raid else 0.0)) + Vector3(0, 1.0, 0)
 	_eye = goal if _eye == Vector3.INF else _eye.lerp(goal, 1.0 - exp(-7.0 * delta))
-	var from := _eye - Vector3(ahead.x, 0, -ahead.y) * BACK + Vector3.UP * (TALL - 1.0)
+	var high := 3.2 if battle.mode == "qala" else 0.0 # over the wall
+	var from := _eye - Vector3(ahead.x, 0, -ahead.y) * (BACK + high * 0.5) + Vector3.UP * (TALL - 1.0 + high)
 	from.y = maxf(from.y, world.ground.height(Vector2(from.x, -from.z)) + 1.6)
 	var to := _eye + Vector3(ahead.x, 0, -ahead.y) * 1.6 - from
 	if battle.shake > 0.0:
@@ -206,9 +230,13 @@ func _draw() -> void:
 		var on := name in _held.values()
 		var dull := name == "kamon" and battle.arrows < 1
 		draw_circle(at, r + 5.0, Color(Kit.LIGHT, 0.85))
-		draw_circle(at, r, {"zarba": Kit.RED, "qalqon": Kit.BLUE, "kamon": Kit.GREEN}[name].darkened(0.25 if on or dull else 0.0))
+		draw_circle(at, r, {"zarba": Kit.RED, "qalqon": Kit.BLUE, "kamon": Kit.GREEN, "chap": Color("#B8801E")}[name].darkened(0.25 if on or dull else 0.0))
 		var wide := r * 1.45
-		draw_texture_rect(_pics[_buttons[name][2]], Rect2(at - Vector2.ONE * wide / 2.0, Vector2.ONE * wide), false, Color(1, 1, 1, 0.4 if dull else 1.0))
+		dull = dull or name == "chap" and battle.captain._roll > 0.0
+		var face: Texture2D = _pics.get(_buttons[name][2]) if name != "chap" else Kit.icon_texture("tez_oq")
+		if name == "chap":
+			wide = r * 1.1
+		draw_texture_rect(face, Rect2(at - Vector2.ONE * wide / 2.0, Vector2.ONE * wide), false, Color(1, 1, 1, 0.4 if dull else 1.0))
 		if name == "kamon":
 			_text(at + Vector2(r * 0.7, -r * 0.6), str(battle.arrows), 28)
 
@@ -219,7 +247,7 @@ func _bars() -> void:
 	for f in battle.theirs + battle.ours:
 		if not f.alive() or f == battle.hero:
 			continue
-		var over := f.body.position + Vector3.UP * (2.05 * f.body.scale.y)
+		var over := f.node().position + Vector3.UP * (2.05 * f.body.scale.y if f.mount == null else 3.0)
 		if camera.is_position_behind(over):
 			_edge(f, camera)
 			continue
@@ -230,7 +258,10 @@ func _bars() -> void:
 		if f.shown > 0.0 or f.kind == "boshliq":
 			draw_rect(Rect2(at.x - 31, at.y - 5, 62, 9), Color(Kit.DARK, 0.75))
 			draw_rect(Rect2(at.x - 29, at.y - 3, 58.0 * maxf(0.0, f.hp / f.most), 5), Color("#E8443A") if f.enemy else Color("#62C46B"))
-		if f.enemy and (f.state == Fighter.WIND or f.state == Fighter.DRAW) and f.target == battle.hero:
+		if f.enemy and f.mount and f.rush == 0 and f.target == battle.hero and f.far(battle.hero) < 12.0:
+			draw_circle(at + Vector2(0, -26), 19.0, Color("#FF5038") if f.far(battle.hero) < 6.0 else Kit.YELLOW)
+			_text(at + Vector2(0, -16), "!!", 26)
+		elif f.enemy and (f.state == Fighter.WIND or f.state == Fighter.DRAW) and f.target == battle.hero:
 			var t := 1.0 - clampf(f.clock / f.spec.wind, 0.0, 1.0)
 			draw_circle(at + Vector2(0, -26), 17.0, Color(Kit.DARK, 0.7))
 			draw_arc(at + Vector2(0, -26), 17.0, -PI / 2.0, -PI / 2.0 + TAU * t, 24, Kit.YELLOW if t < 0.7 else Color("#FF5038"), 6.0, true)
@@ -261,11 +292,11 @@ func _top() -> void:
 	draw_rect(Rect2(left + 84, 30, 286, 28), Color(Kit.DARK, 0.8))
 	var part := maxf(0.0, battle.hero.hp / battle.hero.most)
 	draw_rect(Rect2(left + 88, 34, 278.0 * part, 20), Color("#62C46B") if part > 0.35 else Color("#E8443A"))
-	for i in battle.camels.size():
+	for i in battle.packs.size() if not battle.raid else 0:
 		var tone := Color.WHITE if battle.packs[i] == 0 else (Kit.YELLOW if battle.packs[i] == 1 else Color(0.25, 0.2, 0.3, 0.8))
 		if battle.packs[i] == 1:
 			tone.a = 0.55 + 0.45 * sin(_time * 9.0)
-		draw_texture_rect(Kit.icon_texture("tuya_oq"), Rect2(left + 88 + i * 46, 62, 40, 40), false, tone)
+		draw_texture_rect(Kit.icon_texture("tuya_oq" if battle.mode != "qala" else "saroy_oq"), Rect2(left + 88 + i * 46, 62, 40, 40), false, tone)
 	var there := battle.coming.size() + battle.theirs.filter(func(f: Fighter) -> bool: return f.alive()).size()
 	draw_texture_rect(Kit.icon_texture("xavf_oq"), Rect2(size.x / 2.0 - 52, 18, 50, 50), false)
 	_text(Vector2(size.x / 2.0 + 24, 56), str(there), 42)

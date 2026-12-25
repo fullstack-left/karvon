@@ -454,7 +454,19 @@
     "razvedka.kutaman": "Встретим готовыми",
     "razvedka.aylandi": "Караван тихо прошёл другой стороной оврага. Костёр всё ещё горел.",
     "razvedka.bosdi": "Всё кончилось раньше, чем они нашли сабли. Похлёбка досталась нам.",
-    "razvedka.boldi": "Они не спали. Пришлось отступить."
+    "razvedka.boldi": "Они не спали. Пришлось отступить.",
+    "jangda.chap": "Увернулся!",
+    "jangda.otdan": "Выбит из седла!",
+    "jangda.gazab": "Главарь в ярости!",
+    "jangda.taxta": "Сломана доска ворот!",
+    "jangda.tugma_saf": "Строй",
+    "jangda.tugma_hujum": "В атаку",
+    "jangda.tugma_yonimda": "Ко мне",
+    "jangda.buyruq_saf": "Строй! Стоять на месте",
+    "jangda.buyruq_hujum": "В атаку! Бей, кого видишь",
+    "jangda.buyruq_yonimda": "Ко мне! Идём вместе",
+    "jangda.karvon": "Одолей охрану, и груз твой",
+    "jangda.qala": "Держи ворота!"
   },
   "shakl": {
     "Самарканд": {

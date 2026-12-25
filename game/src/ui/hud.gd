@@ -91,7 +91,7 @@ func _ready() -> void:
 	_fixed[_camp_label] = "qonish"
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))
 	_fast.toggle_mode = true
-	_scout = _diamond("romb_kichik", Vector2(-414, -222), "ot", "", 58, func() -> void: game.stops.scout())
+	_scout = _diamond("romb_kichik", Vector2(-414, -222), "ot_oq", "", 50, func() -> void: game.stops.scout())
 	_fixed[_scout.get_child(1)] = "razvedka.tugma"
 
 	_skip = Kit.small(Kit.button("", "TugmaSariq", func() -> void: game.leader.skip(), "tez_qora", 72), 24) as Button
