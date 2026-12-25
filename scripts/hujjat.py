@@ -23,6 +23,7 @@ def read(path):
 
 W, MAP, EVENTS, STORY, NEWS = (
     json.loads(read("game/data/%s.json" % n)) for n in ("world", "map", "events", "story", "news"))
+MULK = json.loads(read("game/data/mulk.json"))
 GROUPS = {"savdogar": "savdogarlar", "kochmanchi": "ko'chmanchilar", "hokim": "hokimlar", "qaroqchi": "qaroqchilar"}
 
 
@@ -117,6 +118,12 @@ def need(n):
             out += [x + " boshlangan" for x in v]
         elif k == "money":
             out.append(money(v) + " tanga")
+        elif k == "title":
+            out.append(MULK["titles"][v]["name"])
+        elif k == "shops":
+            out.append("%d ustaxona" % v)
+        elif k == "shop":
+            out.append(MULK["shops"][v]["name"])
         elif k == "debt":
             out.append("qarz puli")
         elif k == "clues":

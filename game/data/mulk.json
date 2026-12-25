@@ -47,5 +47,6 @@
     "kamon": {"name": "Kamon", "price": [500, 2200, 7000], "power": 0.10},
     "sovut": {"name": "Sovut", "price": [600, 2600, 8000], "power": 0.12}
   },
-  "arms_title": [0, 1, 2]
+  "arms_title": [0, 1, 2],
+  "seal": [0.05, 0.08]
 }

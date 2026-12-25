@@ -137,6 +137,12 @@ static func fits(k: Karvon, need: Dictionary) -> bool:
 				good = v.all(func(id: String) -> bool: return k.quests.has(id))
 			"inn":
 				good = Estate.inn_level(k, v) > 0
+			"shop":
+				good = Estate.shop_level(k, v) > 0
+			"shops":
+				good = k.shops.size() >= int(v)
+			"title":
+				good = k.title >= int(v)
 			"cargo":
 				for item: String in v:
 					good = good and k.cargo[item] >= int(v[item])

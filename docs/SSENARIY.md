@@ -101,6 +101,27 @@ o'z o'yini bor va eplay olmasang ham, hikoya to'xtamaydi.
 | **V30** topishmoq | 3 javobdan birini tanlaydi | – | Bir choy, 5 tanga |
 | **Qo'l tashlash** | Savdogarning yuziga qarab, 2, 4 yoki 6% so'raydi | 5–10 soniya | Oddiy narx |
 
+
+## Yon chiziq: Hunar (ustaxona hikoyasi)
+
+**Nega kerak:** ustaxona faqat son bo'lib qolmasin. Har qadam otaning bir izini ochadi va molga nom beradi.
+
+### H1 Siyob ustasi
+Qog'ozxona olingach. Eski varaqning ichida oq chiziqdan tuya: otaning suv belgisi. *Tanlov:* qolip bilan ishni boshlash yoki yetim
+bola Umidni ham shogirdlikka olish (200 tanga, obro').
+
+### H2 Yangi to'n
+Savdogar bo'lgach, uyda. Onasi sandiqdan otaning to'nini oladi. *Tanlov:* kiyish (obro') yoki "qaytsa, o'zi kiyadi" (ko'proq tajriba).
+
+### H3 Muhr
+Ikki ustaxona bilan. "Yulduzli tuya" muhri: o'z ustaxonang moli 5% qimmat ketadi.
+
+### H3b Soxta tuya
+Buxoroda soxta muhrli mol. Farqi: olti yulduz. *Tanlov:* soxtachi Yodgorni ishga olish (mol 8% qimmat) yoki hokimga topshirish (400 tanga).
+
+### H4 Qirqinchi halqa
+Malik ut-tujjor. Qirqinchi halqa zanglagan: ota uni o'zi uchun qoqqan ekan. Oqbosh o'zi borib o'sha yerga cho'kadi.
+
 ## Birinchi 2 daqiqa
 
 O'yinchi deyarli hech narsa o'qimasdan tushunishi kerak.
@@ -540,6 +561,11 @@ Ko'zguda osmon joyiga tushadi: uch tepalik, Ayozqal'a. Nosir va Shohmurod xarita
 | 3.6 | Atlaschi | 3.5b | `qoqon` | asosiy |
 | 3.7 | Dovon | 3.6 | `qamchiq` | asosiy |
 | 3.8 | Ko'zgu | 3.7 | `samarqand` | asosiy |
+| H1 | Siyob ustasi | Qog'ozxona | `samarqand` | yon |
+| H2 | Yangi to'n | Savdogar, S1 | `samarqand` | yon |
+| H3 | Muhr | Savdogar, 2 ustaxona, H1, 500 tanga | `samarqand` | yon |
+| H3b | Soxta tuya | H3, Savdogar | `buxoro` | yon |
+| H4 | Qirqinchi halqa | Malik ut-tujjor, 2.9 | `samarqand` | yon |
 | Y1 | Uch qo'y | – | `qarnob_ovuli` | yon |
 | Y2 | Minoradagi chol | – | `vobkent` | yon |
 | Y3 | Ming ot | – | `hazorasp` | yon |

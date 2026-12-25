@@ -127,6 +127,16 @@ static func supply(k: Karvon, count: int) -> int:
 	return n
 
 
+## What the seal of the seven stars adds to a good one's own masters make (H3).
+static func seal(k: Karvon, good: String) -> float:
+	if not k.flags.get("muhr"):
+		return 0.0
+	for city: String in k.shops:
+		if book(k).shops[city].gives == good:
+			return float(book(k).seal[1 if k.flags.get("yodgor") else 0])
+	return 0.0
+
+
 # --- inns -------------------------------------------------------------------
 
 ## The father's house counts from the day it is home again.

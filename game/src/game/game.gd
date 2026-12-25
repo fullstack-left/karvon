@@ -64,6 +64,7 @@ func _ready() -> void:
 	add_child(top)
 	world.rider.stopped_by.connect(func(what: String) -> void: stops.stopped(what))
 	world.traffic.met.connect(func(kind: String) -> void: stops.passer(kind))
+	world.wild.met.connect(func(kind: String) -> void: stops.wild(kind))
 	world.birds.flew.connect(Sound.play.bind("tovush/qanot", 0.7))
 	_safe_area()
 	get_viewport().size_changed.connect(_safe_area)

@@ -21,6 +21,7 @@ var places: Places
 var guide: Guide
 var traffic: Traffic
 var birds: Birds
+var wild: Wild
 var inns: Inns # built by the player
 var spots: Spots # what the errands lead to
 var grown: Array[Scenery] = [] # what has been built in a town that rises with the player
@@ -47,11 +48,12 @@ func _init(map: Dictionary) -> void:
 	guide = Guide.new(self)
 	traffic = Traffic.new(self)
 	birds = Birds.new(self)
+	wild = Wild.new(self)
 	inns = Inns.new(self)
 	spots = Spots.new(self)
 	heaven.mirror = (terrain.water.mesh as PlaneMesh).material
 	rider.solid = places.solid
-	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, inns, spots, shadows]:
+	for node: Node in [heaven, terrain, storm, rider, caravan, rig, stage, places, guide, traffic, birds, wild, inns, spots, shadows]:
 		add_child(node)
 
 
@@ -177,6 +179,7 @@ func _process(delta: float) -> void:
 	guide.step(delta if riding and not timeless else 0.0001, not alone)
 	traffic.step(delta if riding and not timeless else 0.0, not alone)
 	birds.step(delta if riding and not timeless else 0.0, not alone)
+	wild.step(delta if riding and not timeless else 0.0, not alone)
 	if home != null:
 		home.visible = rider.place.distance_to(home.place) < HOME_SEEN
 		if home.visible:
@@ -216,6 +219,9 @@ func _shade() -> void:
 		for a in traffic.animals:
 			if a.position.distance_squared_to(rig.camera.position) < 1600.0:
 				shadows.add(Vector2(a.position.x, -a.position.z), a.rotation.y + PI / 2.0, Vector2(1.2, 0.5), 1.5, sun)
+	for a in wild.herd:
+		if a.at.distance_squared_to(rider.place) < 3600.0:
+			shadows.add(a.at, a.way, Vector2(0.62, 0.2), 0.7, sun)
 	for p: Person in stage.cast.values() + stage.gang + stage.guards + stage.folk:
 		if p.visible and stage.fire == null:
 			shadows.add(Vector2(p.position.x, -p.position.z), p.rotation.y + PI / 2.0, Vector2(0.34, 0.3), 1.6, sun)

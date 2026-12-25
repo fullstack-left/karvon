@@ -141,7 +141,7 @@ func _why() -> Control:
 				text = Loc.t("bozor.buyurtma_sabab", {"n": r.units, "kun": r.until})
 				picture = "buyurtma"
 			_:
-				text = Loc.t("bozor." + r.what)
+				text = Loc.t("bozor." + r.what, r)
 	elif absf(Market.trend(k, k.city, good)) > 0.03:
 		text = Loc.t("bozor.biroz_past" if Market.trend(k, k.city, good) < 0.0 else "bozor.biroz_baland")
 	var box := Kit.row([Kit.icon(picture + "_qora", 42), Kit.para(text, "IzohQora")], 12)

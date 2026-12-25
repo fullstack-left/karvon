@@ -4,8 +4,7 @@
 
 **Yarim qolgan ishlar (24-dekabr):**
 - Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
-- Tabiat: yer, o'simlik, tosh, qush va suv tayyor (suv osmonni, quyosh yo'lini va qirg'oqdagi ko'pikni ko'rsatadi, `water.gdshader`). Qolgani: yovvoyi hayvonlar (jayron, tulki).
-- Ot razvedkasi (10 m/s, karvon kutadi) yozilmagan. Ot karvonda va qaroqchilarda bor.
+- Tabiat: yer, o'simlik, tosh, qush va suv tayyor (suv osmonni, quyosh yo'lini va qirg'oqdagi ko'pikni ko'rsatadi, `water.gdshader`). Jayron va tulki 0.8.0 da.
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
@@ -166,7 +165,8 @@ Mantiq va ssenariy: [RIVOJ.md](RIVOJ.md). Tartib o'zgarmaydi, har qismda sinov.
 - [x] **3B.6 Ikkinchi karvon** (Opus). `core/second.gd`, Mulk oynasining Saroy bo'limida; talansa, taxtaga "qaytar" topshirig'i chiqadi.
 - [ ] **3B.7 Telefon sinovi va tuzatish** (Opus). O'yinchi 0.7.0 ni o'ynaydi: FPS (jang, Toshkent, dovon), jang qiyinligi, zerikkan joylari.
       *0.7.1:* 4× va qotirilgan dasta yangi kunda ham qoladi (`tests/tez.gd`), sekinlashsa sababi aytiladi, ilova ikonkasi (`manba/ikonka`).
-- [ ] **3B.8 Hunar chizig'i va hayvonlar** (Opus). RIVOJ.md dagi H1–H4, cho'lda jayron va tulki, ot razvedkasi, ovozlarni tinglab chiqish.
+- [x] **3B.8 Hunar chizig'i va hayvonlar** (Opus). H1, H2, H3, H3b, H4 (`tests/story.gd`), jayron va tulki (`world/wild.gd`, `tests/wild.gd`), ot razvedkasi
+      (`core/scout.gd`, `play/scouting.gd`), ovozlar balandligi va halqalari o'lchandi (shox va bo'ri 5 dB pasaytirildi).
 
 ## 4-bosqich. Odamlarda sinash
 

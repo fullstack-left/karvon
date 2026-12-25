@@ -8,10 +8,46 @@ var failed := false
 
 func _init() -> void:
 	for check: String in ["_map", "_texts", "_events", "_free_money", "_give_back", "_handshake", "_promise",
-			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board", "_second"]:
+			"_standing", "_credit", "_toll", "_water", "_chances", "_risk", "_calm", "_wander", "_same_seed", "_save", "_unlucky", "_beasts", "_guide", "_history", "_routes", "_blades", "_ledger", "_estate", "_board", "_second", "_scout"]:
 		call(check)
 	print("NATIJA: ", "XATO BOR" if failed else "hammasi joyida")
 	quit(1 if failed else 0)
+
+
+## A scout knows the evening beforehand, but does not change its odds.
+func _scout() -> void:
+	var met := [0, 0]
+	var spot: Vector2 = Land.point(world.map.roads.qum_yoli.line, 900.0)
+	for g in 1200:
+		for way in 2:
+			var k := Karvon.new(world, g + 1)
+			k.calm_until = 0
+			k.money = 5000
+			k.guards = 2
+			Road.wander(k)
+			_expect(not Scout.may(k), "otsiz razvedka")
+			k.beasts.ot = 1
+			var lurk := -1
+			if way == 1:
+				_expect(Scout.may(k), "ot bor, razvedka yo'q")
+				lurk = Scout.look(k, spot)
+				_expect(not Scout.may(k), "bir kunda ikki razvedka")
+			Road.day_at(k, spot, [])
+			var came := k.state == Karvon.State.WARNING
+			met[way] += int(came)
+			_expect(way == 0 or came == (lurk > 0), "razvedka aytgani chiqmadi")
+			if way == 1 and not came:
+				k.state = Karvon.State.ROAD
+				_expect(Scout.may(k), "ertasiga ham razvedka yo'q")
+	print("razvedka: razvedkasiz %d, razvedka bilan %d / 1200 uchrashuv" % met)
+	_expect(absi(met[0] - met[1]) < 90, "razvedka ehtimolni o'zgartirdi: %s" % [met])
+	var k := Karvon.new(world, 3)
+	k.beasts.ot = 1
+	k.guards = 3
+	Road.wander(k)
+	k.trip.lurk = 10
+	Scout.meet(k, true)
+	_expect(k.state == Karvon.State.BANDITS and k.gang.brace and k.gang.size == 7, "ustiga bosish: %s" % k.gang)
 
 
 ## Workshops, inns, the store and titles: nothing appears from nowhere.

@@ -91,6 +91,14 @@ func passer(kind: String) -> void:
 	game.hud.note("%s: %s" % [spec.nom, text], "xabar" if not fresh.is_empty() else "tuya")
 
 
+## The first gazelles and the first fox are something to tell at home.
+func wild(kind: String) -> void:
+	if not k.flags.get("korgan_" + kind):
+		k.flags["korgan_" + kind] = true
+		k.xp += 20
+		game.hud.note(Loc.t("yovvoyi." + kind), "tuya", false)
+
+
 ## The gate opens: the town from above, longer when it is new.
 func look_round(id: String) -> void:
 	var seen := int(k.flags.get("kirgan_" + id, 0))
@@ -144,6 +152,56 @@ func ferry(id: String) -> void:
 	var there := trip.other_bank(id, world.ground)
 	world.put(there, (there - world.rider.place).angle())
 	trip.pos = there
+
+
+## Ahead on the horse, while the caravan waits: who sits behind the next hill?
+func scout() -> void:
+	if not Scout.may(k) or game.busy or game.trip.asked:
+		return
+	game.later(func() -> void:
+		var title := Loc.t("razvedka.nom")
+		var before := Tally.take(k)
+		var size := Scout.look(k, game.trip.pos)
+		var how := await Play.run(game, "razvedka")
+		game.save()
+		if k.trip.get("noticed"):
+			k.trip.erase("noticed")
+			Bandits.meet(k, size)
+			k.trip.lurk = 0
+			await game.say(title, [{"who": "", "text": Loc.t("razvedka.sezdi")}])
+			await game.settle()
+		elif how != Play.GOOD:
+			k.trip.erase("scouted") # saw nothing: the evening is as open as ever
+			k.trip.scouted_at = k.day
+			game.hud.note(Loc.t("razvedka.bilmadi"), "xavf", false)
+		elif size == 0:
+			k.xp += 15
+			game.hud.note(Loc.t("razvedka.toza"), "ot")
+		else:
+			var i := await game.ask(title, [{"who": "", "text": Loc.t("razvedka.kordi", {"n": size})}], [
+				{"text": Loc.t("razvedka.bosaman"), "kind": "", "hint": Loc.t("razvedka.bosaman_izoh", {"p": roundi(k.world.bandits.surprise * 100.0)})},
+				{"text": Loc.t("razvedka.aylanaman"), "kind": "TugmaNil", "hint": Loc.t("razvedka.aylanaman_izoh")},
+				{"text": Loc.t("razvedka.kutaman"), "kind": "TugmaKul", "hint": Loc.t("qaroqchi.saf_izoh", {"p": roundi(k.world.bandits.brace * 100.0)})}])
+			if i == 0:
+				await _fall_upon(title, before)
+			elif i == 1:
+				Scout.go_round(k)
+				await game.result(title, Loc.t("razvedka.aylandi"), before)
+			else:
+				Scout.meet(k, false)
+				await game.settle())
+
+
+func _fall_upon(title: String, before: Dictionary) -> void:
+	Scout.meet(k, true)
+	var place := world.rider.place + Vector2.from_angle(world.rider.heading) * 22.0
+	var out := await Fight.battle(game, k.gang.size, "", place)
+	var won: bool = out.won
+	if out.fought:
+		Bandits.battle_over(k, out)
+	else:
+		won = Bandits.fight(k)
+	await game.result(title, Loc.t("razvedka.bosdi" if won else "razvedka.boldi"), before)
 
 
 ## The fire is lit: the rest of the day and the night go by.

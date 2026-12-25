@@ -430,6 +430,82 @@
         }
       }
     },
+    "H1": {
+      "title": "Siyob ustasi",
+      "place": "samarqand",
+      "need": {"shop": "samarqand"},
+      "journal": "Qog'ozxonangda usta kutyapti: eski bir varaqni ko'rsatmoqchi.",
+      "ends": {
+        "belgi": {
+          "text": "Endi har varaqning ichida tuya bor. Yorug'ga tutsang, ko'rinadi.",
+          "fx": {"rep": {"savdogar": 0.5}, "xp": 120, "flag": {"suv_belgi": true}}
+        },
+        "shogird": {
+          "need": {"money": 200},
+          "text": "Bolaning ismi Umid. Birinchi varag'i qiyshiq chiqdi, ikkinchisini usta devorga ildi.",
+          "fx": {"money": -200, "rep": {"savdogar": 1}, "xp": 120, "flag": {"suv_belgi": true, "umid": true}}
+        }
+      }
+    },
+    "H2": {
+      "title": "Yangi to'n",
+      "place": "samarqand",
+      "home": true,
+      "need": {"title": 2, "done": ["S1"]},
+      "journal": "Onang uyga chaqiryapti: sandiqdan bir narsa olibdi.",
+      "ends": {
+        "kiydi": {
+          "text": "Otangning to'ni yelkangga tushdi. Yengi uzunroq, lekin o'rgansa bo'ladi.",
+          "fx": {"rep": {"savdogar": 1}, "xp": 150, "flag": {"ota_toni": true}}
+        },
+        "sandiq": {
+          "text": "To'n sandiqqa qaytdi. Onang qulfladi, kalitni esa senga berdi.",
+          "fx": {"xp": 250, "flag": {"ota_toni_sandiqda": true}}
+        }
+      }
+    },
+    "H3": {
+      "title": "Muhr",
+      "place": "samarqand",
+      "need": {"title": 2, "shops": 2, "done": ["H1"], "money": 500},
+      "journal": "Ikki ustaxonang bor. Endi molingga muhr kerak: Siyob ustasi biladi.",
+      "ends": {
+        "kesildi": {
+          "text": "Muhr tayyor. O'z ustaxonangda chiqqan mol endi 5% qimmat ketadi.",
+          "fx": {"money": -500, "xp": 150, "flag": {"muhr": true}}
+        }
+      }
+    },
+    "H3b": {
+      "title": "Soxta tuya",
+      "place": "buxoro",
+      "need": {"done": ["H3"], "title": 2},
+      "journal": "Buxoroda kimdir sening muhring bilan yomon mol sotyapti.",
+      "ends": {
+        "ishga": {
+          "need": {"money": 300},
+          "text": "Soxtachi Yodgor endi muhrlaringni o'zi kesadi. Muhrli mol 8% qimmat ketadi.",
+          "fx": {"money": -300, "xp": 200, "flag": {"yodgor": true}}
+        },
+        "hokimga": {
+          "text": "Hokim odamlari do'konni yopdi. Yodgorni uch kun bozorda ko'rsatishdi.",
+          "fx": {"money": 400, "rep": {"hokim": 1, "savdogar": 0.5}, "xp": 150}
+        }
+      }
+    },
+    "H4": {
+      "title": "Qirqinchi halqa",
+      "place": "samarqand",
+      "home": true,
+      "need": {"title": 4, "done": ["2.9"]},
+      "journal": "Malik ut-tujjor bo'lding. Uyga bor: devorda qirqta halqa bor edi.",
+      "ends": {
+        "boglandi": {
+          "text": "Qirqta halqa, qirqta arqon. Hovlida yigirma yildan beri birinchi marta joy yo'q.",
+          "fx": {"xp": 800, "rep": {"savdogar": 1}, "flag": {"qirq_halqa": true}}
+        }
+      }
+    },
     "Y1": {
       "title": "Uch qo'y",
       "place": "qarnob_ovuli",

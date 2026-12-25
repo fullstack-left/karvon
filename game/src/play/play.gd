@@ -27,6 +27,7 @@ static func make(game: Game, what: String) -> Play:
 		"oq_ot": return HorsePlay.new(game)
 		"ombor": return StorePlay.new(game)
 		"qoy": return SheepPlay.new(game)
+		"razvedka": return ScoutPlay.new(game)
 	push_error("bunday o'yin yo'q: " + what)
 	return null
 

@@ -44,6 +44,7 @@
     "lost_most": 0.6,
     "dodge": 0.25,
     "dodge_days": 0.5,
+    "surprise": 0.3,
     "flee": 0.6,
     "flee_load": 0.5,
     "ransom_less": 0.35,

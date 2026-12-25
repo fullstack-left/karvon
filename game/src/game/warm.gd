@@ -81,12 +81,14 @@ func _plan() -> void:
 		_battle.queue_free()
 		world.storm.strength = 0.0
 		world.stage.horizon(3) # dust under hoofs
-		world.birds.pose(world.ground.spot(world.stage._at(30.0, -2.0))))
+		world.birds.pose(world.ground.spot(world.stage._at(30.0, -2.0)))
+		world.wild.pose(world.stage._at(24.0, 2.0)))
 	for id: String in PLAYS:
 		_steps.append(_begin_play.bind(id))
 	_steps.append(func() -> void:
 		_end_play()
 		world.birds.pose(Vector3.INF)
+		world.wild.pose(Vector2.INF)
 		world.stage.clear()
 		world.caravan.size_up(0, 0))
 	_drawn = _steps.size() - read

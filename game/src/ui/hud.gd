@@ -14,6 +14,7 @@ var _day: Label
 var _rope: Control
 var _fast: TextureButton
 var _camp: TextureButton
+var _scout: TextureButton # with a horse in the caravan, once a day
 var _camp_label: Label
 var _skip: Button # while a guide leads
 var _lit: Control
@@ -90,6 +91,8 @@ func _ready() -> void:
 	_fixed[_camp_label] = "qonish"
 	_fast = _diamond("romb_kichik", Vector2(-320, -162), "tez_oq", "4×", 50, func() -> void: game.set_fast(not game.fast))
 	_fast.toggle_mode = true
+	_scout = _diamond("romb_kichik", Vector2(-414, -222), "ot", "", 58, func() -> void: game.stops.scout())
+	_fixed[_scout.get_child(1)] = "razvedka.tugma"
 
 	_skip = Kit.small(Kit.button("", "TugmaSariq", func() -> void: game.leader.skip(), "tez_qora", 72), 24) as Button
 	_skip.visible = false
@@ -149,6 +152,7 @@ func refresh() -> void:
 	_fast.set_pressed_no_signal(game.fast)
 	_first_trip()
 	_skip.visible = Beasts.has_guide(k) and k.state == Karvon.State.ROAD
+	_scout.visible = Scout.may(k) and not game.trip.asked
 	_rope.queue_redraw()
 
 

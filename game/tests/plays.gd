@@ -4,7 +4,7 @@ extends SceneTree
 ## afterwards where it stood, at the same hour.
 ##   godot --headless --path game -s tests/plays.gd
 
-const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot", "ombor", "qoy"]
+const ALL := ["kurash", "devor", "yulduz", "iz", "qongiroq", "oq_ot", "ombor", "qoy", "razvedka"]
 
 var bad := 0
 var game: Game
@@ -31,6 +31,10 @@ func _initialize() -> void:
 	for what: String in ALL:
 		for hand: String in ["usta", "yomon", "otkaz"]:
 			await _one(what, hand)
+	for men: int in [0, 6]:
+		game.k.trip.lurk = men
+		for hand: String in ["usta", "yomon"]:
+			await _one("razvedka", hand)
 	await _quests()
 	Save.erase()
 	print("NATIJA: hammasi joyida" if bad == 0 else "XATO: %d ta" % bad)
@@ -137,6 +141,17 @@ func _iz(p: TrackPlay, good: bool, _i: int) -> void:
 		game.world.rider.steer = Vector2.ZERO
 
 
+## Odd rounds with men behind the hill, even ones without; the clumsy hand rides
+## straight at them, or nowhere.
+func _razvedka(p: ScoutPlay, good: bool, _i: int) -> void:
+	var here := game.world.rider.place
+	if good:
+		game.world.rider.steer = here.direction_to(p.hill) * (1.0 if p._seen <= 0.0 else 0.0)
+	else:
+		game.world.rider.steer = here.direction_to(p.den) if p.den != Vector2.INF and p._left < 40.0 else Vector2.ZERO
+	game.k.trip.erase("noticed")
+
+
 func _qongiroq(p: BellPlay, good: bool, i: int) -> void:
 	game.world.rider.steer = game.world.rider.place.direction_to(p._spots[p._now]) * 0.7 if good else Vector2.ZERO
 	if not good and i > 900:
@@ -199,7 +214,7 @@ func _quests() -> void:
 				_check(e.play in ALL, "%s: bunday o'yin yo'q: %s" % [id, e.play])
 				for where: String in ["else", "win"]:
 					_check(not e.has(where) or q.ends.has(e[where]), "%s: \"%s\" oxiri yo'q" % [id, where])
-	for what: String in ALL:
+	for what: String in ALL.filter(func(w: String) -> bool: return w != "razvedka"): # that one hangs from the rope
 		_check(seen.has(what), "hech bir topshiriqda yo'q: " + what)
 	var k := game.k
 	for end: String in ["topdi", "kech"]:

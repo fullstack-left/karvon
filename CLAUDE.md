@@ -33,7 +33,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `rider.gd` yurish, `camera_rig.gd` kamera, `clock.gd` vaqt, `heaven.gd` osmon, `storm.gd` bo'ron; barmoqlar `game/src/ui/touch.gd`.
   `map.json`, `joylar.json` yoki bino o'zgarsa, `scripts/dunyo.sh /yo'l/godot` (joylar `assets/joylar` ga tayyor yig'iladi).
 - O'yin oqimi `game/src/game/`: `game.gd` navbat, oynalar, topshiriq; `journey.gd` minib yurishni kunlik qoidaga ulaydi;
-  `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `leader.gd` yo'lboshchi va yo'lni o'tkazish; `guard.gd` FPS va xotira qorovuli; `save.gd`, `options.gd`.
+  `encounter.gd` voqea va qaroqchi; `tally.gd` oqibatlar ro'yxati; `warm.gd` yuklanish; `prologue.gd` birinchi ikki daqiqa; `leader.gd` yo'lboshchi va yo'lni o'tkazish; `guard.gd` FPS va xotira qorovuli; otda razvedka `core/scout.gd` va `play/scouting.gd`; `save.gd`, `options.gd`.
 - Tillar: manba o'zbekcha, tarjima `data/til/ru.json` va `en.json` (`ui` kalit bilan, `gap` o'zbekcha matn bilan, `shakl` ismlarning kelishigi), o'quvchisi `ui/loc.gd`.
   Matn qo'shilsa yoki o'zgarsa: `python3 scripts/til.py --kam ru`, `--kam en`, keyin `tests/til.gd`. Matnni kodga yozma.
 - Topshiriqlar taxtasi: qoida `core/board.gd` (`data/taxta.json`), o'yindagi yurishi `src/game/errands.gd`, yerdagi joyi `world/spots.gd`, masofa ko'rsatkichi `ui/pointer.gd`.
@@ -42,7 +42,7 @@ Qoidalar grafikasiz va tayyor. 3D sahna va oynalar ularni chaqiradi, qoidani o'z
   `game/src/game/fight.gd` boshlaydi, `game/src/battle/` olib boradi (`battle` jang, `captain` o'yinchi, `minds` boshqalar, `fighter` bitta odam, `battle_screen` barmoq va belgilar; sonlar `data/jang.json`), birinchi safarda yonadigan joy `nudge.gd`, har safar foydasi `core/ledger.gd`.
 - Kunchiqar (3-hudud): shaharga kirish uchishi `ui/screens/arrival.gd` (`joylar.json` da `belgi`), Qo'qon bosqichlari `sahna.json` da `qoqon_1..3` (`World.grow`),
   ikkinchi karvon `core/second.gd` (`mulk.json` da `second`), obidalar manbasi `manba/bino/skript/yodgor.py`. Yangi mol `world.json` da `region` bilan ochiladi.
-- Voqea sahnalari `data/sahna.json` (kim, nima, qayerda, kamera), quruvchisi `scenery.gd`. Yo'lovchilar `traffic.gd`, qushlar `birds.gd`,
+- Voqea sahnalari `data/sahna.json` (kim, nima, qayerda, kamera), quruvchisi `scenery.gd`. Yo'lovchilar `traffic.gd`, qushlar `birds.gd`, jayron va tulki `wild.gd` (to'ri `manba/yovvoyi/yasa.py`, `tools/yovvoyi.gd`),
   otaning saroyi `World.settle_home` ("uy_0".."uy_3"). Buyumlar manbasi `manba/bino/skript/buyum.py`, yangi harakatlar `manba/odam/skript/kliplar2.py`.
 - Joylar: `plan.gd` devor, darvoza va uylarni yo'lga qarab joylaydi, `places.gd` ularni bir necha to'rga
   birlashtirib chizadi. Sahnalar `stage.gd` (suhbat, gulxan, jang, bozor maydoni), odam `person.gd` (`assets/odam`).

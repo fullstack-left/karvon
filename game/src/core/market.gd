@@ -57,6 +57,8 @@ static func reasons(k: Karvon, city: String, good: String) -> Array:
 			list.append({"what": "xabar", "text": News.text(k, n), "until": n.until})
 	if absf(k.shift[city][good]) > 0.08:
 		list.append({"what": "toldi" if k.shift[city][good] < 0.0 else "kamaydi"})
+	if Estate.seal(k, good) > 0.0:
+		list.append({"what": "muhr", "p": roundi(Estate.seal(k, good) * 100.0)})
 	if wanted(k, city, good) > 0:
 		list.append({"what": "buyurtma", "units": wanted(k, city, good), "until": k.orders[city].until})
 	return list
@@ -281,7 +283,7 @@ static func _buy_unit(k: Karvon, good: String, shift: float) -> int:
 
 
 static func _sell_unit(k: Karvon, good: String, shift: float, ordered: bool) -> int:
-	var more: float = 1.0 + Deals.gain(k, "sot", good) + k.bonus.get("sell", 0.0)
+	var more: float = 1.0 + Deals.gain(k, "sot", good) + k.bonus.get("sell", 0.0) + Estate.seal(k, good)
 	if ordered:
 		more += k.world.orders.bonus + k.world.skills.muzokara.order * k.skills.muzokara
 		more += k.world.rep.order_bonus if k.rank("savdogar") >= 2 else 0.0

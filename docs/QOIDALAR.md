@@ -259,6 +259,14 @@ Karvonboshi martabasidan boshlab har shaharda 2–3 qog'oz, 8–12 kun turadi; b
 Muddati o'tgan yoki voz kechilgan topshiriq o'sha guruh obro'sidan 0,5 oladi, bajarilgani 0,5 qo'shadi. Haq martaba bilan o'sadi:
 420, 950, 1 900, 3 400 tanga atrofida.
 
+## Razvedka
+
+Karvonda ot bo'lsa, kuniga bir marta, kechgacha. Sanjar otda bayroqli tepaga chopadi (10 m/s, 42 soniya).
+
+- Shu kechaning qur'asi o'sha payt tashlanadi, ehtimol o'zgarmaydi: faqat oldindan bilasan (`scout.gd`).
+- Qaroqchi bo'lsa: *ustiga bosish* (30% kam odam jangga ulguradi), *aylanib o'tish* (aniq, yarim kun ketadi) yoki *tayyor turish*.
+- 27 metrdan yaqin borsang, sezib qolishadi va o'sha zahoti hujum qilishadi.
+
 ## Ikkinchi karvon
 
 Ulug' savdogar martabasidan, ikki shaharda o'z saroying bo'lsa (`second.gd`, sonlar `data/mulk.json`). Sarmoya: 5 000, 15 000 yoki 40 000.

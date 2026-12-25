@@ -34,7 +34,8 @@
     "gumbazchi": {"name": "Gumbazchi usta", "role": "Eski sardoba", "model": "usta"},
     "usta_botir": {"name": "Usta Botir", "role": "Toshkent temirchisi", "model": "usta"},
     "xoqandlik": {"name": "Ergash oqsoqol", "role": "Qo'qon", "model": "chol"},
-    "robiya": {"name": "Robiya opa", "role": "atlaschi", "model": "ayol"}
+    "robiya": {"name": "Robiya opa", "role": "atlaschi", "model": "ayol"},
+    "yodgor": {"name": "Yodgor", "role": "muhr kesuvchi", "model": "dehqon"}
   },
   "quests": {
     "1.1": {
@@ -633,6 +634,118 @@
           "say": [
             {"who": "sanjar", "text": "Nosir ham, Shohmurod ham xaritani teskari o'qiyapti."},
             {"who": "xolmat", "text": "Demak, ular boshqa cho'lni kovlashyapti. Xudo quvvat bersin."}
+          ]
+        }
+      }
+    },
+    "H1": {
+      "say": [
+        {"who": "qogozgar", "text": "Ustaxona seniki bo'lgani rostmi? Unda buni ko'r. Yorug'ga tut."},
+        {"who": "", "text": "Eski varaqning ichida oq chiziq: ikki o'rkach va yettita nuqta."},
+        {"who": "sanjar", "text": "Yulduzli tuya. Otamning belgisi."},
+        {"who": "qogozgar", "text": "Shu objuvozda yigirma yil quyganmiz. U ketgach, qolipni yashirib qo'ydim."},
+        {
+          "who": "qogozgar",
+          "text": "Eshikda bir bola turibdi. Yetim, qo'li chaqqon. Ishga olsak, kiyim va non kerak."
+        }
+      ],
+      "ends": {
+        "belgi": {
+          "label": "Qolipni ol, boshlaymiz",
+          "hint": "Otangning belgisi qog'ozga qaytadi",
+          "say": [{"who": "qogozgar", "text": "Qolip joyida. Faqat bittasi edi, bittasi qoldi."}]
+        },
+        "shogird": {
+          "label": "Bolani ham ol",
+          "hint": "200 tanga. Shogird keyin asqotadi",
+          "say": [{"who": "qogozgar", "text": "Ko'rdingmi, bola? Bu odam ham otasiz katta bo'lyapti. Kir ichkariga."}]
+        }
+      }
+    },
+    "H2": {
+      "say": [
+        {"who": "saodat", "text": "Oqsoqollar senga to'n yopishdi. Chiroyli. Endi buni ko'r."},
+        {"who": "", "text": "Sandiqdan to'q ko'k to'n chiqdi. Yoqasida yetti dona kumush ip."},
+        {"who": "saodat", "text": "Otang uni faqat bir marta kiygan. Savdogar bo'lgan kuni."},
+        {"who": "sanjar", "text": "Nega safarga kiymagan?"},
+        {"who": "saodat", "text": "Yo'lda kir bo'ladi, dedi. Qaytib kelib kiyaman, dedi."}
+      ],
+      "ends": {
+        "kiydi": {
+          "label": "Kiyaman",
+          "hint": "Savdogarlar seni otangning o'g'li deb taniydi",
+          "say": [
+            {"who": "saodat", "text": "Yelkasi bir xil. Yengini qaytarib tikmayman: o'sasan."},
+            {"who": "xolmat", "text": "Orqadan qarasam, yuragim to'xtay dedi, karvonboshi."}
+          ]
+        },
+        "sandiq": {
+          "label": "Qaytsa, o'zi kiyadi",
+          "hint": "Ko'proq tajriba, to'n uyda qoladi",
+          "say": [
+            {"who": "", "text": "Onang uzoq jim turdi. Keyin to'nni yelkasidan silab taxladi."},
+            {"who": "saodat", "text": "Mayli. Kuya tushmasin deb yalpiz solib qo'yaman."}
+          ]
+        }
+      }
+    },
+    "H3": {
+      "say": [
+        {
+          "who": "qogozgar",
+          "text": "Kecha xaridor keldi. Sening qog'ozing deb birovnikini ko'rsatdi. Yomon qog'oz edi."
+        },
+        {"who": "sanjar", "text": "Demak, bizniki ekanini bilib bo'lsin."},
+        {"who": "qogozgar", "text": "Muhr kerak. Amirniki uch halqa. Seniki nima bo'ladi?"},
+        {"who": "", "text": "Hamma bir-biriga qaradi. Savolga hojat ham yo'q edi."}
+      ],
+      "ends": {
+        "kesildi": {
+          "label": "Yulduzli tuya",
+          "hint": "500 tanga. Ustaxonang moli 5% qimmat ketadi",
+          "say": [
+            {"who": "qogozgar", "text": "Muhrkan uch kecha o'tirdi. Ko'zini yulduzlar og'ritibdi."},
+            {"who": "xolmat", "text": "Tuyaning o'rkachi menikiga o'xshabdi."}
+          ]
+        }
+      }
+    },
+    "H3b": {
+      "say": [
+        {"who": "xaridor", "text": "Sening qog'ozing suvda erib ketdi! Mana, muhri ham bor!"},
+        {"who": "sanjar", "text": "Bu tuyaning yulduzi oltita. Bizniki yettita."},
+        {"who": "", "text": "Ip bozorining orqasida kichkina do'kon. Ichkarida bir yigit muhr kesyapti."},
+        {"who": "yodgor", "text": "Yettinchisi sig'madi. Yog'och yomon edi. Mayli, uring."},
+        {"who": "bahrom", "text": "Uraymi? O'zi so'rayapti.", "need": "bahrom"}
+      ],
+      "ends": {
+        "ishga": {
+          "label": "Yaxshi yog'och beraman",
+          "hint": "300 tanga. Muhrli mol 5 emas, 8% qimmat",
+          "say": [{"who": "yodgor", "text": "Menga hech kim yog'och taklif qilmagan. Faqat tayoq."}]
+        },
+        "hokimga": {
+          "label": "Hokimga topshiraman",
+          "hint": "400 tanga tovon, hokim oldida obro'",
+          "say": [{"who": "yodgor", "text": "Bilardim. Yetti yulduzli odam kechirmaydi, deb o'ylagandim."}]
+        }
+      }
+    },
+    "H4": {
+      "say": [
+        {"who": "xolmat", "text": "O'ttiz sakkiz. O'ttiz to'qqiz. Qirqinchisi zanglagan, karvonboshi."},
+        {"who": "saodat", "text": "U halqaga hech kim bog'lanmagan. Otang o'zi uchun qoqqan edi."},
+        {"who": "sanjar", "text": "O'zi uchun?"},
+        {"who": "saodat", "text": "Yo'ldan toysam, meni shu yerga bog'lab qo'y, derdi. Hazillashgan edi."},
+        {"who": "", "text": "Oqbosh o'zi borib, qirqinchi halqaning tagiga cho'kdi."}
+      ],
+      "ends": {
+        "boglandi": {
+          "label": "Oqboshni bog'layman",
+          "hint": "Otangning karvoni yana to'ldi",
+          "say": [
+            {"who": "saodat", "text": "Endi u qaytsa, joyi band. O'ziga boshqa halqa qoqadi."},
+            {"who": "xolmat", "text": "Yo'q, opa. Halqani o'zim qoqib beraman."}
           ]
         }
       }

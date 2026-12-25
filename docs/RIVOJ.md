@@ -132,7 +132,7 @@ Javob kunchiqarda: qo'ng'iroqni quygan temirchi va to'qimni tikkan atlaschi.
 | 3.8 | Ko'zgu | Uyda to'qim ko'zguga tutiladi: osmon joyiga tushadi. Uchta tepalik: Ayozqal'a | 4-bob eshigi |
 
 **Burilish nega ishlaydi:** Nosir va Shohmurod ham to'qimni qidiradi, lekin xarita teskari: ular boshqa cho'lni kovlayapti.
-**Kichik chiziq "Hunar":** H1 Siyob ustasi (birinchi ustaxona), H2 Yangi to'n (Savdogar marosimi), H3 Muhr: molingga "yulduzli tuya" muhri,
+**Kichik chiziq "Hunar" (0.8.0 da tayyor, matni SSENARIY.md da):** H1 Siyob ustasi (birinchi ustaxona), H2 Yangi to'n (Savdogar marosimi), H3 Muhr: molingga "yulduzli tuya" muhri,
 muhrli mol 5% qimmat ketadi, H4 Qirqinchi halqa (Malik ut-tujjor): devordagi qirqta halqaning hammasida tuya.
 
 ## 10. Shaharlar jonliroq

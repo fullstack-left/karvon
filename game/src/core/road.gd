@@ -282,6 +282,10 @@ static func _attacked(k: Karvon, zone: Dictionary, passed: Array) -> bool:
 	if waiting > 0:
 		Bandits.meet(k, waiting)
 		return true
+	if Scout.settled(k): # he has seen for himself what waits there
+		if int(k.trip.lurk) > 0:
+			Bandits.meet(k, int(k.trip.lurk))
+		return int(k.trip.lurk) > 0
 	if k.day < k.calm_until or k.rng.randf() >= day_risk(k, zone):
 		return false
 	Bandits.meet(k, k.rng.randi_range(int(zone.gang[0]), int(zone.gang[1])))

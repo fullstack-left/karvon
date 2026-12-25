@@ -70,14 +70,25 @@ func _unseen() -> Array[String]:
 	return list
 
 
-## A quest that waits only for what became of somebody opens when it has happened.
+## What the bots do not live to see (a beaten chief, the last title) is given by
+## hand: then the quest must open and this end be there to pick.
 func _opens(id: String, end: String) -> bool:
 	var q: Dictionary = world.story.quests[id]
-	if q.get("need", {}).keys() != ["flag_is"]:
+	var need: Dictionary = q.get("need", {})
+	if q.get("main"):
 		return false
 	var k := Karvon.new(world, 1, true)
 	k.flags.region = 4
-	k.flags.merge(q.need.flag_is, true)
+	k.money = 99999
+	k.flags.merge(need.get("flag_is", {}), true)
+	if need.has("flag"):
+		k.flags[need.flag] = true
+	k.title = int(need.get("title", 0))
+	for city: String in world.mulk.shops:
+		if city == need.get("shop") or k.shops.size() < int(need.get("shops", 0)):
+			k.shops[city] = {"level": 1, "stock": 0.0, "raw": 0}
+	for other: String in need.get("done", []):
+		k.quests[other] = {"done": true, "have": 0, "until": 0, "end": ""}
 	if not id in Story.open(k, q.place):
 		return false
 	Story.start(k, id)
