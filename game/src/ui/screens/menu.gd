@@ -103,9 +103,16 @@ func _tag(shape: String, text: String, line: String, press: Callable) -> void:
 
 func _hang() -> void:
 	var x := 40.0 + game.safe.x
+	var wide := 0.0
 	for t in _tags:
-		t.position = Vector2(x, _rope_at(x + t.size.x / 2.0) - 4.0)
-		x += t.size.x + 22.0
+		wide += t.size.x
+	# Five of them on a narrow screen hang closer, and a little smaller if they must
+	var gap := clampf((size.x - x - 30.0 - game.safe.y - wide) / maxf(1.0, _tags.size() - 1), 8.0, 22.0)
+	var small := minf(1.0, (size.x - x - 30.0 - game.safe.y - gap * (_tags.size() - 1)) / wide)
+	for t in _tags:
+		t.scale = Vector2.ONE * small
+		t.position = Vector2(x - t.pivot_offset.x * (1.0 - small), _rope_at(x + t.size.x * small / 2.0) - 4.0)
+		x += t.size.x * small + gap
 
 
 func _rope_at(x: float) -> float:

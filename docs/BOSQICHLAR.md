@@ -2,9 +2,10 @@
 
 **Joriy vazifa: 3C.6 va 3B.7 (0.9.0 ni telefonlarda sinash va tuzatish)**
 
-**Yarim qolgan ishlar (24-dekabr):**
-- Tezlik (24-dekabr, serverda, oldin va keyin 16 joyda): "yaxshi" darajada chizish ishi 19-37% kamaydi, rasm o'zgarmadi. Telefondagi FPS hali o'lchanmagan. Usuli: `karvon-tezlik` skilli.
-- Tabiat: yer, o'simlik, tosh, qush va suv tayyor (suv osmonni, quyosh yo'lini va qirg'oqdagi ko'pikni ko'rsatadi, `water.gdshader`). Jayron va tulki 0.8.0 da.
+**Holat (25-dekabr, 0.9.0):** birinchi versiyaning kodi to'liq, kengayish (3C) ham ichida. Qolgani:
+- Telefonda sinash: FPS, jang qiyinligi, ovozlar, ikki-to'rt telefonda birga o'ynash. Buni faqat o'yinchi qila oladi.
+- Do'kon: `docs/DOKON.md` dagi olti qadam (akkaunt, kalit). Matn, rasm va AAB yig'ish tayyor.
+- Uzoqdan o'ynash uchun vositachi serverni joylash (`server/README.md`).
 - Odamlar: hamma qahramon ulangan, `_hd` nusxa faqat 5 tasida bor (`manba/odam`).
 
 Har vazifa bitta suhbatga mo'ljallangan. Tugagach katakcha belgilanadi va "Joriy vazifa" yangilanadi.
