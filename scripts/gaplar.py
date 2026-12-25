@@ -81,9 +81,9 @@ def quests():
     same("quests", TALK["quests"], STORY["quests"])
     for q, spec in STORY["quests"].items():
         mine = TALK["quests"].get(q)
-        if not mine or not ok(set(mine) == {"say", "ends"}, q + ": \"say\" va \"ends\" bo'lishi kerak"):
+        if not mine or not ok(set(mine) - {"ride"} == {"say", "ends"}, q + ": \"say\" va \"ends\" bo'lishi kerak"):
             continue
-        lines(q, mine["say"], 2, 6)
+        lines(q, mine["say"] + mine.get("ride", []), 2, 10 if "ride" in mine else 6)
         same(q, mine["ends"], spec["ends"])
         for e, end in mine["ends"].items():
             where, real = "%s %s" % (q, e), spec["ends"].get(e, {})
@@ -121,6 +121,7 @@ def rest():
         for t in said:
             text(town, t)
     lines("camp", TALK["camp"], 0, 14)
+    lines("camp_suho", TALK["camp_suho"], 0, 14)
     ok(10 <= len(TALK["camp"]) <= 14, "camp: 10–14 ta gap bo'lishi kerak")
     for i, say in enumerate(TALK["titles"], 1):
         lines("martaba %d" % i, say, 1, 4)
@@ -168,7 +169,7 @@ except (OSError, ValueError) as e:
 STORY, WORLD = json.loads(read("game/data/story.json")), json.loads(read("game/data/world.json"))
 FLAGS, speakers = set(flags(STORY)), set()
 
-same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp", "guide", "yol", "titles"))
+same("talk.json", TALK, ("people", "quests", "bosses", "prologue", "towns", "camp", "camp_suho", "guide", "yol", "titles"))
 if not bad:
     for check in (quests, bosses, rest, repeats, scenario):
         check()

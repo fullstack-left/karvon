@@ -8,6 +8,8 @@ extends RefCounted
 ## loaded, wheels], ...]. Horses go first, for those who look out; the carts
 ## close the line.
 static func animals(k: Karvon) -> Array:
+	if Outlaw.on(k):
+		return Band.animals(k)
 	var line: Array = []
 	for i in int(k.beasts.ot):
 		line.append([["ot_saman", "ot_jiyron", "ot_qora"][i % 3], false])
@@ -25,6 +27,8 @@ static func animals(k: Karvon) -> Array:
 
 ## [who, model], the leader first. `face` gives the model of a name.
 static func people(k: Karvon, face: Callable) -> Array:
+	if Outlaw.on(k):
+		return Band.people(k)
 	var list: Array = [["sanjar", face.call("sanjar")]]
 	for who: String in ["xolmat", "bahrom", "oytoldi", "salim"]:
 		if k.flags.get(who):
@@ -32,3 +36,11 @@ static func people(k: Karvon, face: Callable) -> Array:
 	for i in mini(k.guards, 4):
 		list.append(["", ["qoriqchi", "qoriqchi_2"][i % 2]])
 	return list
+
+
+## Everybody in line behind the leader, and he on what he rides.
+static func muster(game: Game) -> void:
+	var line := game.world.caravan
+	line.saddle("ot_qora" if Outlaw.on(game.k) else "oqbosh")
+	line.line_up(animals(game.k))
+	line.crew(game.crew())

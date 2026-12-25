@@ -38,7 +38,7 @@ var shield: bool:
 var arrows: int:
 	get: return captain.arrows
 	set(n): captain.arrows = n
-var mode := "himoya" # or "uya", "karvon", "qala"
+var mode := "himoya" # or "uya", "karvon", "qala", "navkar" (soldiers in the open field)
 var raid := false
 var order := "saf" # what the guards were told: "saf", "hujum", "yonimda"
 var towers := 0 # archers on the wall, "qala" only
@@ -69,16 +69,18 @@ func _init(owner_game: Game, size: int, chief: String, camp := Vector2.INF, othe
 	k = game.k if other == null else other
 	book = JSON.parse_string(FileAccess.get_file_as_string("res://data/jang.json"))
 	mode = kind if kind != "" else ("uya" if camp != Vector2.INF else "himoya")
-	raid = mode in ["uya", "karvon"]
+	raid = mode in ["uya", "karvon", "navkar"]
 	middle = camp if camp != Vector2.INF else _field()
 	way = (camp - world.rider.place).angle() if raid else world.rider.heading
 	all = mini(size, int(book.most))
 	for i in all:
-		var march: Array = book.escort if mode == "karvon" else (book.march if k.title < 2 else book.march_big)
+		var march: Array = book.escort if mode in ["karvon", "navkar"] else (book.march if k.title < 2 else book.march_big)
 		coming.append(march[i % march.size()])
 	if chief != "":
 		coming[0] = "boshliq"
 	_chief = chief
+	if Outlaw.on(k):
+		model_of_hero = "qaroqchi_2"
 	heavier = pow(float(size) / all, 0.7) * (1.0 + book.title_hp * k.title)
 
 
@@ -103,7 +105,7 @@ func _field() -> Vector2:
 
 func _ready() -> void:
 	add_child(marks)
-	var n := 0 if mode == "uya" else (int(book.packs) if mode != "himoya" else clampi(k.camels, 2, int(book.packs)))
+	var n := 0 if mode in ["uya", "navkar"] else (int(book.packs) if mode != "himoya" else clampi(k.camels, 2, int(book.packs)))
 	for i in n if mode != "qala" else 0:
 		var a := TAU * (i + 0.5) / n
 		var c := Camel.new(["oqbosh", "toq", "oddiy", "toq", "oddiy"][i], false)
@@ -118,20 +120,21 @@ func _ready() -> void:
 		camels.append(c)
 	for i in n:
 		packs.append(0)
-	hero = _join("hero", book.hero, model_of_hero, false, middle + Vector2.from_angle(way) * (RING + 2.6 if not raid else (-9.0 if mode == "uya" else -12.0)))
+	hero = _join("hero", book.hero, model_of_hero, false, middle + Vector2.from_angle(way) * (RING + 2.6 if not raid else (-9.0 if mode != "karvon" else -12.0)))
 	captain.take(hero)
 	var helpers: Array[String] = []
 	if k.flags.get("bahrom") and k.guards > 0:
 		helpers.append("bahrom")
 	var men := maxi(0, k.guards - helpers.size())
+	var mates: Array = book.kinds.qoriqchi.models if not Outlaw.on(k) else Band.faces()
 	var stand := mini(men, int(book.ours_most) - helpers.size())
 	for i in stand:
 		helpers.append("qoriqchi")
 	for i in helpers.size():
 		var spec: Dictionary = book.kinds[helpers[i]]
 		var a := way + (1.0 if i % 2 else -1.0) * (0.75 + 0.62 * (i / 2))
-		var at := middle + (Vector2.from_angle(a) * (RING + 2.0) if not raid else Vector2.from_angle(way) * (-10.5 if mode == "uya" else -13.5) + Vector2.from_angle(way + PI / 2.0) * (i - helpers.size() / 2.0) * 1.7)
-		var man := _join(helpers[i], spec, spec.models[i % spec.models.size()], false, at)
+		var at := middle + (Vector2.from_angle(a) * (RING + 2.0) if not raid else Vector2.from_angle(way) * (-10.5 if mode != "karvon" else -13.5) + Vector2.from_angle(way + PI / 2.0) * (i - helpers.size() / 2.0) * 1.7)
+		var man := _join(helpers[i], spec, mates[i % mates.size()] if helpers[i] == "qoriqchi" else spec.models[0], false, at)
 		if helpers[i] == "qoriqchi" and stand > 0:
 			man.most *= pow(float(men) / stand, 0.6) # more men than one can see
 			man.hp = man.most

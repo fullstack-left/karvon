@@ -27,6 +27,9 @@ func ask() -> void:
 		return
 	var kind: String = game.world.traffic.now.kind
 	var spot: Vector2 = game.world.traffic.now.at
+	if Outlaw.on(k):
+		game.later(game.stops.band.passing.bind(kind, spot))
+		return
 	game.later(func() -> void:
 		var party := Raid.look(k, kind)
 		var title: String = game.talk.yol[kind].nom
@@ -69,6 +72,14 @@ func _fall_upon(title: String, party: Dictionary, spot: Vector2) -> void:
 	game.save()
 
 
+## So far from the gate that he would have to come again.
+func turn_back(id: String) -> void:
+	var middle: Vector2 = k.world.map.places[id].pos
+	var way := middle.direction_to(game.world.rider.place)
+	game.stand_on_road(middle + way * TURNED, way.angle())
+	game.trip.move(game.world.rider.place)
+
+
 ## Before a town whose guards know his name. Returns true if he is let in.
 ## `far`: he comes over the map and cannot turn round any more.
 func gate(id: String, far := false) -> bool:
@@ -86,10 +97,7 @@ func gate(id: String, far := false) -> bool:
 		var well := Raid.sneak(k)
 		await game.result(name, Loc.t("talon.kirdik" if well else "talon.tutildik"), before)
 	elif i == 2:
-		var middle: Vector2 = k.world.map.places[id].pos
-		var way := middle.direction_to(game.world.rider.place)
-		game.stand_on_road(middle + way * TURNED, way.angle())
-		game.trip.move(game.world.rider.place)
+		turn_back(id)
 		return false
 	else:
 		Raid.pay_fine(k)

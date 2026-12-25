@@ -76,7 +76,7 @@ func _ready() -> void:
 	map.add_child(face)
 	_fixed[_under(map, 86)] = "xarita"
 
-	var load := Kit.button("", "KatakNil", func() -> void: game.open(CaravanScreen.new(game)))
+	var load := Kit.button("", "KatakNil", func() -> void: game.open(CaravanScreen.new(game) if not Outlaw.on(game.k) else DenScreen.new(game, true)))
 	load.size = Vector2(146, 136)
 	add_child(load)
 	load.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_KEEP_SIZE)
@@ -150,11 +150,19 @@ func refresh() -> void:
 	if game.k == null or _day == null:
 		return
 	var k := game.k
+	var sign := Kit.icon_texture("suv_oq" if not Outlaw.on(k) else "xavf_oq")
+	for d in _drops:
+		d.texture = sign
 	var room := roundi(k.water_room())
 	for i in 5:
 		_drops[i].visible = i < room
 		_drops[i].modulate.a = 1.0 if i < roundi(k.water) else 0.25
 	_water.text = Loc.t("suv_kun", {"n": roundi(k.water)})
+	if Outlaw.on(k): # not water but the amir is what he has to think of
+		_water.text = Loc.t("suho.quvgin", {"n": roundi(k.outlaw.hunt)})
+		for i in 5:
+			_drops[i].visible = true
+			_drops[i].modulate.a = 1.0 if k.outlaw.hunt >= (i + 1) * 20.0 - 10.0 else 0.25
 	_day.text = Loc.t("kun", {"n": k.day})
 	_fast.set_pressed_no_signal(game.fast)
 	_first_trip()

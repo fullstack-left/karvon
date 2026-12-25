@@ -39,7 +39,10 @@
     "mirob": {"name": "Mirob Niyoz", "role": "suv taqsimlovchi", "model": "chol"},
     "kulol": {"name": "Sattor kulol", "role": "kulol", "model": "usta"},
     "quduqchi": {"name": "Quduqchi", "role": "suv topuvchi", "model": "dehqon"},
-    "turdi": {"name": "Turdi", "role": "sobiq qaroqchi", "model": "qaroqchi_2"}
+    "turdi": {"name": "Turdi", "role": "sobiq qaroqchi", "model": "qaroqchi_2"},
+    "suho": {"name": "Suho", "role": "sakkizinchi yulduz", "model": "qaroqchi_2"},
+    "fekda": {"name": "Fekda", "role": "yettinchi", "model": "savdogar_2"},
+    "qora_xaridor": {"name": "Xaridor", "role": "qora chodir", "model": "savdogar"}
   },
   "quests": {
     "1.1": {
@@ -905,6 +908,190 @@
         }
       }
     },
+    "R1": {
+      "say": [
+        {"who": "mizar", "text": "Ko'zing o'tkirmi, bola? Tepaga qara. Yetti qaroqchida nechta yulduz bor?"},
+        {"who": "suho", "text": "Sakkizta. Mizarning yonida yana bittasi bor, zo'rg'a ko'rinadi."},
+        {"who": "mizar", "text": "Uni Suho deyishadi. Qadimda askarning ko'zini shu yulduz bilan sinashgan."},
+        {"who": "", "text": "Mizar seni yongan ovuldan topgan. O'shanda ham ko'zing ochiq edi."},
+        {"who": "mizar", "text": "Qora Bo'ri senga besh odam berdi. Kuchuk bo'lsang qaytarib oladi."}
+      ],
+      "ends": {
+        "boshla": {
+          "label": "Qayerdan boshlaymiz?",
+          "hint": "Ayg'oqchi karvonlarni ko'rgan",
+          "say": [{"who": "mizar", "text": "Mo'ljalni o'zing tanla. Bitta qoida bor: muhri yo'q kambag'alga tegilmaydi."}]
+        }
+      }
+    },
+    "R2": {
+      "say": [
+        {"who": "", "text": "Qora chodirda xaridor o'tiribdi. Yuzi yopiq, uzugi esa ko'rinib turibdi."},
+        {"who": "qora_xaridor", "text": "Mol qayerdan, so'ramayman. Qayerga ketadi, sen ham so'rama."},
+        {"who": "suho", "text": "Uzugingda tarozi bor. Bunaqasini Samarqandda bir sarrof taqadi."},
+        {"who": "qora_xaridor", "text": "Ko'zing o'tkir ekan, bola. O'tkir ko'z uzoq yashamaydi."}
+      ],
+      "ends": {
+        "jim": {
+          "label": "Men hech narsa ko'rmadim",
+          "hint": "180 tanga ustama",
+          "say": [{"who": "mizar", "text": "To'g'ri qilding. Ko'rgan narsangni menga keyin aytasan."}]
+        },
+        "sora": {
+          "label": "Sarrof kimga ishlaydi?",
+          "hint": "Dahshat oshadi, u buni eslab qoladi",
+          "say": [{"who": "qora_xaridor", "text": "Tarozi hammaga ishlaydi. Kim ko'p qo'ysa, o'shanga."}]
+        }
+      }
+    },
+    "R3": {
+      "say": [
+        {"who": "", "text": "Yo'l chetida bitta tuya, bir ayol va ikki bola. Olovi ham yo'q."},
+        {"who": "mizar", "text": "Muhri yo'q. Bo'rining gapini bilasan."},
+        {"who": "qaroqchi", "text": "Uch kundan beri och yuribmiz. Bitta tuya ham tuya."},
+        {"who": "", "text": "Kattasi ukasining oldiga o'tib turdi. Qo'lida tayoq bor."}
+      ],
+      "ends": {
+        "otsin": {
+          "label": "O'tib ketishsin",
+          "hint": "Sadoqat +8",
+          "say": [{"who": "mizar", "text": "Bo'ri buni eshitadi. Yaxshi ma'noda."}]
+        },
+        "suv": {
+          "label": "Suv va non beramiz",
+          "hint": "40 tanga, sadoqat +13",
+          "say": [{"who": "suho", "text": "Qaysi ovuldan yuribsizlar?"}]
+        },
+        "ol": {
+          "label": "Tuyasini olamiz",
+          "hint": "Dahshat +6, sadoqat -15",
+          "say": [{"who": "mizar", "text": "Mayli. Lekin mening ko'zimga qarama bugun."}]
+        }
+      }
+    },
+    "R4": {
+      "say": [
+        {"who": "", "text": "Yangi odam keldi. Etigi yangi, gapi shirin, oti charchamagan."},
+        {"who": "fekda", "text": "Meni Fekda deyishadi. Yettinchi joy bo'sh, deb eshitdim."},
+        {"who": "mizar", "text": "Pulni ko'p sochadi. Qaroqchida pul turmaydi, bunda esa tugamaydi."},
+        {"who": "fekda", "text": "Do'stim katta joyda. Xohlasang, senga ham do'st bo'ladi."}
+      ],
+      "ends": {
+        "kuzat": {
+          "label": "Ortidan odam qo'yaman",
+          "hint": "Keyin asqotadi",
+          "say": [{"who": "mizar", "text": "O'zim kuzataman. Baribir kechasi uyqum kelmaydi."}]
+        },
+        "ishon": {
+          "label": "Xush kelibsan",
+          "hint": "250 tanga sovg'a, quvg'in oshadi",
+          "say": [{"who": "fekda", "text": "Do'stlik shunday boshlanadi: avval qopcha, keyin gap."}]
+        }
+      }
+    },
+    "R5": {
+      "say": [
+        {"who": "", "text": "Chopar otdan tushmay xatni tashlab ketdi. Muhri uch halqa."},
+        {"who": "mizar", "text": "Sen o'qi. Harfni bilmayman, halqani bilaman."},
+        {"who": "suho", "text": "Qirq tuyali karvon. Qizilqum orqali Xivaga. Sandiqlarda Hirot oltini."},
+        {"who": "mizar", "text": "Amir o'z yo'lida yurgan karvonni o'zi sotyaptimi?"},
+        {"who": "suho", "text": "Karvonboshining oti ham yozilgan. Rustam."}
+      ],
+      "ends": {
+        "aytaman": {
+          "label": "Qora Bo'riga aytaman",
+          "hint": "Dahshat +4",
+          "say": [{"who": "mizar", "text": "Rustam. Eshitganman. Yo'lda uchraganga suv beradigan odam."}]
+        },
+        "shubha": {
+          "label": "Bu hidli gap",
+          "hint": "Sadoqat +7",
+          "say": [{"who": "mizar", "text": "Men ham shuni aytmoqchi edim. Lekin meni kim so'raydi."}]
+        }
+      }
+    },
+    "R6": {
+      "say": [
+        {"who": "qora_bori", "text": "Bugun bo'ron bo'ladi. Iz qolmaydi. Bugun boramiz."},
+        {"who": "mizar", "text": "Qirq tuyada kamida o'n ikki qilich bor. Suho, sen o'ng tomondan."},
+        {"who": "qora_bori", "text": "Yukni olamiz, odamga tegmaymiz. Eshitdinglarmi?"}
+      ],
+      "ride": [
+        {"who": "", "text": "Qum havoda. Qo'ng'iroq goh o'ngdan, goh chapdan eshitiladi."},
+        {"who": "mizar", "text": "Qirqta. Sanadim. Qirqinchisining boshi oq."},
+        {"who": "rustam", "text": "Karvonboshi men! Yukni ol, odamlarimga tegma!"},
+        {"who": "suho", "text": "U ham Bo'rining gapini aytdi."}
+      ],
+      "ends": {
+        "ochdik": {
+          "label": "Ochdik",
+          "hint": "Sandiqlar ochildi",
+          "say": [
+            {"who": "rustam", "text": "Demak, sizni ham aldashdi, yigit. Meni ham."},
+            {"who": "", "text": "Bo'ron kuchaydi. Mash'alalar o'chdi. Uni boshqa ko'rmading."}
+          ]
+        },
+        "otdi": {
+          "label": "Ajraldik",
+          "hint": "Soqchilar mahkam turdi",
+          "say": [
+            {"who": "rustam", "text": "Yetar! Bu sandiqda hech narsa yo'q, qaranglar!"},
+            {"who": "", "text": "Bo'ron kuchaydi. Mash'alalar o'chdi. Uni boshqa ko'rmading."}
+          ]
+        }
+      }
+    },
+    "R7": {
+      "say": [
+        {"who": "", "text": "Tong otdi. Qumda yolg'iz tuya ketyapti. Boshi oq."},
+        {"who": "suho", "text": "Egasi yo'q. To'qimi butun, choki esa yangi."},
+        {"who": "", "text": "Chokda mayda yulduzlar bor. Kimdir ularni shoshib tikkan."},
+        {"who": "mizar", "text": "Ushla. Bizga bugundan faqat shu qoldi."}
+      ],
+      "ends": {
+        "yol": {
+          "label": "Yo'l beraman",
+          "hint": "U uyini biladi",
+          "say": [{"who": "mizar", "text": "Sakkizinchi yulduz ham yo'l ko'rsatarkan-da."}]
+        },
+        "ushla": {
+          "label": "Arqonini olaman",
+          "hint": "Tishlashi mumkin",
+          "say": [{"who": "suho", "text": "Voy! Tishi o'tkir ekan."}]
+        }
+      }
+    },
+    "R8": {
+      "say": [
+        {"who": "", "text": "Olov atrofida yetti kishi. Sakkizinchi joy doim soyada."},
+        {"who": "qora_bori", "text": "Bizni qum tashishga yuborishdi. Kimdir bilgan va jim turgan."},
+        {
+          "who": "suho",
+          "text": "Fekda tepadan belgi bergan. Uch marta, uch halqa. Mizar ham ko'rgan.",
+          "need": "fekda_kuzatildi"
+        },
+        {"who": "fekda", "text": "Bola tush ko'ribdi. Yulduzini ham birov ko'rmaydi-ku."},
+        {"who": "qora_bori", "text": "So'zni sen ayt, Suho. Bu yerda ko'zi o'tkiri sensan."}
+      ],
+      "ends": {
+        "quv": {
+          "label": "Sotqin yettinchimiz",
+          "hint": "To'dada qolasan",
+          "say": [
+            {"who": "", "text": "Fekda otiga yetib oldi. Hech kim quvmadi: uni cho'l o'zi topadi."},
+            {"who": "qora_bori", "text": "Yettinchi joy bo'shadi. O'tir."}
+          ]
+        },
+        "ket": {
+          "label": "Men ketaman",
+          "hint": "Bu yo'l meniki emas",
+          "say": [
+            {"who": "qora_bori", "text": "Pichog'imni ol. Shundan boshqa halol narsam yo'q."},
+            {"who": "mizar", "text": "Bola ovulini qaytadan qursa, menga ham joy qoldirsin."}
+          ]
+        }
+      }
+    },
     "Y1": {
       "say": [
         {"who": "chopon", "text": "Uchta qo'yim cho'lga ketib qoldi. Itim ularni kuzatib o'tirdi, xolos."},
@@ -1277,5 +1464,12 @@
     {"who": "oytoldi", "text": "Xolmat ota \"tuya meni so'kadi\" deydi. Eshitib turdim, tuya gapirmaydi.", "need": "oytoldi"},
     {"who": "oytoldi", "text": "Atrofda uch xil iz bor. Ikkitasi bizniki.", "need": "oytoldi"},
     {"who": "oytoldi", "text": "Sizlar olovga qaraysizlar. Shuning uchun qorong'ini ko'rmaysizlar.", "need": "oytoldi"}
+  ],
+  "camp_suho": [
+    {"who": "mizar", "text": "Ovoz chiqarma. Cho'lda gap otdan tez yuradi."},
+    {"who": "mizar", "text": "Qilichni emas, otni avval suvga olib bor. Ot bizni ikki marta qutqargan."},
+    {"who": "qaroqchi", "text": "Men dehqon edim. Soliqchi uch marta keldi, to'rtinchisida men yo'q edim."},
+    {"who": "mizar", "text": "Tepadagi yettitaning oti bor. Bizniki ham o'shandan olingan."},
+    {"who": "qaroqchi", "text": "Suho, kimdir seni izlasa, osmonga qarasin. Baribir topolmaydi."}
   ]
 }

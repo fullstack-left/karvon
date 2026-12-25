@@ -118,6 +118,8 @@ static func next_day(k: Karvon) -> Dictionary:
 ## to wheels the ride asks Beasts.pace for itself. `safe` is a night
 ## behind the walls of a rabot or in a village: nobody attacks there.
 static func day_at(k: Karvon, pos: Vector2, passed: Array, safe := false) -> Dictionary:
+	if Outlaw.on(k):
+		return Outlaw.day_at(k, pos, passed)
 	var zone := _step_into(k, pos)
 	var why := []
 	var out := {"zone": zone.id, "places": passed, "pace": _spend(k, zone, why), "slow": why}

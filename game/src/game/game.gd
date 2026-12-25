@@ -120,15 +120,15 @@ func new_game(seed_value := 0) -> void:
 	later(town)
 
 
-func load_game() -> bool:
-	var saved := Save.read(data)
+func load_game(which := Save.FILE) -> bool:
+	var saved := Save.read(data, which)
 	if saved.is_empty():
 		return false
 	_begin(saved.k, saved.extra)
 	if k.state == Karvon.State.TOWN:
 		later(town)
 	else:
-		later(settle)
+		later(settle if not Outlaw.on(k) else stops.band.ride)
 	return true
 
 
@@ -145,6 +145,7 @@ func _begin(journey: Karvon, extra: Dictionary) -> void:
 	errands = Errands.new(self)
 	world.spots.know(k)
 	leader = Leader.new(self)
+	world.rider.gallop = Outlaw.on(k)
 	Stops.listen(self)
 	world.rider.gate = trip.open_at
 	leader.follow()
@@ -174,8 +175,7 @@ func save() -> void:
 
 ## The line behind Oqbosh and the people in the saddle, as the rules have them.
 func muster() -> void:
-	world.caravan.line_up(Crew.animals(k))
-	world.caravan.crew(crew())
+	Crew.muster(self)
 
 
 func crew() -> Array:
@@ -236,8 +236,7 @@ func _process(_delta: float) -> void:
 
 func set_fast(on: bool) -> void:
 	fast = on
-	if on and k != null:
-		k.flags.tez = true # found, no need to show it again
+	k.flags.tez = k.flags.get("tez", false) or on # found, no need to show it again
 	hud.refresh()
 
 
@@ -401,6 +400,8 @@ func _day_over(out: Dictionary) -> void:
 		await tale.night(out.zone)
 		for id: String in Story.open(k, out.zone):
 			await tale.quest(id)
+		if Outlaw.on(k):
+			await stops.band.evening()
 		if Beasts.has_guide(k) and k.state == Karvon.State.ROAD:
 			leader.says("dry" if Land.zone(k.world.map, world.rider.place).get("dry", false) else "road")
 		save())

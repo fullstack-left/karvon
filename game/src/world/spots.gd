@@ -5,7 +5,7 @@ extends Node3D
 ## stands there, and only when one can see it (data/sahna.json: "uya" ...).
 
 const NEAR := 260.0 # metres from the leader
-const LOOKS := {"ov": ["uya", "uya_odam"], "qaytar": ["uya", "uya_odam"], "qidiruv": ["iz_joyi"], "xazina": ["uch_tosh"]}
+const LOOKS := {"ov": ["uya", "uya_odam"], "qaytar": ["uya", "uya_odam"], "qidiruv": ["iz_joyi"], "xazina": ["uch_tosh"], "talon": ["dam"]}
 
 var world: World
 var known: Array = [] # [[job, number, pos]], see Board.spots

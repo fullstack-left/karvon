@@ -21,7 +21,7 @@ const SAVED: Array[String] = [
 	"rep", "xp", "skills", "flags", "shift", "news", "orders", "credit", "tamga", "haggle", "bonus",
 	"trip", "gang", "event", "seen", "calm_until", "grudge", "quests", "clues", "places", "log", "asks",
 	"freight", "loads", "beasts", "guide", "history", "ledger", "title", "shops", "inns", "arms",
-	"board", "jobs", "jobs_over", "second", "infamy", "fort",
+	"board", "jobs", "jobs_over", "second", "infamy", "fort", "outlaw",
 ]
 
 var world: Dictionary # data/*.json, shared by all games and never changed
@@ -38,6 +38,7 @@ var jobs: Array = [] # errands taken
 var jobs_over: Array = [] # [job, done?], until the player has read it
 var infamy := 0.0 # what is said of him on the roads, see Raid
 var fort := {} # a fort of one's own, see Fort
+var outlaw := {} # he is no merchant at all, see Outlaw
 var second := {} # a caravan that goes by itself, see Second
 var history := {} # town -> good -> prices of the last days, see Market.recall
 var ledger: Array = [] # what everything was worth at each gate, see Ledger

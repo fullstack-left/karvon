@@ -37,6 +37,7 @@ func _reach(job: Dictionary, number: int, pos: Vector2) -> void:
 		"ov", "qaytar": await _den(job, pos)
 		"qidiruv": await _lost(job, number)
 		"xazina": await _treasure(job)
+		"talon": await game.stops.band.ambush(job, pos)
 	game.world.spots.know(k)
 	game.save()
 

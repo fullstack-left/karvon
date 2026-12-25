@@ -9,6 +9,7 @@ var trip: Journey
 var world: World
 var robbery: Robbery # falling upon others, and the gates that know of it
 var lord: Lord # of a fort of his own
+var band: Band # the other game
 var _said := {} # camp lines already heard
 var _heard := 0 # the day on which somebody told news
 
@@ -20,6 +21,7 @@ func _init(owner_game: Game) -> void:
 	world = game.world
 	robbery = Robbery.new(game)
 	lord = Lord.new(game)
+	band = Band.new(game)
 
 
 ## Everything the way can bring becomes a job in the game's queue, or a line at
@@ -35,7 +37,10 @@ static func listen(game: Game) -> void:
 	trip.ferry_near.connect(func(id: String) -> void: game.later(game.stops.ferry.bind(id)))
 	trip.closed.connect(func(_region: int) -> void: game.hud.note(Loc.t("yopiq_yer"), "xavf", false))
 	trip.at_gate.connect(func(id: String) -> void: game.later(func() -> void:
-		if game.k.state == Karvon.State.ROAD and await game.stops.robbery.gate(id):
+		if Outlaw.on(game.k):
+			game.stops.robbery.turn_back(id)
+			game.hud.note(Loc.t("suho.darvoza"), "xavf", false)
+		elif game.k.state == Karvon.State.ROAD and await game.stops.robbery.gate(id):
 			await game.arrive(id)))
 	trip.day_over.connect(game._day_over)
 	trip.day_over.connect(func(out: Dictionary) -> void:
@@ -52,6 +57,10 @@ func stopped(what: String) -> void:
 
 
 func at_place(id: String) -> void:
+	if Outlaw.on(k):
+		if band.at_home(id):
+			await band.come()
+		return
 	var name := game.place_name(id)
 	if k.world.map.wells.has(id):
 		game.hud.note(Loc.t("suv_toldi", {"joy": name}), "suv")
@@ -89,6 +98,8 @@ func _village(id: String) -> void:
 ## Somebody rides by. The first of a day who has come from afar tells what he
 ## has heard there; the others only greet.
 func passer(kind: String) -> void:
+	if Outlaw.on(k):
+		return
 	var spec: Dictionary = game.talk.yol[kind]
 	var fresh: Array = News.hear(k, 1) if spec.has("xabar") and _heard != k.day else []
 	var lines: Array = spec.salom
@@ -123,6 +134,8 @@ func look_round(id: String) -> void:
 
 
 func toll(id: String) -> void:
+	if Outlaw.on(k):
+		return
 	var sum := Deals.toll(k)
 	var caught: int = roundi((k.world.tamga.caught - k.world.skills.iztoparlik.dodge * k.skills.iztoparlik) * 100.0)
 	var fine: int = roundi(k.cargo_value() * k.world.tamga.fine)
@@ -222,11 +235,12 @@ func camp() -> void:
 		if clock.time < Clock.LIGHT:
 			clock.time = Clock.LIGHT - 0.01
 			clock.step(0.02) # the evening, with everything it brings
-		var lines: Array = game.talk.camp.filter(func(line: Dictionary) -> bool:
+		var all: Array = game.talk.camp if not Outlaw.on(k) else game.talk.camp_suho
+		var lines: Array = all.filter(func(line: Dictionary) -> bool:
 			return (not line.has("need") or k.flags.get(line.need)) and not _said.has(line.text))
 		if lines.is_empty():
 			_said.clear()
-			lines = game.talk.camp.filter(func(line: Dictionary) -> bool: return not line.has("need"))
+			lines = all.filter(func(line: Dictionary) -> bool: return not line.has("need"))
 		var line: Dictionary = lines[randi() % lines.size()]
 		_said[line.text] = true
 		game.at_fire = true

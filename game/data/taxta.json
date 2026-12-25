@@ -59,6 +59,16 @@
       "text": "{shahar} savdogarlariga {n} {mol} kerak. Donasiga {narx} tanga, bo'lib-bo'lib topshirsang ham bo'ladi.",
       "todo": "{shahar} shahriga yana {n} {mol} topshir",
       "done": "Buyurtma to'liq topshirildi."
+    },
+    "talon": {
+      "name": "Mo'ljal",
+      "picture": "yuk",
+      "pay": 0,
+      "days": 4,
+      "rep": {},
+      "text": "Ayg'oqchi ko'rgan karvon.",
+      "todo": "Karvon dam olayotgan joyga bor",
+      "done": "Karvon bosildi."
     }
   }
 }

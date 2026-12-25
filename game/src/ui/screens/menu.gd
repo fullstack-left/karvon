@@ -62,6 +62,11 @@ func _build() -> void:
 		var where: String = game.place_name(j.city) if j.state == Karvon.State.TOWN else Loc.t("menyu.yolda")
 		_tag("davom", Loc.t("menyu.davom"), Loc.t("menyu.saqlangan", {"joy": where, "kun": j.day, "n": Loc.number(j.money)}), func() -> void: game.load_game())
 		_tag("yangi", Loc.t("menyu.yangi"), "", _new)
+	if Save.exists(Save.SUHO):
+		_tag("yangi", Loc.t("menyu.suho"), "", func() -> void:
+			game.open(ConfirmScreen.new(game, Loc.t("menyu.suho_savol"), Loc.t("menyu.davom"), game.load_game.bind(Save.SUHO), Loc.t("menyu.boshidan"), Band.start.bind(game))))
+	else:
+		_tag("yangi", Loc.t("menyu.suho"), "", func() -> void: Band.start(game))
 	_tag("sozlama", Loc.t("sozlama.nom"), "", func() -> void: game.open(OptionsScreen.new(game)))
 	_hang()
 	resized.connect(_hang)

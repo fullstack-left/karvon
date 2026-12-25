@@ -622,6 +622,143 @@
         }
       }
     },
+    "R1": {
+      "title": "Suho",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {},
+      "journal": "Uyada Mizar kutyapti: ko'zingni sinamoqchi.",
+      "ends": {"boshla": {"text": "Suho. Shu kechadan boshlab seni shunday chaqirishadi.", "fx": {"outlaw": {"loyalty": 5}}}}
+    },
+    "R2": {
+      "title": "Qora bozor",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 2}},
+      "journal": "Karvonlarni bos. O'lja yig'ilsa, uyaga xaridor keladi.",
+      "ends": {
+        "jim": {
+          "text": "U pulni sanamasdan berdi. Sanamagan odamning puli ko'p bo'ladi.",
+          "fx": {"money": 180, "outlaw": {"loyalty": 3}}
+        },
+        "sora": {
+          "text": "U kulmadi. Lekin ketayotib ikki marta orqasiga qaradi.",
+          "fx": {"outlaw": {"fear": 6, "hunt": 5}, "flag": {"suho_uzuk": true}}
+        }
+      }
+    },
+    "R3": {
+      "title": "Muhri yo'q karvon",
+      "place": "yol",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 3}, "done": ["R2"]},
+      "journal": "Karvon bosishda davom et. Cho'lda har xil odam uchraydi.",
+      "ends": {
+        "otsin": {
+          "text": "Kichkinasi qo'l silkitdi. Hamma ko'rmaganga oldi, lekin hamma ko'rdi.",
+          "fx": {"outlaw": {"loyalty": 8}}
+        },
+        "suv": {
+          "need": {"money": 40},
+          "text": "Ayol qayerdan kelayotganini aytdi: yonib ketgan ovuldan. O'sha ovul seniki ham edi.",
+          "fx": {"money": -40, "outlaw": {"loyalty": 13}, "flag": {"suho_ovul": true}}
+        },
+        "ol": {
+          "text": "Tuyada bir qopcha don bor ekan. Kechasi ikki odam indamay ketdi.",
+          "fx": {"goods": {"don": 3}, "outlaw": {"loyalty": -15, "fear": 6, "men": -2}}
+        }
+      }
+    },
+    "R4": {
+      "title": "Fekda",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 5}, "done": ["R3"]},
+      "journal": "Uyaga yangi odam keladi deyishyapti. Yana ikkita karvon bos.",
+      "ends": {
+        "kuzat": {
+          "text": "Uch kecha u tepada mash'ala silkitdi. Har safar uch marta, halqa qilib.",
+          "fx": {"outlaw": {"fear": 2}, "flag": {"fekda_kuzatildi": true}}
+        },
+        "ishon": {
+          "text": "Uning tangalari yangi, hammasi bitta zarbdan. Buni keyin esladik.",
+          "fx": {"money": 250, "outlaw": {"loyalty": 5, "hunt": 12}}
+        }
+      }
+    },
+    "R5": {
+      "title": "Uch halqali xat",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 6, "fear": 15}, "done": ["R4"]},
+      "journal": "Nomingni ko'tar: katta ish faqat dahshatli odamga ishoniladi.",
+      "ends": {
+        "aytaman": {"text": "Qora Bo'ri xatni ikki marta o'qitdi. Yoqmadi, qo'yniga soldi.", "fx": {"outlaw": {"fear": 4}}},
+        "shubha": {
+          "text": "Qora Bo'ri uzoq jim turdi. Hidli gap, dedi. Lekin qishda bolalar nima yeydi?",
+          "fx": {"outlaw": {"loyalty": 7}, "flag": {"suho_shubha": true}}
+        }
+      }
+    },
+    "R6": {
+      "title": "Qirq tuya",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 7}, "done": ["R5"]},
+      "journal": "Bo'ron kechasini kut. Uyaga qayt, qirq tuyali karvon yaqinlashyapti.",
+      "ends": {
+        "ochdik": {
+          "text": "Sandiqlarni ochdik. Ichida qum va tosh. Oltin hech qachon bo'lmagan.",
+          "fx": {"outlaw": {"loyalty": -10, "hunt": 20}, "flag": {"suho_tosh": true}}
+        },
+        "otdi": {
+          "text": "Bo'ron hammani ajratdi. Bitta sandiq yorilib qoldi: ichida faqat tosh.",
+          "fx": {"outlaw": {"loyalty": -6, "hunt": 14}, "flag": {"suho_tosh": true}}
+        }
+      }
+    },
+    "R7": {
+      "title": "Oq bosh",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"done": ["R6"]},
+      "journal": "Bo'rondan keyin qumda kimdir yuribdi.",
+      "ends": {
+        "yol": {
+          "text": "U sekin o'tib ketdi. Yulduzga emas, hidga qarab: Samarqand tomonga.",
+          "fx": {"outlaw": {"loyalty": 6}, "flag": {"suho_oqbosh": "yol"}}
+        },
+        "ushla": {
+          "text": "Oq bosh arqonni tishlab uzdi. Qora Bo'ri uzoqdan qarab turdi: qo'y, dedi, uniki bor.",
+          "fx": {"outlaw": {"fear": -2}, "flag": {"suho_oqbosh": "ushla"}}
+        }
+      }
+    },
+    "R8": {
+      "title": "Sakkizinchi",
+      "place": "uya",
+      "suho": true,
+      "main": true,
+      "need": {"outlaw": {"raids": 8}, "done": ["R7"]},
+      "journal": "Qora Bo'ri aldanganini biladi. Yana bitta ish, keyin hamma olov atrofida yig'iladi.",
+      "ends": {
+        "quv": {
+          "text": "Uch yildan keyin Samarqandda bir yigit oq boshli tuyani yetaklab chiqdi. Tepadan uni taniding va kamonni tushirding.",
+          "fx": {"outlaw": {"loyalty": 20, "fear": 10}, "flag": {"suho_oxiri": "bosh"}}
+        },
+        "ket": {
+          "text": "Uch yildan keyin Samarqand bozorida oq boshli tuyani ko'rding. Yigitga suv uzatding va oting nima, deb so'ramading.",
+          "fx": {"outlaw": {"hunt": -60}, "flag": {"suho_oxiri": "yol"}}
+        }
+      }
+    },
     "Y1": {
       "title": "Uch qo'y",
       "place": "qarnob_ovuli",
@@ -724,5 +861,6 @@
     "benetnash": {"name": "Benetnash", "zone": "qarnob", "need": {"flag": "bahrom"}, "size": 3, "lair": "benetnash_jari"},
     "mizar": {"name": "Mizar", "zone": "daryo", "near": "tuyamoyin", "need": {"done": ["1.7"]}, "size": 6, "lair": "tuyamoyin"}
   },
-  "free": "Karvon yo'lda. Topilmagan joylar va yulduz toshlari seni kutyapti."
+  "free": "Karvon yo'lda. Topilmagan joylar va yulduz toshlari seni kutyapti.",
+  "free_suho": "Mo'ljal tanla, pistirma qo'y, o'ljani adolat bilan bo'lish."
 }

@@ -70,6 +70,8 @@ static func apply(k: Karvon, fx: Dictionary) -> void:
 					k.flags[flag] = k.day + int(v[flag])
 			"fort": # {"people": 1, "food": 10, "purse": 100, "toll": 1.2, "soqchi": 1}
 				Fort.gain(k, v)
+			"outlaw":
+				Outlaw.gain(k, v)
 			"gang":
 				Bandits.meet(k, int(v))
 			_:
@@ -151,6 +153,9 @@ static func fits(k: Karvon, need: Dictionary) -> bool:
 					good = good and k.cargo[item] >= int(v[item])
 			"fort": # so many steps, 0: none yet
 				good = int(k.fort.get("step", 0)) >= int(v) if int(v) > 0 else k.fort.is_empty()
+			"outlaw": # {"raids": 2, "fear": 20, "den": 2, "poor": 1}
+				for what_of_him: String in v:
+					good = good and float(k.outlaw.get(what_of_him, 0.0)) >= float(v[what_of_him])
 			"people":
 				good = int(k.fort.get("people", 0)) >= int(v)
 			"done":

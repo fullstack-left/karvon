@@ -14,7 +14,7 @@ import re
 import sys
 
 ILDIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game", "data")
-KITOBLAR = ["world", "mulk", "taxta", "qala", "map", "news", "events", "story", "talk", "xarita"]
+KITOBLAR = ["world", "mulk", "taxta", "qala", "qaroqchi", "map", "news", "events", "story", "talk", "xarita"]
 NOMLAR = {"name", "role", "a", "label", "nom", "text", "q", "title", "hint", "opens", "levels"}  # Loc.WORDS bilan bir xil
 TILLAR = ["ru", "en"]
 # Belgi soni: tarjima shundan uzun bo'lsa, oynaga sig'masligi mumkin

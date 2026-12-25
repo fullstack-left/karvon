@@ -37,6 +37,20 @@ func gather(place: Vector2, way: float) -> void:
 	_put(0.0, Vector3.ZERO)
 
 
+## What the leader rides: Oqbosh, or a horse in the other game.
+func saddle(coat: String) -> void:
+	if lead.coat == coat:
+		return
+	var under := lead.get_parent()
+	for p in riders:
+		p.get_parent().remove_child(p)
+		p.queue_free()
+	riders.clear()
+	lead.queue_free()
+	lead = Camel.new(coat, coat == "oqbosh")
+	under.add_child(lead)
+
+
 ## `count` camels follow, the first `loaded` of them with bales.
 func size_up(count: int, loaded: int) -> void:
 	var list: Array = []

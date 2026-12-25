@@ -138,7 +138,7 @@ func _quests() -> void:
 			game.later(game.tale.quest.bind(id))
 			await _through([pick])
 			_check(Story.is_done(k, id), "%s tugamadi, javob %d" % [id, pick])
-		_check(game.place_name("qala_bog") in ["Yulduz qo'rg'on", "Rustamobod", "Oqbosh qal'a"], "nomi: " + game.place_name("qala_bog"))
+		_check(game.place_name("qala_bog") in ["Yulduz qo'rg'on", "Rustamobod", "Oqbosh qal'a"].map(Loc.letters), "nomi: " + game.place_name("qala_bog"))
 		_check(Fort.idle(k) >= 0, "odam hisobi")
 
 
@@ -204,4 +204,4 @@ func _old_game() -> void:
 	game.k.city = "samarqand"
 	game.ride_out("shoh_yoli")
 	_check(game.world.places.grown.get("qala_bog", 0) == 0, "eski o'yinning qal'asi qoldi")
-	_check(Fort.news(game.k).is_empty() and game.place_name("qala_bog") == "Bog' qo'rg'oni", "yangi o'yinda qal'a bor")
+	_check(Fort.news(game.k).is_empty() and game.place_name("qala_bog") == Loc.letters("Bog' qo'rg'oni"), "yangi o'yinda qal'a bor")

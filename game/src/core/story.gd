@@ -23,7 +23,7 @@ static func is_done(k: Karvon, id: String) -> bool:
 static func open(k: Karvon, place: String) -> Array:
 	return k.world.story.quests.keys().filter(func(id: String) -> bool:
 		var q: Dictionary = k.world.story.quests[id]
-		return (q.place == place or q.place == "qala" and Fort.at(k, place)) and not k.quests.has(id) and k.flags.has("qarz") and Effects.fits(k, q.get("need", {})))
+		return (q.place == place or q.place == "qala" and Fort.at(k, place)) and not k.quests.has(id) and (Outlaw.on(k) if q.get("suho") else k.flags.has("qarz")) and Effects.fits(k, q.get("need", {})))
 
 
 static func start(k: Karvon, id: String) -> void:
@@ -70,12 +70,12 @@ static func home(k: Karvon) -> int:
 static func journal(k: Karvon) -> String:
 	for id: String in k.world.story.quests:
 		var q: Dictionary = k.world.story.quests[id]
-		if not q.get("main") or is_done(k, id):
+		if not q.get("main") or is_done(k, id) or q.get("suho", false) != Outlaw.on(k):
 			continue
 		var need: Dictionary = q.get("need", {})
 		if k.quests.has(id) or need.get("done", []).all(func(other: String) -> bool: return is_done(k, other)):
 			return q.journal
-	return k.world.story.free
+	return k.world.story.free if not Outlaw.on(k) else k.world.story.free_suho
 
 
 # --- what the other rules report --------------------------------------------

@@ -34,7 +34,7 @@ static func arrive(k: Karvon) -> void:
 	if k.title < int(book(k).from_title) or k.day <= int(k.board.get(k.city, {}).get("until", 0)):
 		return
 	var list := []
-	var kinds: Array = book(k).kinds.keys().filter(func(kind: String) -> bool: return kind != "qaytar")
+	var kinds: Array = book(k).kinds.keys().filter(func(kind: String) -> bool: return not kind in ["qaytar", "talon"])
 	var n := k.rng.randi_range(int(book(k).count[0]), int(book(k).count[1]))
 	while list.size() < n and not kinds.is_empty():
 		var kind: String = kinds.pop_at(k.rng.randi() % kinds.size())

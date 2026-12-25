@@ -205,7 +205,7 @@ func _process(delta: float) -> void:
 func _follow(delta: float) -> void:
 	terrain.follow(rider.place if gaze == Vector2.INF else gaze)
 	terrain.shine(hour.sun())
-	places.follow(rider.place)
+	places.follow(rider.place if gaze == Vector2.INF else gaze)
 	storm.step(delta if riding else 0.0, rig.camera.position, heaven.env.fog_light_color)
 	heaven.storm = maxf(storm.strength, edge_storm)
 	heaven.update(rig.camera.position)
